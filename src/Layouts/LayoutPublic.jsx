@@ -1,10 +1,10 @@
 import { Button } from "@mui/material";
-import { Outlet } from "react-router-dom";
+import { Link, Outlet } from "react-router-dom";
+import CompNavbar from "../Components/Navbar/CompNavbar";
 const LayoutPublic = () => {
   return (
     <div>
-      Aqui va el navbar
-      <Button>Hola</Button>
+      <CompNavbar />
       <Outlet />
     </div>
   );

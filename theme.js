@@ -26,6 +26,7 @@ const theme = createTheme({
   components: {
     MuiTypography: {
       defaultProps: {
+        fontFamily: "Montserrat",
         fontWeight: 600,
       },
     },
@@ -90,8 +91,9 @@ const theme = createTheme({
       },
       styleOverrides: {
         root: {
-          fontWeight: 600,
-          borderRadius: 20,
+          fontWeight: 400,
+          borderRadius: 5,
+          textTransform: "none",
         },
       },
     },
