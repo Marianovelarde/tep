@@ -1,10 +1,26 @@
 import { createTheme } from "@mui/material/styles";
+import { Colors } from "./src/utils/Colors";
 
 const theme = createTheme({
   palette: {
     primary: {
-      main: "#F27224",
-      contrastText: "#fff",
+      main: Colors.primary.main,
+      contrastText: Colors.primary.contrastText,
+    },
+    secondary: {
+      main: Colors.secondary.main,
+      contrastText: Colors.secondary.contrastText,
+    },
+    terciary: {
+      main: Colors.terciary.main,
+      contrastText: Colors.terciary.contrastText,
+    },
+    cuaternary: {
+      main: Colors.cuaternary.main,
+      contrastText: Colors.cuaternary.contrastText,
+    },
+    badgeColor: {
+      main: "#FF0000",
     },
   },
   components: {
