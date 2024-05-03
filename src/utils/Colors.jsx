@@ -1,10 +1,10 @@
 export const Colors = {
   primary: {
-    main: "#0E2233",
+    main: "#164773",
     contrastText: "#fff",
   },
   secondary: {
-    main: "#FFE200",
+    main: "#FEC200",
     contrastText: "#0E2233",
   },
   terciary: {
