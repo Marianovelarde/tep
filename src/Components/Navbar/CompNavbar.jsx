@@ -1,28 +1,15 @@
-import * as React from "react";
 import AppBar from "@mui/material/AppBar";
-import Box from "@mui/material/Box";
 import Toolbar from "@mui/material/Toolbar";
-import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-import Menu from "@mui/material/Menu";
-import Avatar from "@mui/material/Avatar";
-import Tooltip from "@mui/material/Tooltip";
 import logo from "../../assets/imgLogin/LOGO.png";
 import CompInputSearch from "../Inputs/CompInputSearch";
 import { MenuItem, Select, Stack } from "@mui/material";
+import CompTooltipAvatar from "../tooltip/CompTooltipAvatar";
+import { useState } from "react";
 
 function ResponsiveAppBar() {
-  const [anchorElUser, setAnchorElUser] = React.useState(null);
 
-  const handleOpenUserMenu = (event) => {
-    setAnchorElUser(event.currentTarget);
-  };
-
-  const handleCloseUserMenu = () => {
-    setAnchorElUser(null);
-  };
-
-  const [valor, setValor] = React.useState("");
+  const [valor, setValor] = useState("");
 
   return (
     <AppBar position="static" sx={{ paddingX: "60px" }}>
@@ -94,29 +81,7 @@ function ResponsiveAppBar() {
           />
         </Typography>
 
-        <Box sx={{ flexGrow: 0 }}>
-          <Tooltip title="Open settings">
-            <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-              <Avatar alt="Remy Sharp" src="/static/images/avatar/2.jpg" />
-            </IconButton>
-          </Tooltip>
-          <Menu
-            sx={{ mt: "45px" }}
-            id="menu-appbar"
-            anchorEl={anchorElUser}
-            anchorOrigin={{
-              vertical: "top",
-              horizontal: "right",
-            }}
-            keepMounted
-            transformOrigin={{
-              vertical: "top",
-              horizontal: "right",
-            }}
-            open={Boolean(anchorElUser)}
-            onClose={handleCloseUserMenu}
-          ></Menu>
-        </Box>
+        <CompTooltipAvatar/>
       </Toolbar>
     </AppBar>
   );
