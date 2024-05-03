@@ -4,7 +4,7 @@ import CompLinearProgress from "../LinearProgress/CompLinearProgress";
 
 const CompCardStudyMaterial = () => {
   return (
-    <Stack sx={{ width: "100%"}}>
+    <Stack sx={{ width: "100%", borderRadius: "20px"}} boxShadow="0px 0px 5px 0px rgba(0,0,0,0.5)">
       <Stack sx={{ position: "relative", width: "100%", height: "200px" }}>
         <img
           src={imagen1}
@@ -39,14 +39,14 @@ const CompCardStudyMaterial = () => {
           <Stack sx={{display: "flex",  alignItems: "center", justifyContent: "center"}}>
             <Typography variant="p" sx={{fontWight: 700, color: "#A098AE"}}>Progreso</Typography>
 
-            <Stack sx={{marginTop:"25px"}}>
+            <Stack sx={{marginTop:"20px"}}>
               <CompLinearProgress value={50}/>
             </Stack>
           </Stack>
 
           <Stack sx={{display: "flex",  alignItems: "center", justifyContent: "center"}}>
             <Typography variant="p" sx={{fontWight: 700, color: "#A098AE"}}>Fecha de asignación</Typography>
-            <Typography variant="p" sx={{fontSize: "14px", fontWight: 100, marginTop:"10px", color: "#A098AE"}}>12/02/2024</Typography>
+            <Typography variant="p" sx={{fontSize: "14px", fontWight: 100, marginTop:"20px", color: "#A098AE"}}>12/02/2024</Typography>
           </Stack>
 
           <Typography variant="h6" sx={{fontWight: 700, color: "#475367", borderBottom: "1px solid #475367", cursor: "pointer", marginTop: "15px"}}>VER CONTENIDO</Typography>
