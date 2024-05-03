@@ -1,0 +1,86 @@
+.navbar {
+    width: 100%;
+    height: 88px;
+   
+   border: 0px 0px 1px 0px;
+
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #164773;
+    
+  }
+  
+  .left-section {
+    display: flex;
+    align-items: center;
+  }
+  
+  .hello-teacher {
+    margin-right: 60px; 
+    margin-left: 24px ;
+  
+        
+      
+        height: 39px;
+        left: 361.23px;
+        top: 26.5px;
+        font-family: 'Montserrat';
+        font-style: normal;
+        font-weight: 600;
+        font-size: 32px;
+        line-height: 39px;
+        color: #F2F2F2;
+        opacity: 0.35;
+        
+      
+      
+    ;
+  }
+  
+  
+  
+  .academia {
+    font-family: Montserrat;
+
+font-weight: 700;
+line-height: 16px;
+text-align: left;
+
+  
+top: 8px;
+left: 1079px;
+padding: 24px 25px 24px 25px;
+
+color: #FFFFFF;
+
+
+
+  }
+  .right-section {
+    display: flex;
+    align-items: center;
+    margin-right: 40px;
+
+    
+  }
+  
+  .search-box {
+    margin-right: 20px;
+    border-style: none;
+    align-items: center;
+  }
+  
+  .icons  {
+display: flex;
+align-items: center;
+justify-content: space-between;
+
+  }
+ .input-style {
+    border-radius: 40px;
+    width: 338px;
+    height: 48px;
+
+ }
