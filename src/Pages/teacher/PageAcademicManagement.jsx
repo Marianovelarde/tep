@@ -25,7 +25,7 @@ const PageAcademicManagement = () => {
 
   return (
     <Stack sx={{ padding: "40px" }}>
-      <Breadcrumbs aria-label="breadcrumb" sx={{position: "relative", left: "100px"}}>
+      <Breadcrumbs aria-label="breadcrumb" sx={{paddingLeft: "100px"}}>
   <Link to="/" style={{ textDecoration: "none", color: "#929292", border: "none", fontSize: "13px" }}>
       Academico
   </Link>
