@@ -1,8 +1,19 @@
-import { Stack, Typography } from "@mui/material";
+import { Button, Stack, Typography, styled } from "@mui/material";
 import imagen1 from "../../assets/imgCardsStudyMaterial/imagen1.png";
 import CompLinearProgress from "../LinearProgress/CompLinearProgress";
+import { Link } from "react-router-dom";
 
-const CompCardStudyMaterial = () => {
+const CompCardStudyMaterial = ({title, progress, date, content = true, color, link}) => {
+
+  const StyledButton = styled(Button)(() => ({
+    color: "#000",
+    backgroundColor: "#2EA4FE",
+    marginTop: "15px",
+    '&:hover': {
+      backgroundColor: "#4da3ff", 
+    },
+  }));
+
   return (
     <Stack sx={{ width: "100%", borderRadius: "20px"}} boxShadow="0px 0px 5px 0px rgba(0,0,0,0.5)">
       <Stack sx={{ position: "relative", width: "100%", height: "200px" }}>
@@ -25,7 +36,7 @@ const CompCardStudyMaterial = () => {
             fontWight: 700,
           }}
         >
-          REAL WORD A1
+          {title}
         </Typography>
       </Stack>
 
@@ -40,16 +51,22 @@ const CompCardStudyMaterial = () => {
             <Typography variant="p" sx={{fontWight: 700, color: "#A098AE"}}>Progreso</Typography>
 
             <Stack sx={{marginTop:"20px"}}>
-              <CompLinearProgress value={50}/>
+              <CompLinearProgress value={progress} color={color}/>
             </Stack>
           </Stack>
 
           <Stack sx={{display: "flex",  alignItems: "center", justifyContent: "center"}}>
             <Typography variant="p" sx={{fontWight: 700, color: "#A098AE"}}>Fecha de asignación</Typography>
-            <Typography variant="p" sx={{fontSize: "14px", fontWight: 100, marginTop:"20px", color: "#A098AE"}}>12/02/2024</Typography>
+            <Typography variant="p" sx={{fontSize: "14px", fontWight: 100, marginTop:"20px", color: "#A098AE"}}>{date}</Typography>
           </Stack>
 
-          <Typography variant="h6" sx={{fontWight: 700, color: "#475367", borderBottom: "1px solid #475367", cursor: "pointer", marginTop: "15px"}}>VER CONTENIDO</Typography>
+          {content === true ?
+            <Link to={link} style={{textDecoration: "none"}}>
+              <Typography variant="h6" sx={{fontWight: 700, color: "#475367", borderBottom: "1px solid #475367", cursor: "pointer", marginTop: "15px"}}>VER CONTENIDO</Typography>           
+            </Link>
+            :
+            <StyledButton variant="contained" sx={{color: "#000", backgroundColor: "#2EA4FE", marginTop: "15px"}}>IR AL LIBRO</StyledButton>
+          }
 
       </Stack>
     </Stack>

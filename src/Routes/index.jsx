@@ -7,6 +7,8 @@ import PageRedirect from "../Pages/PageRedirect";
 import PageHomeStudent from "../Pages/student/PageHome";
 import LayoutStudents from "../Layouts/LayoutStudents";
 import PageAcademicManagement from "../Pages/teacher/PageAcademicManagement";
+import PageContent from "../Pages/student/PageContent";
+import PageActivities from "../Pages/student/PageActivities";
 
 export const router = createBrowserRouter([
   {
@@ -41,6 +43,19 @@ export const router = createBrowserRouter([
         index: true,
         element: <PageHomeStudent />,
       },
+      {
+        path: "content",
+        children: [
+          {
+            index: true,
+            element: <PageContent />,
+          },
+          {
+            path: "activities",
+            element: <PageActivities/>
+          }
+        ]
+      }
     ],
   }
 
