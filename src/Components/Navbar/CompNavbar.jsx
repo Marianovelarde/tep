@@ -6,9 +6,9 @@ import CompInputSearch from "../Inputs/CompInputSearch";
 import { MenuItem, Select, Stack } from "@mui/material";
 import CompTooltipAvatar from "../tooltip/CompTooltipAvatar";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 function ResponsiveAppBar() {
-
   const [valor, setValor] = useState("");
 
   return (
@@ -61,7 +61,14 @@ function ResponsiveAppBar() {
 
             <MenuItem value={20}>Cursos</MenuItem>
             <MenuItem value={30}>Libros</MenuItem>
-            <MenuItem value={40}>Informes</MenuItem>
+            <MenuItem value={40}>
+              <Link
+                to={"academicManagement"}
+                style={{ textDecoration: "none", color: "inherit" }}
+              >
+                Informes
+              </Link>
+            </MenuItem>
           </Select>
         </Stack>
 
@@ -81,7 +88,7 @@ function ResponsiveAppBar() {
           />
         </Typography>
 
-        <CompTooltipAvatar/>
+        <CompTooltipAvatar />
       </Toolbar>
     </AppBar>
   );
