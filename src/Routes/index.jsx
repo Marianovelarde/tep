@@ -9,6 +9,7 @@ import LayoutStudents from "../Layouts/LayoutStudents";
 import PageAcademicManagement from "../Pages/teacher/PageAcademicManagement";
 import PageContent from "../Pages/student/PageContent";
 import PageActivities from "../Pages/student/PageActivities";
+import PageStatistics from "../Pages/student/PageStatistics";
 
 export const router = createBrowserRouter([
   {
@@ -55,6 +56,10 @@ export const router = createBrowserRouter([
             element: <PageActivities/>
           }
         ]
+      },
+      {
+        path: "statistics",
+        element: <PageStatistics/>
       }
     ],
   }

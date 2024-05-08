@@ -18,5 +18,9 @@ export const Colors = {
   quinary: {
     main: "#46BD84",
     contrastText: "#E0FAE8"
+  },
+  sextarian: {
+    main: "#D3D3D3",
+    contrastText: "#000"
   }
 };

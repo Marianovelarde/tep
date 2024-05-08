@@ -4,8 +4,50 @@ import { Link } from "react-router-dom";
 import logo from "../../assets/imgLogin/LogoColor.png";
 import MenuOpenIcon from "@mui/icons-material/MenuOpen";
 import TuneIcon from "@mui/icons-material/Tune";
+import iconFrame from "../../assets/icons/iconFrame.svg";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 
 const CompLateralMenu = () => {
+
+  const arrayAxample = [
+    {
+      name:"Unit 1: Hello world!",
+      state: "En progreso"
+    },
+    {
+      name:"Unit 2: Look at that book",
+      state: "En progreso"
+    },
+    {
+      name:"Unit 3: Let's eat",    
+      state: "En progreso"
+    },
+    {
+      name:"Unit 4: My family and Friends",    
+      state: "En progreso"
+    },
+    {
+      name:"Unit 5: Places and Directions",    
+      state: "Sin iniciar"
+    },
+    {
+      name:"Unit 6: Work and Leisure",    
+      state: "Sin iniciar"
+    },
+    {
+      name:"Unit 7: Shopping and fashion",    
+      state: "Sin iniciar"
+    },
+    {
+      name: "Aditional Exercises",
+      state: "Sin iniciar"
+    }
+  ]
+
+
+  const [openContentStudyMaterial, setOpenContentStudyMaterial] =
+    useState(false);
   const [activeItemId, setActiveItemId] = useState(1);
 
   const handleItemClick = (itemId) => {
@@ -84,7 +126,7 @@ const CompLateralMenu = () => {
         </svg>
       ),
       text: "Estadisticas",
-      to: "/homeStudent"
+      to: "/homeStudent/statistics",
     },
     {
       id: 3,
@@ -169,7 +211,7 @@ const CompLateralMenu = () => {
                   flexDirection: "row",
                   alignItems: "end",
                   gap: "15px",
-                  marginTop: "30px",
+                  marginTop: "35px",
                   cursor: "pointer",
                 }}
               >
@@ -177,15 +219,46 @@ const CompLateralMenu = () => {
                 <Typography variant="p">{item.text}</Typography>
               </Stack>
             </Link>
-            {item.id === 1 && activeItemId === 1 &&(
-              <Stack sx={{width: "100%", paddingTop: "10px"}}>
+            {item.id === 1 && activeItemId === 1 && (
+              <Stack
+                sx={{
+                  width: "100%",
+                  paddingTop: "10px",
+                  position: "relative",
+                  right: "20px",
+                }}
+              >
                 <Typography
                   variant="body2"
-                  sx={{ marginLeft: "55px", color: "#8988AA" }}
+                  color="primary"
+                  sx={{
+                    marginLeft: "55px",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "start",
+                    gap: "8px",
+                    cursor: "pointer",
+                    fontSize: "13px"
+                  }}
+                  onClick={() =>
+                    setOpenContentStudyMaterial(!openContentStudyMaterial)
+                  }
                 >
+                  <img src={iconFrame} alt="" />
                   Contenido
+                  {openContentStudyMaterial ? (
+                    <KeyboardArrowDownIcon sx={{fontSize: "20px", position: "relative", left: "30px"}}/>
+                  ) : (
+                    <KeyboardArrowUpIcon sx={{fontSize: "20px", position: "relative", left: "30px"}}/>
+                  )}
                 </Typography>
-              
+                {openContentStudyMaterial && (
+                  <Stack sx={{ marginLeft: "55px" }}>
+                    {arrayAxample.map((item, index) => (
+                      <Typography variant="p" key={index} sx={{fontSize: "12px", marginTop: "8px", color: "#8A99A6"}}>{item.name.split(":")[0]}</Typography>
+                    ))}
+                  </Stack>
+                )}
               </Stack>
             )}
           </>

@@ -23,6 +23,10 @@ const theme = createTheme({
       main: Colors.quinary.main,
       contrastText: Colors.quinary.contrastText,
     },
+    sextarian:{
+      main: Colors.sextarian.main,
+      contrastText: Colors.sextarian.contrastText,
+    },
     badgeColor: {
       main: "#FF0000",
     },

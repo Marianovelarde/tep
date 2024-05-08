@@ -30,6 +30,10 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
 
 const arrayAxample = [
   {
+    name:"unit 1: Hello world!",
+    state: "En progreso"
+  },
+  {
     name:"unit 2: Look at that book",
     state: "En progreso"
   },

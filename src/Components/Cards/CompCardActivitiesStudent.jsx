@@ -1,7 +1,7 @@
 import { Button, Paper, Stack, TableBody, TableContainer, Typography, styled } from "@mui/material";
-import CompProgressActivities from "../LinearProgress/CompProgressActivities";
+import CompProgressActivities from "../Progress/CompProgressActivities";
 
-const CompCardActivitiesStudent = ({ state, date, value }) => {
+const CompCardActivitiesStudent = ({ state, date, value, finish = false}) => {
   const StyledButton = styled(Button)(() => ({
     color: "#000",
     backgroundColor: "#2EA4FE",
@@ -34,7 +34,7 @@ const CompCardActivitiesStudent = ({ state, date, value }) => {
             borderBottom: "1px solid lightgray",
             borderRight: "1px solid lightgray",
             padding: "10px",
-            width: "50%",
+            width: !finish ? "50%" : "60%",
           }}
         >
           <Typography>Unit 1</Typography>
@@ -45,7 +45,7 @@ const CompCardActivitiesStudent = ({ state, date, value }) => {
             borderBottom: "1px solid lightgray",
             borderRight: "1px solid lightgray",
             padding: "10px",
-            width: "15%",
+            width: !finish ? "15%" : "20%",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -58,26 +58,29 @@ const CompCardActivitiesStudent = ({ state, date, value }) => {
         <Stack
           sx={{
             borderBottom: "1px solid lightgray",
-            borderRight: "1px solid lightgray",
+            borderRight: !finish && "1px solid lightgray",
             padding: "10px",
-            width: "15%",
+            width: !finish ? "15%" : "20%",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            color: "#303972",
+            color: "#303972"
           }}
         >
-          <Typography>Fecha limite</Typography>
+          <Typography>Fecha {!finish && "limite" }</Typography>
         </Stack>
 
-        <Stack
-          sx={{
-            borderBottom: "1px solid lightgray",
-            paddingBottom: "45px",
-            width: "20%",
-          }}
-        >
-        </Stack>
+        {
+          !finish &&
+            <Stack
+              sx={{
+                borderBottom: "1px solid lightgray",
+                paddingBottom: "45px",
+                width: "20%",
+              }}
+            >
+            </Stack>
+        }  
       </TableBody>
 
       <TableBody
@@ -93,7 +96,7 @@ const CompCardActivitiesStudent = ({ state, date, value }) => {
             padding: "10px",
             paddingTop: "15px",
             borderRight: "1px solid lightgray",
-            width: "50%",
+            width: !finish ? "50%" : "60%",
             height: "75px"
           }}
         >
@@ -108,7 +111,7 @@ const CompCardActivitiesStudent = ({ state, date, value }) => {
           sx={{
             borderRight: "1px solid lightgray",
             padding: "10px",
-            width: "15%",
+            width: !finish ? "15%" : "20%",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -118,8 +121,8 @@ const CompCardActivitiesStudent = ({ state, date, value }) => {
         >
           <Typography
             sx={{
-              color: state === "En progreso" ? "#036B26" : "#344054",
-              backgroundColor: state === "En progreso" ? "#E0FAE8" : "#F0F2F5",
+              color: state === "En progreso" || state === "Terminada" ? "#036B26" : "#344054",
+              backgroundColor: state === "En progreso" || state === "Terminada" ? "#E0FAE8" : "#F0F2F5",
               borderRadius: "20px",
               paddingRight: "10px",
               paddingLeft: "10px",
@@ -134,9 +137,9 @@ const CompCardActivitiesStudent = ({ state, date, value }) => {
 
         <Stack
           sx={{
-            borderRight: "1px solid lightgray",
+            borderRight: !finish && "1px solid lightgray",
             padding: "10px",
-            width: "15%",
+            width: !finish ? "15%" : "20%",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -144,16 +147,18 @@ const CompCardActivitiesStudent = ({ state, date, value }) => {
             height: "80px"
           }}
         >
-          <Typography sx={{fontSize: "14px", color: "#FF462D"}}>{date}</Typography>
+          <Typography sx={{fontSize: "14px", color: !finish ? "#FF462D" : "#475367"}}>{date}</Typography>
         </Stack>
 
-        <Stack sx={{
-            paddingTop: "10px",
-            width: "20%", display: "flex",
-            alignItems: "center",
-            justifyContent: "center",}}>
-          <StyledButton>IR A LA TAREA</StyledButton>
-        </Stack>
+        {!finish &&
+          <Stack sx={{
+              paddingTop: "10px",
+              width: "20%", display: "flex",
+              alignItems: "center",
+              justifyContent: "center",}}>
+            <StyledButton>IR A LA TAREA</StyledButton>
+          </Stack>
+        }
       </TableBody>
     </TableContainer>
   );
