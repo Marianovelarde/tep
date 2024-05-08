@@ -10,8 +10,10 @@ const PageHome = () => {
         justifyContent: "space-around",
         alignItems: "center",
         width: "100%",
-        marginTop: "40px",
+        marginTop: "30px",
         height: "80vh",
+        minHeight: "700px",
+        flexWrap: "wrap",
       }}
     >
       <CompCards />

@@ -53,7 +53,7 @@ const CompCardTable = () => {
   return (
     <TableContainer
       component={Paper}
-      sx={{ width: "58%", height: "300px" }}
+      sx={{ width: "58%", height: "300px", minWidth: "480px" }}
       variant="outlined"
     >
       <Table size="small">
