@@ -50,6 +50,7 @@ const CompCards = () => {
             Duracion:
           </Typography>
           <Button
+            disableElevation
             color="secondary"
             sx={{
               width: "127px",
@@ -59,7 +60,7 @@ const CompCards = () => {
               marginTop: "20px",
             }}
           >
-            INICIAR CLASE
+            <Typography sx={{ fontSize: "14px" }}>INICIAR CLASE</Typography>
           </Button>
         </Stack>
       </Paper>

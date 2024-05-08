@@ -53,7 +53,11 @@ function ResponsiveAppBar() {
             value={valor}
             onChange={(e) => setValor(e.target.value)}
             inputProps={{ "aria-label": "Without label" }}
-            sx={{ color: "white", maxWidth: "200px" }}
+            sx={{
+              color: "white",
+              maxWidth: "200px",
+              ".MuiSelect-icon": { color: "white" },
+            }}
           >
             <MenuItem value="">Academico</MenuItem>
 
