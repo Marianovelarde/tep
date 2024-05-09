@@ -47,7 +47,6 @@ const PageStatistics = () => {
             gap: "30px",
           }}
         >
-          {/* 868A90 */}
           <Stack
             sx={{
               width: "100%",
@@ -62,7 +61,7 @@ const PageStatistics = () => {
             <Typography
               variant="h6"
               sx={{
-                color: activeTab === "tasks" ? "#164773" : "#1F2633",
+                color: activeTab === "tasks" ? "#164773" : "#868A90",
                 cursor: "pointer",
               }}
               onClick={() => setActiveTab("tasks")}
@@ -79,7 +78,7 @@ const PageStatistics = () => {
             <Typography
               variant="h6"
               sx={{
-                color: activeTab === "exams" ? "#164773" : "#1F2633",
+                color: activeTab === "exams" ? "#164773" : "#868A90",
                 cursor: "pointer",
               }}
               onClick={() => setActiveTab("exams")}

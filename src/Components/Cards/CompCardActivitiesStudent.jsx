@@ -15,7 +15,7 @@ const CompCardActivitiesStudent = ({ state, date, value, finish = false}) => {
     <TableContainer variant={Paper} 
       sx={{
         width: "100%",
-        borderRadius: "20px",
+        borderRadius: "8px",
         padding: "15px",
         backgroundColor: "#fff",
       }}
