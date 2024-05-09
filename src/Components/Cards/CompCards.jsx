@@ -15,7 +15,7 @@ const CompCards = () => {
         variant="outlined"
         width={"100%"}
         sx={{
-          padding: "20px",
+          padding: "18px",
           display: "flex",
           flexDirection: "row",
           justifyContent: "space-between",
