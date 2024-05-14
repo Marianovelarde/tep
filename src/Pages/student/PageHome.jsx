@@ -1,7 +1,6 @@
 import { Pagination, Stack, Typography } from "@mui/material";
  import CompCardStudyMaterial from "../../Components/Cards/CompCardStudyMaterial.jsx"
 
-
 const PageHomeStudent = () => {
   return (
     <Stack sx={{ background: "#EDEDED", padding: "50px", paddingTop: "138px", display: "flex", alignItems: "start", gap:"40px" }}>
@@ -17,6 +16,8 @@ const PageHomeStudent = () => {
        <Stack sx={{display: "flex", alignItems: "center", justifyContent: "center", width: "100%", marginTop: "10px" }}> 
         
           </Stack>
+
+
     </Stack>
   )
 }
