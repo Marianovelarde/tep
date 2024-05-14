@@ -21,6 +21,8 @@ const CompCardStudyMaterial = ({
   const theme = useTheme();
   const lg = useMediaQuery(theme.breakpoints.up("lg"));
   const xl = useMediaQuery(theme.breakpoints.up("xl"));
+  const sm = useMediaQuery(theme.breakpoints.up("sm"));
+  const xs = useMediaQuery(theme.breakpoints.up("xs"));
 
   const StyledButton = styled(Button)(() => ({
     color: "#000",
@@ -54,121 +56,252 @@ const CompCardStudyMaterial = ({
           sx={{
             position: "absolute",
             bottom: 0,
-            left: "20%",
+            left: sm ? "20%" : "50%",
             transform: "translate(-50%, -50%)",
             color: "#1F2633",
             textAlign: "center",
             width: "100%",
             fontWight: 700,
-            fontSize: lg ? "30px" : "20px"
+            fontSize: lg ? "30px" : "20px",
           }}
         >
           {title}
         </Typography>
       </Stack>
 
-      <Stack
-        sx={{
-          width: "100%",
-          backgroundColor: "#ffffff",
-          display: "flex",
-          flexDirection: "row",
-          alignItems: "start",
-          justifyContent: "space-evenly",
-          paddingTop: "20px",
-          paddingBottom: "20px",
-          borderBottomLeftRadius: "20px",
-          borderBottomRightRadius: "20px",
-        }}
-      >
-        <Stack>
-          <Typography
-            variant="p"
-            sx={{ color: "#303972", fontSize: "18px", fontWight: 700 }}
-          >
-            Descripción
-          </Typography>
-          <Typography
-            variant="p"
-            sx={{
-              fontSize: "12px",
-              fontWight: 100,
-              marginTop: "8px",
-              color: "#A098AE",
-            }}
-          >
-            Descripción material asignado
-          </Typography>
-        </Stack>
-
+      {xs && !lg && (
         <Stack
           sx={{
+            width: "100%",
+            backgroundColor: "#ffffff",
             display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
+            flexDirection: "row",
+            alignItems: "start",
+            justifyContent: "space-evenly",
+            borderBottomLeftRadius: "20px",
+            borderBottomRightRadius: "20px",
           }}
         >
-          <Typography variant="p" sx={{ fontWight: 700, color: "#A098AE" }}>
-            Progreso
-          </Typography>
-
-          <Stack sx={{ marginTop: "20px" }}>
+          <Stack
+            sx={{
+              width: "100%",
+              padding: "10px",
+              paddingLeft: "20px",
+              paddingRight: "20px",
+              display: "flex",
+              flexDirection: "cloumn",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "10px",
+            }}
+          >
+            <Typography sx={{ color: "#A098AE", fontSize: "14px" }}>
+              Progreso
+            </Typography>
             <CompLinearProgress value={progress} color={color} />
-          </Stack>
-        </Stack>
 
-        <Stack
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <Typography variant="p" sx={{ fontWight: 700, color: "#A098AE", fontSize: "14px" }}>
-            Fecha de asignación
-          </Typography>
-          <Typography
-            variant="p"
-            sx={{
-              fontSize: "13px",
-              fontWight: 100,
-              marginTop: "20px",
-              color: "#A098AE",
-            }}
-          >
-            {date}
-          </Typography>
-        </Stack>
-
-        {content === true ? (
-          <Link to={link} style={{ textDecoration: "none" }}>
-            <Typography
-              variant="h6"
+            <Stack
               sx={{
-                fontWight: 700,
-                color: "#475367",
-                borderBottom: "1px solid #475367",
-                cursor: "pointer",
-                marginTop: "15px",
-                fontSize: xl ? '20px' : '15px',
+                width: "100%",
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: "10px",
+                marginTop: "20px",
               }}
             >
-              VER CONTENIDO
+              <Stack>
+                <Typography
+                  variant="p"
+                  sx={{ color: "#303972", fontSize: "14px", fontWight: 700 }}
+                >
+                  Descripción
+                </Typography>
+                <Typography
+                  variant="p"
+                  sx={{
+                    fontSize: "12px",
+                    fontWight: 100,
+                    marginTop: "4px",
+                    color: "#A098AE",
+                  }}
+                >
+                  Descripción material asignado
+                </Typography>
+              </Stack>
+
+              <Stack
+                sx={{
+                  display: "flex",
+                  alignItems: "end",
+                  justifyContent: "start",
+                }}
+              >
+                <Typography
+                  variant="p"
+                  sx={{
+                    fontWight: 700,
+                    color: "#A098AE",
+                    fontSize: "14px",
+                    textAlign: "end",
+                  }}
+                >
+                  Fecha de asignación
+                </Typography>
+                <Typography
+                  variant="p"
+                  sx={{
+                    fontSize: "12px",
+                    fontWight: 100,
+                    marginTop: "4px",
+                    color: "#A098AE",
+                  }}
+                >
+                  {date}
+                </Typography>
+              </Stack>
+            </Stack>
+
+            {content === true ? (
+              <Link to={link} style={{ textDecoration: "none" }}>
+                <Typography
+                  variant="h6"
+                  sx={{
+                    fontWight: 700,
+                    color: "#475367",
+                    borderBottom: "1px solid #475367",
+                    cursor: "pointer",
+                    marginTop: "15px",
+                    fontSize: xl ? "20px" : "15px",
+                  }}
+                >
+                  VER CONTENIDO
+                </Typography>
+              </Link>
+            ) : (
+              <StyledButton
+                variant="contained"
+                sx={{
+                  color: "#000",
+                  backgroundColor: "#2EA4FE",
+                  marginTop: "15px",
+                }}
+              >
+                IR AL LIBRO
+              </StyledButton>
+            )}
+          </Stack>
+        </Stack>
+      )}
+
+      {lg && (
+        <Stack
+          sx={{
+            width: "100%",
+            backgroundColor: "#ffffff",
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "start",
+            justifyContent: "space-evenly",
+            paddingTop: "20px",
+            paddingBottom: "20px",
+            borderBottomLeftRadius: "20px",
+            borderBottomRightRadius: "20px",
+          }}
+        >
+          <Stack>
+            <Typography
+              variant="p"
+              sx={{ color: "#303972", fontSize: "18px", fontWight: 700 }}
+            >
+              Descripción
             </Typography>
-          </Link>
-        ) : (
-          <StyledButton
-            variant="contained"
+            <Typography
+              variant="p"
+              sx={{
+                fontSize: "12px",
+                fontWight: 100,
+                marginTop: "8px",
+                color: "#A098AE",
+              }}
+            >
+              Descripción material asignado
+            </Typography>
+          </Stack>
+
+          <Stack
             sx={{
-              color: "#000",
-              backgroundColor: "#2EA4FE",
-              marginTop: "15px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
             }}
           >
-            IR AL LIBRO
-          </StyledButton>
-        )}
-      </Stack>
+            <Typography variant="p" sx={{ fontWight: 700, color: "#A098AE" }}>
+              Progreso
+            </Typography>
+
+            <Stack sx={{ marginTop: "20px" }}>
+              <CompLinearProgress value={progress} color={color} />
+            </Stack>
+          </Stack>
+
+          <Stack
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Typography
+              variant="p"
+              sx={{ fontWight: 700, color: "#A098AE", fontSize: "14px" }}
+            >
+              Fecha de asignación
+            </Typography>
+            <Typography
+              variant="p"
+              sx={{
+                fontSize: "13px",
+                fontWight: 100,
+                marginTop: "20px",
+                color: "#A098AE",
+              }}
+            >
+              {date}
+            </Typography>
+          </Stack>
+
+          {content === true ? (
+            <Link to={link} style={{ textDecoration: "none" }}>
+              <Typography
+                variant="h6"
+                sx={{
+                  fontWight: 700,
+                  color: "#475367",
+                  borderBottom: "1px solid #475367",
+                  cursor: "pointer",
+                  marginTop: "15px",
+                  fontSize: xl ? "20px" : "15px",
+                }}
+              >
+                VER CONTENIDO
+              </Typography>
+            </Link>
+          ) : (
+            <StyledButton
+              variant="contained"
+              sx={{
+                color: "#000",
+                backgroundColor: "#2EA4FE",
+                marginTop: "15px",
+              }}
+            >
+              IR AL LIBRO
+            </StyledButton>
+          )}
+        </Stack>
+      )}
     </Stack>
   );
 };

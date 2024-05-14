@@ -19,7 +19,7 @@ const CompLinearProgress = ({value, color}) => {
           value={value}
           color={color}
           sx={{ 
-            width: xl ? '350px' : lg ? '200px' : '150px', 
+            width: xl ? '350px' : lg ? '200px' : '100%', 
             borderRadius: '20px',
             height: '12px'
           }}

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Stack, Typography } from "@mui/material";
+import { Stack, Typography, useMediaQuery } from "@mui/material";
 import { Link } from "react-router-dom";
 import logo from "../../assets/imgLogin/LogoColor.png";
 import MenuOpenIcon from "@mui/icons-material/MenuOpen";
@@ -7,8 +7,9 @@ import TuneIcon from "@mui/icons-material/Tune";
 import iconFrame from "../../assets/icons/iconFrame.svg";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
+import { useTheme } from "@emotion/react";
 
-const CompLateralMenu = () => {
+const CompLateralMenu = ({open, setOpen}) => {
 
   const arrayAxample = [
     {
@@ -52,7 +53,8 @@ const CompLateralMenu = () => {
 
   const handleItemClick = (itemId) => {
     setActiveItemId(itemId);
-  };
+    setOpen(false);
+  }
 
   const menuItems = [
     {
@@ -163,13 +165,20 @@ const CompLateralMenu = () => {
     }, // Define la ruta correspondiente
   ];
 
+  const theme = useTheme();
+  const md = useMediaQuery(theme.breakpoints.up("md"));
+
   return (
     <Stack
       width="300px"
       position="fixed"
-      height="100vh"
+      height={ md ? "100vh" : "calc(100vh - 64px)"}
       boxShadow="0px 0px 5px 0px rgba(0,0,0,0.5)"
       zIndex={5}
+      bottom={0}
+      backgroundColor="#F2F2F2"
+      left={md ? 0 : (open ? 0 : "-300px")}
+      sx={{transition: "left 1s !important"}}
     >
       <Stack
         sx={{
