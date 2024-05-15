@@ -1,4 +1,4 @@
-import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
+import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Box, Typography } from '@mui/material';
 
 const columns = [
     { field: 'id', headerName: 'N°', width: 70 },
@@ -29,14 +29,36 @@ const rows = [
 
 const DataTable = () => {
     return (
-        <div style={{ padding: '100px'}}>
-            <h2 style={{ textAlign: 'center', fontFamily: 'Montserrat', fontSize: 20, fontWeight: 600, lineHeight: '24.38px', color: '#164773' }}>Proggress Report</h2>
+        <Box sx={{ padding: { xs: '20px', md: '100px' }, overflowX: 'auto' }}>
+            <Typography
+                sx={{
+                    textAlign: 'center',
+                    fontFamily: 'Montserrat',
+                    fontSize: { xs: '16px', md: '20px' },
+                    fontWeight: 600,
+                    lineHeight: '24.38px',
+                    color: '#164773',
+                    marginBottom: '20px'
+                }}
+            >
+                Progress Report
+            </Typography>
             <TableContainer>
                 <Table>
                     <TableHead>
                         <TableRow>
                             {columns.map((column) => (
-                                <TableCell key={column.field} style={{ width: column.width, color: '#164773', fontFamily: 'Montserrat', fontWeight: 600, fontSize: '16px'  }}>
+                                <TableCell
+                                    key={column.field}
+                                    sx={{
+                                        width: column.width,
+                                        color: '#164773',
+                                        fontFamily: 'Montserrat',
+                                        fontWeight: 600,
+                                        fontSize: { xs: '12px', md: '16px' },
+                                        whiteSpace: 'nowrap'
+                                    }}
+                                >
                                     {column.headerName}
                                 </TableCell>
                             ))}
@@ -46,7 +68,18 @@ const DataTable = () => {
                         {rows.map((row) => (
                             <TableRow key={row.id}>
                                 {columns.map((column) => (
-                                    <TableCell key={column.field} style={{ width: column.width, border: 'none',color: '#164773',fontFamily: 'Montserrat', fontWeight: 600, fontSize: '16px' }}>
+                                    <TableCell
+                                        key={column.field}
+                                        sx={{
+                                            width: column.width,
+                                            border: 'none',
+                                            color: '#164773',
+                                            fontFamily: 'Montserrat',
+                                            fontWeight: 600,
+                                            fontSize: { xs: '12px', md: '16px' },
+                                            whiteSpace: 'nowrap'
+                                        }}
+                                    >
                                         {row[column.field]}
                                     </TableCell>
                                 ))}
@@ -55,7 +88,7 @@ const DataTable = () => {
                     </TableBody>
                 </Table>
             </TableContainer>
-        </div>
+        </Box>
     );
 };
 
