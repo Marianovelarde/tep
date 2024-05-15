@@ -4,8 +4,7 @@ import { Pagination, Stack, Typography } from "@mui/material";
 const PageHomeStudent = () => {
   return (
     <Stack sx={{ background: "#EDEDED", padding: "50px", paddingTop: "138px", display: "flex", alignItems: "start", gap:"40px" }}>
-
-       <Typography variant="h5" sx={{color: "#1F2633"}}>Mi material de estudio</Typography>
+    <Typography variant="h5" sx={{color: "#1F2633"}}>Mi material de estudio</Typography>
 
        <CompCardStudyMaterial/>
        <CompCardStudyMaterial/>
@@ -16,7 +15,6 @@ const PageHomeStudent = () => {
        <Stack sx={{display: "flex", alignItems: "center", justifyContent: "center", width: "100%", marginTop: "10px" }}> 
         
           </Stack>
-
 
     </Stack>
   )

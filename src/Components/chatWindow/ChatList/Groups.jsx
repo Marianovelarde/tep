@@ -1,6 +1,6 @@
 import React from "react";
 import { Box, Typography, ListItem, ListItemText } from "@mui/material";
-import ImgAvatar from "../Avatar";
+import ImgAvatar from "../Chat/Avatar";
 
 function Groups({ handleGroupSelect }) {
   const lastMessage = new Date().toLocaleTimeString();

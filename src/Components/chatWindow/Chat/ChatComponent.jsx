@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import ChatList from "./ChatList/ChatList";
+import ChatList from "../ChatList/ChatList";
 import Chat from "./Chat";
 import { Box, Paper } from "@mui/material";
 
@@ -18,13 +18,16 @@ const ChatComponent = () => {
   };
 
   return (
-    <Box sx={{ display: "flex", justifyContent: "center", maxHeight: "968px" }}>
+    <Box sx={{ display: "flex", justifyContent: "center", maxHeight: "968px" ,border:'1px solid  #cccccc',borderRadius:'8px'}}>
       <ChatList
         handleChatSelect={handleChatSelect}
         handleGroupSelect={handleGroupSelect}
+
+        sx={{width:{xs:'100%'}}}
+        
       />
 
-      <Paper sx={{ width: "968px", margin: "20px auto", position: "relative" }}>
+      <Paper sx={{ width: "932px", position: "relative" }}>
         <Chat
           currentChat={currentChat}
           chatMessages={chatMessages}

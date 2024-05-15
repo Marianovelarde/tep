@@ -1,14 +1,6 @@
 import React from "react";
 import { useState, useEffect, useRef } from "react";
-import {
-  ListItem,
-  ListItemText,
-  Typography,
-  
-  Stack,
-  Box,
- 
-} from "@mui/material";
+import { ListItem, ListItemText, Typography, Stack, Box } from "@mui/material";
 
 import ImgAvatar from "./Avatar";
 import VideoChat from "./VideoChat";
@@ -52,7 +44,7 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
   return (
     <Stack
       ref={messagesEndRef}
-      sx={{ height: "100%", maxHeight: "968px", overflowY: "scroll" }}
+      sx={{ height: "100%", maxHeight: "860px", overflowY: "scroll" }}
     >
       {currentChat ? (
         <>
@@ -72,6 +64,7 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
                 height: "120px",
                 marginLeft: "35px",
                 display: "flex",
+                marginTop: "0px",
               }}
             >
               <ImgAvatar
@@ -186,7 +179,12 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
               zIndex: 2,
             }}
           >
-           <InputMessage setMessage={setMessage} message={message} handleKeyPress={handleKeyPress} handleSendMessage={handleSendMessage}/> 
+            <InputMessage
+              setMessage={setMessage}
+              message={message}
+              handleKeyPress={handleKeyPress}
+              handleSendMessage={handleSendMessage}
+            />
           </Stack>
         </>
       ) : (

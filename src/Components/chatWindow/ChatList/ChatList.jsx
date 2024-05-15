@@ -8,10 +8,10 @@ import {
   ListItem,
   Divider,
   ListItemText,
-  
+  useMediaQuery,
 } from "@mui/material";
 import Groups from "./Groups";
-import ImgAvatar from "../Avatar";
+import ImgAvatar from "../../chatWindow/Chat/Avatar";
 import SearchBar from "./Search";
 
 export default function ChatList({ handleChatSelect, handleGroupSelect }) {
@@ -20,19 +20,23 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
     { id: 2, name: "juan", img: "imagen_url_2" },
     { id: 3, name: "pedron", img: "imagen_url_3" },
     { id: 4, name: "andre", img: "imagen_url_4" },
+    { id: 5, name: "victor", img: "imagen_url_2" },
+    { id: 6, name: 'naxi', img: "imagen_url_3" },
+    { id: 7, name: "andres", img: "imagen_url_4" },
   ]);
 
   const lastMessage = new Date().toLocaleTimeString();
 
+  const isXsScreen = useMediaQuery((theme) => theme.breakpoints.down("sm"));
+
   return (
-    <Box>
+    <Box sx={{ alignItems: "center", borderRight: "1px solid #cccccc", borderLeft: "none" }}>
       <Paper
         sx={{
-          width: "507px",
-          maxHeight: "968px",
+          width: "100%",
           overflowY: "auto",
-          margin: "20px 0px",
           scrollbarWidth: "none",
+          border: "none",
         }}
       >
         <Stack
@@ -50,8 +54,8 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
               width: "125px",
               fontSize: "24px",
               fontFamily: "poppins",
-              marginTop: "40px ",
-              marginLeft: "45px",
+              marginTop: "20px",
+              marginLeft: isXsScreen ? "10px" : "45px",
             }}
           >
             Mensajes
@@ -60,7 +64,8 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
           <Stack
             sx={{
               alignItems: "center",
-              padding:'15px'
+              padding: "15px",
+              marginBottom: "30px",
             }}
           >
             <SearchBar />
@@ -78,16 +83,16 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
                   margin: "10px",
                   fontSize: "20px",
                   fontFamily: "poppins",
-                  marginLeft: "38px",
-                  top:'15px'
+                  marginLeft: isXsScreen ? "10px" : "38px",
+                  top: "15px",
                 }}
               >
                 Chats
               </Typography>
               <Box
                 sx={{
-                  width: "443px",
-                  height: "278px",
+                  width: isXsScreen ? "100%" : "443px",
+                  height: isXsScreen ? "auto" : "278px",
                 }}
               >
                 {chats.map((chat) => (
@@ -95,9 +100,9 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
                     sx={{
                       borderBottom: "2px solid",
                       borderColor: "#C1BBEB",
-                      width: "443px",
+                      width: isXsScreen ? "100%" : "443px",
                       height: "80px",
-                      marginLeft: "35px",
+                      marginLeft: isXsScreen ? "0px" : "35px",
                       display: "flex",
                     }}
                     key={chat.id}
@@ -113,10 +118,7 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
                       }}
                     >
                       <Stack direction="column">
-                        <Typography
-                          variant="subtitle1"
-                          sx={{ marginLeft: "10px" }}
-                        >
+                        <Typography variant="subtitle1" sx={{ marginLeft: "10px" }}>
                           {chat.name}
                         </Typography>
                         <Typography
@@ -149,6 +151,22 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
           )}
         </List>
       </Paper>
+      <Stack
+        sx={{
+          backgroundColor: "white",
+          alignItems: "center",
+          height: "70px",
+          position: "sticky",
+          top: "0",
+          zIndex: 1,
+          marginBottom: "0px",
+          padding: "0px 15px 0px 15px",
+        }}
+      >
+        <Typography component="p" sx={{ color: "#2EA4FE", fontSize: "18px", marginTop: "15px" }}>
+          Ver Mas
+        </Typography>
+      </Stack>
     </Box>
   );
 }

@@ -7,6 +7,8 @@ import PageRedirect from "../Pages/PageRedirect";
 import PageHomeStudent from "../Pages/student/PageHome";
 import LayoutStudents from "../Layouts/LayoutStudents";
 import PageAcademicManagement from "../Pages/teacher/PageAcademicManagement";
+import PageChat from "../Pages/student/PageChatWindow";
+import PageEditProfile from "../Pages/student/PageEditProfile";
 
 export const router = createBrowserRouter([
   {
@@ -34,7 +36,7 @@ export const router = createBrowserRouter([
   },
   {
     path: "/homeStudent",
-    element: <LayoutStudents />,
+     element: <LayoutStudents />,
     errorElement: <NotFound />,
     children: [
       {
@@ -42,6 +44,28 @@ export const router = createBrowserRouter([
         element: <PageHomeStudent />,
       },
     ],
-  }
+  },
+  {
+    path: "/homeStudent/chat",
+    element: <LayoutStudents />,
+    errorElement: <NotFound />,
+    children:[
+      {
+        index: true,
+        element: <PageChat />,
+      },
+    ]
+  },
+  {
+    path: "/homeStudent/editProfile",
+    // element: <LayoutStudents />,
+    errorElement: <NotFound />,
+    children:[
+      {
+        index: true,
+        element: <PageEditProfile/>,
+      },
+    ]
+  },
 
 ]);
