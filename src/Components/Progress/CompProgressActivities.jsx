@@ -1,11 +1,16 @@
-import { Box, LinearProgress, Stack, Typography } from "@mui/material";
+import { useTheme } from "@emotion/react";
+import { Box, LinearProgress, Stack, Typography, useMediaQuery } from "@mui/material";
 
 const CompProgressActivities = ({ value, statistics = false, color = "quinary" }) => {
+
+  const theme = useTheme();
+  const lg = useMediaQuery(theme.breakpoints.up("lg"));
+
   return (
     <Box
       sx={{
-        maxWidth: statistics ? undefined : "300px",
-        width: statistics ? "100%" : undefined,
+        maxWidth: !lg ? "100%" : (statistics ? undefined : "300px"),
+        width: !lg ? "100%" : (statistics ? "100%" : undefined),
         borderRadius: "4px",
         height: "24px",
         marginTop: !statistics ? "30px" : undefined,

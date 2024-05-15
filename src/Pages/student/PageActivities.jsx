@@ -1,20 +1,25 @@
-import { Pagination, Stack, Typography } from "@mui/material";
+import { Pagination, Stack, Typography, useMediaQuery } from "@mui/material";
 import CompCardStudyMaterial from "../../Components/Cards/CompCardStudyMaterial";
 import CompCardActivitiesStudent from "../../Components/Cards/CompCardActivitiesStudent";
+import { useTheme } from "@emotion/react";
 
 const PageActivities = () => {
+
+  const theme = useTheme();
+  const sm = useMediaQuery(theme.breakpoints.up("sm"));
+
   return (
     <Stack
       sx={{
         background: "#EDEDED",
-        padding: "50px",
+        padding: sm ? "50px" : "20px",
         paddingTop: "138px",
         display: "flex",
         alignItems: "start",
         gap: "40px",
       }}
     >
-      <Typography variant="h5" sx={{ color: "#1F2633" }}>
+      <Typography variant="h5" sx={{ color: "#1F2633"}} fontSize={!sm && "16px"} >
         Mi material de estudio
       </Typography>
       <CompCardStudyMaterial
@@ -25,7 +30,7 @@ const PageActivities = () => {
         color="quinary"
       />
 
-      <Typography variant="h5" sx={{ color: "#1F2633" }}>
+      <Typography variant="h5" sx={{ color: "#1F2633" }} fontSize={!sm && "16px"} >
         Actividades Asignada
       </Typography>
       

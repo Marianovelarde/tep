@@ -62,27 +62,33 @@ const arrayAxample = [
 function CompTableExercises() {
   return (
     <TableContainer component={Paper}>
-      <Table sx={{ minWidth: 700 }} aria-label="customized table">
+      <Table sx={{ minWidth: 720 }} aria-label="customized table">
         <TableHead>
           <TableRow>
-            <StyledTableCell sx={{fontWeight: 600}}>Ir al libro</StyledTableCell>
-            <StyledTableCell align="center" sx={{fontWeight: 600}} width="200px">Estado</StyledTableCell>
-            <StyledTableCell align="center" sx={{fontWeight: 600}} width="200px">Ver actividades</StyledTableCell>
+            <StyledTableCell align="center" sx={{fontWeight: 600}} width="100px">Ir al libro</StyledTableCell>
+            <StyledTableCell align="center" sx={{fontWeight: 600}} >Unidad</StyledTableCell>
+            <StyledTableCell align="center" sx={{fontWeight: 600}} width="150px">Estado</StyledTableCell>
+            <StyledTableCell align="center" sx={{fontWeight: 600}} width="150px">Ver actividades</StyledTableCell>
           </TableRow>
         </TableHead>
         <TableBody>
           {arrayAxample.map((row) => (
             <StyledTableRow key={row.name}>
-              <StyledTableCell align="left">
+              <StyledTableCell align="center" width="100px" sx={{borderRight: "1px solid lightgray"}}>
                 <img src={iconredirect} alt="redirect" style={{position: "relative", top: "5px"}}/>
-                <a style={{marginLeft: "25px"}}>{row.name}</a>
               </StyledTableCell>
-              <StyledTableCell align="center" width="200px" sx={{borderLeft: "1px solid lightgray"}}>
+
+              <StyledTableCell align="center">
+                <a>{row.name}</a>
+              </StyledTableCell>
+
+              <StyledTableCell align="center" width="150px" sx={{borderLeft: "1px solid lightgray"}}>
                 <a style={{backgroundColor: row.state === "En progreso" ? "#E0FAE8" : "#F0F2F5", color: row.state === "En progreso" ? "#036B26" : "#344054", borderRadius: "20px", paddingRight: "10px", paddingLeft: "10px", paddingTop: "3px", paddingBottom: "3px", textDecoration: "none"}}>
                   {row.state}
                 </a>
               </StyledTableCell>
-              <StyledTableCell align="center" width="200px" sx={{borderLeft: "1px solid lightgray"}}>
+              
+              <StyledTableCell align="center" width="150px" sx={{borderLeft: "1px solid lightgray"}}>
                 <Link to="/homeStudent/content/activities" style={{textDecoration: "none"}}>
                   <a style={{borderBottom: "1px solid #8988AA",color: "#8988AA"}}>Ir a actividades</a>
                 </Link>

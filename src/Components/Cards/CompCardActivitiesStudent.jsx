@@ -1,7 +1,17 @@
-import { Button, Paper, Stack, TableBody, TableContainer, Typography, styled } from "@mui/material";
+import {
+  Button,
+  Paper,
+  Stack,
+  TableBody,
+  TableContainer,
+  Typography,
+  styled,
+  useMediaQuery,
+} from "@mui/material";
 import CompProgressActivities from "../Progress/CompProgressActivities";
+import { useTheme } from "@emotion/react";
 
-const CompCardActivitiesStudent = ({ state, date, value, finish = false}) => {
+const CompCardActivitiesStudent = ({ state, date, value, finish = false }) => {
   const StyledButton = styled(Button)(() => ({
     color: "#000",
     backgroundColor: "#2EA4FE",
@@ -11,156 +21,276 @@ const CompCardActivitiesStudent = ({ state, date, value, finish = false}) => {
     },
   }));
 
+  const theme = useTheme();
+  const lg = useMediaQuery(theme.breakpoints.up("lg"));
+  const sm = useMediaQuery(theme.breakpoints.up("sm"));
   return (
-    <TableContainer variant={Paper} 
-      sx={{
-        width: "100%",
-        borderRadius: "8px",
-        padding: "15px",
-        backgroundColor: "#fff",
-      }}
-      boxShadow="0px 0px 5px 0px rgba(0,0,0,0.5)"
-    >
-      <TableBody
-        sx={{
-          display: "flex",
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "start",
-        }}
-      >
+    <>
+      {!lg ? (
         <Stack
           sx={{
-            borderBottom: "1px solid lightgray",
-            borderRight: "1px solid lightgray",
-            padding: "10px",
-            width: !finish ? "50%" : "60%",
+            width: sm ? "95%" : "90%",
+            borderRadius: "8px",
+            padding: "15px",
+            backgroundColor: "#fff",
           }}
         >
-          <Typography>Unit 1</Typography>
-        </Stack>
+          <Stack
+            sx={{
+              width: "100%",
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+              borderBottom: "1px solid lightgray",
+              paddingBottom: "15px",
+            }}
+          >
+            <Typography>Unit 1</Typography>
+            <Typography
+              sx={{
+                color:
+                  state === "En progreso" || state === "Terminada"
+                    ? "#036B26"
+                    : "#344054",
+                backgroundColor:
+                  state === "En progreso" || state === "Terminada"
+                    ? "#E0FAE8"
+                    : "#F0F2F5",
+                borderRadius: "20px",
+                paddingRight: "10px",
+                paddingLeft: "10px",
+                paddingTop: "3px",
+                paddingBottom: "3px",
+                fontSize: "13px",
+              }}
+            >
+              {state}
+            </Typography>
+          </Stack>
 
-        <Stack
+          <CompProgressActivities value={value} />
+
+          <Stack
+            sx={{
+              width: "100%",
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+              marginTop: "15px",
+            }}
+          >
+            <Typography variant="p" sx={{ fontSize: "12px", fontWeight: 500, width: "70%" }}>
+              Vocabulary Exercise: Match greetings with Times of Day
+            </Typography>
+
+            <Stack
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                color: "#303972",
+              }}
+            >
+              <Typography sx={{ fontSize: "14px", textAlign: "center" }}>
+                Fecha {!finish && "limite"}
+              </Typography>
+              <Typography
+                sx={{
+                  fontSize: "12px",
+                  color: !finish ? "#FF462D" : "#475367",
+                }}
+              >
+                {date}
+              </Typography>
+            </Stack>
+          </Stack>
+
+          {!finish && (
+              <Stack
+                sx={{
+                  paddingTop: "10px",
+                  display: "flex",
+                  alignItems: "start",
+                  justifyContent: "center",
+                }}
+              >
+                <StyledButton>IR A LA TAREA</StyledButton>
+              </Stack>
+            )}
+        </Stack>
+      ) : (
+        <TableContainer
+          variant={Paper}
           sx={{
-            borderBottom: "1px solid lightgray",
-            borderRight: "1px solid lightgray",
-            padding: "10px",
-            width: !finish ? "15%" : "20%",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            color: "#303972",
+            width: "100%",
+            borderRadius: "8px",
+            padding: "15px",
+            backgroundColor: "#fff",
           }}
+          boxShadow="0px 0px 5px 0px rgba(0,0,0,0.5)"
         >
-          <Typography>Estado</Typography>
-        </Stack>
-
-        <Stack
-          sx={{
-            borderBottom: "1px solid lightgray",
-            borderRight: !finish && "1px solid lightgray",
-            padding: "10px",
-            width: !finish ? "15%" : "20%",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            color: "#303972"
-          }}
-        >
-          <Typography>Fecha {!finish && "limite" }</Typography>
-        </Stack>
-
-        {
-          !finish &&
+          <TableBody
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "start",
+            }}
+          >
             <Stack
               sx={{
                 borderBottom: "1px solid lightgray",
-                paddingBottom: "45px",
-                width: "20%",
+                borderRight: "1px solid lightgray",
+                padding: "10px",
+                width: !finish ? "50%" : "60%",
               }}
             >
+              <Typography>Unit 1</Typography>
             </Stack>
-        }  
-      </TableBody>
 
-      <TableBody
-        sx={{
-          display: "flex",
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "start",
-        }}
-      >
-        <Stack
-          sx={{
-            padding: "10px",
-            paddingTop: "15px",
-            borderRight: "1px solid lightgray",
-            width: !finish ? "50%" : "60%",
-            height: "75px"
-          }}
-        >
-          <Typography variant="p" sx={{ fontSize: "12px", fontWeight: 500 }}>
-            Vocabulary Exercise: Match greetings with Times of Day
-          </Typography>
+            <Stack
+              sx={{
+                borderBottom: "1px solid lightgray",
+                borderRight: "1px solid lightgray",
+                padding: "10px",
+                width: !finish ? "15%" : "20%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                color: "#303972",
+              }}
+            >
+              <Typography>Estado</Typography>
+            </Stack>
 
-          <CompProgressActivities value={value}/>
-        </Stack>
+            <Stack
+              sx={{
+                borderBottom: "1px solid lightgray",
+                borderRight: !finish && "1px solid lightgray",
+                padding: "10px",
+                width: !finish ? "15%" : "20%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                color: "#303972",
+              }}
+            >
+              <Typography>Fecha {!finish && "limite"}</Typography>
+            </Stack>
 
-        <Stack
-          sx={{
-            borderRight: "1px solid lightgray",
-            padding: "10px",
-            width: !finish ? "15%" : "20%",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            color: "#303972",
-            height: "80px"
-          }}
-        >
-          <Typography
+            {!finish && (
+              <Stack
+                sx={{
+                  borderBottom: "1px solid lightgray",
+                  paddingBottom: "45px",
+                  width: "20%",
+                }}
+              ></Stack>
+            )}
+          </TableBody>
+
+          <TableBody
             sx={{
-              color: state === "En progreso" || state === "Terminada" ? "#036B26" : "#344054",
-              backgroundColor: state === "En progreso" || state === "Terminada" ? "#E0FAE8" : "#F0F2F5",
-              borderRadius: "20px",
-              paddingRight: "10px",
-              paddingLeft: "10px",
-              paddingTop: "3px",
-              paddingBottom: "3px",
-              fontSize: "13px",
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "start",
             }}
           >
-            {state}
-          </Typography>
-        </Stack>
+            <Stack
+              sx={{
+                padding: "10px",
+                paddingTop: "15px",
+                borderRight: "1px solid lightgray",
+                width: !finish ? "50%" : "60%",
+                height: "75px",
+              }}
+            >
+              <Typography
+                variant="p"
+                sx={{ fontSize: "12px", fontWeight: 500 }}
+              >
+                Vocabulary Exercise: Match greetings with Times of Day
+              </Typography>
 
-        <Stack
-          sx={{
-            borderRight: !finish && "1px solid lightgray",
-            padding: "10px",
-            width: !finish ? "15%" : "20%",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            color: "#303972",
-            height: "80px"
-          }}
-        >
-          <Typography sx={{fontSize: "14px", color: !finish ? "#FF462D" : "#475367"}}>{date}</Typography>
-        </Stack>
+              <CompProgressActivities value={value} />
+            </Stack>
 
-        {!finish &&
-          <Stack sx={{
-              paddingTop: "10px",
-              width: "20%", display: "flex",
-              alignItems: "center",
-              justifyContent: "center",}}>
-            <StyledButton>IR A LA TAREA</StyledButton>
-          </Stack>
-        }
-      </TableBody>
-    </TableContainer>
+            <Stack
+              sx={{
+                borderRight: "1px solid lightgray",
+                padding: "10px",
+                width: !finish ? "15%" : "20%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                color: "#303972",
+                height: "80px",
+              }}
+            >
+              <Typography
+                sx={{
+                  color:
+                    state === "En progreso" || state === "Terminada"
+                      ? "#036B26"
+                      : "#344054",
+                  backgroundColor:
+                    state === "En progreso" || state === "Terminada"
+                      ? "#E0FAE8"
+                      : "#F0F2F5",
+                  borderRadius: "20px",
+                  paddingRight: "10px",
+                  paddingLeft: "10px",
+                  paddingTop: "3px",
+                  paddingBottom: "3px",
+                  fontSize: "13px",
+                }}
+              >
+                {state}
+              </Typography>
+            </Stack>
+
+            <Stack
+              sx={{
+                borderRight: !finish && "1px solid lightgray",
+                padding: "10px",
+                width: !finish ? "15%" : "20%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                color: "#303972",
+                height: "80px",
+              }}
+            >
+              <Typography
+                sx={{
+                  fontSize: "14px",
+                  color: !finish ? "#FF462D" : "#475367",
+                }}
+              >
+                {date}
+              </Typography>
+            </Stack>
+
+            {!finish && (
+              <Stack
+                sx={{
+                  paddingTop: "10px",
+                  width: "20%",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <StyledButton>IR A LA TAREA</StyledButton>
+              </Stack>
+            )}
+          </TableBody>
+        </TableContainer>
+      )}
+    </>
   );
 };
 

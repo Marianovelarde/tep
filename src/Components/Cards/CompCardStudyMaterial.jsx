@@ -180,6 +180,7 @@ const CompCardStudyMaterial = ({
                 </Typography>
               </Link>
             ) : (
+              <Stack sx={{display: "flex", alignItems: "start", width: "100%"}}>
               <StyledButton
                 variant="contained"
                 sx={{
@@ -190,6 +191,7 @@ const CompCardStudyMaterial = ({
               >
                 IR AL LIBRO
               </StyledButton>
+              </Stack>
             )}
           </Stack>
         </Stack>

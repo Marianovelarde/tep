@@ -40,9 +40,11 @@ const CompNavbarStudents = () => {
 
     </AppBar>
 
-    <Stack sx={{zIndex: 100}}>
-      <CompLateralMenu open={openMenuLateral} setOpen={setOpenMenuLateral}/>
-    </Stack>
+    {!md &&
+      <Stack sx={{zIndex: 100}}>
+        <CompLateralMenu open={openMenuLateral} setOpen={setOpenMenuLateral}/>
+      </Stack>
+    }
     </>
   )
 }
