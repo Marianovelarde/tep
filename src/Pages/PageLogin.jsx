@@ -6,15 +6,24 @@ import {
   Stack,
   TextField,
   Typography,
-  Box,
   Grid,
 } from "@mui/material";
 import { Colors } from "../utils/Colors";
 import logo from "../assets/imgLogin/LOGO.png";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const PageLogin = () => {
+  const navigate = useNavigate();
+
+  const handleLogin = () => {
+    if (valor === 10) {
+      navigate("/homeTeacher");
+    } else if (valor === 20) {
+      navigate("/homeStudent");
+    }
+  };
+
   const [valor, setValor] = useState("");
 
   return (
@@ -84,13 +93,12 @@ const PageLogin = () => {
             <Divider />
             <MenuItem value={20}>Estudiante</MenuItem>
           </Select>
-          <Link to="/home" style={{ textDecoration: 'none' }}>
-            <Button variant="contained" color="primary" fullWidth sx={{ height: '56px' }}>
-              <Typography sx={{ fontWeight: 700, fontSize: { xs: '20px', md: '25px', lg: '30px' } }}>
-                Ingresar
-              </Typography>
-            </Button>
-          </Link>
+
+          <Button sx={{ height: "56px" }} onClick={handleLogin}>
+            <Typography sx={{ fontWeight: 700, fontSize: "30px" }}>
+              Ingresar
+            </Typography>
+          </Button>
         </Stack>
       </Grid>
     </Grid>

@@ -1,27 +1,51 @@
-import { AppBar, Stack, Typography } from "@mui/material"
+import { AppBar, Stack, Typography, useMediaQuery } from "@mui/material"
 import CompInputSearch from "../Inputs/CompInputSearch"
 import iconComment from "../../assets/icons/iconComment.svg";
 import iconNotification from "../../assets/icons/iconNotification.svg";
 import CompTooltipNavBar from "../tooltip/CompTooltipNavBar"
 import CompTooltipAvatar from "../tooltip/CompTooltipAvatar";
+import { useTheme } from "@emotion/react";
+import menu from "../../assets/icons/menu.svg";
+import { useState } from "react";
+import CompLateralMenu from "../LateralMenu/CompLateralMenu";
 
 const CompNavbarStudents = () => {
-  return (
-    <AppBar sx={{width: "100%", height: "88px", display: "flex", flexDirection:"row", justifyContent: "space-between", alingItems:"center", position: "relative", boxShadow:"0px 0px 5px 0px rgba(0,0,0,0.5)", paddingLeft: "40px", paddingRight: "40px"}} backgroundColor="#164773" zIndex={1}>
+  const theme = useTheme();
+  const md = useMediaQuery(theme.breakpoints.up("md"));
+  const sm = useMediaQuery(theme.breakpoints.up("sm"));
 
-      <Stack sx={{height: "100%", display: "flex", flexDirection:"row", justifyContent: "start", alignItems: "center", gap:"40px"}}>
-        <Typography variant="h5" color="#F2F2F2">Hello, Student</Typography>
-        <CompInputSearch width={"100%"} placeholder={"Buscar"} />
-        <Typography variant="p" color="#F2F2F2">Aula virtual</Typography>
+  const [openMenuLateral, setOpenMenuLateral] = useState(false);
+
+  return (
+    <>
+    <AppBar sx={{width: md ? "calc(100% - 300px)" : "100%", height: "64px", display: "flex", flexDirection:"row", justifyContent: "space-between", alingItems:"center", position: "fixed", boxShadow:"0px 0px 5px 0px rgba(0,0,0,0.5)", paddingLeft: sm ? "40px" : "20px", paddingRight: sm ? "40px" : "20px",gap:"20px"}} backgroundColor="#164773" zIndex={0}>
+
+      <Stack sx={{width: "100%", height: "100%", display: "flex", flexDirection:"row", justifyContent: md ? "start" : "space-between", alignItems: "center", gap:"40px"}}>
+        {!md && <img src={menu} alt="" onClick={() => setOpenMenuLateral(!openMenuLateral)}/>}
+        <Typography variant="h5" color="#F2F2F2" fontSize={!md && "14px"} fontWeight={!md && 600} textAlign="center">Hello, Student</Typography>
+        {
+          md &&
+          <>
+            <CompInputSearch width={"100%"} placeholder={"Buscar"} />
+            <Typography variant="p" color="#F2F2F2">Aula virtual</Typography>
+          </>
+        }
       </Stack>
 
-      <Stack sx={{height: "100%", display: "flex", flexDirection:"row", justifyContent: "start", alignItems: "center", gap:"30px"}}>
+      <Stack sx={{height: "100%", display: "flex", flexDirection:"row", justifyContent: "start", alignItems: "center", gap: md ?"30px": "20px"}}>
         <CompTooltipNavBar icon={iconComment} text="Comentarios"/>
         <CompTooltipNavBar icon={iconNotification} text="Notificaciones"/>
         <CompTooltipAvatar/>
       </Stack>
 
     </AppBar>
+
+    {!md &&
+      <Stack sx={{zIndex: 100}}>
+        <CompLateralMenu open={openMenuLateral} setOpen={setOpenMenuLateral}/>
+      </Stack>
+    }
+    </>
   )
 }
 

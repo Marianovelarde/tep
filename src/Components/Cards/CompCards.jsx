@@ -3,19 +3,26 @@ import React from "react";
 
 const CompCards = () => {
   return (
-    <Stack sx={{ width: "58%", height: "120px" }}>
+    <Stack
+      sx={{
+        width: "58%",
+        height: "120px",
+        marginBottom: "20px",
+        minWidth: "480px",
+      }}
+    >
       <Paper
         variant="outlined"
         width={"100%"}
         sx={{
-          padding: "20px",
+          padding: "18px",
           display: "flex",
           flexDirection: "row",
           justifyContent: "space-between",
           borderRadius: "10px",
         }}
       >
-        <Stack>
+        <Stack sx={{ marginRight: "30px" }}>
           <img
             src="https://img.freepik.com/free-photo/smiling-young-business-woman-glasses-with-pen-clipboard_155003-16271.jpg?t=st=1714689314~exp=1714692914~hmac=b3690649ae87383576e431a16e0dd6e8a853690df227b42f761428cebbfd84ac&w=740"
             alt=""
@@ -50,6 +57,7 @@ const CompCards = () => {
             Duracion:
           </Typography>
           <Button
+            disableElevation
             color="secondary"
             sx={{
               width: "127px",
@@ -59,7 +67,7 @@ const CompCards = () => {
               marginTop: "20px",
             }}
           >
-            INICIAR CLASE
+            <Typography sx={{ fontSize: "14px" }}>INICIAR CLASE</Typography>
           </Button>
         </Stack>
       </Paper>

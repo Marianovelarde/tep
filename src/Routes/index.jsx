@@ -1,11 +1,15 @@
 import { createBrowserRouter } from "react-router-dom";
-import PageHome from "../Pages/PageHome";
+import PageHomeTeacher from "../Pages/teacher/PageHome";
 import LayoutPublic from "../Layouts/LayoutPublic";
 import NotFound from "../Pages/PageNotFound";
 import PageLogin from "../Pages/PageLogin";
 import PageRedirect from "../Pages/PageRedirect";
-import PageHomeStudent from "../Pages/PageHomeStudent";
+import PageHomeStudent from "../Pages/student/PageHome";
 import LayoutStudents from "../Layouts/LayoutStudents";
+import PageAcademicManagement from "../Pages/teacher/PageAcademicManagement";
+import PageContent from "../Pages/student/PageContent";
+import PageActivities from "../Pages/student/PageActivities";
+import PageStatistics from "../Pages/student/PageStatistics";
 
 export const router = createBrowserRouter([
   {
@@ -17,14 +21,18 @@ export const router = createBrowserRouter([
     element: <PageLogin />,
   },
   {
-    path: "/home",
+    path: "/homeTeacher",
     element: <LayoutPublic />,
     errorElement: <NotFound />,
     children: [
       {
         index: true,
-        element: <PageHome />,
+        element: <PageHomeTeacher />,
       },
+      {
+        path: "academicManagement",
+        element: <PageAcademicManagement/>
+      }
     ],
   },
   {
@@ -36,6 +44,23 @@ export const router = createBrowserRouter([
         index: true,
         element: <PageHomeStudent />,
       },
+      {
+        path: "content",
+        children: [
+          {
+            index: true,
+            element: <PageContent />,
+          },
+          {
+            path: "activities",
+            element: <PageActivities/>
+          }
+        ]
+      },
+      {
+        path: "statistics",
+        element: <PageStatistics/>
+      }
     ],
   }
 
