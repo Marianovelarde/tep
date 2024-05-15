@@ -56,7 +56,7 @@ const CompCardStudyMaterial = ({
           sx={{
             position: "absolute",
             bottom: 0,
-            left: sm ? "20%" : "50%",
+            left: sm ? "20%" : "30%",
             transform: "translate(-50%, -50%)",
             color: "#1F2633",
             textAlign: "center",
