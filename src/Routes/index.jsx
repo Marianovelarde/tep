@@ -7,9 +7,10 @@ import PageRedirect from "../Pages/PageRedirect";
 import PageHomeStudent from "../Pages/student/PageHome";
 import LayoutStudents from "../Layouts/LayoutStudents";
 import PageAcademicManagement from "../Pages/teacher/PageAcademicManagement";
- import PageChat from "../Pages/student/PageChatWindow";
-import PageEditProfile from "../Pages/student/PageEditProfile";
- //import PageChat from "../Pages/pageChat";
+import PageContent from "../Pages/student/PageContent";
+import PageActivities from "../Pages/student/PageActivities";
+import PageStatistics from "../Pages/student/PageStatistics";
+import page
 
 export const router = createBrowserRouter([
   {
@@ -44,6 +45,23 @@ export const router = createBrowserRouter([
         index: true,
         element: <PageHomeStudent />,
       },
+      {
+        path: "content",
+        children: [
+          {
+            index: true,
+            element: <PageContent />,
+          },
+          {
+            path: "activities",
+            element: <PageActivities/>
+          }
+        ]
+      },
+      {
+        path: "statistics",
+        element: <PageStatistics/>
+      }
     ],
   },
   {

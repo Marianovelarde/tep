@@ -6,69 +6,86 @@ import {
   Stack,
   TextField,
   Typography,
+  Grid,
 } from "@mui/material";
 import { Colors } from "../utils/Colors";
 import logo from "../assets/imgLogin/LOGO.png";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const PageLogin = () => {
+  const navigate = useNavigate();
+
+  const handleLogin = () => {
+    if (valor === 10) {
+      navigate("/homeTeacher");
+    } else if (valor === 20) {
+      navigate("/homeStudent");
+    }
+  };
+
   const [valor, setValor] = useState("");
+
   return (
-    <Stack display={"flex"} sx={{ flexDirection: "row" }}>
-      <Stack
-        width={"50%"}
-        height={"100vh"}
-        sx={{ backgroundColor: Colors.primary.main }}
-      >
-        {" "}
-        <Stack sx={{ marginTop: "150px", marginLeft: "150px" }}>
-          <img
-            src={logo}
-            alt="Logo TEP"
-            style={{ width: "360px", height: "235px" }}
-          />
-        </Stack>
-        <Stack
-          maxWidth={"562px"}
-          sx={{ marginLeft: "150px", marginTop: "50px" }}
-        >
-          <Typography
-            variant="h2"
-            sx={{
-              color: Colors.primary.contrastText,
-              fontWeight: 800,
-              fontSize: "64px",
-            }}
-          >
-            Bienvenido a Total Education Program
-          </Typography>
-        </Stack>
-      </Stack>
-      <Stack
-        width={"50%"}
+    <Grid container sx={{ height: '100vh' }}>
+      <Grid
+        item
+        xs={12}
+        md={6}
         sx={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
+          backgroundColor: Colors.primary.main,
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          alignItems: 'center',
+          padding: '20px',
         }}
       >
-        <Stack sx={{ display: "flex", gap: "30px" }}>
+        <img
+          src={logo}
+          alt="Logo TEP"
+          style={{ width: '80%', maxWidth: '360px', height: 'auto', marginBottom: '20px' }}
+        />
+        <Typography
+          variant="h2"
+          sx={{
+            color: Colors.primary.contrastText,
+            fontWeight: 800,
+            fontSize: { xs: '32px', md: '48px', lg: '64px' },
+            textAlign: 'center',
+          }}
+        >
+          Bienvenido a Total Education Program
+        </Typography>
+      </Grid>
+      <Grid
+        item
+        xs={12}
+        md={6}
+        sx={{
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          padding: '20px',
+        }}
+      >
+        <Stack spacing={3} sx={{ width: '100%', maxWidth: '400px' }}>
           <Typography
             variant="h4"
-            sx={{ fontWeight: 800, fontSize: "48px" }}
+            sx={{ fontWeight: 800, fontSize: { xs: '24px', md: '32px', lg: '48px' }, textAlign: 'center' }}
             color={"primary"}
           >
             Ingresa a tu cuenta
           </Typography>
-          <TextField label="Correo" />
-          <TextField label="Contraseña" type="password" />
+          <TextField label="Correo" fullWidth />
+          <TextField label="Contraseña" type="password" fullWidth />
           <Select
             displayEmpty
             value={valor}
             onChange={(e) => setValor(e.target.value)}
             inputProps={{ "aria-label": "Without label" }}
             placeholder="Elegir rol"
+            fullWidth
           >
             <MenuItem value="">Elegir Rol</MenuItem>
             <Divider />
@@ -76,16 +93,15 @@ const PageLogin = () => {
             <Divider />
             <MenuItem value={20}>Estudiante</MenuItem>
           </Select>
-          <Link to="/home">
-            <Button sx={{ height: "56px" }}>
-              <Typography sx={{ fontWeight: 700, fontSize: "30px" }}>
-                Ingresar
-              </Typography>
-            </Button>
-          </Link>
+
+          <Button sx={{ height: "56px" }} onClick={handleLogin}>
+            <Typography sx={{ fontWeight: 700, fontSize: "30px" }}>
+              Ingresar
+            </Typography>
+          </Button>
         </Stack>
-      </Stack>
-    </Stack>
+      </Grid>
+    </Grid>
   );
 };
 
