@@ -9,6 +9,7 @@ import {
   Divider,
   ListItemText,
   useMediaQuery,
+  useTheme
 } from "@mui/material";
 import Groups from "./Groups";
 import ImgAvatar from "../../chatWindow/Chat/Avatar";
@@ -27,16 +28,19 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
 
   const lastMessage = new Date().toLocaleTimeString();
 
-  const isXsScreen = useMediaQuery((theme) => theme.breakpoints.down("sm"));
+  const theme = useTheme();
+  const xs = useMediaQuery(theme.breakpoints.down("sm"));
+  const md = useMediaQuery(theme.breakpoints.down("md"));
 
   return (
-    <Box sx={{ alignItems: "center", borderRight: "1px solid #cccccc", borderLeft: "none" }}>
+    <Box sx={{ alignItems: "center", borderRight: "1px solid #cccccc", borderLeft: "none"}}>
       <Paper
         sx={{
           width: "100%",
           overflowY: "auto",
           scrollbarWidth: "none",
           border: "none",
+          flex:'wrap'
         }}
       >
         <Stack
@@ -55,7 +59,7 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
               fontSize: "24px",
               fontFamily: "poppins",
               marginTop: "20px",
-              marginLeft: isXsScreen ? "10px" : "45px",
+              marginLeft: xs ? "10px" : "45px",
             }}
           >
             Mensajes
@@ -83,7 +87,7 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
                   margin: "10px",
                   fontSize: "20px",
                   fontFamily: "poppins",
-                  marginLeft: isXsScreen ? "10px" : "38px",
+                  marginLeft: xs ? "10px" : "38px",
                   top: "15px",
                 }}
               >
@@ -91,8 +95,8 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
               </Typography>
               <Box
                 sx={{
-                  width: isXsScreen ? "100%" : "443px",
-                  height: isXsScreen ? "auto" : "278px",
+                  width: xs ? "100%" : "443px",
+                  height: xs ? "auto" : "278px",
                 }}
               >
                 {chats.map((chat) => (
@@ -100,9 +104,9 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
                     sx={{
                       borderBottom: "2px solid",
                       borderColor: "#C1BBEB",
-                      width: isXsScreen ? "100%" : "443px",
+                      width: xs ? "100%" : "443px",
                       height: "80px",
-                      marginLeft: isXsScreen ? "0px" : "35px",
+                      marginLeft: xs ? "0px" : "35px",
                       display: "flex",
                     }}
                     key={chat.id}

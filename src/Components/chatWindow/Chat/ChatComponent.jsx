@@ -2,8 +2,14 @@ import React, { useState } from "react";
 import ChatList from "../ChatList/ChatList";
 import Chat from "./Chat";
 import { Box, Paper } from "@mui/material";
+import{ useMediaQuery,useTheme} from "@mui/material";
 
 const ChatComponent = () => {
+
+  const theme = useTheme();
+  const xs = useMediaQuery(theme.breakpoints.down("sm"));
+  const md = useMediaQuery(theme.breakpoints.down("md"));
+
   const [currentChat, setCurrentChat] = useState(null);
   const [chatMessages, setChatMessages] = useState({});
 
@@ -18,14 +24,15 @@ const ChatComponent = () => {
   };
 
   return (
-    <Box sx={{ display: "flex", justifyContent: "center", maxHeight: "968px" ,border:'1px solid  #cccccc',borderRadius:'8px'}}>
+    
+
+    <Box sx={{ display:'flex', justifyContent: "center", maxHeight: "968px" ,border:'1px solid  #cccccc',borderRadius:'8px',marginBottom:'35px'}}>
+      
       <ChatList
         handleChatSelect={handleChatSelect}
         handleGroupSelect={handleGroupSelect}
-
-        sx={{width:{xs:'100%'}}}
         
-      />
+        />
 
       <Paper sx={{ width: "932px", position: "relative" }}>
         <Chat
@@ -35,6 +42,7 @@ const ChatComponent = () => {
         />
       </Paper>
     </Box>
+    
   );
 };
 
