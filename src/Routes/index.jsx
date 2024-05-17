@@ -10,7 +10,8 @@ import PageAcademicManagement from "../Pages/teacher/PageAcademicManagement";
 import PageContent from "../Pages/student/PageContent";
 import PageActivities from "../Pages/student/PageActivities";
 import PageStatistics from "../Pages/student/PageStatistics";
-import page
+import PageChat from '../Components/chatWindow/Chat/ChatComponent'
+import PageEditProfile from '../Pages/student/PageEditProfile'
 
 export const router = createBrowserRouter([
   {
@@ -66,7 +67,7 @@ export const router = createBrowserRouter([
   },
   {
     path: "/homeStudent/chat",
-    element: <LayoutStudents />,
+     element: <LayoutStudents />,
     errorElement: <NotFound />,
     children:[
       {
@@ -77,7 +78,7 @@ export const router = createBrowserRouter([
   },
   {
     path: "/homeStudent/editProfile",
-    //  element: <LayoutStudents />,
+     element: <LayoutStudents />,
     errorElement: <NotFound />,
     children:[
       {

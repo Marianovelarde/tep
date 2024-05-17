@@ -1,13 +1,17 @@
 import React from "react";
 import { useState, useEffect, useRef } from "react";
-import { ListItem, ListItemText, Typography, Stack, Box } from "@mui/material";
-
+import { ListItem, ListItemText, Typography, Stack, Box, useMediaQuery, Divider } from "@mui/material";
+import {useTheme} from "@mui/material";
 import ImgAvatar from "./Avatar";
 import VideoChat from "./VideoChat";
 import MenuIcon from "./MenuIcon";
 import InputMessage from "./inputMessage";
 
 export default function Chat({ chatMessages, currentChat, setChatMessages }) {
+
+  const theme = useTheme();
+  const xs = useMediaQuery(theme.breakpoints.down("sm"));
+
   const [message, setMessage] = useState("");
 
   const messagesEndRef = useRef(null);
@@ -44,7 +48,7 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
   return (
     <Stack
       ref={messagesEndRef}
-      sx={{ height: "100%", maxHeight: "860px", overflowY: "scroll" }}
+      sx={{ height: "100%", maxHeight: "860px", overflowY: 'none',scrollbarWidth:'none',width:'100%',maxWidth:{xs:'100%'} }}
     >
       {currentChat ? (
         <>
@@ -58,11 +62,11 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
           >
             <ListItem
               sx={{
-                borderBottom: "2px  solid",
+                overflowX:'none',
                 borderColor: "#C1BBEB",
-                width: "95%",
+                width:{xs:'100%'},
                 height: "120px",
-                marginLeft: "35px",
+                marginLeft:xs ? '20px': "35px",
                 display: "flex",
                 marginTop: "0px",
               }}
@@ -70,7 +74,7 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
               <ImgAvatar
                 src={currentChat.img}
                 sx={{
-                  marginLeft: "40px",
+                  marginLeft:  "40px",
                   marginRigth: "20px",
                   width: "35px",
                   height: "35px",
@@ -86,7 +90,7 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
               >
                 <Stack direction="column">
                   <Typography
-                    variant="subtitle1"
+                  
                     sx={{
                       marginLeft: "10px",
                       width: "103px",
@@ -105,22 +109,27 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
                       marginLeft: "10px",
                     }}
                   >
-                    online
+                    Online
                   </Typography>
                 </Stack>
               </ListItemText>
               <Stack>
-                <VideoChat sx={{ marginRigth: "25px" }} />
+                <VideoChat sx={{ marginRigth: "35px" }} />
               </Stack>
               <Stack>
-                <MenuIcon sx={{ marginRigth: "25px" }} />
+                <MenuIcon sx={{ marginRigth: "40px" }} />
               </Stack>
             </ListItem>
+          </Stack>
+          <Stack sx={{alignItems:'center',marginTop:0}} >
+
+          <Divider sx={{width:{xs:'370px',md:'100%'}}} />
           </Stack>
           <Box
             sx={{
               flexGrow: 1,
               marginBottom: "5px",
+              
             }}
           >
             <Stack sx={{ margin: "35px" }}>
@@ -128,24 +137,26 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
                 <Stack
                   key={index}
                   sx={{
-                    padding: "10px",
-                    marginBottom: "10px",
-                    marginTop: "10px",
+                    padding: "20px",
+                   margin:'25px 5px 20px 20px' ,
                     borderRadius: "20px 20px 0px 20px",
                     alignSelf: msg.sender === "Me" ? "flex-end" : "flex-start",
                     backgroundColor:
                       msg.sender === "Me" ? "#2ea4fe" : "#f5f5f5",
-                    borderRadius: "10px",
+                    
+                   
                     color: "white",
                     position: "relative",
+                    
                   }}
                 >
                   <Typography
                     sx={{
-                      fontSize: "18px",
+                      fontSize: xs ?'12px': "18px",
                       fontFamily: "poppins",
                       fontWeight: "400px",
                       lineHeightL: "27px",
+                      color:{xs:'black'}
                     }}
                   >
                     {msg.sender}: {msg.content}
@@ -153,7 +164,7 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
                   <Typography
                     variant="caption"
                     sx={{
-                      color: "gray",
+                      color: "#cccccc",
                       fontSize: "0.8rem",
                       position: "absolute",
                       bottom: "-25px",
@@ -177,6 +188,7 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
               borderTop: "1px solid #e0e0e0",
               backgroundColor: "white",
               zIndex: 2,
+              height:{xs:'30px',md:'55px'}
             }}
           >
             <InputMessage

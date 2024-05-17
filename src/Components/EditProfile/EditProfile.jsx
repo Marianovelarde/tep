@@ -17,11 +17,13 @@ export default function EditProfile() {
   const md = useMediaQuery(theme.breakpoints.down("md"));
 
   return (
-    <Box sx={{ width: "100%", marginTop: "150px" }}>
+    <Box sx={{ width: "100%", marginTop: xs ?'100px': "150px",overflowY:'none' }}>
       <Stack
         sx={{
           alignItems: "center",
           display: "flex",
+          heigth:'100%'
+          
         }}
       >
         <Typography

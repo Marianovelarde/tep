@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, Typography, ListItem, ListItemText } from "@mui/material";
+import { Box, Typography, ListItem, ListItemText, useMediaQuery,useTheme } from "@mui/material";
 import ImgAvatar from "../Chat/Avatar";
 
 function Groups({ handleGroupSelect }) {
@@ -10,13 +10,14 @@ function Groups({ handleGroupSelect }) {
     { id: 3, name: "Grupo 3", img: ImgAvatar },
     { id: 4, name: "Grupo 4", img: ImgAvatar },
   ];
-
+  const theme =useTheme()
+     const xs = useMediaQuery(theme.breakpoints.down('sm'))
   return (
     <Box>
       <Box>
         {groups.length > 0 && (
           <Typography
-            variant="subtitle1"
+           
             sx={{
               margin: "10px",
               color: "grey",
@@ -34,11 +35,11 @@ function Groups({ handleGroupSelect }) {
       {groups.map((group) => (
         <ListItem
           sx={{
-            borderBottom: "2px solid",
+            borderBottom: "2px solid #C1BBEB",
             borderColor: "#C1BBEB",
-            width: "443px",
+            width: xs ? '100%': "443px",
             height: "80px",
-            marginLeft: "35px",
+            marginLeft: xs ? '5px': "35px",
             display: "flex",
           }}
           key={group.id}

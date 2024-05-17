@@ -33,14 +33,15 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
   const md = useMediaQuery(theme.breakpoints.down("md"));
 
   return (
-    <Box sx={{ alignItems: "center", borderRight: "1px solid #cccccc", borderLeft: "none"}}>
+    <Box sx={{ alignItems: "center", borderLeft: "none"}}>
       <Paper
         sx={{
-          width: "100%",
+        
           overflowY: "auto",
           scrollbarWidth: "none",
           border: "none",
-          flex:'wrap'
+          flex:'wrap',
+         
         }}
       >
         <Stack
@@ -58,8 +59,8 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
               width: "125px",
               fontSize: "24px",
               fontFamily: "poppins",
-              marginTop: "20px",
-              marginLeft: xs ? "10px" : "45px",
+              marginTop: "40px",
+              marginLeft: xs ? "25px" : "45px",
             }}
           >
             Mensajes
@@ -83,12 +84,12 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
                 variant="subtitle1"
                 sx={{
                   margin: "10px",
-                  color: "grey",
-                  margin: "10px",
-                  fontSize: "20px",
-                  fontFamily: "poppins",
-                  marginLeft: xs ? "10px" : "38px",
-                  top: "15px",
+              color: "grey",
+              margin: "10px",
+              fontSize: "20px",
+              fontFamily: "poppins",
+              marginLeft: "38px",
+                
                 }}
               >
                 Chats
@@ -97,16 +98,17 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
                 sx={{
                   width: xs ? "100%" : "443px",
                   height: xs ? "auto" : "278px",
+                  
                 }}
               >
                 {chats.map((chat) => (
                   <ListItem
                     sx={{
-                      borderBottom: "2px solid",
+                      borderBottom: "2px solid #C1BBEB",
                       borderColor: "#C1BBEB",
-                      width: xs ? "100%" : "443px",
+                      width: xs ? '100%': "443px",
                       height: "80px",
-                      marginLeft: xs ? "0px" : "35px",
+                      marginLeft: xs ? '5px': "35px",
                       display: "flex",
                     }}
                     key={chat.id}
