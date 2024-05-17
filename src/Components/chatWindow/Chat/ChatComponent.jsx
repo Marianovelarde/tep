@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import ChatList from "../ChatList/ChatList";
 import Chat from "./Chat";
 import { Box, Paper, Slide, useMediaQuery, useTheme } from "@mui/material";
+import {useSwipeable} from 'react-swipeable'
 
 const ChatComponent = () => {
   const theme = useTheme();
@@ -21,17 +22,27 @@ const ChatComponent = () => {
     setCurrentChat(group);
   };
 
+  const handleCloseChat = () => {
+    setCurrentChat(null);
+  };
+
+  const handlers = useSwipeable({
+    onSwipedRight: () => handleCloseChat(),
+    preventDefaultTouchmoveEvent: true,
+    trackMouse: true
+  });
+
   return (
-    <Box sx={{ display: 'flex',maxHeigth:'933px',marginTop:xs ?'70px': '200px', marginLeft: xs ? '' : '150px',  maxWidth: {xs:'100%'}}}>
-      <Box sx={{ width: { xs: "100%", md: "507px" },border: xs ? 'none' : '1px solid #cccccc ' }}>
+    <Box sx={{ display: 'flex',maxHeigth:'933px',marginTop:xs ?'70px': '200px', marginLeft: xs ? '' : '150px',  maxWidth: '100%', overflowX:'none',}}>
+      <Box sx={{ width: { xs: "100%", md: "507px" },border: xs ? 'none' : '1px solid #cccccc '}}>
         <ChatList
           handleChatSelect={handleChatSelect}
           handleGroupSelect={handleGroupSelect}
           sx={{ width: { xs: "100%", md: "507px" } }}
         />
       </Box>
-      {xs && currentChat && (
-        <Slide direction="left" in={xs && !!currentChat} mountOnEnter unmountOnExit>
+      {xs && (
+        <Slide direction={currentChat ? "left" : "left"} in={!!currentChat} mountOnEnter unmountOnExit>
           <Paper
             sx={{
               width: "100%",
@@ -41,13 +52,17 @@ const ChatComponent = () => {
               bottom: 0,
               zIndex: 9999,
             }}
+            {...handlers}
           >
-            <Chat
+            {currentChat && ( 
+
+              <Chat
               currentChat={currentChat}
               chatMessages={chatMessages}
               setChatMessages={setChatMessages}
               
-            />
+              />
+            )}
           </Paper>
         </Slide>
       )}
@@ -66,7 +81,7 @@ const ChatComponent = () => {
             currentChat={currentChat}
             chatMessages={chatMessages}
             setChatMessages={setChatMessages}
-            sx={{}}
+            
           />
         </Paper>
       )}

@@ -19,10 +19,10 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
   const [chats, setChats] = useState([
     { id: 1, name: "jose", img: "imagen_url_1" },
     { id: 2, name: "juan", img: "imagen_url_2" },
-    { id: 3, name: "pedron", img: "imagen_url_3" },
-    { id: 4, name: "andre", img: "imagen_url_4" },
+    { id: 3, name: "pedro", img: "imagen_url_3" },
+    { id: 4, name: "andres", img: "imagen_url_4" },
     { id: 5, name: "victor", img: "imagen_url_2" },
-    { id: 6, name: 'naxi', img: "imagen_url_3" },
+    { id: 6, name: 'carlos', img: "imagen_url_3" },
     { id: 7, name: "andres", img: "imagen_url_4" },
   ]);
 
@@ -39,14 +39,15 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
         
           overflowY: "auto",
           scrollbarWidth: "none",
-          border: "none",
+          border:'1px solid red',
+           border: "none",
           flex:'wrap',
          
         }}
       >
         <Stack
           sx={{
-            position: "sticky",
+            position:  "sticky",
             top: "0px",
             backgroundColor: "white",
             zIndex: 1,
@@ -76,19 +77,20 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
             <SearchBar />
           </Stack>
         </Stack>
-        <List>
+        <List sx={{padding:'5px'}} >
           <Groups handleGroupSelect={handleGroupSelect} />
           {chats.length > 0 && (
             <>
               <Typography
                 variant="subtitle1"
                 sx={{
-                  margin: "10px",
+                  margin: "15px 10px 10px 10px",
               color: "grey",
               margin: "10px",
               fontSize: "20px",
               fontFamily: "poppins",
               marginLeft: "38px",
+              
                 
                 }}
               >
@@ -124,7 +126,7 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
                       }}
                     >
                       <Stack direction="column">
-                        <Typography variant="subtitle1" sx={{ marginLeft: "10px" }}>
+                        <Typography  sx={{ marginLeft: "10px" }}>
                           {chat.name}
                         </Typography>
                         <Typography
