@@ -43,9 +43,10 @@ export default function InputChangesProfile() {
         justifyContent: "center",
         alignItems: "center",
         display: "flex",
+        
       }}
     >
-      <Stack spacing={1} sx={{ width: "800px", margin: "15px auto" }}>
+      <Stack spacing={1} sx={{ width: xs ?'430px': "800px", margin: " 15px", }}>
         <Grid
           container
           rowSpacing={4}

@@ -17,7 +17,7 @@ export default function EditProfile() {
   const md = useMediaQuery(theme.breakpoints.down("md"));
 
   return (
-    <Box sx={{ width: "100%", marginTop: xs ?'100px': "150px" }}>
+    <Box sx={{ width: "100%", marginTop: xs ?'50px': "150px",maxWidth: xs ? '420px':'100%',alignItems:'center' }}>
       <Stack
         sx={{
           alignItems: "center",
