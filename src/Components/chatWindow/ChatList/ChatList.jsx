@@ -33,13 +33,12 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
   const md = useMediaQuery(theme.breakpoints.down("md"));
 
   return (
-    <Box sx={{ alignItems: "center", borderLeft: "none"}}>
+    <Box sx={{ alignItems: "center", borderLeft: "none",width:{xs:'100%'}}}>
       <Paper
         sx={{
         
           overflowY: "auto",
-          scrollbarWidth: "none",
-          border:'1px solid red',
+          scrollbarWidth: "none",       
            border: "none",
           flex:'wrap',
          
@@ -54,7 +53,7 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
           }}
         >
           <Typography
-            variant="h6"
+           
             sx={{
               margin: "10px",
               width: "125px",
