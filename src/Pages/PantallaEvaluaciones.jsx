@@ -5,7 +5,7 @@ import RegistroInasistencias from '../components/Tables/CompTableInasistencias';
 import { useState } from 'react';
 import { Container, Box, Button } from '@mui/material';
 
-const PageSettings = () => {
+const PantallaEvaluaciones= () => {
     const [mostrarEvaluaciones, setMostrarEvaluaciones] = useState(true);
 
     return (
@@ -85,4 +85,4 @@ const PageSettings = () => {
     );
 };
 
-export default PageSettings;
+export default PantallaEvaluaciones;
