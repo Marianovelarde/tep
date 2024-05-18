@@ -49,7 +49,7 @@ const PageChat = () => {
             </ListItemAvatar>
             <ListItemText primary="Estudiante 2" />
           </ListItem>
-          {/* Agrega más estudiantes aquí */}
+          
         </List>
       </Grid>
       <Grid item xs={12} md={9} sx={{ display: "flex", flexDirection: "column" }}>

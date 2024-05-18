@@ -1,6 +1,6 @@
 import { Breadcrumbs, Stack, Typography } from "@mui/material";
 import { Link } from "react-router-dom";
-import CompCardGray from "../../Components/Cards/CompCardGray";
+import CompCardGray from "../../components/Cards/CompCardGray"
 
 const PageAcademicManagement = () => {
   const array = [

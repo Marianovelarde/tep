@@ -1,10 +1,13 @@
 import { Button } from "@mui/material";
 import { Link, Outlet } from "react-router-dom";
-import CompNavbar from "../Components/Navbar/CompNavbar";
+import ResponsiveAppBar from "../components/NavBar/CompNavbar";
+
+import PageAcademicoInicio from "../Pages/PageAcademicoInicio";
 const LayoutPublic = () => {
   return (
     <div>
-      <CompNavbar />
+      <ResponsiveAppBar></ResponsiveAppBar>
+     <PageAcademicoInicio></PageAcademicoInicio>
       <Outlet />
     </div>
   );

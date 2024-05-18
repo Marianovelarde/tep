@@ -1,7 +1,7 @@
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
-import CompSelectTable from '../components/tabla/CompSelectTable';
-import DataTable from '../components/tabla/CompTablaEstudiantes';
-import RegistroInasistencias from '../components/tabla/CompTableInasistencias';
+import CompSelectTable from '../components/Tables/CompSelectTable';
+import DataTable from '../components/Tables/CompTablaEstudiantes';
+import RegistroInasistencias from '../components/Tables/CompTableInasistencias';
 import { useState } from 'react';
 import { Container, Box, Button } from '@mui/material';
 

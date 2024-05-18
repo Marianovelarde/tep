@@ -2,7 +2,7 @@ import AppBar from "@mui/material/AppBar";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
 import logo from "../../assets/imgLogin/LOGO.png";
-import CompInputSearch from "../Inputs/CompInputSearch";
+import  InputSearch from "../inputs/CompInputSearch"
 import { MenuItem, Select, Stack } from "@mui/material";
 import CompTooltipAvatar from "../tooltip/CompTooltipAvatar";
 import { useState } from "react";
@@ -47,7 +47,7 @@ function ResponsiveAppBar() {
           }}
         >
           <Typography fontSize={"30px"}>Hello, Teacher</Typography>
-          <CompInputSearch width={"100%"} placeholder={"Buscar"} />
+          <InputSearch width={"100%"} placeholder={"Buscar"} />
           <Select
             displayEmpty
             value={valor}
