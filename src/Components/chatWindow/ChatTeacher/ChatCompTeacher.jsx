@@ -33,8 +33,8 @@ const ChatComponent = () => {
   });
 
   return (
-    <Box sx={{ display: 'flex',maxHeigth:'933px',marginTop:xs ?'70px': '200px', marginLeft: xs ? '' : '150px',  maxWidth: '100%'}}>
-      <Box sx={{ width: { xs: "100%", md: "507px" },border: xs ? 'none' : '1px solid #cccccc '}}>
+    <Box sx={{ display: 'flex',maxHeigth:'933px',marginTop:xs ?'70px': '200px', marginLeft: xs ? '1' : '150px'}}>
+      <Box sx={{ width: { xs: "100%", md: "507px" },border: xs ? 'none' : '1px solid #cccccc ' }}>
         <ChatList
           handleChatSelect={handleChatSelect}
           handleGroupSelect={handleGroupSelect}

@@ -138,13 +138,15 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
                 <Stack
                   key={index}
                   sx={{
+                    
+                    display:'flex',
                     padding: "20px",
                    margin:'25px 5px 20px 20px' ,
                     borderRadius: "20px 20px 0px 20px",
                     alignSelf: msg.sender === "Me" ? "flex-end" : "flex-start",
                     backgroundColor:
-                      msg.sender === "Me" ? "#2ea4fe" : "#f5f5f5",
-                    
+                      msg.sender === "Me" ? "#2196F3" : "#f5f5f5",
+                     
                    
                     color: "white",
                     position: "relative",

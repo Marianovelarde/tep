@@ -36,7 +36,7 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
     <Box sx={{ alignItems: "center", borderLeft: "none"}}>
       <Paper
         sx={{
-        
+          boxShadow:'none',
           overflowY: "auto",
           scrollbarWidth: "none",
           border:'1px solid red',

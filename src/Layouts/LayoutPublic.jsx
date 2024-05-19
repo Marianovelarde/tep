@@ -1,13 +1,25 @@
-import { Button } from "@mui/material";
+import { Button ,Stack, useMediaQuery} from "@mui/material";
 import { Link, Outlet } from "react-router-dom";
 import CompNavbar from "../Components/Navbar/CompNavbar";
+ import CompLateralMenu from "../Components/LateralMenu/LateraMenuIphone";
+import {useTheme} from "@mui/material";
 
 const LayoutPublic = () => {
+
+
+  const theme = useTheme();
+  const md = useMediaQuery(theme.breakpoints.up("md"));
+
   return (
     <div>
+      {md && <CompLateralMenu/>}
+      <Stack marginLeft={md ? "300px" : "0px"}> 
+      
       <CompNavbar />
+      <CompLateralMenu/>
       
       <Outlet />
+      </Stack>  
     </div>
   );
 };
