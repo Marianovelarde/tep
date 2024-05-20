@@ -80,8 +80,7 @@ function CompAcordeonMenu() {
             {menuItems.map((item) => (
               <Button key={item.id} onClick={() => handleItemClick(item.id)}
                sx={{display:'block', margin:'0px 5px 5px 0px',backgroundColor:'white',color:'black',boxShadow:'none',width:'100%','&:hover': {
-                backgroundColor: '#E4E4F4', boxShadow:'none'
-              },
+                backgroundColor: '#E4E4F4',},
                }}>
                 <Typography component='p' sx={{display:'flex', alignItems:'left',marginLeft:'5px',fontSize:'moserrat',fontWeight:'0'}} >
                 {item.text}
