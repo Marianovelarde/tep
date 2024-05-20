@@ -16,6 +16,7 @@ import PageChatTeacher from "../Pages/PageChatTeacher";
 import PageEditProfileTeacher from "../Pages/teacher/PageEditProfileTeacher";
 
 
+
 export const router = createBrowserRouter([
   {
     path: "/",
@@ -27,7 +28,7 @@ export const router = createBrowserRouter([
   },
   {
     path: "/homeTeacher",
-      element: <LayoutPublic />,
+     element: <LayoutPublic />,
     errorElement: <NotFound />,
     children: [
       {

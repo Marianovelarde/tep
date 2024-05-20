@@ -10,7 +10,7 @@ import TuneIcon from "@mui/icons-material/Tune";
 
 import { useTheme } from "@emotion/react";
 
-function CompLateralMenuIphone() {
+function CompAcordeonMenu() {
   const [openContentStudyMaterial, setOpenContentStudyMaterial] = useState(false);
   const [activeItemId, setActiveItemId] = useState(1);
 
@@ -22,46 +22,19 @@ function CompLateralMenuIphone() {
   const menuItems = [
     {
       id: 1,
-      icon: (
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 25 25"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-        </svg>
-      ),
+      icon:'' ,
       text: "Evaluaciones",
       to: "/homeStudent/evaluaciones",
     },
     {
       id: 2,
-      icon: (
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 21 21"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-        </svg>
-      ),
+      icon:'' ,
       text: "Cursos Virtuales",
       to: "/homeStudent/cursosVirtuales",
     },
     {
       id: 3,
-      icon: (
-        <svg
-          width="18"
-          height="19"
-          viewBox="0 0 20 21"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-        </svg>
-      ),
+      icon: '',
       text: "Libros",
       to: "/homeStudent/libros",
     },
@@ -78,46 +51,10 @@ function CompLateralMenuIphone() {
   const md = useMediaQuery(theme.breakpoints.up("md"));
 
   return (
-    <Stack
-      width="100%"
-      position="fixed"
-      height={md ? "100vh" : "calc(100vh - 64px)"}
-      boxShadow="0px 0px 5px 0px rgba(0,0,0,0.5)"
-      zIndex={5}
-      bottom={0}
-      backgroundColor="white"
-      top={xs ? "100px" : "64px"}
-      left={md ? 0 : (open ? 0 : "-100%")}
-      sx={{ transition: "left 1s !important", overflowX: 'hidden',boxShadow:'none' }}
-
-    >
-      <Stack
-        sx={{
-          display: "flex",
-          justifyContent: "center",
-          margin:'35px',
-          width: "100%",
-          marginTop: "30px",
-          
-        }}
-      >
-        <img src={logo} alt="Logo"  style={{width:'150px'}} />
-        <Stack
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            justifyContent: "center",
-            alignItems: "center",
-            width: "100%",
-            gap: "10px",
-            marginTop: "15px",
-          }}
-        >
-        </Stack>
-      </Stack>
+    <Stack>
       <Box sx={{
-        width: '311px',
-        height: '260px',
+        
+        height: '100%',
         alignItems: 'center',
         justifyContent: 'center',
         marginLeft:'35px',
@@ -135,11 +72,11 @@ function CompLateralMenuIphone() {
                 padding: 0
               }}
           >
-            <Typography sx={{color:'#164773',fontSize:'16px',marginLeft:'25px'}} > Académico</Typography>
+            <Typography sx={{color:'#164773',fontSize: xs? '16px' : '20px',marginLeft:'25px'}} > Académico</Typography>
               <ExpandMoreIcon sx={{ marginRight: 1, color: '#164773' ,marginLeft:'10px'}} />
            
           </AccordionSummary>
-          <AccordionDetails sx={{ flexDirection: 'column',padding:'0px' }}>
+          <AccordionDetails sx={{ flexDirection: 'column',padding:'0px',maxWidth:'100%' }}>
             {menuItems.map((item) => (
               <Button key={item.id} onClick={() => handleItemClick(item.id)}
                sx={{display:'block', margin:'0px 5px 5px 0px',backgroundColor:'white',color:'black',boxShadow:'none',width:'100%','&:hover': {
@@ -158,4 +95,4 @@ function CompLateralMenuIphone() {
   );
 };
 
-export default CompLateralMenuIphone;
+export default CompAcordeonMenu;

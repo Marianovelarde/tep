@@ -1,0 +1,210 @@
+import { useState } from "react";
+import { Stack, Typography, useMediaQuery } from "@mui/material";
+import { Link } from "react-router-dom";
+import logo from "../../assets/imgLogin/LogoColor.png";
+import MenuOpenIcon from "@mui/icons-material/MenuOpen";
+import TuneIcon from "@mui/icons-material/Tune";
+import iconFrame from "../../assets/icons/iconFrame.svg";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
+import ChatOutlinedIcon from '@mui/icons-material/ChatOutlined';
+import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined';
+import { useTheme } from "@emotion/react";
+import CompAcordeonMenu from './CompAcordeonMenu'
+
+const CompMenuTeacher = ({open, setOpen}) => {
+
+  const arrayAxample = [
+    {
+      name:"Unit 1: Hello world!",
+      state: "En progreso"
+    },
+    {
+      name:"Unit 2: Look at that book",
+      state: "En progreso"
+    },
+    {
+      name:"Unit 3: Let's eat",    
+      state: "En progreso"
+    },
+    {
+      name:"Unit 4: My family and Friends",    
+      state: "En progreso"
+    },
+    {
+      name:"Unit 5: Places and Directions",    
+      state: "Sin iniciar"
+    },
+    {
+      name:"Unit 6: Work and Leisure",    
+      state: "Sin iniciar"
+    },
+    {
+      name:"Unit 7: Shopping and fashion",    
+      state: "Sin iniciar"
+    },
+    {
+      name: "Aditional Exercises",
+      state: "Sin iniciar"
+    }
+  ]
+
+
+  const [openContentStudyMaterial, setOpenContentStudyMaterial] =
+    useState(false);
+  const [activeItemId, setActiveItemId] = useState(1);
+
+  const handleItemClick = (itemId) => {
+    setActiveItemId(itemId);
+    setOpen(false);
+  }
+
+  const menuItems = [
+    {
+      id: 1,
+    
+      text: "Real World A1",
+      to: "", // Define la ruta correspondiente
+    },
+    {
+      id: 2,
+      icon: < PersonOutlineOutlinedIcon sx={{fontSize:'20px'}} /> ,
+      text: "Estudiantes",
+      // to: "/homeStudent/statistics",
+    },
+    {
+      id: 3,
+      text: "Chat",
+      icon:<ChatOutlinedIcon sx={{fontSize:'20px'}}/> ,
+      // to: "/homeStudent", // Define la ruta correspondiente
+    },
+    {
+      id: 4,
+      icon: <TuneIcon sx={{ fontSize: "20px" }} />,
+      text: "Settings",
+      // to: "/homeStudent",
+    }, // Define la ruta correspondiente
+  ];
+
+  const theme = useTheme();
+  const md = useMediaQuery(theme.breakpoints.up("md"));
+  const xs = useMediaQuery(theme.breakpoints.down('sm'))
+
+  return (
+    <Stack
+     
+      position="fixed"
+      height={ md ? "100vh" : "calc(100vh - 64px)"}
+      
+      zIndex={5}
+      bottom={0}
+      backgroundColor="white"
+      left={md ? 0 : (open ? 0 : "-300px")}
+      sx={{transition: "left 1s !important",width:xs ? "100%" : "300px", boxShadow:xs ? 'none':"0px 0px 5px 0px rgba(0,0,0,0.5)"}}
+
+    >
+       <Stack
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          alingItems:'center',
+          margin: xs? '5px 30px 5px 5px': '35px 15px 0px 35px',
+          width: "100%",
+         
+          
+        }}
+      >
+        <img src={logo} alt="Logo"  style={{width:'150px',marginLeft:'25px'}} />
+       
+       
+      </Stack>
+      <Stack
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          width: "100%",
+          marginTop: "30px",
+          borderBottom: xs? 'none': "1px solid lightgray",
+        }}
+      >
+        <iconFrame sx={{fontSizing:'20px'}} />
+       
+      </Stack>
+      <Stack sx={{marginTop:'30px'}} >
+
+          <CompAcordeonMenu />
+      </Stack>
+      <Stack sx={{ paddingLeft:xs ? '55px': "40px" }}>
+        {menuItems.map((item) => (
+          <>
+            <Link to={item.to} key={item.id} style={{ textDecoration: "none" }}>
+              <Stack
+                onClick={() => handleItemClick(item.id)}
+                color={activeItemId === item.id ? "#98A2B2" : "#8988AA"}
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  alignItems: "left",
+                  gap: "15px",
+                  marginTop: "35px",
+                  cursor: "pointer",
+                 
+                }}
+              >
+                {item.icon}
+                <Typography variant="p"  >{item.text}</Typography>
+              </Stack>
+            </Link>
+            {item.id === 1 && activeItemId === 1 && (
+              <Stack
+                sx={{
+                  width: "100%",
+                  paddingTop: "10px",
+                  position: "relative",
+                  right: "20px",
+                }}
+              >
+                <Typography
+                  
+                  color="primary"
+                  sx={{
+                    marginLeft: "20px",
+                    marginTop:'20px',
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "start",
+                    gap: "8px",
+                    cursor: "pointer",
+                    fontSize: xs ? '16px':  "20px",
+                    width:'300px'
+                  }}
+                  onClick={() =>
+                    setOpenContentStudyMaterial(!openContentStudyMaterial)
+                  }
+                >
+                  <img src={iconFrame} alt="" sx={{fontSize:'20px'}} />
+                  Contenido
+                  {openContentStudyMaterial ? (
+                    <KeyboardArrowDownIcon sx={{fontSize: "20px", position: "relative", left: "30px"}}/>
+                  ) : (
+                    <KeyboardArrowUpIcon sx={{fontSize: "20px", position: "relative", left: "30px"}}/>
+                  )}
+                </Typography>
+                {openContentStudyMaterial && (
+                  <Stack sx={{ marginLeft: "55px" }}>
+                    {arrayAxample.map((item, index) => (
+                      <Typography variant="p" key={index} sx={{fontSize: "20px",fontWeight:'400',lineHeigth:'20px' , marginTop: "10px", color: "#8A99A6"}}>{item.name.split(":")[0]}</Typography>
+                    ))}
+                  </Stack>
+                )}
+              </Stack>
+            )}
+          </>
+        ))}
+      </Stack>
+    </Stack>
+  );
+};
+
+export default CompMenuTeacher;

@@ -1,7 +1,8 @@
 import { Button ,Stack, useMediaQuery} from "@mui/material";
 import { Link, Outlet } from "react-router-dom";
 import CompNavbar from "../Components/Navbar/CompNavbar";
- import CompLateralMenu from "../Components/LateralMenu/LateraMenuIphone";
+//  import CompLateralMenu from "../Components/LateralMenu/CompLateralMenu" 
+import CompMenuTeacher from '../Components/LateralMenu/CompMenuTeacher'
 import {useTheme} from "@mui/material";
 
 const LayoutPublic = () => {
@@ -12,11 +13,9 @@ const LayoutPublic = () => {
 
   return (
     <div>
-      {md && <CompLateralMenu/>}
+      {md && <CompMenuTeacher/>}
       <Stack marginLeft={md ? "300px" : "0px"}> 
-      
       <CompNavbar />
-      <CompLateralMenu/>
       
       <Outlet />
       </Stack>  
