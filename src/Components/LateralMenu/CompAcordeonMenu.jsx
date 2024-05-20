@@ -24,25 +24,25 @@ function CompAcordeonMenu() {
       id: 1,
       icon:'' ,
       text: "Evaluaciones",
-      to: "/homeStudent/evaluaciones",
+      // to: "/homeStudent/evaluaciones",
     },
     {
       id: 2,
       icon:'' ,
       text: "Cursos Virtuales",
-      to: "/homeStudent/cursosVirtuales",
+      // to: "/homeStudent/cursosVirtuales",
     },
     {
       id: 3,
       icon: '',
       text: "Libros",
-      to: "/homeStudent/libros",
+      // to: "/homeStudent/libros",
     },
     {
       id: 4,
       icon: <TuneIcon sx={{ fontSize: "20px" }} />,
       text: "Informes",
-      to: "/homeStudent/informes",
+      // to: "/homeStudent/informes",
     },
   ];
 
