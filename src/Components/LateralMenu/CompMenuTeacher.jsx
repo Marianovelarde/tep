@@ -94,12 +94,12 @@ const CompMenuTeacher = ({open, setOpen}) => {
     <Stack
      
       position="fixed"
-      height={ md ? "100vh" : "calc(100vh - 64px)"}
-      
+      height='100vh'
+    
       zIndex={5}
       bottom={0}
       backgroundColor="white"
-      left={md ? 0 : (open ? 0 : "-300px")}
+      left={md ? 0 : (open ? 0 : "-100%")}
       sx={{transition: "left 1s !important",width:xs ? "100%" : "300px", boxShadow:xs ? 'none':"0px 0px 5px 0px rgba(0,0,0,0.5)"}}
 
     >
@@ -108,9 +108,10 @@ const CompMenuTeacher = ({open, setOpen}) => {
           display: "flex",
           justifyContent: "center",
           alingItems:'center',
-          margin: xs? '5px 30px 5px 5px': '35px 15px 0px 35px',
+          margin: xs? '80px 30px 5px 5px': '35px 15px 0px 35px',
           width: "100%",
-         
+          
+  
           
         }}
       >
