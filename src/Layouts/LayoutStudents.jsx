@@ -1,9 +1,9 @@
 import { Outlet } from "react-router-dom"
 import { Stack, useMediaQuery } from "@mui/material"
-import CompNavbarStudents from "../components/NavBar/CompNavbarStudents"
+import CompNavbarStudents from "../Components/NavBar/CompNavbarStudents"
 
 import { useTheme } from "@emotion/react"
-import CompLateralMenu from "../components/LateralMenu/CompLateralMenu"
+import CompLateralMenu from "../Components/LateralMenu/CompLateralMenu"
 
 const LayoutStudents = () => {
   const theme = useTheme();

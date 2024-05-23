@@ -1,5 +1,5 @@
 import { AppBar, Stack, Typography, useMediaQuery } from "@mui/material"
-import CompInputSearch from "../inputs/CompInputSearch"
+import CompInputSearch from "../Inputs/CompInputSearch"
 import iconComment from "../../assets/icons/iconComment.svg";
 import iconNotification from "../../assets/icons/iconNotification.svg";
 import CompTooltipNavBar from "../tooltip/CompTooltipNavBar"

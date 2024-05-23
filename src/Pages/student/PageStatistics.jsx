@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Box, Pagination, Stack, Typography } from "@mui/material";
 
-import CompTableExam from "../../components/Tables/CompTableExam.jsx";
-import CompCardActivitiesStudent from "../../components/Cards/CompCardActivitiesStudent.jsx";
+import CompTableExam from "../../Components/Tables/CompTableExam.jsx";
+// import CompCardActivitiesStudent from "../../Components/Cards/CompCardActivitiesStudent.jsx";
 
 const PageStatistics = () => {
   const [activeTab, setActiveTab] = useState("tasks");

@@ -1,13 +1,9 @@
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
-<<<<<<<< HEAD:src/Pages/PageEvaluaciones.jsx
-import CompSelectTable from '../Components/tabla/CompSelectTable';
-import DataTable from '../Components/tabla/CompTablaEstudiantes';
-import RegistroInasistencias from '../Components/tabla/CompTableInasistencias';
-========
-import CompSelectTable from '../components/Tables/CompSelectTable';
-import DataTable from '../components/Tables/CompTablaEstudiantes';
-import RegistroInasistencias from '../components/Tables/CompTableInasistencias';
->>>>>>>> origin/development-guido:src/Pages/PantallaEvaluaciones.jsx
+
+import CompSelectTable from '../Components/Tables/CompSelectTable';
+import DataTable from '../Components/Tables/CompTablaEstudiantes';
+import RegistroInasistencias from '../Components/Tables/CompTableInasistencias';
+
 import { useState } from 'react';
 import { Container, Box, Button } from '@mui/material';
 
