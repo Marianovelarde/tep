@@ -14,7 +14,6 @@ import PageStatistics from "../Pages/student/PageStatistics";
 import PageEditProfile from '../Pages/student/PageEditProfile'
 import PageChatTeacher from "../Pages/PageChatTeacher";
 import PageEditProfileTeacher from "../Pages/teacher/PageEditProfileTeacher";
-
 import PageDetalleDeActividad from '../Pages/PageDetalleDeActividad'
 import CompCardActivitiesStudent from "../Components/Cards/CompCardActivitiesStudent";
 import CompCardGeneralStatistics from "../Components/Cards/CompCardGeneralStatistics";
@@ -53,7 +52,7 @@ export const router = createBrowserRouter([
         element: <PageEditProfileTeacher/>
       },
       {
-        path: "actividad",
+        path: "detalleActividad",
         element: <PageDetalleDeActividad/>
       },
       {

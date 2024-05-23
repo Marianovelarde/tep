@@ -1,11 +1,11 @@
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
-import CompSelectTable from '../Components/tabla/CompSelectTable';
-import DataTable from '../Components/tabla/CompTablaEstudiantes';
-import RegistroInasistencias from '../Components/tabla/CompTableInasistencias';
+import CompSelectTable from '../components/Tables/CompSelectTable';
+import DataTable from '../components/Tables/CompTablaEstudiantes';
+import RegistroInasistencias from '../components/Tables/CompTableInasistencias';
 import { useState } from 'react';
 import { Container, Box, Button } from '@mui/material';
 
-const PageSettings = () => {
+const PantallaEvaluaciones= () => {
     const [mostrarEvaluaciones, setMostrarEvaluaciones] = useState(true);
 
     return (
@@ -85,4 +85,4 @@ const PageSettings = () => {
     );
 };
 
-export default PageSettings;
+export default PantallaEvaluaciones;

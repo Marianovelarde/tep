@@ -1,7 +1,8 @@
 import { Pagination, Stack, Typography, useMediaQuery } from "@mui/material";
-import CompCardStudyMaterial from "../../Components/Cards/CompCardStudyMaterial";
-import CompCardActivitiesStudent from "../../Components/Cards/CompCardActivitiesStudent";
+
+import CompCardActivitiesStudent from "../../components/Cards/CompCardActivitiesStudent";
 import { useTheme } from "@emotion/react";
+import CompCardStudyMaterial from "../../components/Cards/CompCardStudyMaterial";
 
 const PageActivities = () => {
 
