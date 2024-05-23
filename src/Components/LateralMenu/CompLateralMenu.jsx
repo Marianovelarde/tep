@@ -155,13 +155,13 @@ const CompLateralMenu = ({open, setOpen}) => {
         </svg>
       ),
       text: "Chat",
-      to: "/homeStudent", // Define la ruta correspondiente
+      to: "/homeStudent/chat", // Define la ruta correspondiente
     },
     {
       id: 4,
       icon: <TuneIcon sx={{ fontSize: "20px" }} />,
       text: "Ajustes",
-      to: "/homeStudent",
+      to: "/homeStudent/editProfile",
     }, // Define la ruta correspondiente
   ];
 
