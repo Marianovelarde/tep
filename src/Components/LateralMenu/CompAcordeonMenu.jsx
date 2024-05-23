@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Stack, Typography, useMediaQuery, Button, Box } from "@mui/material";
+import { Stack, Typography, useMediaQuery, Button, Box, OutlinedInput } from "@mui/material";
 
 import logo from "../../assets/imgLogin/LogoColor.png";
 import Accordion from '@mui/material/Accordion';
@@ -24,7 +24,7 @@ function CompAcordeonMenu() {
       id: 1,
       icon:'' ,
       text: "Evaluaciones",
-      // to: "/homeStudent/evaluaciones",
+       to: "/homeStudent/evaluaciones",
     },
     {
       id: 2,
@@ -48,19 +48,23 @@ function CompAcordeonMenu() {
 
   const theme = useTheme();
   const xs = useMediaQuery(theme.breakpoints.down("sm"));
-  const md = useMediaQuery(theme.breakpoints.up("md"));
+  const md = useMediaQuery(theme.breakpoints.up("sm"));
 
   return (
-    <Stack>
+    <Stack sx={{}} >
       <Box sx={{
         
         height: '100%',
         alignItems: 'center',
         justifyContent: 'center',
         marginLeft:'35px',
-      
+        position:md ? 'absolute' : '',
+        zIndex:xs ? 0 : 1000,
+
+        marginTop:md ? '-30px' : '-10px',
+       
       }}>
-        <Accordion sx={{  boxShadow:'none'}}>
+        <Accordion  sx={{  boxShadow:'none', backgroundColor:md ? 'transparent': ' white' }}>
           <AccordionSummary
             
         
@@ -69,11 +73,12 @@ function CompAcordeonMenu() {
             sx={{
                 display: 'flex',
                 alignItems: 'center',
-                padding: 0
+                padding: 0,
+              
               }}
           >
-            <Typography sx={{color:'#164773',fontSize: xs? '16px' : '20px',marginLeft:'25px'}} > Académico</Typography>
-              <ExpandMoreIcon sx={{ marginRight: 1, color: '#164773' ,marginLeft:'10px'}} />
+            <Typography sx={{color:xs ?'#164773' : 'white',fontSize: xs? '16px' : '20px',marginLeft:'25px'}} > Académico</Typography>
+              <ExpandMoreIcon sx={{ marginRight: 1, color: xs ?'#164773' : 'white' ,marginLeft:'10px'}} />
            
           </AccordionSummary>
           <AccordionDetails sx={{ flexDirection: 'column',padding:'0px',maxWidth:'100%' }}>

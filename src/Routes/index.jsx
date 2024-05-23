@@ -15,6 +15,11 @@ import PageEditProfile from '../Pages/student/PageEditProfile'
 import PageChatTeacher from "../Pages/PageChatTeacher";
 import PageEditProfileTeacher from "../Pages/teacher/PageEditProfileTeacher";
 
+import PageDetalleDeActividad from '../Pages/PageDetalleDeActividad'
+import CompCardActivitiesStudent from "../Components/Cards/CompCardActivitiesStudent";
+import CompCardGeneralStatistics from "../Components/Cards/CompCardGeneralStatistics";
+import PageEvaluaciones from "../Pages/PageEvaluaciones";
+
 
 
 export const router = createBrowserRouter([
@@ -46,7 +51,24 @@ export const router = createBrowserRouter([
       {
         path: "editProfile",
         element: <PageEditProfileTeacher/>
+      },
+      {
+        path: "actividad",
+        element: <PageDetalleDeActividad/>
+      },
+      {
+        path:'actividadesUnidad',
+        element:<CompCardActivitiesStudent/>
+      },
+      {
+        path: "generalStatistics",
+        element:<CompCardGeneralStatistics/>
+      },
+      {
+        path: "evaluaciones",
+        element:<PageEvaluaciones/>
       }
+      
     ],
   },
   {
@@ -74,30 +96,16 @@ export const router = createBrowserRouter([
       {
         path: "statistics",
         element: <PageStatistics/>
-      }
-    ],
-  },
-  {
-    path: "/homeStudent/chat",
-     element: <LayoutStudents />,
-    errorElement: <NotFound />,
-    children:[
+      },
       {
-        index: true,
+        path:'chat',
         element: <PageChat />,
       },
-    ]
-  },
-  {
-    path: "/homeStudent/editProfile",
-     element: <LayoutStudents />,
-    errorElement: <NotFound />,
-    children:[
       {
-        index: true,
+       path:'editProfile',
         element: <PageEditProfile/>,
       },
-    ]
+    ],
   },
 
 ]);

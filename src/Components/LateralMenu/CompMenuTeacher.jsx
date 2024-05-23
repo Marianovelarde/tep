@@ -17,7 +17,8 @@ const CompMenuTeacher = ({open, setOpen}) => {
   const arrayAxample = [
     {
       name:"Unit 1: Hello world!",
-      state: "En progreso"
+      state: "En progreso",
+      to:'actividadesUnidad'
     },
     {
       name:"Unit 2: Look at that book",
@@ -76,7 +77,7 @@ const CompMenuTeacher = ({open, setOpen}) => {
       id: 3,
       text: "Chat",
       icon:<ChatOutlinedIcon sx={{fontSize:'20px'}}/> ,
-      // to: "/homeStudent", // Define la ruta correspondiente
+       to: "chat", 
     },
     {
       id: 4,
@@ -100,7 +101,7 @@ const CompMenuTeacher = ({open, setOpen}) => {
       bottom={0}
       backgroundColor="white"
       left={md ? 0 : (open ? 0 : "-100%")}
-      sx={{transition: "left 1s !important",width:xs ? "100%" : "300px", boxShadow:xs ? 'none':"0px 0px 5px 0px rgba(0,0,0,0.5)"}}
+      sx={{transition: "left 1s !important",width:xs ? "100%" : "300px", boxShadow:xs ? 'none':"0px 0px 5px 0px rgba(0,0,0,0.5)",}}
 
     >
        <Stack
@@ -110,6 +111,8 @@ const CompMenuTeacher = ({open, setOpen}) => {
           alingItems:'center',
           margin: xs? '80px 30px 5px 5px': '35px 15px 0px 35px',
           width: "100%",
+          marginTop:xs ? '0px':'',
+         
           
   
           
@@ -132,10 +135,13 @@ const CompMenuTeacher = ({open, setOpen}) => {
         <iconFrame sx={{fontSizing:'20px'}} />
        
       </Stack>
-      <Stack sx={{marginTop:'30px'}} >
+      {xs ?
+        <Stack sx={{marginTop:'30px'}} >
 
           <CompAcordeonMenu />
       </Stack>
+      :''
+      }
       <Stack sx={{ paddingLeft:xs ? '55px': "40px" }}>
         {menuItems.map((item) => (
           <>
@@ -193,10 +199,11 @@ const CompMenuTeacher = ({open, setOpen}) => {
                   )}
                 </Typography>
                 {openContentStudyMaterial && (
+               
                   <Stack sx={{ marginLeft: "55px" }}>
                     {arrayAxample.map((item, index) => (
-                      <Typography variant="p" key={index} sx={{fontSize: "20px",fontWeight:'400',lineHeigth:'20px' , marginTop: "10px", color: "#8A99A6"}}>{item.name.split(":")[0]}</Typography>
-                    ))}
+                       <Typography variant="p" key={index} sx={{fontSize: "20px",fontWeight:'400',lineHeigth:'20px' , marginTop: "10px", color: "#8A99A6"}}><Link to={item.to}>{item.name.split(":")[0]}</Link></Typography>  ))}
+                  
                   </Stack>
                 )}
               </Stack>
