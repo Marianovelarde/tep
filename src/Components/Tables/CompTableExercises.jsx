@@ -61,7 +61,7 @@ const arrayAxample = [
 
 function CompTableExercises() {
   return (
-    <TableContainer component={Paper}>
+    <TableContainer component={Paper} sx={{margin:'150px auto '}} >
       <Table sx={{ minWidth: 720 }} aria-label="customized table">
         <TableHead>
           <TableRow>
@@ -89,7 +89,7 @@ function CompTableExercises() {
               </StyledTableCell>
               
               <StyledTableCell align="center" width="150px" sx={{borderLeft: "1px solid lightgray"}}>
-                <Link to="/homeStudent/content/activities" style={{textDecoration: "none"}}>
+                <Link to="/homeTeacher/actividadesUnidad" style={{textDecoration: "none"}}>
                   <a style={{borderBottom: "1px solid #8988AA",color: "#8988AA"}}>Ir a actividades</a>
                 </Link>
               </StyledTableCell>

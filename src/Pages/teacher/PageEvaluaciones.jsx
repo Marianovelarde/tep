@@ -1,7 +1,7 @@
 import { Box } from '@mui/material'
 import React from 'react'
-import CompTablaEstudiantes from '../../Components/tabla/CompTablaEstudiantes'
-import CompSelectTable from '../../Components/tabla/CompSelectTable'
+import CompTablaEstudiantes from '../../Components/Tables/CompTablaEstudiantes'
+import CompSelectTable from '../../Components/Tables/CompSelectTable'
 
 export default function PageEvaluaciones  () {
   return (
@@ -12,3 +12,4 @@ export default function PageEvaluaciones  () {
     </Box>
   )
 }
+//componente que no esta siendo usado , cambiado x Pages/PageEvaluaciones

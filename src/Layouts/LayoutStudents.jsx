@@ -1,6 +1,6 @@
 import { Outlet } from "react-router-dom"
 import { Stack, useMediaQuery } from "@mui/material"
-import CompNavbarStudents from "../Components/NavBar/CompNavbarStudents"
+import CompNavbarStudents from "../Components/Navbar/CompNavbarStudents"
 
 import { useTheme } from "@emotion/react"
 import CompLateralMenu from "../Components/LateralMenu/CompLateralMenu"
@@ -11,9 +11,9 @@ const LayoutStudents = () => {
   
   return (
     <>
-      {md && <CompLateralMenu></CompLateralMenu>}
+      {md && <CompLateralMenu/>}
       <Stack marginLeft={md ? "300px" : "0px"}> 
-     <CompNavbarStudents></CompNavbarStudents>
+     <CompNavbarStudents/>
         <Outlet />
       </Stack>
     </>

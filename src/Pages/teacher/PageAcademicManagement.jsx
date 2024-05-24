@@ -1,6 +1,6 @@
 import { Breadcrumbs, Stack, Typography } from "@mui/material";
 import { Link } from "react-router-dom";
-import CompCardGray from "../../components/Cards/CompCardGray"
+import CompCardGray from "../../Components/Cards/CompCardGray"
 
 const PageAcademicManagement = () => {
   const array = [
@@ -17,7 +17,6 @@ const PageAcademicManagement = () => {
     "Estudiantes cancelados por inasistencias",
     "Estudiantes matriculados"
   ];
-
   // Dividir el array en dos columnas
   const midIndex = Math.ceil(array.length / 2);
   const firstColumn = array.slice(0, midIndex);

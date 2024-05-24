@@ -11,6 +11,7 @@ import ChatOutlinedIcon from '@mui/icons-material/ChatOutlined';
 import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined';
 import { useTheme } from "@emotion/react";
 import CompAcordeonMenu from './CompAcordeonMenu'
+import { useNavigate } from "react-router-dom";
 
 const CompMenuTeacher = ({open, setOpen}) => {
 
@@ -51,13 +52,16 @@ const CompMenuTeacher = ({open, setOpen}) => {
   ]
 
 
-  const [openContentStudyMaterial, setOpenContentStudyMaterial] =
-    useState(false);
+  const [openContentStudyMaterial, setOpenContentStudyMaterial] = useState(false);
   const [activeItemId, setActiveItemId] = useState(1);
+const navigate = useNavigate()
 
-  const handleItemClick = (itemId) => {
+  const handleItemClick = (itemId,to) => {
     setActiveItemId(itemId);
     setOpen(false);
+    navigate(to)
+
+
   }
 
   const menuItems = [
@@ -71,7 +75,7 @@ const CompMenuTeacher = ({open, setOpen}) => {
       id: 2,
       icon: < PersonOutlineOutlinedIcon sx={{fontSize:'20px'}} /> ,
       text: "Estudiantes",
-      // to: "/homeStudent/statistics",
+       to: "estudiantes",
     },
     {
       id: 3,
@@ -186,8 +190,10 @@ const CompMenuTeacher = ({open, setOpen}) => {
                     fontSize: xs ? '16px':  "20px",
                     width:'300px'
                   }}
-                  onClick={() =>
-                    setOpenContentStudyMaterial(!openContentStudyMaterial)
+                  onClick={() =>{
+                    setOpenContentStudyMaterial(!openContentStudyMaterial);
+                    navigate('contenido')}
+                    
                   }
                 >
                   <img src={iconFrame} alt="" sx={{fontSize:'20px'}} />

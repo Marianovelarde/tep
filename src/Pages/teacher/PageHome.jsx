@@ -1,6 +1,6 @@
 import { Stack } from "@mui/material";
-import CompCards from "../../components/Cards/CompCards";
-import CompCardTable from "../../components/Cards/CompCardTable";
+import CompCards from "../../Components/Cards/CompCards";
+import CompCardTable from "../../Components/Cards/CompCardTable";
 
 const PageHome = () => {
   return (

@@ -6,7 +6,7 @@ import PageLogin from "../Pages/PageLogin";
 import PageRedirect from "../Pages/PageRedirect";
 import PageHomeStudent from "../Pages/student/PageHome";
 import LayoutStudents from "../Layouts/LayoutStudents";
-import PageAcademicManagement from "../Pages/teacher/PageAcademicManagement";
+ import PageAcademicManagement from "../Pages/teacher/PageAcademicManagement";
 import PageContent from "../Pages/student/PageContent";
 import PageActivities from "../Pages/student/PageActivities";
 import PageStatistics from "../Pages/student/PageStatistics";
@@ -18,6 +18,9 @@ import PageDetalleDeActividad from '../Pages/PageDetalleDeActividad'
 import CompCardActivitiesStudent from "../Components/Cards/CompCardActivitiesStudent";
 import CompCardGeneralStatistics from "../Components/Cards/CompCardGeneralStatistics";
 import PageEvaluaciones from "../Pages/PageEvaluaciones";
+import PageListaEstudiantes from '../Pages/PageListaEstudiantes'
+import PageAcademicoInicio from "../Pages/PageAcademicoInicio";
+import CompTableExercises from "../Components/Tables/CompTableExercises";
 
 
 
@@ -52,7 +55,7 @@ export const router = createBrowserRouter([
         element: <PageEditProfileTeacher/>
       },
       {
-        path: "detalleActividad",
+        path: " detalleActividad",
         element: <PageDetalleDeActividad/>
       },
       {
@@ -66,8 +69,19 @@ export const router = createBrowserRouter([
       {
         path: "evaluaciones",
         element:<PageEvaluaciones/>
-      }
-      
+      },
+      {
+        path: "estudiantes",
+        element:<PageListaEstudiantes/>
+      },
+      {
+        path: "cursos",
+        element:<PageAcademicoInicio/>
+      },
+      {
+        path: "contenido",
+        element:<CompTableExercises/>
+      },
     ],
   },
   {
