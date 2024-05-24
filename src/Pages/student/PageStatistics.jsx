@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Box, Pagination, Stack, Typography } from "@mui/material";
-import CompCardActivitiesStudy from "../../Components/Cards/CompCardActivitiesStudent.jsx";
-import CompCardGeneralStatistics from "../../Components/Cards/CompCardGeneralStatistics.jsx";
+
 import CompTableExam from "../../Components/Tables/CompTableExam.jsx";
+ import CompCardActivitiesStudent from "../../Components/Cards/CompCardActivitiesStudent.jsx";
 
 const PageStatistics = () => {
   const [activeTab, setActiveTab] = useState("tasks");
@@ -89,13 +89,13 @@ const PageStatistics = () => {
 
           {activeTab === "tasks" && (
             <>
-              <CompCardActivitiesStudy
+              <CompCardActivitiesStudent
                 value={100}
                 state="Terminada"
                 date="12/06/2024"
                 finish={true}
               />
-              <CompCardActivitiesStudy
+              <CompCardActivitiesStudent
                 value={100}
                 state="Terminada"
                 date="12/08/2024"
@@ -136,7 +136,7 @@ const PageStatistics = () => {
         </Stack>
 
         <Stack >
-          <CompCardGeneralStatistics />
+       
         </Stack>
       </Box>
     </Stack>

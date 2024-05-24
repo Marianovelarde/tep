@@ -29,7 +29,7 @@ const rows = [
 
 const DataTable = () => {
     return (
-        <Box sx={{ padding: { xs: '20px', md: '100px' }, overflowX: 'auto' }}>
+        <Box sx={{ padding: { xs: '20px', md: '100px' }, overflowX: 'auto' ,maxWidth:{md:'1620px'}}}>
             <Typography
                 sx={{
                     textAlign: 'center',
@@ -43,7 +43,7 @@ const DataTable = () => {
             >
                 Progress Report
             </Typography>
-            <TableContainer>
+            <TableContainer sx={{}} >
                 <Table>
                     <TableHead>
                         <TableRow>

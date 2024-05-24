@@ -1,7 +1,8 @@
 import { Stack, Typography, useMediaQuery } from "@mui/material";
-import CompCardStudyMaterial from "../../Components/Cards/CompCardStudyMaterial";
+
 import CompTableExercises from "../../Components/Tables/CompTableExercises";
 import { useTheme } from "@emotion/react";
+import CompCardStudyMaterial from "../../Components/Cards/CompCardStudyMaterial";
 
 const PageContent = () => {
   const theme = useTheme();

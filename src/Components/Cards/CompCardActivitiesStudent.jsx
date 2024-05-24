@@ -1,4 +1,5 @@
 import {
+  Box,
   Button,
   Paper,
   Stack,
@@ -25,7 +26,7 @@ const CompCardActivitiesStudent = ({ state, date, value, finish = false }) => {
   const lg = useMediaQuery(theme.breakpoints.up("lg"));
   const sm = useMediaQuery(theme.breakpoints.up("sm"));
   return (
-    <>
+    <Box sx={{marginTop:'150px'}} >
       {!lg ? (
         <Stack
           sx={{
@@ -290,7 +291,7 @@ const CompCardActivitiesStudent = ({ state, date, value, finish = false }) => {
           </TableBody>
         </TableContainer>
       )}
-    </>
+    </Box>
   );
 };
 
