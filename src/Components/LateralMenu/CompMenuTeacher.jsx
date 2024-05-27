@@ -105,7 +105,8 @@ const navigate = useNavigate()
       bottom={0}
       backgroundColor="white"
       left={md ? 0 : (open ? 0 : "-100%")}
-      sx={{transition: "left 1s !important",width:xs ? "100%" : "300px", boxShadow:xs ? 'none':"0px 0px 5px 0px rgba(0,0,0,0.5)",}}
+      top={md? 0 : '70px'}
+      sx={{transition: "left 1s !important",width:xs ? "100%" : "290px", boxShadow:xs ? 'none':"0px 0px 5px 0px rgba(0,0,0,0.5)",padding:{xs:'20px 0px 0px 10px'}}}
 
     >
        <Stack
@@ -116,6 +117,7 @@ const navigate = useNavigate()
           margin: xs? '80px 30px 5px 5px': '35px 15px 0px 35px',
           width: "100%",
           marginTop:xs ? '0px':'',
+          
          
           
   

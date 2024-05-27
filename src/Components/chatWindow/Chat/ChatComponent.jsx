@@ -42,6 +42,7 @@ const ChatComponent = () => {
         marginLeft: xs ? '0' : '5%',
         width: '100%',
         overflowX: 'hidden',
+        overflowY:'hidden'
       
       }}
     >

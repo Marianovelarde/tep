@@ -41,7 +41,7 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
            border: "none",
           flex:'wrap',       
           width:'100%',
-        
+          
         
         
         }}
@@ -111,7 +111,7 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
                     sx={{
                       borderBottom: "2px solid #C1BBEB",
                       borderColor: "#C1BBEB",
-                      width:  '90%',
+                      width: xs ? '100%': '90%',
                       height: "80px",
                       marginLeft: xs ? '5px': "35px",
                       display: "flex",

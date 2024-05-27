@@ -41,7 +41,9 @@ const ChatComponent = () => {
         marginTop: xs ? '70px' : '100px',
         marginLeft: xs ? '0' : '5%',
         width: '100%',
-        overflowX: 'hidden',
+        overflowX: 'none',
+        overflowY:'hidden'
+        
       
       }}
     >
@@ -49,6 +51,7 @@ const ChatComponent = () => {
         sx={{
           width: { xs: "100%", md: "507px" }, 
           border: md ? 'none' : '1px solid #cccccc',
+          
         
         }}
       >

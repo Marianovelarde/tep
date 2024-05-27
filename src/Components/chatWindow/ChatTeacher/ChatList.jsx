@@ -33,7 +33,7 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
   const md = useMediaQuery(theme.breakpoints.up("md"));
 
   return (
-    <Box sx={{ alignItems: "center", borderLeft: "none",maxWidth:md ?'507px' : '90%',  border:'px solid green',padding:'10px'}}>
+    <Box sx={{ alignItems: "center", borderLeft: "none",maxWidth:md ?'507px' : '100%',  border:'px solid green',padding:'10px'}}>
       <Paper
         sx={{     
           overflowY: "auto",
@@ -41,7 +41,7 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
            border: "none",
           flex:'wrap',       
           width:'100%',
-        
+          boxShadow:'none'
         
         
         }}
@@ -111,10 +111,11 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
                     sx={{
                       borderBottom: "2px solid #C1BBEB",
                       borderColor: "#C1BBEB",
-                      width:  '90%',
+                      width: xs ? '100%': '90%',
                       height: "80px",
                       marginLeft: xs ? '5px': "35px",
                       display: "flex",
+                     
                     }}
                     key={chat.id}
                     onClick={() => handleChatSelect(chat)}
