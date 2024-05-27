@@ -10,10 +10,11 @@ import PageAcademicManagement from "../Pages/teacher/PageAcademicManagement";
 import PageContent from "../Pages/student/PageContent";
 import PageActivities from "../Pages/student/PageActivities";
 import PageStatistics from "../Pages/student/PageStatistics";
- import PageChat from '../Components/chatWindow/Chat/ChatComponent'
+ import PageChat from '../components/chatWindow/Chat/ChatComponent'
 import PageEditProfile from '../Pages/student/PageEditProfile'
 import PageChatTeacher from "../Pages/PageChatTeacher";
 import PageEditProfileTeacher from "../Pages/teacher/PageEditProfileTeacher";
+import ActividadesDeUnidad from "../Pages/teacher/ActividadesUnidad";
 
 
 
@@ -46,6 +47,10 @@ export const router = createBrowserRouter([
       {
         path: "editProfile",
         element: <PageEditProfileTeacher/>
+      },
+      {
+        path: "Activity",
+        element: <ActividadesDeUnidad/>
       }
     ],
   },

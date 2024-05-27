@@ -2,11 +2,11 @@ import React, { useState } from "react";
 import ChatList from "../ChatList/ChatList";
 import Chat from "./Chat";
 import { Box, Paper, Slide, useMediaQuery, useTheme } from "@mui/material";
-import {useSwipeable} from 'react-swipeable'
+import { useSwipeable } from 'react-swipeable';
 
 const ChatComponent = () => {
   const theme = useTheme();
-  const xs = useMediaQuery(theme.breakpoints.down("sm"));
+  const isXs = useMediaQuery(theme.breakpoints.down("sm"));
 
   const [currentChat, setCurrentChat] = useState(null);
   const [chatMessages, setChatMessages] = useState({});
@@ -33,16 +33,30 @@ const ChatComponent = () => {
   });
 
   return (
-    <Box sx={{ display: 'flex',maxHeigth:'933px',marginTop:xs ?'70px': '200px', marginLeft: xs ? '' : '150px',  maxWidth: '100%', overflowX:'none',}}>
-      <Box sx={{ width: { xs: "100%", md: "507px" },border: xs ? 'none' : '1px solid #cccccc '}}>
+    <Box 
+      sx={{ 
+        display: 'flex',
+        maxHeight: '933px',
+        marginTop: isXs ? '70px' : '200px',
+        marginLeft: isXs ? '0' : '150px',
+        maxWidth: '100%',
+        overflowX: 'hidden',
+      }}
+    >
+      <Box 
+        sx={{ 
+          width: { xs: "100%", md: "507px" },
+          border: isXs ? 'none' : '1px solid #cccccc',
+        }}
+      >
         <ChatList
           handleChatSelect={handleChatSelect}
           handleGroupSelect={handleGroupSelect}
           sx={{ width: { xs: "100%", md: "507px" } }}
         />
       </Box>
-      {xs && (
-        <Slide direction={currentChat ? "left" : "left"} in={!!currentChat} mountOnEnter unmountOnExit>
+      {isXs && (
+        <Slide direction="left" in={!!currentChat} mountOnEnter unmountOnExit>
           <Paper
             sx={{
               width: "100%",
@@ -54,34 +68,30 @@ const ChatComponent = () => {
             }}
             {...handlers}
           >
-            {currentChat && ( 
-
+            {currentChat && (
               <Chat
-              currentChat={currentChat}
-              chatMessages={chatMessages}
-              setChatMessages={setChatMessages}
-              
+                currentChat={currentChat}
+                chatMessages={chatMessages}
+                setChatMessages={setChatMessages}
               />
             )}
           </Paper>
         </Slide>
       )}
-      {!xs && currentChat && (
+      {!isXs && currentChat && (
         <Paper
           sx={{
-             width: { xs: "400px", md: "932px" },
+            width: { xs: "400px", md: "932px" },
             position: "relative",
             maxHeight: "100%",
             border: "1px solid #cccccc",
             borderRadius: "8px",
-          
           }}
         >
           <Chat
             currentChat={currentChat}
             chatMessages={chatMessages}
             setChatMessages={setChatMessages}
-            
           />
         </Paper>
       )}

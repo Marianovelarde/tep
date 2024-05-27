@@ -21,9 +21,9 @@ const PageLogin = () => {
   const xs = useMediaQuery((theme) => theme.breakpoints.down('sm'));
 
   const handleLogin = () => {
-    if (valor === 10) {
+    if (valor === "10") { // Convertido a cadena de texto
       navigate("/homeTeacher");
-    } else if (valor === 20) {
+    } else if (valor === "20") { // Convertido a cadena de texto
       navigate("/homeStudent");
     }
   };
@@ -42,8 +42,6 @@ const PageLogin = () => {
           fontWeight: 800,
           fontSize: { xs: '20px', md: '48px', lg: '64px' },
           textAlign: 'center',
-          
-
         }}
       >
         Bienvenido a Total Education Program
@@ -54,15 +52,14 @@ const PageLogin = () => {
   const Form = (
     <Stack spacing={3} sx={{ width: xs ? '346px' :'100%', maxWidth: '450px' ,background:'white',height:{ xs:'440px'},borderRadius:'24px' ,alignItems:'center',marginTop:'40px',justifyContent:'top'}}>
       <Stack  sx={{marginTop:'45px',padding:'15px'}} >
-      <Typography
-        variant="h4"
-        sx={{ fontWeight: 800, fontSize: { xs: '24px', md: '32px', lg: '48px' }, textAlign: 'center',marginTop:'20px',marginBottom:'-20px'}}
-        color={"primary"}
+        <Typography
+          variant="h4"
+          sx={{ fontWeight: 800, fontSize: { xs: '24px', md: '32px', lg: '48px' }, textAlign: 'center',marginTop:'20px',marginBottom:'-20px'}}
+          color={"primary"}
         >
-        Ingresa a tu cuenta
-      </Typography>
-
-        </Stack>
+          Ingresa a tu cuenta
+        </Typography>
+      </Stack>
       <TextField label="Correo electrónico" size= {xs ? 'small': 'none'} sx={{fontSize:{xs:'10px'} ,   width:{xs:'281px',md:'100%'},padding:' 3px 0px 10px '}} />
       <TextField label="Contraseña" size= {xs ? 'small': 'none'}  type="password" sx={{fontSize:{xs:'10px'} ,   width:{xs:'281px',md:'100%'},padding:' 3px 0px 10px ',
         }} />
@@ -78,9 +75,9 @@ const PageLogin = () => {
         <MenuItem value="" sx={{'&:active': {
                 backgroundColor: '#164773'}}} >Elegir Rol</MenuItem>
         <Divider />
-        <MenuItem value={10}   >Docente</MenuItem>
+        <MenuItem value="10"   >Docente</MenuItem> {/* Convertido a cadena de texto */}
         <Divider />
-        <MenuItem value={20}  >Estudiante</MenuItem>
+        <MenuItem value="20"  >Estudiante</MenuItem> {/* Convertido a cadena de texto */}
       </Select>
 
       <Button sx={{ height: xs?'35px': "56px",width:{xs:'287px'} }} onClick={handleLogin}>
@@ -119,7 +116,6 @@ const PageLogin = () => {
             item
             xs={12}
             md={6}
-            
             sx={{
               backgroundColor: Colors.primary.main,
               display: 'flex',
