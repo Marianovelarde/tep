@@ -166,20 +166,21 @@ const CompLateralMenu = ({open, setOpen}) => {
   ];
 
   const theme = useTheme();
-  const md = useMediaQuery(theme.breakpoints.up("md"));
-  const xs = useMediaQuery(theme.breakpoints.up("xs"));
+  const md = useMediaQuery(theme.breakpoints.down("md"));
+  const xs = useMediaQuery(theme.breakpoints.down("sm"));
+  const lg = useMediaQuery(theme.breakpoints.up("md"))
 
 
   return (
     <Stack
-      width={ md ? "300px" :'100%'}
+      width={ lg ? "300px" :'100%'}
       position="fixed"
       height={ md ? "100vh" : "calc(100vh - 64px)"}
       boxShadow="0px 0px 5px 0px rgba(0,0,0,0.5)"
       zIndex={5}
       bottom={0}
       backgroundColor="#F2F2F2"
-      left={md ? 0 : (open ? 0 : "-100%")}
+      left={lg ? 0 : (open ? 0 : "-100%")}
       sx={{transition: "left 1s !important"}}
     >
       <Stack

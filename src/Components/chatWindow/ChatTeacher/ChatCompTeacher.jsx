@@ -37,12 +37,15 @@ const ChatComponent = () => {
     <Box
       sx={{
         display: 'flex',
-        height: '100vh', 
-        marginTop: xs ? '70px' : '100px',
-        marginLeft: xs ? '0' : '5%',
+        height:  '100vh' ,
+        marginTop: md ? '70px' : '200px',
+        marginLeft: md ? '0' : '3%',
         width: '100%',
-        overflowX: 'none',
-        overflowY:'hidden'
+        overflowX: 'hidden',
+        overflowY:'hidden',
+       maxHeight: md ? '100vh' :'1000px'
+      
+      
         
       
       }}
@@ -50,7 +53,8 @@ const ChatComponent = () => {
       <Box
         sx={{
           width: { xs: "100%", md: "507px" }, 
-          border: md ? 'none' : '1px solid #cccccc',
+          border: xs ? 'none' : '1px solid #cccccc',
+          
           
         
         }}
@@ -89,7 +93,7 @@ const ChatComponent = () => {
           sx={{
             width: { xs: "100%", md: "60%" }, 
             position: "relative",
-            height: "100%", 
+            
             border: "1px solid #cccccc",
             borderRadius: "8px",
           }}
