@@ -48,7 +48,7 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
   return (
     <Stack
       ref={messagesEndRef}
-      sx={{ heigth: "100%", maxHeight:  "860px", overflowY: 'auto',maxWidth:'100%', scrollbarWidth:'none',justifyContent:'center'}}
+      sx={{ heigth: "100%", maxHeight:  "850px", overflowY: 'auto',maxWidth:'100%', scrollbarWidth:'none',justifyContent:'center',overflowX:'hidden' , overflowx:'none',  }}
     >
       {currentChat ? (
         <>
@@ -182,16 +182,21 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
           <Stack
             sx={{
               position: "absolute",
-              width: "95%",
-              bottom: 0,
+              width: "100%",
+              bottom: 7,
               left: 0,
-              width: "90%",
+              width: "93%",
               display: "flex",
-              padding: "25px",
+              padding: "20px",
               borderTop: "1px solid #e0e0e0",
               backgroundColor: "white",
               zIndex: 2,
-              height:{xs:'30px',md:'55px'}
+              height:{xs:'30px',md:'55px'},
+        
+             
+
+
+             
             }}
           >
             <InputMessage

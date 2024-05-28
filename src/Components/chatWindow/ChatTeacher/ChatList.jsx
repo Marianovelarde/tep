@@ -17,32 +17,35 @@ import SearchBar from "../ChatList/Search";
 
 export default function ChatList({ handleChatSelect, handleGroupSelect }) {
   const [chats, setChats] = useState([
-    { id: 1, name: "mariaa", img: "imagen_url_1" },
-    { id: 2, name: "juana", img: "imagen_url_2" },
-    { id: 3, name: "josefa", img: "imagen_url_3" },
-    { id: 4, name: "andrea", img: "imagen_url_4" },
-    { id: 5, name: "victoria", img: "imagen_url_2" },
-    { id: 6, name: 'carlota', img: "imagen_url_3" },
-    { id: 7, name: "andreina", img: "imagen_url_4" },
+    { id: 1, name: "jose", img: "imagen_url_1" },
+    { id: 2, name: "juan", img: "imagen_url_2" },
+    { id: 3, name: "pedro", img: "imagen_url_3" },
+    { id: 4, name: "andres", img: "imagen_url_4" },
+    { id: 5, name: "victor", img: "imagen_url_2" },
+    { id: 6, name: 'carlos', img: "imagen_url_3" },
+    { id: 7, name: "andres", img: "imagen_url_4" },
   ]);
 
   const lastMessage = new Date().toLocaleTimeString();
 
   const theme = useTheme();
   const xs = useMediaQuery(theme.breakpoints.down("sm"));
-  const md = useMediaQuery(theme.breakpoints.down("md"));
+  const md = useMediaQuery(theme.breakpoints.up("md"));
 
   return (
-    <Box sx={{ alignItems: "center", borderLeft: "none"}}>
+    <Box sx={{ alignItems: "center", borderLeft: "none",maxWidth:md ?'507px' : '100%',padding:'10px' }}>
       <Paper
-        sx={{
-          boxShadow:'none',
+        sx={{     
           overflowY: "auto",
-          scrollbarWidth: "none",
-          border:'1px solid red',
+          scrollbarWidth: "none",       
            border: "none",
-          flex:'wrap',
+          flex:'wrap',       
+          width:'100%',
+          boxShadow:'none',
+          heigth:'100%'
          
+        
+        
         }}
       >
         <Stack
@@ -51,10 +54,11 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
             top: "0px",
             backgroundColor: "white",
             zIndex: 1,
+            
           }}
         >
           <Typography
-            variant="h6"
+           
             sx={{
               margin: "10px",
               width: "125px",
@@ -77,8 +81,8 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
             <SearchBar />
           </Stack>
         </Stack>
-        <List sx={{padding:'5px'}} >
-          <Groups handleGroupSelect={handleGroupSelect} />
+        <List sx={{padding:'5px' }} >
+          <Groups handleGroupSelect={handleGroupSelect}  />
           {chats.length > 0 && (
             <>
               <Typography
@@ -98,8 +102,9 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
               </Typography>
               <Box
                 sx={{
-                  width: xs ? "100%" : "443px",
+                  width: "100%" ,
                   height: xs ? "auto" : "278px",
+                  alignItems:{xs:'center'}
                   
                 }}
               >
@@ -108,10 +113,11 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
                     sx={{
                       borderBottom: "2px solid #C1BBEB",
                       borderColor: "#C1BBEB",
-                      width: xs ? '100%': "443px",
+                      width: xs ? '100%': '90%',
                       height: "80px",
                       marginLeft: xs ? '5px': "35px",
                       display: "flex",
+                     
                     }}
                     key={chat.id}
                     onClick={() => handleChatSelect(chat)}
@@ -120,9 +126,9 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
 
                     <ListItemText
                       sx={{
-                        width: "16px",
+                        width: "100%",
                         marginLeft: "20px",
-                        marginTop: "10px",
+                        marginTop: "20px",
                       }}
                     >
                       <Stack direction="column">

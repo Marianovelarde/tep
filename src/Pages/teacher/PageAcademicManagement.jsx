@@ -1,6 +1,7 @@
-import { Breadcrumbs, Stack, Typography } from "@mui/material";
+import { Breadcrumbs, Stack, Typography, useMediaQuery ,Grid} from "@mui/material";
 import { Link } from "react-router-dom";
-import CompCardGray from "../../Components/Cards/CompCardGray"
+import { useTheme } from "@mui/material";
+import CompCardGray from "../../Components/Cards/CompCardGray";
 
 const PageAcademicManagement = () => {
   const array = [
@@ -11,32 +12,32 @@ const PageAcademicManagement = () => {
     "Estudiantes por cursos",
     "Histórico de notas",
     "Listado de cursos",
-    "Resultados consolidado de pensun",
+    "Resultados consolidado de pensum",
     "Asignación académica docentes",
     "Estadísticas de matrículas",
     "Estudiantes cancelados por inasistencias",
     "Estudiantes matriculados"
   ];
-  // Dividir el array en dos columnas
-  const midIndex = Math.ceil(array.length / 2);
-  const firstColumn = array.slice(0, midIndex);
-  const secondColumn = array.slice(midIndex);
+  
+  const theme = useTheme();
+  const xs = useMediaQuery(theme.breakpoints.down("xs"));
+  const md = useMediaQuery(theme.breakpoints.down("md"));
+
 
   return (
     <Stack sx={{ padding: "40px" }}>
-      <Breadcrumbs aria-label="breadcrumb" sx={{paddingLeft: "100px"}}>
-  <Link to="/" style={{ textDecoration: "none", color: "#929292", border: "none", fontSize: "13px" }}>
-      Academico
-  </Link>
-  <Link to="/homeTeacher" style={{ textDecoration: "none", color: "#929292", border: "none", fontSize: "13px" }}>
-    Inicio
-  </Link>
-  <Typography color="text.primary" sx={{ fontSize: "13px"}}>Informes</Typography>
-</Breadcrumbs>
-
+      <Breadcrumbs aria-label="breadcrumb" sx={{ paddingLeft: "100px" }}>
+        <Link to="/" style={{ textDecoration: "none", color: "#929292", border: "none", fontSize: "13px" }}>
+          Academico
+        </Link>
+        <Link to="/homeTeacher" style={{ textDecoration: "none", color: "#929292", border: "none", fontSize: "13px" }}>
+          Inicio
+        </Link>
+        <Typography color="text.primary" sx={{ fontSize: "13px" }}>Informes</Typography>
+      </Breadcrumbs>
 
       <Stack marginTop="20px">
-        <CompCardGray/>
+        <CompCardGray />
       </Stack>
 
       <Stack sx={{ marginTop: "20px", borderBottom: "1px solid lightgray", padding: "30px" }}>
@@ -45,23 +46,20 @@ const PageAcademicManagement = () => {
         </Typography>
       </Stack>
 
-      <Stack direction="row" spacing={20} padding="30px" paddingBottom="5px">
-        <Stack sx={{display: "flex", flexDirection: "column", gap: "30px"}}>
-          {firstColumn.map((text, index) => (
-            <Typography key={index} variant="p" sx={{color: "#164773", fontSize: "14px", cursor:"pointer"}}>
-              {text}
-            </Typography>
+      <Stack spacing={1} sx={{ width: xs ? '100%' : "800px", margin: "10px" }}>
+        <Grid container rowSpacing={4} columnSpacing={3}>
+          {array.map((text, index) => (
+            <Grid item xs={12} md={6} key={index}>
+              <Typography sx={{ color: "#164773", fontSize: "17px", cursor: "pointer" }}>
+                {text}
+              </Typography>
+            </Grid>
           ))}
-        </Stack>
-        <Stack sx={{display: "flex", flexDirection: "column", gap: "30px"}}>
-          {secondColumn.map((text, index) => (
-            <Typography key={index} variant="p" sx={{color: "#164773", fontSize: "14px", cursor:"pointer"}}>
-              {text}
-            </Typography>
-          ))}
-        </Stack>
+        </Grid>
       </Stack>
-    </Stack>
+        </Stack>
+     
+    
   );
 };
 

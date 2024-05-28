@@ -14,40 +14,52 @@ import { useTheme } from "@mui/material";
 export default function EditProfile() {
   const theme = useTheme();
   const xs = useMediaQuery(theme.breakpoints.down("sm"));
-  const md = useMediaQuery(theme.breakpoints.down("md"));
+  const md = useMediaQuery(theme.breakpoints.down('md'));
 
   return (
-    <Box sx={{ width: "100%", marginTop: xs ?'50px': "150px",maxWidth: xs ? '420px':'100%',alignItems:'center',marginTop:{xs:'80px'} }}>
+    <Box
+      sx={{
+        width: "100%",
+        maxWidth: md ? "650px" : "100%",
+        margin: md ? "5px auto" : "5px auto",
+        padding: "20px",
+        marginTop: md ? "80px" : "80px",
+        alignItems: "center",
+        boxSizing: "border-box",
+      }}
+    >
       <Stack
         sx={{
           alignItems: "center",
           display: "flex",
-          heigth:'100%'
-          
+          height: "100%",
         }}
       >
         <Typography
           component="h1"
           sx={{
-            width: { xs: "171px", md: "350px" },
-            fontSize: xs ? "16px" : "30px",
+            width: { xs: "170px", md: "350px" },
+            fontSize: md ? "18px" : "30px",
             fontWeight: "700",
-            fontFamily: xs ? "monserrat" : "inter",
+            fontFamily: md ? "monserrat" : "inter",
             color: "#1f2633",
-            marginLeft: "30px",
             lineHeight: "48px",
+            margin:'10px auto',
+            padding: xs ? '':  '10px 0px 5px 20px' 
           }}
         >
           Información general
         </Typography>
         <Typography
           sx={{
-            width: xs ? "250" : "360px",
-            heigth: "16px",
+            width: md ? "350px" : "360px",
+            height: "16px",
             color: "#484964",
-            fontSize: xs ? "12px" : "20px",
+            fontSize: md ? "16px" : "20px",
             fontFamily: "inter",
-            lineHeigth: "16px",
+            lineHeight: "16px",
+            margin: xs ? '5px 0px 5px 20px':'',
+            padding: xs ? '':  '10px 0px 5px 20px' 
           }}
         >
           Mantén tu informacion actualizada
@@ -55,7 +67,7 @@ export default function EditProfile() {
         <Stack sx={{ alignItems: "center" }}>
           <Divider
             sx={{
-              width: xs ? "370px" : "1468px",
+              width: md ? "370px" : "90%",
               color: "1px solid grey",
               margin: "10px",
             }}
@@ -83,9 +95,9 @@ export default function EditProfile() {
           >
             <Typography
               sx={{
-                width: xs ? "110px" : "250px",
-                fontSize: xs ? "16px" : "20px",
-                fontFamily: { xs: "monserrat" },
+                width: md ? "110px" : "250px",
+                fontSize: md ? "16px" : "20px",
+                fontFamily: md ? "monserrat" : "inter",
                 margin: "10px auto",
               }}
             >
@@ -96,43 +108,40 @@ export default function EditProfile() {
             <Avatar
               src={ImgAvatar}
               sx={{
-                margin: xs ? "15px auto" : "20px auto",
+                margin: md ? "15px auto" : "20px auto",
               }}
             />
           </Stack>
           <Stack sx={{ alignItems: "center" }}>
             <Typography
               sx={{
-                fontSize: xs ? "12px" : "24px",
-                fontFamily: xs ? "monserrat" : "inter",
+                fontSize: md ? "12px" : "24px",
+                fontFamily: md ? "monserrat" : "inter",
                 fontWeight: "600",
                 padding: "5px",
-                marginleft: " 15px auto ",
-                heigth: "22px",
+                margin: "15px auto",
+                height: "22px",
               }}
             >
-              {" "}
               Nombre de usuario
             </Typography>
             <Typography
               sx={{
-                fontSize: xs ? "11px" : "14px",
-                fontFamily: xs ? "monserrat" : "inter",
+                fontSize: md ? "11px" : "14px",
+                fontFamily: md ? "monserrat" : "inter",
                 fontWeight: "400",
                 lineHeight: "19px",
                 width: "65px",
                 marginLeft: "15px",
-                padding: " 0px 15px",
+                padding: "0px 15px",
                 color: "grey",
               }}
             >
-              {" "}
               Estudiante
             </Typography>
           </Stack>
         </Box>
       </Stack>
-
       <Stack>
         <InputChangesProfile />
       </Stack>

@@ -46,12 +46,12 @@ export default function InputChangesProfile() {
         
       }}
     >
-      <Stack spacing={1} sx={{ width: xs ?'430px': "800px", margin: " 15px", }}>
+      <Stack spacing={1} sx={{ width: xs ?'430px': "800px", margin: " 10px", }}>
         <Grid
           container
           rowSpacing={4}
           columnSpacing={3}
-          sx={{ flex: "wrap", alignItems: "center", gap: "10px" }}
+          sx={{ flex: "wrap", alignItems: "center", gap: "10px", }}
         >
           <Grid sx={{ margin: "10px auto" }}>
             <Typography

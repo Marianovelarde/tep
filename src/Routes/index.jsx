@@ -55,7 +55,7 @@ export const router = createBrowserRouter([
         element: <PageEditProfileTeacher/>
       },
       {
-        path: " detalleActividad",
+        path: "detalleActividad",
         element: <PageDetalleDeActividad/>
       },
       {

@@ -30,18 +30,18 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
 
   const theme = useTheme();
   const xs = useMediaQuery(theme.breakpoints.down("sm"));
-  const md = useMediaQuery(theme.breakpoints.down("md"));
+  const md = useMediaQuery(theme.breakpoints.up("md"));
 
   return (
-    <Box sx={{ alignItems: "center", borderLeft: "none",width:{xs:'100%'}}}>
+    <Box sx={{ alignItems: "center", borderLeft: "none",maxWidth:md ?'507px' : '100%',  border:'px solid green',padding:'10px'}}>
       <Paper
-        sx={{
-        
+        sx={{     
           overflowY: "auto",
           scrollbarWidth: "none",       
            border: "none",
-          flex:'wrap',
-         
+          flex:'wrap',       
+          width:'100%',
+          boxShadow:'none'
         }}
       >
         <Stack
@@ -50,6 +50,8 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
             top: "0px",
             backgroundColor: "white",
             zIndex: 1,
+            
+            
           }}
         >
           <Typography
@@ -76,8 +78,8 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
             <SearchBar />
           </Stack>
         </Stack>
-        <List sx={{padding:'5px'}} >
-          <Groups handleGroupSelect={handleGroupSelect} />
+        <List sx={{padding:'5px' }} >
+          <Groups handleGroupSelect={handleGroupSelect}  />
           {chats.length > 0 && (
             <>
               <Typography
@@ -97,8 +99,9 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
               </Typography>
               <Box
                 sx={{
-                  width: xs ? "100%" : "443px",
+                  width: "100%" ,
                   height: xs ? "auto" : "278px",
+                  alignItems:{xs:'center'}
                   
                 }}
               >
@@ -107,7 +110,7 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
                     sx={{
                       borderBottom: "2px solid #C1BBEB",
                       borderColor: "#C1BBEB",
-                      width: xs ? '100%': "443px",
+                      width: xs ? '100%': '90%',
                       height: "80px",
                       marginLeft: xs ? '5px': "35px",
                       display: "flex",
@@ -119,9 +122,9 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
 
                     <ListItemText
                       sx={{
-                        width: "16px",
+                        width: "100%",
                         marginLeft: "20px",
-                        marginTop: "10px",
+                        marginTop: "20px",
                       }}
                     >
                       <Stack direction="column">

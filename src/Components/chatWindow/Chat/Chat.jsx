@@ -48,7 +48,7 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
   return (
     <Stack
       ref={messagesEndRef}
-      sx={{ height: "100%", maxHeight: "860px", overflowY: 'auto',scrollbarWidth:'none',width:'100%',maxWidth:'100%' }}
+      sx={{ height: "100%", maxHeight: "860px", overflowY: 'auto',scrollbarWidth:'none',width:'100%'}}
     >
       {currentChat ? (
         <>
@@ -58,6 +58,7 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
               top: "0px",
               backgroundColor: "white",
               zIndex: 1,
+           
             }}
           >
             <ListItem

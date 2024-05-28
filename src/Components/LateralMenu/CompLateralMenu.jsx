@@ -166,28 +166,33 @@ const CompLateralMenu = ({open, setOpen}) => {
   ];
 
   const theme = useTheme();
-  const md = useMediaQuery(theme.breakpoints.up("md"));
+  const md = useMediaQuery(theme.breakpoints.down("md"));
+  const xs = useMediaQuery(theme.breakpoints.down("sm"));
+  const lg = useMediaQuery(theme.breakpoints.up("md"))
+
 
   return (
     <Stack
-      width="300px"
+      width={ lg ? "300px" :'100%'}
       position="fixed"
       height={ md ? "100vh" : "calc(100vh - 64px)"}
       boxShadow="0px 0px 5px 0px rgba(0,0,0,0.5)"
       zIndex={5}
       bottom={0}
       backgroundColor="#F2F2F2"
-      left={md ? 0 : (open ? 0 : "-300px")}
+      left={lg ? 0 : (open ? 0 : "-100%")}
       sx={{transition: "left 1s !important"}}
     >
       <Stack
         sx={{
           display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          width: "100%",
-          marginTop: "30px",
+          justifyContent: xs ? 'left': "center",
+          alignItems: xs ? 'left': "center",
+          width: "80%",
+          marginTop: "40px",
           borderBottom: "1px solid lightgray",
+          marginLeft: '35px',
+          padding:'10px'
         }}
       >
         <img src={logo} alt="Logo" width="200px" />
@@ -195,11 +200,12 @@ const CompLateralMenu = ({open, setOpen}) => {
           sx={{
             display: "flex",
             flexDirection: "row",
-            justifyContent: "center",
-            alignItems: "center",
+            justifyContent: xs ? 'left': "center",
+            alignItems: xs ? 'left': "center",
             width: "100%",
             gap: "10px",
             marginTop: "15px",
+            marginLeft:'20px'
           }}
         >
           <Typography variant="h6" color="primary" textAlign="center">

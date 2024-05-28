@@ -12,6 +12,7 @@ function Groups({ handleGroupSelect }) {
   ];
   const theme =useTheme()
      const xs = useMediaQuery(theme.breakpoints.down('sm'))
+     const md = useMediaQuery(theme.breakpoints.down('md'))
   return (
     <Box>
       <Box>
@@ -37,7 +38,7 @@ function Groups({ handleGroupSelect }) {
           sx={{
             borderBottom: "2px solid #C1BBEB",
             borderColor: "#C1BBEB",
-            width: xs ? '100%': "443px",
+            width: xs ? '100%': '90%',
             height: "80px",
             marginLeft: xs ? '5px': "35px",
             display: "flex",
