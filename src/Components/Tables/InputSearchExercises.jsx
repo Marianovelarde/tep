@@ -52,8 +52,9 @@ const InputSearchExercises = () => {
           </InputAdornment>
         }
       />
-       <Stack direction="row"  spacing={2}  sx={{margin:'50px'}}>
-        
+       <Stack direction="row"  spacing={2}  sx={{width:{xs:'500px'},justifyContent:{ xs :'space-between' ,md:'end'}}}>
+        <Stack direction={'row'} justifyContent={{xs :'start'}}>
+
         <IconButton>
           <ControlPointIcon sx={{ backgroundColor: 'white', color: 'black', borderRadius: '5px' }} />
         </IconButton>
@@ -61,8 +62,10 @@ const InputSearchExercises = () => {
 
         <Typography sx={{color:'black'}}>Agregar recursos</Typography>
         </IconButton>
-        <IconButton>
+        </Stack>
+<Stack direction={'row'} justifyContent={'end'}>
 
+        <IconButton>
         <TornadoIcon  sx={{ backgroundColor: 'white', color: '#C7CED9', borderRadius: '5px' }}/>
         </IconButton>
         <IconButton>
@@ -71,6 +74,7 @@ const InputSearchExercises = () => {
         <IconButton>
           <NotesIcon sx={{ backgroundColor: 'white', color: '#C7CED9', borderRadius: '5px' }} />
         </IconButton>
+</Stack>
       </Stack>
     </Stack>
   );

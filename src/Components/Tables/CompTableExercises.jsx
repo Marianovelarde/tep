@@ -11,8 +11,8 @@ import CompCardGray from '../Cards/CompCardGray';
 import { Link } from 'react-router-dom';
 import { Stack, Typography} from '@mui/material';
 import InputSearchExercises from './InputSearchExercises';
-import TornadoIcon from '@mui/icons-material/Tornado';
 import{ useMediaQuery,useTheme }from '@mui/material';
+import Pagination from '@mui/material/Pagination';
 
 
 function CompTableExercises() {
@@ -142,7 +142,6 @@ const arrayAxample = [
                    padding: xs ? '2px 4px' : 'inherit',
                    fontSize: xs ? '12px' : 'inherit'
                    }}>
-
                   {row.state}
                   </Typography>
                 </StyledTableCell>
@@ -165,6 +164,11 @@ const arrayAxample = [
         </TableBody>
       </Table>
     </TableContainer>
+
+    <Stack spacing={2} sx={{alignItems:'center'}} >
+     
+      <Pagination count={10} variant="outlined" shape="rounded" />
+    </Stack>
     </Stack>
   );
 }
