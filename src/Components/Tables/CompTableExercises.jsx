@@ -165,8 +165,7 @@ const arrayAxample = [
       </Table>
     </TableContainer>
 
-    <Stack spacing={2} sx={{alignItems:'center'}} >
-     
+    <Stack spacing={2} sx={{alignItems:'center'}} >  
       <Pagination count={10} variant="outlined" shape="rounded" />
     </Stack>
     </Stack>

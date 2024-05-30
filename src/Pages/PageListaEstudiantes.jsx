@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import CompCardGray from '../Components/Cards/CompCardGray';
 import { 
   Avatar, 
   Box, 
@@ -17,7 +18,9 @@ import {
   Typography, 
   useMediaQuery, 
   useTheme, 
-  Pagination 
+  Pagination, 
+  Stack,
+ 
 } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
 
@@ -33,11 +36,17 @@ const students = [
 
 const EstudiantesLista = () => {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+ 
   const [searchQuery, setSearchQuery] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 5;
+  
+  const xs = useMediaQuery(theme.breakpoints.down('sm'))
+  const md= useMediaQuery(theme.breakpoints.down('md'))
+  const lg = useMediaQuery(theme.breakpoints.up('md'))
 
+
+  
   const filteredStudents = students.filter(student =>
     student.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
@@ -55,43 +64,55 @@ const EstudiantesLista = () => {
     currentPage * itemsPerPage
   );
 
+
+
+
   return (
-    <Box sx={{ padding: '20px' }}>
-      <Typography variant="h6" sx={{ fontWeight: 'bold', mb: 2, color: '#303972' }}>
-        Estudiantes
-      </Typography>
+    <Stack sx={{alignContent:'center',margin:'0px auto',width:'90%'}}>
+      <Stack>
+        <CompCardGray sx={{
+        height:'245px',
+        width: md ?'50%' : '100%'
+      }} />
+      </Stack>
+<Stack>
+
+      
       <TextField
         variant="outlined"
         placeholder="Buscar nombre"
         value={searchQuery}
         onChange={handleSearchChange}
         InputProps={{
-          endAdornment: (
-            <InputAdornment position="end">
+          startAdornment: (
+            <InputAdornment position="start">
               <IconButton>
                 <SearchIcon />
               </IconButton>
             </InputAdornment>
           ),
         }}
-        sx={{ mb: 2 }}
-      />
-      {isMobile ? (
-        <Grid container spacing={2}>
+        sx={{ m:'45px 0px 45px',width:xs ? '370px' : '270px',backgroundColor:'white' }}
+        />
+        </Stack>
+        <Box sx={{ padding: '20px',boxShadow:5 ,borderRadius:'20px'}}>
+      {xs ? (
+        
+        <Grid container spacing={2}   >
           {paginatedStudents.map((student) => (
             <Grid item xs={12} key={student.id}>
               <Card>
                 <CardContent sx={{ display: 'flex', alignItems: 'center' }}>
                   <Avatar src={student.avatar} sx={{ width: 56, height: 56, mr: 2 }} />
                   <Box>
-                    <Typography variant="subtitle1" sx={{ fontWeight: 'bold', color: '#303972' }}>
+                    <Typography  sx={{fontSize:'14px',color:'#303972', fontWeight: 'bold' }}>
                       {student.name}
                     </Typography>
-                    <Typography variant="body2">Nivel: {student.level}</Typography>
-                    <Typography variant="body2">Curso: {student.course}</Typography>
-                    <Typography variant="body2">Inasistencias: {student.absences}</Typography>
-                    <Typography variant="body2">Asignatura: {student.subject}</Typography>
-                    <Typography variant="body2">Tiempo de uso: {student.time}</Typography>
+                    <Typography sx={{fontSize:'14px',color:'#303972',fontWeight:'bold'}} >Nivel: {student.level}</Typography>
+                    <Typography sx={{fontSize:'14px',color:'#303972',fontWeight:'bold'}} >Curso: {student.course}</Typography>
+                    <Typography  sx={{fontSize:'14px',color:'#303972',fontWeight:'bold'}} >Inasistencias: {student.absences}</Typography>
+                    <Typography  sx={{fontSize:'14px',color:'#303972',fontWeight:'bold'}} >Asignatura: {student.subject}</Typography>
+                    <Typography  sx={{fontSize:'14px',color:'#303972',fontWeight:'bold'}} >Tiempo de uso: {student.time}</Typography>
                   </Box>
                 </CardContent>
               </Card>
@@ -106,39 +127,65 @@ const EstudiantesLista = () => {
             />
           </Grid>
         </Grid>
+        
       ) : (
         <TableContainer>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableCell>Nombre del estudiante</TableCell>
-                <TableCell>Nivel</TableCell>
-                <TableCell>Curso</TableCell>
-                <TableCell>Inasistencias</TableCell>
-                <TableCell>Asignatura</TableCell>
-                <TableCell>Tiempo de uso</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {paginatedStudents.map((student) => (
-                <TableRow key={student.id}>
-                  <TableCell>
-                    <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                      <Avatar src={student.avatar} sx={{ width: 56, height: 56, mr: 2 }} />
-                      <Typography variant="subtitle1" sx={{ fontWeight: 'bold', color: '#303972' }}>
-                        {student.name}
-                      </Typography>
-                    </Box>
-                  </TableCell>
-                  <TableCell>{student.level}</TableCell>
-                  <TableCell>{student.course}</TableCell>
-                  <TableCell>{student.absences}</TableCell>
-                  <TableCell>{student.subject}</TableCell>
-                  <TableCell>{student.time}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+          <TableContainer>
+  <Table>
+    <TableHead>
+      <TableRow>
+        <TableCell sx={{ fontSize: '14px', color: '#303972', fontWeight: 700, textAlign: 'center', verticalAlign: 'middle' }}>
+          Nombre del estudiante
+        </TableCell>
+        <TableCell sx={{ fontSize: '14px', color: '#303972', fontWeight: 700, textAlign: 'center', verticalAlign: 'middle' }}>
+          Nivel
+        </TableCell>
+        <TableCell sx={{ fontSize: '14px', color: '#303972', fontWeight: 700, textAlign: 'center', verticalAlign: 'middle' }}>
+          Curso
+        </TableCell>
+        <TableCell sx={{ fontSize: '14px', color: '#303972', fontWeight: 700, textAlign: 'center', verticalAlign: 'middle' }}>
+          Inasistencias
+        </TableCell>
+        <TableCell sx={{ fontSize: '14px', color: '#303972', fontWeight: 700, textAlign: 'center', verticalAlign: 'middle' }}>
+          Asignatura
+        </TableCell>
+        <TableCell sx={{ fontSize: '14px', color: '#303972', fontWeight: 700, textAlign: 'center', verticalAlign: 'middle' }}>
+          Tiempo de uso
+        </TableCell>
+      </TableRow>
+    </TableHead>
+    <TableBody>
+      {paginatedStudents.map((student) => (
+        <TableRow key={student.id}>
+          <TableCell >
+            <Box sx={{ display: 'flex',marginLeft:'10px' }}>
+              <Avatar src={student.avatar} sx={{ width: 56, height: 56, mr: 4 }} />
+              <Typography sx={{ fontSize: '14px', color: '#303972', fontWeight: 'bold', mt:'20px'  }}>
+                {student.name}
+              </Typography>
+            </Box>
+          </TableCell>
+          <TableCell sx={{ fontSize: '14px', color: '#303972', fontWeight: 'bold', textAlign: 'center', verticalAlign: 'middle' }}>
+            {student.level}
+          </TableCell>
+          <TableCell sx={{ fontSize: '14px', color: '#303972', fontWeight: 'bold', textAlign: 'center', verticalAlign: 'middle' }}>
+            {student.course}
+          </TableCell>
+          <TableCell sx={{ fontSize: '14px', color: '#303972', fontWeight: 'bold', textAlign: 'center', verticalAlign: 'middle' }}>
+            {student.absences}
+          </TableCell>
+          <TableCell sx={{ fontSize: '14px', color: '#303972', fontWeight: 'bold', textAlign: 'center', verticalAlign: 'middle' }}>
+            {student.subject}
+          </TableCell>
+          <TableCell sx={{ fontSize: '14px', color: '#303972', fontWeight: 'bold', textAlign: 'center', verticalAlign: 'middle' }}>
+            {student.time}
+          </TableCell>
+        </TableRow>
+      ))}
+    </TableBody>
+  </Table>
+</TableContainer>
+
           <Pagination
             count={Math.ceil(filteredStudents.length / itemsPerPage)}
             page={currentPage}
@@ -148,6 +195,7 @@ const EstudiantesLista = () => {
         </TableContainer>
       )}
     </Box>
+            </Stack>
   );
 };
 
