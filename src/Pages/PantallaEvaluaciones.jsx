@@ -7,7 +7,7 @@ import RegistroInasistencias from '../Components/Tables/CompTableInasistencias';
 import { useState } from 'react';
 import { Container, Box, Button } from '@mui/material';
 
-const PantallaEvaluaciones= () => {
+const PantallaEvaluaciones = () => {
     const [mostrarEvaluaciones, setMostrarEvaluaciones] = useState(true);
 
     return (

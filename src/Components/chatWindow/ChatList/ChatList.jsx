@@ -12,7 +12,7 @@ import {
   useTheme
 } from "@mui/material";
 import Groups from "./Groups";
-import ImgAvatar from "../../chatWindow/Chat/Avatar";
+import ImgAvatar from "../Chat/Avatar";
 import SearchBar from "./Search";
 
 export default function ChatList({ handleChatSelect, handleGroupSelect }) {

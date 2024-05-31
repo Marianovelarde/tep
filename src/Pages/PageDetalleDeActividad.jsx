@@ -107,7 +107,7 @@ const DetailActivityPage = () => {
                   <Button variant="outlined">Revisar</Button>
                 </td>
               </tr>
-              {/* Add more rows as needed */}
+              
             </tbody>
           </table>
         </Box>
