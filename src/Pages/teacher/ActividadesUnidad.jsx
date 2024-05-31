@@ -34,7 +34,7 @@ import {
 } from '@mui/icons-material';
 import { useTheme } from '@mui/material/styles';
 import { Link } from 'react-router-dom';
-import CompCardGray from "../../components/Cards/CompCardGray";
+import CompCardGray from "../../Components/Cards/CompCardGray";
 
 const actividades = [
   { id: 1, nombre: 'Vocabulary Exercise: Match Greetings with Times of Day', seleccionado: true },
@@ -53,7 +53,7 @@ const actividades = [
 const ActividadesDeUnidad = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
-  const [view, setView] = React.useState('list');
+  const [view, setView] = useState('list');
 
   const handleViewChange = (event, nextView) => {
     setView(nextView);
