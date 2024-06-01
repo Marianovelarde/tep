@@ -13,6 +13,7 @@ import { useTheme } from "@emotion/react";
 import CompAcordeonMenu from './CompAcordeonMenu'
 import { useNavigate } from "react-router-dom";
 
+
 const CompMenuTeacher = ({open, setOpen}) => {
 
   const arrayAxample = [
@@ -109,9 +110,8 @@ const navigate = useNavigate()
       bottom={0}
       backgroundColor="white"
       left={lg ? 0 : (open ? 0 : "-100%")}
-      top={lg? 0 : '70px'}
-      sx={{transition: "left 1s !important",width:xs ? "100%" : "290px", boxShadow:xs ? 'none':"0px 0px 5px 0px rgba(0,0,0,0.5)",padding:{xs:'20px 0px 0px 10px'}}}
-
+      top={lg? 0 : '65px'}
+      sx={{ transition: "left 1s !important", width: (xs || md) ? "100%" : "300px", boxShadow: xs ? 'none' : "0px 0px 5px 0px rgba(0,0,0,0.5)"}}
     >
        <Stack
         sx={{
@@ -141,8 +141,8 @@ const navigate = useNavigate()
         <iconFrame sx={{fontSizing:'20px'}} />
        
       </Stack>
-      {xs ?
-        <Stack sx={{marginTop:'30px'}} >
+      {md?
+        <Stack sx={{marginTop:'60px'}} >
 
           <CompAcordeonMenu />
       </Stack>

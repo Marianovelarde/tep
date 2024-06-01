@@ -1,4 +1,5 @@
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Box, Typography } from '@mui/material';
+import { styled } from '@mui/system';
 
 const columns = [
     { field: 'id', headerName: 'N°', width: 70 },
@@ -27,6 +28,36 @@ const rows = [
     { id: 9, lastName: '', firstName: '', age: '' },
 ];
 
+const CustomScrollbarTableContainer = styled(TableContainer)`
+  ::-webkit-scrollbar {
+    height: 12px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #C8C6C6;
+    border-radius: 10px;
+    max-width: 5x;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #164773;
+    width:'25px'
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #e4e4f4;
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-button {
+    display: none;
+   
+  }
+`;
+
 const DataTable = () => {
     return (
         <Box sx={{ padding: { xs: '20px', md: '100px' }, overflowX: 'auto' ,maxWidth:{md:'1620px'}}}>
@@ -35,7 +66,7 @@ const DataTable = () => {
                     textAlign: 'center',
                     fontFamily: 'Montserrat',
                     fontSize: { xs: '16px', md: '20px' },
-                    fontWeight: 600,
+                    fontWeight: 800,
                     lineHeight: '24.38px',
                     color: '#164773',
                     marginBottom: '20px'
@@ -43,7 +74,7 @@ const DataTable = () => {
             >
                 Progress Report
             </Typography>
-            <TableContainer sx={{}} >
+            <CustomScrollbarTableContainer>
                 <Table>
                     <TableHead>
                         <TableRow>
@@ -54,9 +85,10 @@ const DataTable = () => {
                                         width: column.width,
                                         color: '#164773',
                                         fontFamily: 'Montserrat',
-                                        fontWeight: 600,
+                                        fontWeight: 800,
                                         fontSize: { xs: '12px', md: '16px' },
-                                        whiteSpace: 'nowrap'
+                                        whiteSpace: 'nowrap',
+                                       
                                     }}
                                 >
                                     {column.headerName}
@@ -87,7 +119,7 @@ const DataTable = () => {
                         ))}
                     </TableBody>
                 </Table>
-            </TableContainer>
+            </CustomScrollbarTableContainer>
         </Box>
     );
 };

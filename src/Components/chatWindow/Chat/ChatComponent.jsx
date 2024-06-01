@@ -1,17 +1,15 @@
 import React, { useState } from "react";
 import ChatList from "../ChatList/ChatList";
 import Chat from "./Chat";
-import { Box, Paper, Slide, useMediaQuery, useTheme } from "@mui/material";
+import { Box, Paper, Slide, useMediaQuery, useTheme ,Stack} from "@mui/material";
 import { useSwipeable } from 'react-swipeable';
+import CompCardGray from "../../Cards/CompCardGray";
 
 const ChatComponent = () => {
   const theme = useTheme();
-<<<<<<< HEAD
   const xs = useMediaQuery(theme.breakpoints.down("sm"));
   const md = useMediaQuery(theme.breakpoints.down('md'))
-=======
-  const isXs = useMediaQuery(theme.breakpoints.down("sm"));
->>>>>>> origin/development-guido
+  const lg = useMediaQuery(theme.breakpoints.up('md'))
 
   const [currentChat, setCurrentChat] = useState(null);
   const [chatMessages, setChatMessages] = useState({});
@@ -38,17 +36,30 @@ const ChatComponent = () => {
   });
 
   return (
-<<<<<<< HEAD
+    <Stack sx={{
+      width:'100%',
+      
+    }}>
+      <Stack sx={{
+      mt:'-150px',
+      marginBottom:'120px'
+    
+    }}>
+      <CompCardGray />
+    </Stack>
+
     <Box
       sx={{
         display: 'flex',
-        height:  '100vh' ,
-        marginTop: md ? '70px' : '200px',
+        height:  '100%' ,
+        marginTop: lg ? '-80px' : '-100px',
         marginLeft: md ? '0' : '3%',
         width: '100%',
         overflowX: 'hidden',
         overflowY:'hidden',
-       maxHeight: md ? '100vh' :'1000px'
+       maxHeight: md ? '100vh' :'1000px',
+      
+       
       
       
       }}
@@ -59,22 +70,6 @@ const ChatComponent = () => {
           border: md ? 'none' : '1px solid #cccccc',
           
         
-=======
-    <Box 
-      sx={{ 
-        display: 'flex',
-        maxHeight: '933px',
-        marginTop: isXs ? '70px' : '200px',
-        marginLeft: isXs ? '0' : '150px',
-        maxWidth: '100%',
-        overflowX: 'hidden',
-      }}
-    >
-      <Box 
-        sx={{ 
-          width: { xs: "100%", md: "507px" },
-          border: isXs ? 'none' : '1px solid #cccccc',
->>>>>>> origin/development-guido
         }}
       >
         <ChatList
@@ -83,11 +78,7 @@ const ChatComponent = () => {
           sx={{ width: "100%",alignItems:'center' }} 
         />
       </Box>
-<<<<<<< HEAD
       {md && (
-=======
-      {isXs && (
->>>>>>> origin/development-guido
         <Slide direction="left" in={!!currentChat} mountOnEnter unmountOnExit>
           <Paper
             sx={{
@@ -105,39 +96,30 @@ const ChatComponent = () => {
                 currentChat={currentChat}
                 chatMessages={chatMessages}
                 setChatMessages={setChatMessages}
-              />
+                />
             )}
           </Paper>
         </Slide>
       )}
-<<<<<<< HEAD
       {!md && currentChat && (
         <Paper
           sx={{
             width: xs ? '100%': '60%', 
-=======
-      {!isXs && currentChat && (
-        <Paper
-          sx={{
-            width: { xs: "400px", md: "932px" },
->>>>>>> origin/development-guido
             position: "relative",
             border: "1px solid #cccccc",
-<<<<<<< HEAD
           
-=======
->>>>>>> origin/development-guido
             borderRadius: "8px",
           }}
-        >
+          >
           <Chat
             currentChat={currentChat}
             chatMessages={chatMessages}
             setChatMessages={setChatMessages}
-          />
+            />
         </Paper>
       )}
     </Box>
+            </Stack>
   );
 };
 

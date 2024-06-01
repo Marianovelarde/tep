@@ -32,9 +32,10 @@ import {
   ViewModule as ViewModuleIcon,
   ViewList as ViewListIcon
 } from '@mui/icons-material';
-import { useTheme } from '@mui/material/styles';
+import { useTheme } from '@mui/material';
 import { Link } from 'react-router-dom';
 import CompCardGray from "../../Components/Cards/CompCardGray";
+import { useState } from 'react';
 
 const actividades = [
   { id: 1, nombre: 'Vocabulary Exercise: Match Greetings with Times of Day', seleccionado: true },

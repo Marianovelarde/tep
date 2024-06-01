@@ -1,13 +1,9 @@
 import { useState } from "react";
 import { Box, Pagination, Stack, Typography } from "@mui/material";
-<<<<<<< HEAD
-
 import CompTableExam from "../../Components/Tables/CompTableExam.jsx";
  import CompCardActivitiesStudent from "../../Components/Cards/CompCardActivitiesStudent.jsx";
-=======
-import CompTableExam from "../../components/Tables/CompTableExam.jsx";
-import CompCardActivitiesStudent from "../../components/Cards/CompCardActivitiesStudent.jsx";
->>>>>>> origin/development-guido
+
+
 
 const PageStatistics = () => {
   const [activeTab, setActiveTab] = useState("tasks");
