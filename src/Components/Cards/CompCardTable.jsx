@@ -51,9 +51,22 @@ const titlulos = ["Asignatura", "Curso", "Docente", "Inicio"];
 
 const CompCardTable = () => {
   return (
+    <Stack>
+
+    <Stack 
+    direction="row" 
+    spacing={2} 
+    sx={{ display: 'flex', alignItems: 'center',margin:'40px' }}
+    >
+    <Typography  sx={{color:'#164773',fontSize:'20px'}}>Proximas clases</Typography>
+    <Stack sx={{ width: '1px', height: '20px', backgroundColor: 'gray' }} />
+    <Typography sx={{fontSize:'20px'}} >Clases anteriores</Typography>
+
+
+  </Stack>
     <TableContainer
       component={Paper}
-      sx={{ width: "58%", height: "300px", minWidth: "480px" }}
+      sx={{ width: "100%", height: "300px", minWidth: "480px" }}
       variant="outlined"
     >
       <Table size="small">
@@ -76,7 +89,7 @@ const CompCardTable = () => {
             <TableRow
               key={index}
               sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
-            >
+              >
               <TableCell
                 component="th"
                 scope="row"
@@ -118,6 +131,7 @@ const CompCardTable = () => {
         </TableBody>
       </Table>
     </TableContainer>
+                </Stack>
   );
 };
 
