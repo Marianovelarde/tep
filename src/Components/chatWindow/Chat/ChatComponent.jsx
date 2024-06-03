@@ -37,7 +37,7 @@ const ChatComponent = () => {
 
   return (
     <Stack sx={{
-      width:'100%',
+      width:'95%',
       
     }}>
       <Stack sx={{

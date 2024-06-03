@@ -61,7 +61,7 @@ const ActividadesDeUnidad = () => {
   };
 
   return (
-    <Stack sx={{ padding: "40px" }}>
+    <Stack sx={{ padding: "40px", width:'90%',ml:'3%' }}>
       <Breadcrumbs aria-label="breadcrumb" sx={{paddingLeft: "100px"}}>
         <Link to="/" style={{ textDecoration: "none", color: "#929292", border: "none", fontSize: "13px" }}>
           Academico

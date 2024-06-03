@@ -15,8 +15,8 @@ const PageHome = () => {
         flexWrap: "wrap",
       }}
     >
+      
       <CompCards />
-   
       <CompCardTable />
     </Stack>
   );

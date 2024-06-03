@@ -35,7 +35,7 @@ const ChatComponent = () => {
   });
 
   return (
-    <Stack>
+    <Stack sx={{width:'90%',ml:'3%'}}>
       <Stack>
         <CompCardGray sx={{
       mt:'150px',

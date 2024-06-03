@@ -34,7 +34,7 @@ const PageAcademicoInicio = () => {
   ];
 
   return (
-    <Box sx={{ fontFamily: 'Montserrat', mt: '20px' }}>
+    <Box sx={{ fontFamily: 'Montserrat', mt: '20px',width:'1800px',marginLeft:'3%' }}>
       <Stack sx={{ mb: '50px' }}>
         <CompCardGray />
       </Stack>
