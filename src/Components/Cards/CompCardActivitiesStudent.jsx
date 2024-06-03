@@ -10,7 +10,7 @@ import {
   useMediaQuery,
 } from "@mui/material";
 import CompProgressActivities from "../Progress/CompProgressActivities";
-import { useTheme } from "@emotion/react";
+import { useTheme } from "@mui/material";
 
 const CompCardActivitiesStudent = ({ state, date, value, finish = false }) => {
   const StyledButton = styled(Button)(() => ({

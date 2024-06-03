@@ -1,4 +1,4 @@
-import { Button ,Stack, useMediaQuery} from "@mui/material";
+import { Button, Stack, useMediaQuery } from "@mui/material";
 import { Link, Outlet } from "react-router-dom";
 import CompNavbar from "../Components/Navbar/CompNavbar";
 import CompMenuTeacher from '../Components/LateralMenu/CompMenuTeacher'

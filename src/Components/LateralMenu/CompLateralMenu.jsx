@@ -175,7 +175,7 @@ const CompLateralMenu = ({open, setOpen}) => {
     <Stack
       width={ lg ? "300px" :'100%'}
       position="fixed"
-      height={ md ? "100vh" : "calc(100vh - 64px)"}
+      height= "100vh"
       boxShadow="0px 0px 5px 0px rgba(0,0,0,0.5)"
       zIndex={5}
       bottom={0}
@@ -191,8 +191,9 @@ const CompLateralMenu = ({open, setOpen}) => {
           width: "80%",
           marginTop: "40px",
           borderBottom: "1px solid lightgray",
-          marginLeft: '35px',
-          padding:'10px'
+          marginLeft: '30px',
+          padding:'10px',
+          marginTop: lg ? '50px' : '90px'
         }}
       >
         <img src={logo} alt="Logo" width="200px" />

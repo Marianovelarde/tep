@@ -1,13 +1,15 @@
 import React, { useState } from "react";
 import ChatList from "../ChatList/ChatList";
 import Chat from "./Chat";
-import { Box, Paper, Slide, useMediaQuery, useTheme } from "@mui/material";
+import { Box, Paper, Slide, useMediaQuery, useTheme ,Stack} from "@mui/material";
 import { useSwipeable } from 'react-swipeable';
+import CompCardGray from "../../Cards/CompCardGray";
 
 const ChatComponent = () => {
   const theme = useTheme();
   const xs = useMediaQuery(theme.breakpoints.down("sm"));
   const md = useMediaQuery(theme.breakpoints.down('md'))
+  const lg = useMediaQuery(theme.breakpoints.up('md'))
 
   const [currentChat, setCurrentChat] = useState(null);
   const [chatMessages, setChatMessages] = useState({});
@@ -34,16 +36,30 @@ const ChatComponent = () => {
   });
 
   return (
+    <Stack sx={{
+      width:'95%',
+      
+    }}>
+      <Stack sx={{
+      mt:'-150px',
+      marginBottom:'120px'
+    
+    }}>
+      <CompCardGray />
+    </Stack>
+
     <Box
       sx={{
         display: 'flex',
-        height:  '100vh' ,
-        marginTop: md ? '70px' : '200px',
+        height:  '100%' ,
+        marginTop: lg ? '-80px' : '-100px',
         marginLeft: md ? '0' : '3%',
         width: '100%',
         overflowX: 'hidden',
         overflowY:'hidden',
-       maxHeight: md ? '100vh' :'1000px'
+       maxHeight: md ? '100vh' :'1000px',
+      
+       
       
       
       }}
@@ -80,7 +96,7 @@ const ChatComponent = () => {
                 currentChat={currentChat}
                 chatMessages={chatMessages}
                 setChatMessages={setChatMessages}
-              />
+                />
             )}
           </Paper>
         </Slide>
@@ -94,15 +110,16 @@ const ChatComponent = () => {
           
             borderRadius: "8px",
           }}
-        >
+          >
           <Chat
             currentChat={currentChat}
             chatMessages={chatMessages}
             setChatMessages={setChatMessages}
-          />
+            />
         </Paper>
       )}
     </Box>
+            </Stack>
   );
 };
 

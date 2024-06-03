@@ -1,8 +1,11 @@
 import { Button, Divider, Paper, Stack, Typography } from "@mui/material";
 import React from "react";
+import CompCardGray from "./CompCardGray";
 
 const CompCards = () => {
+  
   return (
+    
     <Stack
       sx={{
         width: "58%",
@@ -11,6 +14,8 @@ const CompCards = () => {
         minWidth: "480px",
       }}
     >
+
+
       <Paper
         variant="outlined"
         width={"100%"}

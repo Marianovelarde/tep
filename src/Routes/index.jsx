@@ -10,17 +10,18 @@ import LayoutStudents from "../Layouts/LayoutStudents";
 import PageContent from "../Pages/student/PageContent";
 import PageActivities from "../Pages/student/PageActivities";
 import PageStatistics from "../Pages/student/PageStatistics";
- import PageChat from '../Components/chatWindow/Chat/ChatComponent'
 import PageEditProfile from '../Pages/student/PageEditProfile'
 import PageChatTeacher from "../Pages/PageChatTeacher";
 import PageEditProfileTeacher from "../Pages/teacher/PageEditProfileTeacher";
-import PageDetalleDeActividad from '../Pages/PageDetalleDeActividad'
+import DetailActivityPage from '../Pages/PageDetalleDeActividad'
 import CompCardActivitiesStudent from "../Components/Cards/CompCardActivitiesStudent";
 import CompCardGeneralStatistics from "../Components/Cards/CompCardGeneralStatistics";
 import PageEvaluaciones from "../Pages/PageEvaluaciones";
 import PageListaEstudiantes from '../Pages/PageListaEstudiantes'
 import PageAcademicoInicio from "../Pages/PageAcademicoInicio";
 import CompTableExercises from "../Components/Tables/CompTableExercises";
+import ActividadesDeUnidad from "../Pages/teacher/ActividadesUnidad";
+import PageChatWindow from '../Pages/student/PageChatWindow'
 
 
 
@@ -56,11 +57,7 @@ export const router = createBrowserRouter([
       },
       {
         path: "detalleActividad",
-        element: <PageDetalleDeActividad/>
-      },
-      {
-        path:'actividadesUnidad',
-        element:<CompCardActivitiesStudent/>
+        element: <DetailActivityPage/>
       },
       {
         path: "generalStatistics",
@@ -82,6 +79,9 @@ export const router = createBrowserRouter([
         path: "contenido",
         element:<CompTableExercises/>
       },
+       {  path: "actividadesUnidad",
+        element: <ActividadesDeUnidad/>
+      }
     ],
   },
   {
@@ -112,7 +112,7 @@ export const router = createBrowserRouter([
       },
       {
         path:'chat',
-        element: <PageChat />,
+        element: <PageChatWindow />,
       },
       {
        path:'editProfile',

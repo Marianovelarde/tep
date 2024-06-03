@@ -3,13 +3,25 @@ import CompSelectTable from '../Components/Tables/CompSelectTable';
 import DataTable from '../Components/Tables/CompTablaEstudiantes';
 import RegistroInasistencias from '../Components/Tables/CompTableInasistencias';
 import { useState } from 'react';
-import { Container, Box, Button } from '@mui/material';
+import { Container, Box, Button,Stack,useTheme,useMediaQuery } from '@mui/material';
+import CompCardGray from '../Components/Cards/CompCardGray';
 
 const PageEvaluaciones= () => {
     const [mostrarEvaluaciones, setMostrarEvaluaciones] = useState(true);
 
+    const theme =useTheme()
+    const xs= useMediaQuery(theme.breakpoints.down('sm'))
+    const md= useMediaQuery(theme.breakpoints.down('md'))
+    const lg= useMediaQuery(theme.breakpoints.up('md'))
+    
+
     return (
-        <Container>
+        <Box sx={{maxWidth:{xs:'100%',md:'100%', lg:'1700px'},alingItems:'center',margin:'5px auto'}} >
+
+           <Stack>
+            <CompCardGray/>
+           </Stack>
+
             <Box my={2}>
                 <CompSelectTable />
             </Box>
@@ -20,13 +32,18 @@ const PageEvaluaciones= () => {
                 justifyContent="space-between"
                 alignItems="center"
                 mb={2}
+               
+                mt={10}
                 p={2}
+              
+             
             >
                 <Box
                     display="flex"
                     flexDirection="row"
                     justifyContent="flex-start"
                     mb={{ xs: 2, md: 0 }}
+                    sx={{ml:'45px',   m:{xs:'0px auto'},}}
                 >
                     <Button
                         onClick={() => setMostrarEvaluaciones(true)}
@@ -34,54 +51,72 @@ const PageEvaluaciones= () => {
                             fontFamily: 'Montserrat',
                             color: mostrarEvaluaciones ? '#164773' : '#8b8f97',
                             backgroundColor: 'transparent',
-                            fontSize: '20px',
+                            fontSize: xs ? '16px': '20px',
                             fontWeight: 800,
                             lineHeight: '16px',
                             textAlign: 'left',
+                            boxShadow:'none',
                             mr: 1,
                             '&:hover': { backgroundColor: 'transparent' }
                         }}
                     >
                         Evaluaciones
                     </Button>
+                    <Stack sx={{width:'1px',backgroundColor:'gray',margin:' 2px 5px' }}/>
+                    
                     <Button
                         onClick={() => setMostrarEvaluaciones(false)}
                         sx={{
                             fontFamily: 'Montserrat',
                             color: mostrarEvaluaciones ? '#8b8f97' : '#164773',
                             backgroundColor: 'transparent',
-                            fontSize: '20px',
-                            fontWeight: 800,
+                            fontSize: xs? '16px': '20px',
+                            fontWeight: 500,
                             lineHeight: '16px',
                             textAlign: 'left',
+                            boxShadow:'none',
+                            width:xs ? '245px' : '350px',
+                         
+
                             '&:hover': { backgroundColor: 'transparent' }
                         }}
                     >
                         Registro de Inasistencias
                     </Button>
                 </Box>
-                <Box
-                    sx={{
-                        width: { xs: '100%', md: '178.08px' },
-                        height: '58.04px',
-                        backgroundColor: '#e4e4f4',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        borderRadius: '5px',
-                        p: 1,
-                        mt: { xs: 2, md: 0 }
-                    }}
-                >
-                    <DescriptionOutlinedIcon sx={{ fontSize: '30px', color: '#164773', mr: 1 }} />
-                    <span style={{ fontFamily: 'Montserrat', fontSize: '15.83px', fontWeight: 700, lineHeight: '21.11px', textAlign: 'left', color: '#164773' }}>
-                        Enviar reporte
-                    </span>
-                </Box>
+
+                <Box sx={{ width: '100%', display: 'flex', justifyContent: { xs: 'flex-end', md: 'flex-end', lg: 'flex-end' },p:'10px' }}>
+      <Box
+        sx={{
+          width: { xs: '180px', md: '178.08px' },
+          height: '58.04px',
+          backgroundColor: '#e4e4f4',
+          display: 'flex',
+          alignItems: 'center',
+          borderRadius: '5px',
+          mt: { xs: 5, md: 0 }
+        }}
+      >
+        <DescriptionOutlinedIcon sx={{ fontSize: '30px', color: '#164773', mr: 1 }} />
+        <Stack
+          sx={{
+            fontFamily: 'Montserrat',
+            fontSize: '16px',
+            fontWeight: 700,
+            lineHeight: '21.11px',
+            textAlign: 'left',
+            color: '#164773',
+            padding: '5px'
+          }}
+        >
+          Exportar a PDF
+        </Stack>
+      </Box>
+    </Box>
             </Box>
 
             {mostrarEvaluaciones ? <DataTable /> : <RegistroInasistencias />}
-        </Container>
+        </Box>
     );
 };
 

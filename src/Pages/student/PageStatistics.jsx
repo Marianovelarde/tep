@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Box, Pagination, Stack, Typography } from "@mui/material";
-
 import CompTableExam from "../../Components/Tables/CompTableExam.jsx";
  import CompCardActivitiesStudent from "../../Components/Cards/CompCardActivitiesStudent.jsx";
+
+
 
 const PageStatistics = () => {
   const [activeTab, setActiveTab] = useState("tasks");
@@ -11,30 +12,29 @@ const PageStatistics = () => {
     <Stack
       sx={{
         background: "#EDEDED",
-        padding: "50px",
-        paddingTop: "150px",
+        padding: { xs: "20px", sm: "30px", md: "50px" },
+        paddingTop: { xs: "100px", sm: "120px", md: "150px" },
         display: "flex",
         alignItems: "start",
         minHeight: "calc(100vh - 200px)",
       }}
     >
       <Typography variant="h5" sx={{ color: "#1F2633" }}>
-        Mis estadisticas
+        Mis estadísticas
       </Typography>
       <Typography
-        variant="p"
-        sx={{ color: "#484964", fontSize: "13px", marginTop: "15px" }}
+        variant="body1"
+        sx={{ color: "#484964", fontSize: { xs: "12px", sm: "13px" }, marginTop: "15px" }}
       >
-        Aquí podrás ver tu progreso en los materiales de estudio, tus exámenes y
-        calificaciones
+        Aquí podrás ver tu progreso en los materiales de estudio, tus exámenes y calificaciones
       </Typography>
 
       <Box
         sx={{
           width: "100%",
           display: "flex",
-          flexDirection: "row",
-          gap: "70px",
+          flexDirection: { xs: "column", md: "row" },
+          gap: { xs: "20px", md: "70px" },
           marginTop: "50px",
         }}
       >
@@ -56,6 +56,8 @@ const PageStatistics = () => {
               flexDirection: "row",
               alignItems: "center",
               gap: "30px",
+              flexWrap: "wrap",
+              justifyContent: { xs: "center", md: "flex-start" },
             }}
           >
             <Typography
@@ -133,10 +135,6 @@ const PageStatistics = () => {
               </Stack>
             </>
           )}
-        </Stack>
-
-        <Stack >
-       
         </Stack>
       </Box>
     </Stack>

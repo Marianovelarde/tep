@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import ChatList from "./ChatList";
 import Chat from "./ChatWindow";
-import { Box, Paper, Slide, useMediaQuery, useTheme } from "@mui/material";
+import { Box, Paper, Slide, useMediaQuery, useTheme,Stack } from "@mui/material";
 import {useSwipeable} from 'react-swipeable'
+import CompCardGray from '../../Cards/CompCardGray'
 
 const ChatComponent = () => {
   const theme = useTheme();
@@ -34,26 +35,34 @@ const ChatComponent = () => {
   });
 
   return (
+    <Stack sx={{width:'90%',ml:'3%'}}>
+      <Stack>
+        <CompCardGray sx={{
+      mt:'150px',
+      marginBottom:'120px'
+    
+    }}/>
+      </Stack>
+
     <Box
       sx={{
         display: 'flex',
         height:  '100vh' ,
-        marginTop: md ? '70px' : '200px',
-        marginLeft: md ? '0' : '3%',
+        marginTop: md ? '50px' : '50px',
+        marginLeft: md ? '0' : '2%',
         width: '100%',
         overflowX: 'hidden',
         overflowY:'hidden',
-       maxHeight: md ? '100vh' :'1000px'
-      
-      
-        
+       maxHeight: md ? '100vh' :'1000px',
+       
       
       }}
     >
+      
       <Box
         sx={{
           width: { xs: "100%", md: "507px" }, 
-          border: xs ? 'none' : '1px solid #cccccc',
+          border: md ? 'none' : '1px solid #cccccc',
           
           
         
@@ -106,6 +115,7 @@ const ChatComponent = () => {
         </Paper>
       )}
     </Box>
+      </Stack>
   );
 };
 

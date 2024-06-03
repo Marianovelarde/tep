@@ -48,7 +48,9 @@ function CompAcordeonMenu() {
 
   const theme = useTheme();
   const xs = useMediaQuery(theme.breakpoints.down("sm"));
-  const md = useMediaQuery(theme.breakpoints.up("sm"));
+  const md = useMediaQuery(theme.breakpoints.down("md"));
+  const lg = useMediaQuery(theme.breakpoints.up("md"));
+
 
   return (
     <Stack sx={{}}>
@@ -58,12 +60,12 @@ function CompAcordeonMenu() {
           alignItems: 'center',
           justifyContent: 'center',
           marginLeft: '35px',
-          position: md ? 'absolute' : '',
-          zIndex: xs ? 0 : 1000,
-          marginTop: md ? '-30px' : '-10px',
+          position: lg ? 'absolute' : '',
+          zIndex: md ? 0 : 1000,
+          marginTop: lg ? '-30px' : '-10px',
         }}
       >
-        <Accordion sx={{ boxShadow: 'none', backgroundColor: md ? 'transparent' : 'white' }}>
+        <Accordion sx={{ boxShadow: 'none', backgroundColor: lg ? 'transparent' : 'white' }}>
           <AccordionSummary
             aria-controls="panel1-content"
             id="panel1-header"
@@ -73,10 +75,10 @@ function CompAcordeonMenu() {
               padding: 0,
             }}
           >
-            <Typography sx={{ color: xs ? '#164773' : 'white', fontSize: xs ? '16px' : '20px', marginLeft: '25px' }}>
+            <Typography sx={{ color: md ? '#164773' : 'white', fontSize: md ? '16px' : '20px', marginLeft: '25px' }}>
               Académico
             </Typography>
-            <ExpandMoreIcon sx={{ marginRight: 1, color: xs ? '#164773' : 'white', marginLeft: '10px' }} />
+            <ExpandMoreIcon sx={{ marginRight: 1, color: md ? '#164773' : 'white', marginLeft: '10px' }} />
           </AccordionSummary>
           <AccordionDetails sx={{ flexDirection: 'column', padding: '0px', maxWidth: '100%', backgroundColor: 'white' }}>
             {menuItems.map((item) => (

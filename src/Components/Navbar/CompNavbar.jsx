@@ -39,13 +39,13 @@ const CompNavbar = () => {
         <CompTooltipAvatar zIndex={4}/>
       </Stack>
 
-    </AppBar>
+      </AppBar>
 
-    {!md &&
-      <Stack sx={{zIndex: 100}}>
-        <CompMenuTeacher open={openMenuLateral} setOpen={setOpenMenuLateral}/>
-      </Stack>
-    }
+      {!md &&
+        <Stack sx={{ zIndex: 100 }}>
+          <CompMenuTeacher open={openMenuLateral} setOpen={setOpenMenuLateral} />
+        </Stack>
+      }
     </>
   )
 }
