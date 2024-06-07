@@ -1,5 +1,5 @@
 import React from 'react';
-import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Box, Typography } from '@mui/material';
+import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Box, styled } from '@mui/material';
 
 const RegistroInasistencias = () => {
   const inasistencias = [
@@ -8,48 +8,65 @@ const RegistroInasistencias = () => {
     // Más datos de ejemplo...
   ];
 
+  const CustomScrollbarBox = styled(Box)`
+    ::-webkit-scrollbar {
+      height: 12px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background-color: #C8C6C6;
+      border-radius: 10px;
+      max-width: 5px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #164773;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #e4e4f4;
+    }
+
+    ::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-button {
+      display: none;
+    }
+
+    overflow-x: auto;
+  `;
+
   return (
-    <Box sx={{ padding: { xs: '20px', md: '40px' }, overflowX: 'auto' }}>
-      <Typography
-        sx={{
-          textAlign: 'center',
-          fontFamily: 'Montserrat',
-          fontSize: { xs: '16px', md: '20px' },
-          fontWeight: '700',
-          lineHeight: '24px',
-          color: '#1F2633',
-          marginBottom: '20px'
-        }}
-      >
-        Registro de Inasistencias
-      </Typography>
-      <TableContainer sx={{ maxWidth: '1000px', margin: '0 auto', padding: { xs: '10px', md: '20px' } }}>
+    <TableContainer sx={{ minWidth: '100%', margin: '0 auto',pt:'15px',overflowX:'hidden',border:'1px solid lightgray',borderRadius:'10px' }}>
+        <CustomScrollbarBox sx={{pb:'20px' }}>
         <Table>
           <TableHead>
             <TableRow>
-              <TableCell sx={{ color: '#164773', fontFamily: 'Montserrat', fontSize: { xs: '12px', md: '16px' }, fontWeight: '600', textAlign: 'center' }}>N°</TableCell>
-              <TableCell sx={{ color: '#164773', fontFamily: 'Montserrat', fontSize: { xs: '12px', md: '16px' }, fontWeight: '600', textAlign: 'center' }}>Estudiante</TableCell>
-              <TableCell sx={{ color: '#164773', fontFamily: 'Montserrat', fontSize: { xs: '12px', md: '16px' }, fontWeight: '600', textAlign: 'center' }}>Inasistencias acumuladas</TableCell>
+              <TableCell sx={{ color: '#164773', fontFamily: 'Montserrat', fontSize: { xs: '12px', md: '16px' }, fontWeight: 700, textAlign: 'center',borderRight:'1px solid lightgray' }}>N°</TableCell>
+              <TableCell sx={{ color: '#164773', fontFamily: 'Montserrat', fontSize: { xs: '12px', md: '16px' }, fontWeight: 700, textAlign: 'center',borderRight:'1px solid lightgray' }}>Estudiante</TableCell>
+              <TableCell sx={{ color: '#164773', fontFamily: 'Montserrat', fontSize: { xs: '12px', md: '16px' }, fontWeight: 700, textAlign: 'center',borderRight:'1px solid lightgray' }}>Inasistencias acumuladas</TableCell>
               {inasistencias[0].inasistencias.map((_, index) => (
-                <TableCell key={index} sx={{ color: '#164773', fontFamily: 'Montserrat', fontSize: { xs: '10px', md: '16px' }, fontWeight: '600', textAlign: 'center', whiteSpace: 'nowrap' }}>{`12/02/2024`}</TableCell>
+                <TableCell key={index} sx={{ color: '#164773', fontFamily: 'Montserrat', fontSize: { xs: '10px', md: '16px' }, fontWeight: 700, textAlign: 'center',borderRight:'1px solid lightgray'}}>{`12/02/2024`}</TableCell>
               ))}
             </TableRow>
           </TableHead>
           <TableBody>
             {inasistencias.map((row) => (
-              <TableRow key={row.id}>
-                <TableCell sx={{ color: '#164773', fontFamily: 'Montserrat', fontSize: { xs: '12px', md: '16px' }, fontWeight: '600', textAlign: 'center' }}>{row.id}</TableCell>
-                <TableCell sx={{ color: '#164773', fontFamily: 'Montserrat', fontSize: { xs: '12px', md: '16px' }, fontWeight: '600', textAlign: 'center' }}>{row.estudiante}</TableCell>
-                <TableCell sx={{ color: '#164773', fontFamily: 'Montserrat', fontSize: { xs: '12px', md: '16px' }, fontWeight: '600', textAlign: 'center' }}>{row.inasistencias.reduce((acc, cur) => acc + cur, 0)}</TableCell>
+              <TableRow key={row.id}  >
+                <TableCell sx={{ color: '#164773', fontFamily: 'Montserrat', fontSize: { xs: '12px', md: '16px' }, fontWeight: '600', textAlign: 'center',borderRight:'1px solid lightgray',borderBottom:'none' }}>{row.id}</TableCell>
+                <TableCell sx={{ color: '#164773', fontFamily: 'Montserrat', fontSize: { xs: '12px', md: '16px' }, fontWeight: '600', textAlign: 'center',borderRight:'1px solid lightgray',borderBottom:'none' }}>{row.estudiante}</TableCell>
+                <TableCell sx={{ color: '#164773', fontFamily: 'Montserrat', fontSize: { xs: '12px', md: '16px' }, fontWeight: '600', textAlign: 'center',borderRight:'1px solid lightgray',borderBottom:'none' }}>{row.inasistencias.reduce((acc, cur) => acc + cur, 0)}</TableCell>
                 {row.inasistencias.map((inasistencia, index) => (
-                  <TableCell key={index} sx={{ color: '#164773', fontFamily: 'Montserrat', fontSize: { xs: '12px', md: '16px' }, fontWeight: '600', textAlign: 'center' }}>{inasistencia}</TableCell>
+                  <TableCell key={index} sx={{ color: '#164773', fontFamily: 'Montserrat', fontSize: { xs: '12px', md: '16px' }, fontWeight: '600', textAlign: 'center',borderRight:'1px solid lightgray',borderBottom:'none' }}>{inasistencia}</TableCell>
                 ))}
               </TableRow>
             ))}
           </TableBody>
         </Table>
+    </CustomScrollbarBox>
       </TableContainer>
-    </Box>
   );
 };
 

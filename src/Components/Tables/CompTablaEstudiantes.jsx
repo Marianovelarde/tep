@@ -1,4 +1,4 @@
-import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Box, Typography } from '@mui/material';
+import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Box, Typography, Stack } from '@mui/material';
 import { styled } from '@mui/system';
 
 const columns = [
@@ -60,7 +60,10 @@ const CustomScrollbarTableContainer = styled(TableContainer)`
 
 const DataTable = () => {
     return (
-        <Box sx={{ padding: { xs: '20px', md: '100px' }, overflowX: 'auto' ,maxWidth:{md:'1620px'}}}>
+        <Box sx={{  overflowX: 'auto' ,maxWidth:{md:'1620px'},border:'1px solid Lightgray',borderRadius:'12px',overflowX:'none'}}>
+          
+          <Stack sx ={{width:'100%',padding:'20px',}} >
+
             <Typography
                 sx={{
                     textAlign: 'center',
@@ -69,15 +72,17 @@ const DataTable = () => {
                     fontWeight: 800,
                     lineHeight: '24.38px',
                     color: '#164773',
-                    marginBottom: '20px'
+                    p:'10px'
+                   
                 }}
-            >
+                >
                 Progress Report
             </Typography>
+                </Stack>
             <CustomScrollbarTableContainer>
-                <Table>
+                <Table >
                     <TableHead>
-                        <TableRow>
+                        <TableRow >
                             {columns.map((column) => (
                                 <TableCell
                                     key={column.field}
@@ -88,6 +93,8 @@ const DataTable = () => {
                                         fontWeight: 800,
                                         fontSize: { xs: '12px', md: '16px' },
                                         whiteSpace: 'nowrap',
+                                        border:'1px solid lightgray',
+                                      
                                        
                                     }}
                                 >
@@ -109,7 +116,8 @@ const DataTable = () => {
                                             fontFamily: 'Montserrat',
                                             fontWeight: 600,
                                             fontSize: { xs: '12px', md: '16px' },
-                                            whiteSpace: 'nowrap'
+                                   
+                                            borderRight:'1px solid lightgray'
                                         }}
                                     >
                                         {row[column.field]}

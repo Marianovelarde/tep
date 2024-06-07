@@ -1,20 +1,23 @@
-import { Button, Divider, Paper, Stack, Typography } from "@mui/material";
+import { Button, Divider, Paper, Stack, Typography, useMediaQuery, useTheme } from "@mui/material";
 import React from "react";
-import CompCardGray from "./CompCardGray";
 
 const CompCards = () => {
+
+  const theme= useTheme()
+  const xs= useMediaQuery(theme.breakpoints.down('sm'))
   
   return (
     
     <Stack
       sx={{
-        width: "58%",
+        width:xs?'90%': "100%",
         height: "120px",
         marginBottom: "20px",
         minWidth: "480px",
+        maxWidth:'1200px',
+        m:'5%'
       }}
     >
-
 
       <Paper
         variant="outlined"
