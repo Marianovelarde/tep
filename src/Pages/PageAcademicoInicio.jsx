@@ -87,7 +87,7 @@ const PageAcademicoInicio = () => {
     <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh' }}>
       <Box sx={{ width: '100%', maxWidth: '1800px', mt: '5%', justifyContent: 'center' }}>
         <Stack sx={{ mb: '50px', width: '90%', mx: 'auto' }}>
-          <CompCardGray />
+                    <CompCardGray />
         </Stack>
         <Stack sx={{ margin: '30px 40px 0px 90px' }}>
           <Typography sx={{ fontSize:xs ? '17px' : '28px', fontWeight: '700', color: 'gray' }}>Listado de cursos</Typography>
@@ -128,30 +128,30 @@ const PageAcademicoInicio = () => {
             options={todos}
             sx={{ width:lg ?'90%': 300, mb: lg ? 4 : 0 }}
             renderInput={(params) => <TextField {...params} placeholder="Periodo: Todos" />}
-          />
+            />
           <Autocomplete
             disablePortal
             options={todos}
             sx={{ width:lg ?'90%': 300, mb: lg ? 4 : 0 }}
             renderInput={(params) => <TextField {...params} placeholder="Programa: Todos" />}
-          />
+            />
           <Autocomplete
             disablePortal
             options={todos}
             sx={{ width:lg ?'90%': 300, mb: lg ? 4 : 0 }}
             renderInput={(params) => <TextField {...params} placeholder="Asignatura: Todos" />}
-          />
+            />
           <Autocomplete
             disablePortal
             options={todos}
             sx={{ width:lg ?'90%': 300, mb: lg ? 4 : 0 }}
             renderInput={(params) => <TextField {...params} placeholder="Estado: Pendiente, En progreso" />}
-          />
+            />
         </Stack>
-        <Box sx={{ margin: lg ? '40px':'15px',maxWidth:'1600px',alignItems:'center' }} >
+        <Box sx={{ margin: lg ? '40px':'15px',maxWidth:'1600px',alignItems:'center',margin:'0px auto' }} >
           {activeTab === 'Próximas clases' && (
-   <CustomScrollbarTableContainer >
-   <Table sx={{ border: '1px solid lightgray', borderRadius: '12px', minWidth: '500px', mb: '35px' ,maxWidth:'1600px'}}>
+      <CustomScrollbarTableContainer >
+     <Table sx={{ border: '1px solid lightgray', borderRadius: '12px', minWidth: '500px', mb: '35px' ,maxWidth:'1600px'}}>
      <TableHead>
        <TableRow>
          <TableCell sx={{ borderRight: '1px solid lightgray', minWidth: '120px', color: '#164773', fontWeight: 700, textAlign: 'center', verticalAlign: 'middle' }}>Curso</TableCell>
@@ -178,8 +178,8 @@ const PageAcademicoInicio = () => {
                     </TableRow>
        ))}
      </TableBody>
-   </Table>
- </CustomScrollbarTableContainer>
+       </Table>
+      </CustomScrollbarTableContainer>
           )}
           {activeTab === 'Clases anteriores' && (
             <Box sx={{ textAlign: 'center', py: 4 }}>

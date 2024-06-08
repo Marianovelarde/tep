@@ -25,18 +25,9 @@ const PageAcademicManagement = () => {
 
 
   return (
-    <Stack sx={{ padding: "40px" }}>
-      <Breadcrumbs aria-label="breadcrumb" sx={{ paddingLeft: "100px" }}>
-        <Link to="/" style={{ textDecoration: "none", color: "#929292", border: "none", fontSize: "13px" }}>
-          Academico
-        </Link>
-        <Link to="/homeTeacher" style={{ textDecoration: "none", color: "#929292", border: "none", fontSize: "13px" }}>
-          Inicio
-        </Link>
-        <Typography color="text.primary" sx={{ fontSize: "13px" }}>Informes</Typography>
-      </Breadcrumbs>
+    <Stack sx={{ padding: "40px" ,mt:'5%'}}>
 
-      <Stack marginTop="20px">
+      <Stack >
         <CompCardGray />
       </Stack>
 

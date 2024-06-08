@@ -1,9 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Box,
-  Button,
   Checkbox,
-  Container,
   IconButton,
   InputAdornment,
   Paper,
@@ -13,18 +11,16 @@ import {
   TableContainer,
   TableHead,
   TableRow,
-  TextField,
   Typography,
   useMediaQuery,
   ToggleButton,
   ToggleButtonGroup,
   Stack,
-  Breadcrumbs
+  OutlinedInput,
 } from '@mui/material';
 import {
-  Add as AddIcon,
-  ArrowBack as ArrowBackIcon,
   ArrowForward as ArrowForwardIcon,
+  ControlPoint as ControlPointIcon,
   Edit as EditIcon,
   FilterList as FilterListIcon,
   Search as SearchIcon,
@@ -33,11 +29,11 @@ import {
   ViewList as ViewListIcon
 } from '@mui/icons-material';
 import { useTheme } from '@mui/material';
-import { Link } from 'react-router-dom';
 import CompCardGray from "../../Components/Cards/CompCardGray";
-import { useState } from 'react';
+import IconRedirect from '../../assets/icons/iconRedirect.svg'
 
-const actividades = [
+
+const initialActividades = [
   { id: 1, nombre: 'Vocabulary Exercise: Match Greetings with Times of Day', seleccionado: true },
   { id: 2, nombre: 'Grammar Exercise: Formal vs. Informal Address', seleccionado: false },
   { id: 3, nombre: 'Introduce Yourself', seleccionado: false },
@@ -53,79 +49,71 @@ const actividades = [
 
 const ActividadesDeUnidad = () => {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const xs = useMediaQuery(theme.breakpoints.down('sm'));
+  const lg = useMediaQuery(theme.breakpoints.up('md'));
   const [view, setView] = useState('list');
+  const [actividades, setActividades] = useState(initialActividades);
 
   const handleViewChange = (event, nextView) => {
     setView(nextView);
   };
 
-  return (
-    <Stack sx={{ padding: "40px", width:'90%',ml:'3%' }}>
-      <Breadcrumbs aria-label="breadcrumb" sx={{paddingLeft: "100px"}}>
-        <Link to="/" style={{ textDecoration: "none", color: "#929292", border: "none", fontSize: "13px" }}>
-          Academico
-        </Link>
-        <Link to="/homeTeacher" style={{ textDecoration: "none", color: "#929292", border: "none", fontSize: "13px" }}>
-          Inicio
-        </Link>
-        <Typography color="text.primary" sx={{ fontSize: "13px"}}>Informes</Typography>
-      </Breadcrumbs>
+  const handleCheckboxChange = (id) => {
+    setActividades(prevActividades =>
+      prevActividades.map(actividad =>
+        actividad.id === id ? { ...actividad, seleccionado: !actividad.seleccionado } : actividad
+      )
+    );
+  };
 
+  return (
+    <Stack sx={{ padding: "5px", width: '90%', ml: '3%', mt: '5%' }}>
       <Stack marginTop="20px">
         <CompCardGray />
       </Stack>
 
       <Box py={3}>
-        <Typography variant="h4" color="#303972" fontFamily="Montserrat">Unit 1: Hello world!</Typography>
+        <Typography variant="h4" color="#1F2633" fontFamily="Montserrat" sx={{ m: '40px 0px 10px 40px' }}>Unit 1: Hello world!</Typography>
       </Box>
 
-      <Box display="flex" flexDirection={isMobile ? 'column' : 'row'} alignItems="center" mb={3}>
-        <TextField
-          variant="outlined"
-          placeholder="Buscar actividad"
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <SearchIcon sx={{ color: '#606C80' }} />
-              </InputAdornment>
-            ),
-            style: { fontFamily: 'Montserrat', fontSize: '12px', color: '#606C80' }
+      <Stack sx={{ alignItems: lg ? 'flex-start' : 'center' }}>
+        <OutlinedInput
+          required
+          placeholder='Buscar'
+          sx={{
+            backgroundColor: "white",
+            color: "#858585",
+            borderRadius: "8px",
+            width: lg ? '400px' : '90%',
+            height: "50px",
+            border: "none",
+            mb: '30px',
+            ml: '40px'
           }}
-          fullWidth={isMobile}
-          sx={{ mb: isMobile ? 2 : 0 }}
+          startAdornment={
+            <InputAdornment position="start">
+              <SearchIcon />
+            </InputAdornment>
+          }
         />
-        <Box display="flex" justifyContent={isMobile ? 'center' : 'flex-start'} flexWrap="wrap" ml={isMobile ? 0 : 2} mt={isMobile ? 2 : 0}>
-          <Button
-            variant="contained"
-            startIcon={<AddIcon />}
-            sx={{
-              mr: 1,
-              mb: 1,
-              backgroundColor: '#164773',
-              color: '#FFFFFF',
-              fontFamily: 'Montserrat',
-              fontSize: '12px',
-              '&:hover': {
-                backgroundColor: '#164773',
-              }
-            }}
-          >
-            Agregar recursos
-          </Button>
-          <IconButton sx={{ mr: 1, mb: 1, color: '#606C80' }}>
-            <FilterListIcon />
-          </IconButton>
-          <IconButton sx={{ mr: 1, mb: 1, color: '#606C80' }}>
-            <SortIcon />
-          </IconButton>
-          <IconButton sx={{ mb: 1, color: '#606C80' }}>
-            <EditIcon />
-          </IconButton>
-        </Box>
+      </Stack>
+      <Box display="flex" justifyContent={ 'flex-start'} flexWrap="wrap" mt={xs ? 2 : 0} sx={{ ml: '40px' }} >
+        <IconButton>
+          <ControlPointIcon sx={{ mr: 1, mb: 1, color: '#606C80', borderRadius: '5px' }} />
+        </IconButton>
+        <IconButton sx={{ mr: 1, mb: 1, color: '#606C80' }}>
+          <FilterListIcon />
+        </IconButton>
+        <IconButton sx={{ mr: 1, mb: 1, color: '#606C80' }}>
+          <SortIcon />
+        </IconButton>
+        <IconButton sx={{ mb: 1, color: '#606C80' }}>
+          <EditIcon />
+        </IconButton>
       </Box>
+{ lg && (
 
-      <Box mb={2} display="flex" justifyContent={isMobile ? 'center' : 'flex-end'} alignItems="center">
+  <Box mb={2} display="flex" justifyContent={xs ? 'center' : 'flex-end'} alignItems="center">
         <ToggleButtonGroup value={view} exclusive onChange={handleViewChange} aria-label="view change">
           <ToggleButton value="module" aria-label="module view" sx={{ color: '#606C80', textTransform: 'none' }}>
             <ViewModuleIcon />
@@ -137,55 +125,36 @@ const ActividadesDeUnidad = () => {
           </ToggleButton>
         </ToggleButtonGroup>
       </Box>
+       )}
 
-      <TableContainer component={Paper}>
+        
+        <TableContainer component={Paper} sx={{ border: '1px solid lightgray', margin: '35px auto', boxShadow: 'none' }}>
         <Table>
           <TableHead>
             <TableRow>
               <TableCell sx={{ fontFamily: 'Montserrat', fontSize: '16px', color: '#164773' }}>Ir a actividad</TableCell>
               <TableCell sx={{ fontFamily: 'Montserrat', fontSize: '16px', color: '#164773' }}>Actividades</TableCell>
-              <TableCell sx={{ fontFamily: 'Montserrat', fontSize: '16px', fontWeight: 700, color: '#164773' }}>Seleccionar para editar</TableCell>
+              <TableCell sx={{ fontFamily: 'Montserrat', fontSize: '16px', fontWeight: 700, color: '#164773', borderLeft: '1px solid lightgray', textAlign: 'center' }}>Seleccionar para editar</TableCell>
             </TableRow>
           </TableHead>
-          <TableBody>
+          <TableBody >
             {actividades.map((actividad) => (
               <TableRow key={actividad.id}>
-                <TableCell><IconButton><ArrowForwardIcon sx={{ color: '#164773' }} /></IconButton></TableCell>
+                <TableCell sx={{textAlign:'center'}}><img src={IconRedirect} alt='img' sx={{ color: '#164773' }} /></TableCell>
                 <TableCell sx={{ fontFamily: 'Montserrat', fontSize: '16px', color: '#164773' }}>{actividad.nombre}</TableCell>
-                <TableCell><Checkbox checked={actividad.seleccionado} sx={{ color: '#164773' }} /></TableCell>
+                <TableCell sx={{ borderLeft: '1px solid lightgray', textAlign: 'center' }}>
+                  <Checkbox
+                    checked={actividad.seleccionado}
+                    onChange={() => handleCheckboxChange(actividad.id)}
+                    sx={{ color: '#164773', m: '0px auto' }}
+                  />
+                </TableCell>
               </TableRow>
             ))}
           </TableBody>
         </Table>
       </TableContainer>
-
-      <Box display="flex" justifyContent="center" mt={3}>
-        <IconButton>
-          <ArrowBackIcon sx={{ color: '#164773' }} />
-        </IconButton>
-        {[1, 2, 3, '...', 12, 13, 14].map((page) => (
-          <Button
-            key={page}
-            variant={page === 1 ? 'contained' : 'outlined'}
-            sx={{
-              mx: 0.5,
-              fontFamily: 'Montserrat',
-              fontSize: '12px',
-              color: page === 1 ? '#FFFFFF' : '#606C80',
-              backgroundColor: page === 1 ? '#164773' : '#FFFFFF',
-              borderColor: '#164773',
-              '&:hover': {
-                backgroundColor: page === 1 ? '#164773' : '#F0F0F0',
-              }
-            }}
-          >
-            {page}
-          </Button>
-        ))}
-        <IconButton>
-          <ArrowForwardIcon sx={{ color: '#164773' }} />
-        </IconButton>
-      </Box>
+     
     </Stack>
   );
 };
