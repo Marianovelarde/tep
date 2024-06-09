@@ -20,6 +20,7 @@ import {
   useTheme, 
   Pagination, 
   Stack,
+  styled
  
 } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
@@ -33,6 +34,41 @@ const students = [
   { id: 5, name: "Nadila Adja", level: "A1", course: "PRE-SENIOR MARZO", absences: 0, subject: "PRE-SENIOR", time: "30 minutos", avatar: "path_to_avatar_nadila" },
   { id: 6, name: "Johnny Ahmad", level: "A1", course: "PRE-SENIOR MARZO", absences: 0, subject: "PRE-SENIOR", time: "30 minutos", avatar: "path_to_avatar_johnny" }
 ];
+
+
+const CustomScrollbarTableContainer = styled(TableContainer)`
+
+ overflow-x : auto;
+
+  ::-webkit-scrollbar {
+    height: 12px;
+   
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #C8C6C6;
+    border-radius: 10px;
+    max-width: 5px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #164773;
+    width:'25px'
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #e4e4f4;
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-button {
+    display: none;
+   
+  }
+`;
 
 const EstudiantesLista = () => {
   const theme = useTheme();
@@ -68,7 +104,8 @@ const EstudiantesLista = () => {
 
 
   return (
-    <Stack sx={{alignContent:'center',margin:'0px auto',width:'90%'}}>
+    <Stack sx={{alignContent:'center',margin:'0px auto',width:'90%',
+      marginTop:'5%'}}>
       <Stack>
         <CompCardGray sx={{
         height:'245px',
@@ -92,19 +129,19 @@ const EstudiantesLista = () => {
             </InputAdornment>
           ),
         }}
-        sx={{ m:'45px 0px 45px',width:xs ? '370px' : '270px',backgroundColor:'white' }}
+        sx={{ m:'45px 0px 45px',width:lg ? '370px' : '90%',backgroundColor:'white' }}
         />
         </Stack>
-        <Box sx={{ padding: '20px',boxShadow:5 ,borderRadius:'20px'}}>
+        <Box sx={{ padding: '20px',boxShadow:'none' ,borderRadius:'20px',border:(lg||md)?'1px solid lightgray' :'none' }}>
       {xs ? (
         
-        <Grid container spacing={2}   >
+        <Grid container spacing={2}    >
           {paginatedStudents.map((student) => (
             <Grid item xs={12} key={student.id}>
               <Card>
                 <CardContent sx={{ display: 'flex', alignItems: 'center' }}>
                   <Avatar src={student.avatar} sx={{ width: 56, height: 56, mr: 2 }} />
-                  <Box>
+                  <Box  >
                     <Typography  sx={{fontSize:'14px',color:'#303972', fontWeight: 'bold' }}>
                       {student.name}
                     </Typography>
@@ -129,13 +166,13 @@ const EstudiantesLista = () => {
         </Grid>
         
       ) : (
-        <TableContainer>
-          <TableContainer>
-  <Table>
+        <CustomScrollbarTableContainer>
+          <CustomScrollbarTableContainer>
+  <Table sx={{ marginBottom:'35px'}} >
     <TableHead>
       <TableRow>
-        <TableCell sx={{ fontSize: '14px', color: '#303972', fontWeight: 700, textAlign: 'center', verticalAlign: 'middle' }}>
-          Nombre del estudiante
+        <TableCell sx={{ fontSize: '14px', color: '#303972', fontWeight: 700, textAlign:lg ? 'left' :'center', verticalAlign: 'middle',marginLeft: lg? '20px':'0px' }}>
+          Nombre 
         </TableCell>
         <TableCell sx={{ fontSize: '14px', color: '#303972', fontWeight: 700, textAlign: 'center', verticalAlign: 'middle' }}>
           Nivel
@@ -177,14 +214,14 @@ const EstudiantesLista = () => {
           <TableCell sx={{ fontSize: '14px', color: '#303972', fontWeight: 'bold', textAlign: 'center', verticalAlign: 'middle' }}>
             {student.subject}
           </TableCell>
-          <TableCell sx={{ fontSize: '14px', color: '#303972', fontWeight: 'bold', textAlign: 'center', verticalAlign: 'middle' }}>
+          <TableCell sx={{ fontSize: '14px', color: '#303972', fontWeight: '400', textAlign: 'center', verticalAlign: 'middle' }}>
             {student.time}
           </TableCell>
         </TableRow>
       ))}
     </TableBody>
   </Table>
-</TableContainer>
+</CustomScrollbarTableContainer>
 
           <Pagination
             count={Math.ceil(filteredStudents.length / itemsPerPage)}
@@ -192,7 +229,7 @@ const EstudiantesLista = () => {
             onChange={handlePageChange}
             sx={{ display: 'flex', justifyContent: 'center', mt: 2 }}
           />
-        </TableContainer>
+        </CustomScrollbarTableContainer>
       )}
     </Box>
             </Stack>
