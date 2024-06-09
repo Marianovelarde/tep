@@ -81,12 +81,14 @@ const arrayAxample = [
 
 
   return (
-    <Stack sx={{
-      marginTop:'100px',
-      maxWidth: '90%' ,
-      margin:'20px auto',
-     
+    <Stack sx={{display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center'
+    }} >
 
+    <Stack sx={{
+      maxWidth: '90%' ,
+      marginTop:'5%',
     }}>
       <CompCardGray sx={{
         height:'245px',
@@ -95,17 +97,14 @@ const arrayAxample = [
       <Stack>
         <Typography sx={{
          fontSize:'1.5rem',
-         margin:'40px 0px 40px 70px',
+         margin:'40px ',
          color:'gray',
          fontWeight:'700'
         }}>Contenido</Typography>
       </Stack>
       
      <Stack >
-      <InputSearchExercises sx={{
-        
-        
-      }}/>
+      <InputSearchExercises/>
      </Stack>
     
     <TableContainer component={Paper} sx={{margin:'50px auto ' ,border:'1px solid lightgrey',width: '100%',boxShadow:'none'}} >
@@ -169,6 +168,7 @@ const arrayAxample = [
       <Pagination count={10} variant="outlined" shape="rounded" />
     </Stack>
     </Stack>
+      </Stack>
   );
 }
 

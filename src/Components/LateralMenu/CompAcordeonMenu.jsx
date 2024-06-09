@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Stack, Typography, useMediaQuery, Button, Box } from "@mui/material";
 import Accordion from '@mui/material/Accordion';
 import AccordionSummary from '@mui/material/AccordionSummary';
@@ -10,14 +10,28 @@ import { useTheme } from "@emotion/react";
 
 function CompAcordeonMenu() {
   const [openContentStudyMaterial, setOpenContentStudyMaterial] = useState(false);
-  const [activeItemId, setActiveItemId] = useState(1);
+  const [activeItemId, setActiveItemId] = useState(0);
   const navigate = useNavigate();
+  const accordionRef = useRef(null);
 
   const handleItemClick = (itemId, to) => {
     setActiveItemId(itemId);
-    setOpenContentStudyMaterial(false); // Assuming you want to close the accordion
+    setOpenContentStudyMaterial(false); 
     navigate(to);
   };
+
+  const handleClickOutside = (event) => {
+    if (accordionRef.current && !accordionRef.current.contains(event.target)) {
+      setOpenContentStudyMaterial(false); 
+    }
+  };
+
+  useEffect(() => {
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
 
   const menuItems = [
     {
@@ -47,10 +61,8 @@ function CompAcordeonMenu() {
   ];
 
   const theme = useTheme();
-  const xs = useMediaQuery(theme.breakpoints.down("sm"));
   const md = useMediaQuery(theme.breakpoints.down("md"));
   const lg = useMediaQuery(theme.breakpoints.up("md"));
-
 
   return (
     <Stack sx={{}}>
@@ -64,8 +76,13 @@ function CompAcordeonMenu() {
           zIndex: md ? 0 : 1000,
           marginTop: lg ? '-30px' : '-10px',
         }}
+        ref={accordionRef} 
       >
-        <Accordion sx={{ boxShadow: 'none', backgroundColor: lg ? 'transparent' : 'white' }}>
+        <Accordion
+          sx={{ boxShadow: 'none', backgroundColor: lg ? 'transparent' : 'white' }}
+          expanded={openContentStudyMaterial}
+          onChange={() => setOpenContentStudyMaterial(!openContentStudyMaterial)}
+        >
           <AccordionSummary
             aria-controls="panel1-content"
             id="panel1-header"

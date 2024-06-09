@@ -37,7 +37,7 @@ const lg = useMediaQuery(theme.breakpoints.up('md'))
 
   return (
     <Box sx={{ overflow: 'none', display: 'flex', justifyContent: 'center', px: { xs: 2, md: 0 } ,maxWidth:'1620px',margin:'40px auto'}}>
-      <Box sx={{ width: '100%', maxWidth: '1800px', display: 'flex', flexDirection: {xs:'column', md: 'column', lg: 'row' }, justifyContent: 'space-between',margin:'0px auto' }}>
+      <Box sx={{ width: '95%', maxWidth: '1800px', display: 'flex', flexDirection: {xs:'column', md: 'column', lg: 'row' }, justifyContent: 'space-between',margin:'0px auto' }}>
         
         <Box sx={{ flex: 1, mr: { md: 10 }, display: 'flex', flexDirection: 'column' }}>
           <Typography sx={{ fontFamily: 'Montserrat', fontWeight: 700, fontSize: '20px', lineHeight: '48px', mb: 1, color: '#8b8f97' }}>
