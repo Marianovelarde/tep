@@ -1,101 +1,118 @@
-import {
-  Button,
-  Divider,
-  MenuItem,
-  Select,
-  Stack,
-  TextField,
-  Typography,
-  Grid,
-  useMediaQuery,
-} from "@mui/material";
+import { Autocomplete, TextField, Stack, Button, Typography, Grid, useMediaQuery,Box, useTheme } from "@mui/material";
 import { Colors } from "../utils/Colors";
 import logo from "../assets/imgLogin/LOGO.png";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const PageLogin = () => {
   const navigate = useNavigate();
   const [valor, setValor] = useState("");
-   
-  const xs = useMediaQuery((theme) => theme.breakpoints.down('sm'));
+
+  const theme = useTheme()
+  const xs = useMediaQuery( theme.breakpoints.down('sm'));
+  const md = useMediaQuery(theme.breakpoints.down('md'));
+  const lg = useMediaQuery( theme.breakpoints.up('lg'));
+  const lgsx = useMediaQuery(theme.breakpoints.up('md'))
 
   const handleLogin = () => {
-    if (valor === "10") { // Convertido a cadena de texto
+    if (valor === "Docente") {
       navigate("/homeTeacher");
-    } else if (valor === "20") { // Convertido a cadena de texto
+    } else if (valor === "Estudiante") {
       navigate("/homeStudent");
     }
   };
 
+  const options = [
+    { label: "Docente", value: "10" },
+    { label: "Estudiante", value: "20" },
+  ];
+
   const Content = (
-    <>
-      <img
-        src={logo}
-        alt="Logo TEP"
-        style={{ width: xs? '176px': '80%', maxWidth: '360px', height: xs? '115px ': 'auto', marginBottom: xs ? '60px': '20px' }}
-      />
-      <Typography
-        variant="h2"
-        sx={{
-          color: Colors.primary.contrastText,
-          fontWeight: 800,
-          fontSize: { xs: '20px', md: '48px', lg: '64px' },
-          textAlign: 'center',
-        }}
-      >
-        Bienvenido a Total Education Program
-      </Typography>
-    </>
+    <Stack sx={{  width:{xs:'300px',md:'300px',lgsx:'550px' , lg:'650px'}, marginLeft: '1%', marginTop:lg ? '-20px':'20px', alignItems: { xs: 'center', md: 'center', lg: 'flex-start' } }} >
+    <img
+      src={logo}
+      alt="Logo TEP"
+      style={{ width: xs ? '176px' : '80%', maxWidth: '360px', height: xs ? '115px' : 'auto', marginBottom: xs ? '30px' : '20px', margin:lg ? '': '0px auto' }}
+    />
+    <Typography
+      variant="h2"
+      sx={{
+        color: Colors.primary.contrastText,
+        fontWeight: 800,
+        fontSize: { xs: '20px', md: '30px', lg: '64px' },
+        textAlign: 'left',
+
+        width:{xs:'350px',md:'350px',lgsx:'80%',lg:'90%'},
+        margin:lg? "50px 0px": '25px auto 0px'
+      }}
+    >
+      Bienvenido a Total Education Program
+    </Typography>
+  </Stack>
   );
 
   const Form = (
-    <Stack spacing={3} sx={{ width: xs ? '346px' :'100%', maxWidth: '450px' ,background:'white',height:{ xs:'440px'},borderRadius:'24px' ,alignItems:'center',marginTop:'40px',justifyContent:'top'}}>
-      <Stack  sx={{marginTop:'45px',padding:'15px'}} >
+    <Stack spacing={4} sx={{  width: xs ? '346px' : '550px', maxWidth: md ? '450px' : '600px', background: 'white', height: { xs: '600px' ,lg: '430px' }, borderRadius: '24px', alignItems: 'center', marginTop: lg ? '-40px' :'60px', justifyContent: 'top',padding:'35px' }}>
+      <Stack sx={{ marginTop: '45px', padding: '15px' }} >
         <Typography
           variant="h4"
-          sx={{ fontWeight: 800, fontSize: { xs: '24px', md: '32px', lg: '48px' }, textAlign: 'center',marginTop:'20px',marginBottom:'-20px'}}
+          sx={{ fontWeight: 800, fontSize: { xs: '24px', md: '32px', lg: '48px' }, textAlign: 'center', marginTop: '20px', marginBottom: '-20px', width: '100%' }}
           color={"primary"}
         >
           Ingresa a tu cuenta
         </Typography>
       </Stack>
-      <TextField label="Correo electrónico" size= {xs ? 'small': 'none'} sx={{fontSize:{xs:'10px'} ,   width:{xs:'281px',md:'100%'},padding:' 3px 0px 10px '}} />
-      <TextField label="Contraseña" size= {xs ? 'small': 'none'}  type="password" sx={{fontSize:{xs:'10px'} ,   width:{xs:'281px',md:'100%'},padding:' 3px 0px 10px ',
-        }} />
-      <Select
-        displayEmpty
-        value={valor}
-        onChange={(e) => setValor(e.target.value)}
-        inputProps={{ "aria-label": "Without label" }}
-        placeholder="Elegir rol"
-        size={ xs ? 'small' : 'none'}
-        sx={{width:{xs:'281px',md:'100%'},height:{xs:'40px',md:'70px'}}}
-      >
-        <MenuItem value="" sx={{'&:active': {
-                backgroundColor: '#164773'}}} >Elegir Rol</MenuItem>
-        <Divider />
-        <MenuItem value="10"   >Docente</MenuItem> {/* Convertido a cadena de texto */}
-        <Divider />
-        <MenuItem value="20"  >Estudiante</MenuItem> {/* Convertido a cadena de texto */}
-      </Select>
+      <Stack spacing={4} sx={{ width: '100%', padding: '0 20px' }}>
+        <TextField label="Correo electrónico" size={xs ? 'small' : 'none'} sx={{ fontSize: { xs: '10px' }, width: '100%', padding: '3px 0px 10px' }} />
+        <TextField label="Contraseña" size={xs ? 'small' : 'none'} type="password" sx={{ fontSize: { xs: '10px' }, width: '100%', padding: '3px 0px 10px' }} />
+        <Autocomplete
+          options={options}
+          getOptionLabel={(option) => option.label}
+          onChange={(event, newValue) => setValor(newValue?.label || "")}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              placeholder="Elegir rol"
+              variant="outlined"
+              size={xs ? 'small' : 'medium'}
+              sx={{ width: '100%', backgroundColor: 'white', color: 'black' }}
+            />
+          )}
+          sx={{ width: '100%', marginBottom: '16px' }}
+        />
+      </Stack>
 
-      <Button sx={{ height: xs?'35px': "56px",width:{xs:'287px'} }} onClick={handleLogin}>
-        <Typography sx={{ fontWeight: 700, fontSize:xs? '16px':  "30px" }}>
-          Ingresar
-        </Typography>
-      </Button>
-      {xs && (
-        <Stack sx={{ textAlign: 'center' }}>
-          <Typography sx={{ color: '#8988AA', fontSize: '10px', width: { xs: '200px' },marginTop:'10px' }}>¿Olvidaste la Contraseña?</Typography>
-          <Typography sx={{ color: '#8988AA', fontSize: '10px', width: { xs: '200px' },marginTop:'10px' }}>¿Necesitas ayuda para iniciar sesión?</Typography>
-        </Stack>) }
+      {(md || xs) ? (
+        <Stack sx={{ width: '100%', padding: '0 20px' }}>
+          <Button sx={{ height: xs ? '35px' : "56px", width: '100%',marginTop:{md: '50px',xs:'80px'} }} onClick={handleLogin}>
+            <Typography sx={{ fontWeight: 700, fontSize: xs ? '16px' : "30px" }}>
+              Ingresar
+            </Typography>
+          </Button>
+        </Stack>
+      ) :(
+        <Stack sx={{ width: '100%', padding: '0 20px' }}>
+          <Button sx={{ height: xs ? '35px' : "56px", width: '100%', marginTop: '70px' }} onClick={handleLogin}>
+            <Typography sx={{ fontWeight: 700, fontSize: xs ? '16px' : "30px" }}>
+              Ingresar
+            </Typography>
+          </Button>
+        </Stack>
+      ) }
+
+      {md && (
+        <Stack sx={{ textAlign: 'center', marginTop: '20px' }}>
+          <Typography sx={{ color: '#8988AA', fontSize:{xs: '12px',md:'15px'}, width: { xs: '255px' }, margin: '10px auto' }}>¿Olvidaste la Contraseña?</Typography>
+          <Typography sx={{ color: '#8988AA', fontSize:{xs: '12px',md:'15px'}, width: { xs: '255px' }, margin: '10px auto' }}>¿Necesitas ayuda para iniciar sesión?</Typography>
+        </Stack>
+      )}
     </Stack>
   );
 
   return (
+
     <Grid container rowSpacing={4} sx={{ height: '100vh' }}>
-      {xs ? (
+      {md ? (
         <Stack
           sx={{
             backgroundColor: Colors.primary.main,
@@ -105,6 +122,7 @@ const PageLogin = () => {
             alignItems: 'center',
             padding: '20px',
             height: '100vh',
+            width:'100%'
           }}
         >
           {Content}
@@ -123,7 +141,7 @@ const PageLogin = () => {
               justifyContent: 'center',
               alignItems: 'center',
               padding: '20px',
-              width:{xs:'336px'}
+              width: { xs: '336px' }
             }}
           >
             {Content}
@@ -144,6 +162,7 @@ const PageLogin = () => {
         </>
       )}
     </Grid>
+          
   );
 };
 
