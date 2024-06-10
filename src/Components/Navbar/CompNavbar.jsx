@@ -14,12 +14,13 @@ const CompNavbar = () => {
   const theme = useTheme();
   const md = useMediaQuery(theme.breakpoints.up("md"));
   const sm = useMediaQuery(theme.breakpoints.up("sm"));
+  const isMd = useMediaQuery(theme.breakpoints.down(''))
 
   const [openMenuLateral, setOpenMenuLateral] = useState(false);
 
   return (
     <>
-    <AppBar sx={{width: md ? "calc(100% - 300px)" : "100%", height: "64px",maxHeight:'100%', display: "flex", flexDirection:"row", justifyContent: "space-between", alingItems:"center", position: "fixed", boxShadow:"0px 0px 5px 0px rgba(0,0,0,0.5)", paddingLeft: sm ? "40px" : "20px", paddingRight: sm ? "40px" : "20px",gap:"20px"}} backgroundColor="#164773" zIndex={0}>
+    <AppBar sx={{width: md ? "calc(100% - 300px)" : "100%",display:'flex', height: "64px",maxHeight:'100%', display: "flex", flexDirection:"row", justifyContent: "space-between", alingItems:"center", position: "fixed", boxShadow:"0px 0px 5px 0px rgba(0,0,0,0.5)", paddingLeft: sm ? "40px" : "20px", paddingRight: sm ? "40px" : "20px",gap:"20px"}} backgroundColor="#164773" zIndex={0}>
 
       <Stack sx={{ height: "100%", display: "flex", flexDirection:"row", justifyContent: md ? "left" : "space-between", alignItems: "center", gap:"100px",zIndex:4}}>
         {!md && <img src={menu} alt="" onClick={() => setOpenMenuLateral(!openMenuLateral)}/>}
@@ -27,7 +28,7 @@ const CompNavbar = () => {
         {
           md &&
           <>
-            <CompInputSearch width={"338px"} placeholder={"Buscar"} />
+            <CompInputSearch width={ "338px"} placeholder={"Buscar"} />
             <CompAcordeonMenu  />
           </>
         }

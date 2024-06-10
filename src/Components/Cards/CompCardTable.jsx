@@ -8,6 +8,9 @@ import {
   TableHead,
   TableRow,
   Typography,
+  IconButton,
+  useTheme,
+  useMediaQuery
 } from "@mui/material";
 
 
@@ -48,32 +51,40 @@ const rows = [
   ),
 ];
 
-const titlulos = ["Asignatura", "Curso", "Docente", "Inicio"];
+const titulos = ["Asignatura", "Curso", "Docente", "Inicio"];
 
 const CompCardTable = () => {
+
+  const theme= useTheme()
+  const xs= useMediaQuery(theme.breakpoints.down('sm'))
+  const md= useMediaQuery(theme.breakpoints.down('md'))
+  const lg= useMediaQuery(theme.breakpoints.up('md'))
+
+
+
   return (
-    <Stack>
+    <Stack sx={{marginTop:{xs :'15%',  lg:'2%'},p:'40px'}} >
      
     <Stack 
     direction="row" 
     spacing={2} 
     sx={{ display: 'flex', alignItems: 'center',margin:'40px' }}
     >
-    <Typography  sx={{color:'#164773',fontSize:'20px'}}>Proximas clases</Typography>
+    <IconButton  sx={{color:'#164773',fontSize:'20px',fontWeight:700}}>Proximas clases</IconButton>
     <Stack sx={{ width: '1px', height: '20px', backgroundColor: 'gray' }} />
-    <Typography sx={{fontSize:'20px',fontWeight:'400' }} >Clases anteriores</Typography>
+    <IconButton sx={{fontSize:'20px',fontWeight:'400',backgroundColor:'none' }} >Clases anteriores</IconButton>
 
 
   </Stack>
     <TableContainer
       component={Paper}
-      sx={{ width: "100%", height: "300px", minWidth: "480px" }}
+      sx={{ width: "100%", height: "300px", minWidth: "480px" ,border:'1px solid lightgray',borderRadius:'5px'}}
       variant="outlined"
     >
       <Table size="small">
         <TableHead sx={{ height: "60px" }}>
           <TableRow>
-            {titlulos.map((titulo, index) => (
+            {titulos.map((titulo, index) => (
               <TableCell key={index} align="left">
                 <Typography
                   sx={{ fontWeight: 600, fontSize: "18px" }}

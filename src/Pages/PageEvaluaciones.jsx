@@ -3,7 +3,7 @@ import CompSelectTable from '../Components/Tables/CompSelectTable';
 import DataTable from '../Components/Tables/CompTablaEstudiantes';
 import RegistroInasistencias from '../Components/Tables/CompTableInasistencias';
 import { useState } from 'react';
-import { Container, Box, Button,Stack,useTheme,useMediaQuery } from '@mui/material';
+import { Box, Button,Stack,useTheme,useMediaQuery } from '@mui/material';
 import CompCardGray from '../Components/Cards/CompCardGray';
 
 const PageEvaluaciones= () => {
@@ -16,10 +16,10 @@ const PageEvaluaciones= () => {
     
 
     return (
-        <Box sx={{maxWidth:{xs:'100%',md:'100%', lg:'1700px'},alingItems:'center',margin:'5px auto'}} >
+        <Box sx={{maxWidth:{xs:'100%',md:'100%', lg:'1700px'},alingItems:'center',margin:'5px auto',width:'90%'}} >
 
-           <Stack>
-            <CompCardGray/>
+           <Stack sx={{mt:'5%'}}>
+            <CompCardGray />
            </Stack>
 
             <Box my={2}>
@@ -33,7 +33,7 @@ const PageEvaluaciones= () => {
                 alignItems="center"
                 mb={2}
                
-                mt={10}
+                mt={5}
                 p={2}
               
              
@@ -52,7 +52,7 @@ const PageEvaluaciones= () => {
                             color: mostrarEvaluaciones ? '#164773' : '#8b8f97',
                             backgroundColor: 'transparent',
                             fontSize: xs ? '16px': '20px',
-                            fontWeight: 800,
+                            fontWeight:mostrarEvaluaciones ? 800: 500,
                             lineHeight: '16px',
                             textAlign: 'left',
                             boxShadow:'none',
@@ -71,14 +71,15 @@ const PageEvaluaciones= () => {
                             color: mostrarEvaluaciones ? '#8b8f97' : '#164773',
                             backgroundColor: 'transparent',
                             fontSize: xs? '16px': '20px',
-                            fontWeight: 500,
+                            fontWeight: mostrarEvaluaciones ? 500: 800,
                             lineHeight: '16px',
                             textAlign: 'left',
                             boxShadow:'none',
                             width:xs ? '245px' : '350px',
                          
 
-                            '&:hover': { backgroundColor: 'transparent' }
+                            '&:hover': { backgroundColor: 'transparent' },
+                            '&:active':{ fontWeight:800}
                         }}
                     >
                         Registro de Inasistencias
