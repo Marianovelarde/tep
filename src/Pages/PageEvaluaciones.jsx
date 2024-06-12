@@ -16,11 +16,15 @@ const PageEvaluaciones= () => {
     
 
     return (
-        <Box sx={{maxWidth:{xs:'100%',md:'100%', lg:'1700px'},alingItems:'center',margin:'5px auto',width:'90%'}} >
+        <Box sx={{alingItems:'center',margin:'0px auto',width:'95%'}} >
 
            <Stack sx={{mt:'5%'}}>
             <CompCardGray />
-           </Stack>
+           </Stack >
+          <Stack sx={{
+            maxWidth:{xs:'100%',md:'100%', lg:'1700px'},
+            m:'0px auto'
+          }} >
 
             <Box my={2}>
                 <CompSelectTable />
@@ -76,8 +80,8 @@ const PageEvaluaciones= () => {
                             textAlign: 'left',
                             boxShadow:'none',
                             width:xs ? '245px' : '350px',
-                         
-
+                            
+                            
                             '&:hover': { backgroundColor: 'transparent' },
                             '&:active':{ fontWeight:800}
                         }}
@@ -95,19 +99,21 @@ const PageEvaluaciones= () => {
           display: 'flex',
           alignItems: 'center',
           borderRadius: '5px',
-          mt: { xs: 5, md: 0 }
+          mt: { xs: 5, md: 0 },
+           mr:'10px'
         }}
-      >
+        >
         <DescriptionOutlinedIcon sx={{ fontSize: '30px', color: '#164773', mr: 1 }} />
         <Stack
           sx={{
-            fontFamily: 'Montserrat',
+              fontFamily: 'Montserrat',
             fontSize: '16px',
             fontWeight: 700,
             lineHeight: '21.11px',
             textAlign: 'left',
             color: '#164773',
-            padding: '5px'
+            padding: '5px',
+           
           }}
         >
           Exportar a PDF
@@ -117,6 +123,7 @@ const PageEvaluaciones= () => {
             </Box>
 
             {mostrarEvaluaciones ? <DataTable /> : <RegistroInasistencias />}
+            </Stack>
         </Box>
     );
 };

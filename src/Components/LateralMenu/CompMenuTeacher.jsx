@@ -88,7 +88,7 @@ const navigate = useNavigate()
       id: 4,
       icon: <TuneIcon sx={{ fontSize: "20px" }} />,
       text: "Settings",
-      // to: "/homeStudent",
+       to: "academicManagement",
     }, // Define la ruta correspondiente
   ];
 
