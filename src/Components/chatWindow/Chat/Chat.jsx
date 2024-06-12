@@ -44,7 +44,7 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
       handleSendMessage();
     }
   };
-
+ 
   return (
     <Stack
       ref={messagesEndRef}

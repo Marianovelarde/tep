@@ -82,9 +82,16 @@ const CompCardActivitiesStudent = ({ state, date, value, finish = false }) => {
               marginTop: "15px",
             }}
           >
-            <Typography variant="p" sx={{ fontSize: "12px", fontWeight: 500, width: "70%" }}>
-              Vocabulary Exercise: Match greetings with Times of Day
-            </Typography>
+            <Typography
+  variant="body1" 
+  sx={{
+    fontSize: { xs: "12px", sm: "14px", md: "16px" }, 
+    fontWeight: 500,
+    width: "70%"
+  }}
+>
+  Vocabulary Exercise: Match greetings with Times of Day
+</Typography>
 
             <Stack
               sx={{
@@ -94,7 +101,7 @@ const CompCardActivitiesStudent = ({ state, date, value, finish = false }) => {
                 color: "#303972",
               }}
             >
-              <Typography sx={{ fontSize: "14px", textAlign: "center" }}>
+              <Typography sx={{ fontSize: "16px", textAlign: "center" }}>
                 Fecha {!finish && "limite"}
               </Typography>
               <Typography

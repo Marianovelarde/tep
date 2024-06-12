@@ -15,7 +15,7 @@ const PageStatistics = () => {
         display: "flex",
         alignItems: "start",
         minHeight: "calc(100vh - 200px)",
-        marginTop:"30px"
+        marginTop: "30px"
       }}
     >
       <Typography
@@ -33,7 +33,7 @@ const PageStatistics = () => {
       </Typography>
       <Typography
         variant="body1"
-        sx={{ color: "#484964", fontSize: { xs: "12px", sm: "13px" }, marginTop: "15px" }}
+        sx={{ color: "#484964", fontSize: { xs: "16px", sm: "16px" }, marginTop: "15px" }}
       >
         Aquí podrás ver tu progreso en los materiales de estudio, tus exámenes y calificaciones
       </Typography>
@@ -45,7 +45,6 @@ const PageStatistics = () => {
           flexDirection: { xs: "column", md: "row" },
           gap: { xs: "20px", md: "70px" },
           marginTop: "50px",
-          
         }}
       >
         {/* Tasks and Exams Section */}
@@ -108,7 +107,6 @@ const PageStatistics = () => {
                 state="Terminada"
                 date="12/06/2024"
                 finish={true}
-                
               />
               <CompCardActivitiesStudent
                 value={100}
@@ -123,7 +121,6 @@ const PageStatistics = () => {
                   alignItems: "center",
                   justifyContent: "center",
                   width: "100%",
-                  
                 }}
               >
                 <Pagination count={10} />
@@ -151,108 +148,110 @@ const PageStatistics = () => {
         </Stack>
 
         {/* General Statistics Section */}
-        <Box
-          sx={{
-            flex: { xs: "0 0 100%", md: "0 0 30%" },
-            background: "#fff",
-            padding: "20px",
-            borderRadius: "8px",
-            boxShadow: "0 2px 4px rgba(0, 0, 0, 0.1)",
-            order: { xs: 1, md: 2 },
-          }}
-        >
-          <Typography
-            variant="h6"
-            sx={{
-              color: "#1F2633",
-              fontFamily: "Inter",
-              fontSize: "25px",
-              fontWeight: 700,
-              lineHeight: "48px",
-              textAlign: "center",
-              opacity: "50%",
-            }}
-          >
-            Estadística general
-          </Typography>
+        {activeTab === "tasks" && (
           <Box
             sx={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              marginTop: "20px",
-              position: "relative",
+              flex: { xs: "0 0 100%", md: "0 0 30%" },
+              background: "#F2F2F2", // Updated to match the background color in the provided image
+              padding: "20px",
+              borderRadius: "8px",
+              boxShadow: "0 2px 4px rgba(0, 0, 0, 0.1)",
+              order: { xs: 1, md: 2 },
             }}
           >
-            <CircularProgress
-              variant="determinate"
-              value={10}
-              size={298.21}
-              thickness={4}
-              sx={{ color: "#46BD84" }}
-            />
             <Typography
-              variant="caption"
-              component="div"
-              color="textSecondary"
+              variant="h6"
               sx={{
-                position: "absolute",
-                fontSize: "20px",
-                fontWeight: "bold",
-                color: "#46BD84"
+                color: "#1F2633",
+                fontFamily: "Inter",
+                fontSize: "25px",
+                fontWeight: 700,
+                lineHeight: "48px",
+                textAlign: "center",
+                opacity: "50%",
               }}
             >
-              Unit 1
+              Estadística general
             </Typography>
-          </Box>
-          <Box sx={{ marginTop: "20px" }}>
-            <Stack alignItems="center" spacing={2}>
-              <Typography variant="body2" sx={{ color: "#484964" }}>
-                Contenido realizado con éxito:
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                marginTop: "20px",
+                position: "relative",
+              }}
+            >
+              <CircularProgress
+                variant="determinate"
+                value={10}
+                size={298.21}
+                thickness={4}
+                sx={{ color: "#46BD84" }}
+              />
+              <Typography
+                variant="caption"
+                component="div"
+                color="textSecondary"
+                sx={{
+                  position: "absolute",
+                  fontSize: "20px",
+                  fontWeight: "bold",
+                  color: "#46BD84",
+                }}
+              >
+                Unit 1
               </Typography>
-              <Box sx={{ width: "315px", height: "8px", position: "relative" }}>
-                <LinearProgress
-                  variant="determinate"
-                  value={10}
-                  sx={{
-                    height: "8px",
-                    borderRadius: "4px 0px 0px 0px",
-                    backgroundColor: "#D7D7D7",
-                    "& .MuiLinearProgress-bar": {
-                      backgroundColor: "#4CAF50",
-                    },
-                  }}
-                />
-              </Box>
-            </Stack>
-            <Typography variant="body2" sx={{ color: "#484964", marginTop: "10px" }}>
-              10%
-            </Typography>
+            </Box>
+            <Box sx={{ marginTop: "20px" }}>
+              <Stack alignItems="center" spacing={2}>
+                <Typography variant="body2" sx={{ color: "#484964" }}>
+                  Contenido realizado con éxito:
+                </Typography>
+                <Box sx={{ width: "315px", height: "8px", position: "relative" }}>
+                  <LinearProgress
+                    variant="determinate"
+                    value={10}
+                    sx={{
+                      height: "8px",
+                      borderRadius: "4px 0px 0px 0px",
+                      backgroundColor: "#D7D7D7",
+                      "& .MuiLinearProgress-bar": {
+                        backgroundColor: "#4CAF50",
+                      },
+                    }}
+                  />
+                </Box>
+              </Stack>
+              <Typography variant="body2" sx={{ color: "#484964", marginTop: "10px" }}>
+                10%
+              </Typography>
 
-            <Stack alignItems="center" spacing={2} sx={{ marginTop: "20px" }}>
-              <Typography variant="body2" sx={{ color: "#484964" }}>
-                Contenido pendiente:
+              <Stack alignItems="center" spacing={2} sx={{ marginTop: "20px" }}>
+                <Typography variant="body2" sx={{ color: "#484964" }}>
+                  Contenido pendiente:
+                </Typography>
+                <Box sx={{ width: "315px", height: "8px", position: "relative" }}>
+                  <LinearProgress
+                    variant="determinate"
+                    value={90}
+                    sx={{
+                      height: "8px",
+                      borderRadius: "4px 0px 0px 0px",
+                      backgroundColor: "#D7D7D7",
+                      "& .MuiLinearProgress-bar": {
+                        backgroundColor: "#0000",
+                      },
+                    }}
+                  />
+                </Box>
+              </Stack>
+              <Typography variant="body2" sx={{ color: "#484964", marginTop: "10px" }}>
+                90%
               </Typography>
-              <Box sx={{ width: "315px", height: "8px", position: "relative" }}>
-                <LinearProgress
-                  variant="determinate"
-                  value={90}
-                  sx={{
-                    height: "8px",
-                    borderRadius: "4px 0px 0px 0px",
-                    backgroundColor: "#D7D7D7",
-                    "& .MuiLinearProgress-bar": {
-                      backgroundColor: "#0000",
-                    },
-                  }}
-                />
-              </Box>
-            </Stack>
-            <Typography variant="body2" sx={{ color: "#484964", marginTop: "10px" }}>
-              90%
-            </Typography>
+            </Box>
           </Box>
-        </Box>
+        )}
       </Box>
     </Stack>
   );
