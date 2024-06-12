@@ -67,10 +67,15 @@ const ActividadesDeUnidad = () => {
   };
 
   return (
-    <Stack sx={{ padding: "5px", width: '90%', ml: '3%', mt: '5%' }}>
-      <Stack marginTop="20px">
+    <Stack sx={{  width: '90%', ml: '3%', mt: '5%' }}>
+      <Stack>
         <CompCardGray />
       </Stack>
+      <Stack sx={{
+        maxWidth:'1700px',
+       justifyContent:'center',
+       ml:'5%'
+      }}   >
 
       <Box py={3}>
         <Typography variant="h4" color="#1F2633" fontFamily="Montserrat" sx={{ m: '40px 0px 10px 40px' }}>Unit 1: Hello world!</Typography>
@@ -155,6 +160,7 @@ const ActividadesDeUnidad = () => {
         </Table>
       </TableContainer>
      
+          </Stack>
     </Stack>
   );
 };

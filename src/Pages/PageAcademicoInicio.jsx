@@ -84,11 +84,11 @@ const PageAcademicoInicio = () => {
   ];
 
   return (
-    <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh' }}>
-      <Box sx={{ width: '100%', maxWidth: '1800px', mt: '5%', justifyContent: 'center' }}>
-        <Stack sx={{ mb: '50px', width: '90%', mx: 'auto' }}>
+    <Box sx={{ display: 'flex',flexDirection:'column', width:'100%',mt:'5%' }}>
+        <Stack sx={{  width: '90%', mx: 'auto' }}>
                     <CompCardGray />
         </Stack>
+      <Box sx={{ width: '90%', maxWidth: '1800px', justifyContent: 'center',m:'20px auto' }}>
         <Stack sx={{ margin: '30px 40px 0px 90px' }}>
           <Typography sx={{ fontSize:xs ? '17px' : '28px', fontWeight: '700', color: 'gray' }}>Listado de cursos</Typography>
         </Stack>

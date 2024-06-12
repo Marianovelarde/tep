@@ -148,7 +148,6 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
                       msg.sender === "Me" ? "#2196F3" : "#f5f5f5",
                      
                    
-                    color: "white",
                     position: "relative",
                     
                   }}
@@ -159,7 +158,9 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
                       fontFamily: "poppins",
                       fontWeight: "400px",
                       lineHeightL: "27px",
-                      color:{xs:'black'}
+                      padding:'4px',     
+                    color:
+                    msg.sender === 'Me'? "white": 'black',
                     }}
                   >
                      {msg.content}
@@ -171,6 +172,7 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
                       fontSize: "0.5rem",
                       position: "absolute",
                       bottom: "-25px",
+                      alignSelf:'flexEnd'
                     }}
                   >
                     {msg.time}

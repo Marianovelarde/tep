@@ -82,18 +82,25 @@ const arrayAxample = [
 
   return (
     <Stack sx={{display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center'
+      maxWidth: '95%' ,
+      marginTop:'5%',
+      ml:'3%'
     }} >
 
     <Stack sx={{
-      maxWidth: '90%' ,
-      marginTop:'5%',
+    
     }}>
       <CompCardGray sx={{
         height:'245px',
         width: xs ?'50%' : '100%'
       }}  />
+        <Stack
+        sx={{
+          maxWidth:'1600px',
+          m:'0px auto'
+        
+        }}
+        >
       <Stack>
         <Typography sx={{
          fontSize:'1.5rem',
@@ -102,6 +109,7 @@ const arrayAxample = [
          fontWeight:'700'
         }}>Contenido</Typography>
       </Stack>
+
       
      <Stack >
       <InputSearchExercises/>
@@ -168,6 +176,7 @@ const arrayAxample = [
       <Pagination count={10} variant="outlined" shape="rounded" />
     </Stack>
     </Stack>
+                      </Stack>
       </Stack>
   );
 }

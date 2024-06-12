@@ -101,10 +101,8 @@ const EstudiantesLista = () => {
   );
 
 
-
-
   return (
-    <Stack sx={{alignContent:'center',margin:'0px auto',width:'90%',
+    <Stack sx={{display:'flex',margin:'0px auto',width:'90%',
       marginTop:'5%'}}>
       <Stack>
         <CompCardGray sx={{
@@ -112,9 +110,13 @@ const EstudiantesLista = () => {
         width: md ?'50%' : '100%'
       }} />
       </Stack>
-<Stack>
 
-      
+<Stack sx={{
+maxWidth:'1700px',
+ml:'4%'
+}} >
+      <Stack>
+
       <TextField
         variant="outlined"
         placeholder="Buscar nombre"
@@ -228,10 +230,11 @@ const EstudiantesLista = () => {
             page={currentPage}
             onChange={handlePageChange}
             sx={{ display: 'flex', justifyContent: 'center', mt: 2 }}
-          />
+            />
         </CustomScrollbarTableContainer>
       )}
     </Box>
+    </Stack>
             </Stack>
   );
 };
