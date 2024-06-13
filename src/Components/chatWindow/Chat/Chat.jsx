@@ -150,7 +150,7 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
                     borderRadius: "20px 20px 0px 20px",
                     alignSelf: msg.sender === "Me" ? "flex-end" : "flex-start",
                     backgroundColor:
-                      msg.sender === "Me" ? "#2196F3" : "#f5f5f5",
+                      msg.sender === "Me" ? "#f5f5f5" : "#2196F3",
                      
                    
                     position: "relative",
@@ -165,7 +165,7 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
                       lineHeightL: "27px",
                       padding:'4px',     
                     color:
-                    msg.sender === 'Me'? "white": 'black',
+                    msg.sender === 'Me'? "black": 'white',
                     }}
                   >
                      {msg.content}
