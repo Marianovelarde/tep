@@ -23,6 +23,8 @@ import CompTableExercises from "../Components/Tables/CompTableExercises";
 import ActividadesDeUnidad from "../Pages/teacher/ActividadesUnidad";
 import PageChatWindow from '../Pages/student/PageChatWindow'
 
+//import Libro1
+import { PageLibro } from "../Pages/PageLibro";
 
 
 export const router = createBrowserRouter([
@@ -33,6 +35,10 @@ export const router = createBrowserRouter([
   {
     path: "/login",
     element: <PageLogin />,
+  },
+  {
+    path:'/libro',
+    element:<PageLibro/>
   },
   {
     path: "/homeTeacher",
@@ -81,7 +87,7 @@ export const router = createBrowserRouter([
       },
        {  path: "actividadesUnidad",
         element: <ActividadesDeUnidad/>
-      }
+      },
     ],
   },
   {
