@@ -5,7 +5,6 @@ import {
   Stack,
   Typography,
   useMediaQuery,
-  Button,
 } from "@mui/material";
 import React from "react";
 import ImgAvatar from "../chatWindow/Chat/Avatar";
@@ -15,101 +14,137 @@ import { useTheme } from "@mui/material";
 export default function EditProfile() {
   const theme = useTheme();
   const xs = useMediaQuery(theme.breakpoints.down("sm"));
-  const md = useMediaQuery(theme.breakpoints.down("md"));
+  const md = useMediaQuery(theme.breakpoints.down('md'));
 
   return (
     <Box
       sx={{
         width: "100%",
-        maxWidth: "700px",
-        margin: "0 auto",
+        maxWidth: md ? "650px" : "100%",
+        margin: md ? "5px auto" : "5px auto",
         padding: "20px",
-        marginTop: "80px",
+        marginTop: md ? "80px" : "80px",
+        alignItems: "center",
         boxSizing: "border-box",
-        backgroundColor: "#fff",
-        borderRadius: "10px",
-        boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
       }}
     >
       <Stack
         sx={{
           alignItems: "center",
-          textAlign: "center",
+          display: "flex",
+          height: "100%",
         }}
       >
         <Typography
           component="h1"
           sx={{
-            fontSize: md ? "24px" : "30px",
+            width: { xs: "170px", md: "350px" },
+            fontSize: md ? "18px" : "30px",
             fontWeight: "700",
-            fontFamily: "Montserrat",
+            fontFamily: md ? "monserrat" : "inter",
             color: "#1f2633",
             lineHeight: "48px",
-            margin: "10px 0",
+            margin:'10px auto',
+            padding: xs ? '':  '10px 0px 5px 20px' 
           }}
         >
           Información general
         </Typography>
         <Typography
           sx={{
-            fontSize: md ? "16px" : "18px",
-            color: "#606C80",
-            fontFamily: "Inter",
-            marginBottom: "10px",
+            width: md ? "350px" : "360px",
+            height: "16px",
+            color: "#484964",
+            fontSize: md ? "16px" : "20px",
+            fontFamily: "inter",
+            lineHeight: "16px",
+            margin: xs ? '5px 0px 5px 20px':'',
+            padding: xs ? '':  '10px 0px 5px 20px' 
           }}
         >
-          Mantén tu información actualizada
+          Mantén tu informacion actualizada
         </Typography>
-        <Divider sx={{ width: "80%", marginBottom: "20px" }} />
+        <Stack sx={{ alignItems: "center" }}>
+          <Divider
+            sx={{
+              width: md ? "370px" : "90%",
+              color: "1px solid grey",
+              margin: "10px",
+            }}
+          />
+        </Stack>
       </Stack>
       <Stack
         sx={{
-          alignItems: "center",
-          textAlign: "center",
+          display: "flex",
         }}
       >
-        <Typography
+        <Box
           sx={{
-            fontFamily: "Inter",
-            fontSize: "16px",
-            fontWeight: "600",
-            lineHeight: "22px",
-            textAlign: "center",
-            marginBottom: "10px"
+            alignItems: "center",
+            padding: "10px",
           }}
         >
-          Profile Picture
-        </Typography>
-        <Avatar
-          src={ImgAvatar}
-          sx={{
-            width: "120px",
-            height: "120px",
-            marginBottom: "15px",
-          }}
-        />
-        <Typography
-          sx={{
-            fontSize: md ? "20px" : "24px",
-            fontFamily: "Montserrat",
-            fontWeight: "600",
-            marginBottom: "5px",
-          }}
-        >
-          Nombre de usuario
-        </Typography>
-        <Typography
-          sx={{
-            fontSize: md ? "14px" : "16px",
-            fontFamily: "Inter",
-            color: "grey",
-            marginBottom: "20px",
-          }}
-        >
-          Estudiante
-        </Typography>
+          <Stack
+            sx={{
+              alignItems: "center",
+              justifyContent: "center",
+              width: "120px",
+              margin: "auto",
+            }}
+          >
+            <Typography
+              sx={{
+                width: md ? "110px" : "250px",
+                fontSize: md ? "16px" : "20px",
+                fontFamily: md ? "monserrat" : "inter",
+                margin: "10px auto",
+              }}
+            >
+              Profile Picture
+            </Typography>
+          </Stack>
+          <Stack sx={{ alignItems: "center", justifyContent: "center" }}>
+            <Avatar
+              src={ImgAvatar}
+              sx={{
+                margin: md ? "15px auto" : "20px auto",
+              }}
+            />
+          </Stack>
+          <Stack sx={{ alignItems: "center" }}>
+            <Typography
+              sx={{
+                fontSize: md ? "12px" : "24px",
+                fontFamily: md ? "monserrat" : "inter",
+                fontWeight: "600",
+                padding: "5px",
+                margin: "15px auto",
+                height: "22px",
+              }}
+            >
+              Nombre de usuario
+            </Typography>
+            <Typography
+              sx={{
+                fontSize: md ? "11px" : "14px",
+                fontFamily: md ? "monserrat" : "inter",
+                fontWeight: "400",
+                lineHeight: "19px",
+                width: "65px",
+                marginLeft: "15px",
+                padding: "0px 15px",
+                color: "grey",
+              }}
+            >
+              Estudiante
+            </Typography>
+          </Stack>
+        </Box>
       </Stack>
-      <InputChangesProfile />
+      <Stack>
+        <InputChangesProfile />
+      </Stack>
     </Box>
   );
 }

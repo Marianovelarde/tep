@@ -79,8 +79,40 @@ const examenes = [
 ];
 
 function CompTableExam() {
+
+
+  const CustomScrollbarTableContainer = styled(TableContainer)`
+  ::-webkit-scrollbar {
+    height: 12px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #C8C6C6;
+    border-radius: 10px;
+    max-width: 5x;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #164773;
+    width:'25px'
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #e4e4f4;
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-button {
+    display: none;
+   
+  }
+`;
+
   return (
-    <TableContainer component={Paper}>
+    <CustomScrollbarTableContainer component={Paper}  sx={{borderRadius:'12px',border:'1px solid lightgray',boxShadow:'none'}}>
       <Table sx={{ minWidth: 700 }} aria-label="customized table">
         <TableHead>
           <TableRow>
@@ -181,7 +213,7 @@ function CompTableExam() {
           ))}
         </TableBody>
       </Table>
-    </TableContainer>
+    </CustomScrollbarTableContainer>
   );
 }
 

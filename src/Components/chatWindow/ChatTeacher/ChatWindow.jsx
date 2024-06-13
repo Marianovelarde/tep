@@ -6,6 +6,8 @@ import ImgAvatar from "../Chat/Avatar";
 import VideoChat from "../Chat/VideoChat";
 import MenuIcon from "../Chat/MenuIcon";
 import InputMessage from "../Chat/inputMessage";
+import CircleIcon from '@mui/icons-material/Circle';
+
 
 export default function Chat({ chatMessages, currentChat, setChatMessages }) {
 
@@ -89,29 +91,33 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
                 }}
               >
                 <Stack direction="column">
-                  <Typography
-                  
-                    sx={{
-                      marginLeft: "10px",
-                      width: "103px",
-                      fontSize: "22px",
-                      fontFamily: "poppins",
-                      fontWeight: "700",
-                    }}
-                  >
-                    {currentChat.name}
-                  </Typography>
-                  <Typography
-                    component="p"
-                    sx={{
-                      fontSize: "14px",
-                      color: "#777777",
-                      marginLeft: "10px",
-                    }}
-                  >
-                    Online
-                  </Typography>
-                </Stack>
+
+<Typography
+
+  sx={{
+    marginLeft: "10px",
+    width: "103px",
+    fontSize: "22px",
+    fontFamily: "poppins",
+    fontWeight: "700",
+    }}
+>
+  {currentChat.name}
+</Typography>
+  <Stack sx={{display:'flex',flexDirection:'row',mb:-1,ml:'10px'}}>
+<CircleIcon sx={{ fontSize: 15, color: 'lightgreen' }} />
+<Typography
+  component="p"
+  sx={{
+    fontSize: "14px",
+    color: "#777777",
+    marginLeft: "10px",
+  }}
+>
+  Online
+</Typography>
+    </Stack>
+</Stack>
               </ListItemText>
               <Stack>
                 <VideoChat sx={{ marginRigth: "35px" }} />

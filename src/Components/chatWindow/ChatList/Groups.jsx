@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, Typography, ListItem, ListItemText, useMediaQuery,useTheme } from "@mui/material";
+import { Box, Typography, ListItem, ListItemText, useMediaQuery,useTheme,Stack } from "@mui/material";
 import ImgAvatar from "../Chat/Avatar";
 
 function Groups({ handleGroupSelect }) {
@@ -12,7 +12,6 @@ function Groups({ handleGroupSelect }) {
   ];
   const theme =useTheme()
      const xs = useMediaQuery(theme.breakpoints.down('sm'))
-     const md = useMediaQuery(theme.breakpoints.down('md'))
   return (
     <Box>
       <Box>
@@ -34,7 +33,7 @@ function Groups({ handleGroupSelect }) {
       </Box>
 
       {groups.map((group) => (
-        <ListItem
+        <ListItem  button
           sx={{
             borderBottom: "2px solid #C1BBEB",
             borderColor: "#C1BBEB",
@@ -51,6 +50,8 @@ function Groups({ handleGroupSelect }) {
           <ListItemText
             sx={{ width: "16px", marginLeft: "20px", marginTop: "10px" }}
           >
+           
+
             <Box direction="column">
               <Typography variant="subtitle1" sx={{ marginLeft: "10px" }}>
                 {group.name}
@@ -61,15 +62,36 @@ function Groups({ handleGroupSelect }) {
               >
                 Lorem ipsum...
               </Typography>
+            
             </Box>
           </ListItemText>
+          <Stack>
+          
           <Typography
             sx={{ fontFamily: "poppins", fontSize: "14px", color: "#777777" }}
           >
             {lastMessage ? lastMessage : ""}
           </Typography>
+          <Box
+              sx={{
+                backgroundColor: "#2196F3",
+                color: "#fff",
+                borderRadius: "50%",
+                width: "20px",
+                height: "20px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                ml: 1,
+                mb:-2
+                }}
+                >
+              2
+            </Box>
+              </Stack>
         </ListItem>
       ))}
+     
     </Box>
   );
 }

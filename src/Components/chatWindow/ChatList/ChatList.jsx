@@ -9,11 +9,12 @@ import {
   Divider,
   ListItemText,
   useMediaQuery,
-  useTheme
+  useTheme,
+  IconButton
 } from "@mui/material";
 import Groups from "./Groups";
 import ImgAvatar from "../Chat/Avatar";
-import SearchBar from "./Search";
+import SearchBar from "../ChatList/Search";
 
 export default function ChatList({ handleChatSelect, handleGroupSelect }) {
   const [chats, setChats] = useState([
@@ -33,7 +34,7 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
   const md = useMediaQuery(theme.breakpoints.up("md"));
 
   return (
-    <Box sx={{ alignItems: "center", borderLeft: "none",maxWidth:md ?'507px' : '100%',  border:'px solid green',padding:'10px'}}>
+    <Box sx={{ alignItems: "center", borderLeft: "none",maxWidth:md ?'507px' : '100%',padding:'10px' }}>
       <Paper
         sx={{     
           overflowY: "auto",
@@ -41,7 +42,11 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
            border: "none",
           flex:'wrap',       
           width:'100%',
-          boxShadow:'none'
+          boxShadow:'none',
+          heigth:'100%'
+         
+        
+        
         }}
       >
         <Stack
@@ -50,7 +55,6 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
             top: "0px",
             backgroundColor: "white",
             zIndex: 1,
-            
             
           }}
         >
@@ -106,7 +110,7 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
                 }}
               >
                 {chats.map((chat) => (
-                  <ListItem
+                  <ListItem button
                     sx={{
                       borderBottom: "2px solid #C1BBEB",
                       borderColor: "#C1BBEB",
@@ -114,6 +118,7 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
                       height: "80px",
                       marginLeft: xs ? '5px': "35px",
                       display: "flex",
+                     
                     }}
                     key={chat.id}
                     onClick={() => handleChatSelect(chat)}
@@ -141,8 +146,11 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
                         >
                           Lorem ipsum...
                         </Typography>
+                     
                       </Stack>
                     </ListItemText>
+                    <Stack>
+
                     <Typography
                       sx={{
                         fontFamily: "poppins",
@@ -153,7 +161,23 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
                     >
                       {lastMessage ? lastMessage : ""}
                     </Typography>
-                    <Divider />
+                    <Box
+              sx={{
+                backgroundColor: "#2196F3",
+                color: "#fff",
+                borderRadius: "50%",
+                width: "20px",
+                height: "20px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                ml: 1,
+                mb:-2
+              }}
+            >
+              2
+            </Box>
+                        </Stack>
                   </ListItem>
                 ))}
               </Box>
@@ -161,7 +185,8 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
           )}
         </List>
       </Paper>
-      <Stack
+      
+      <Stack 
         sx={{
           backgroundColor: "white",
           alignItems: "center",
@@ -173,9 +198,14 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
           padding: "0px 15px 0px 15px",
         }}
       >
+      
+<IconButton>
+
         <Typography component="p" sx={{ color: "#2EA4FE", fontSize: "18px", marginTop: "15px" }}>
           Ver Mas
         </Typography>
+</IconButton>
+      
       </Stack>
     </Box>
   );

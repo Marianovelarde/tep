@@ -6,6 +6,7 @@ import ImgAvatar from "./Avatar";
 import VideoChat from "./VideoChat";
 import MenuIcon from "./MenuIcon";
 import InputMessage from "./inputMessage";
+import CircleIcon from '@mui/icons-material/Circle';
 
 export default function Chat({ chatMessages, currentChat, setChatMessages }) {
 
@@ -44,11 +45,11 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
       handleSendMessage();
     }
   };
- 
+
   return (
     <Stack
       ref={messagesEndRef}
-      sx={{ height: "100%", maxHeight: "860px", overflowY: 'auto',scrollbarWidth:'none',width:'100%'}}
+      sx={{ heigth: "100%", maxHeight:  "850px", overflowY: 'auto',maxWidth:'100%', scrollbarWidth:'none',justifyContent:'center',overflowX:'hidden' , overflowx:'none',  }}
     >
       {currentChat ? (
         <>
@@ -57,15 +58,14 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
               position: "sticky",
               top: "0px",
               backgroundColor: "white",
-              zIndex: 1,
-           
+              zIndex:1 , 
             }}
           >
             <ListItem
               sx={{
-                overflowX:'none',
+                
                 borderColor: "#C1BBEB",
-                width:{xs:'100%'},
+                width:"100%",
                 height: "120px",
                 marginLeft:xs ? '20px': "35px",
                 display: "flex",
@@ -90,6 +90,7 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
                 }}
               >
                 <Stack direction="column">
+
                   <Typography
                   
                     sx={{
@@ -98,10 +99,12 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
                       fontSize: "22px",
                       fontFamily: "poppins",
                       fontWeight: "700",
-                    }}
+                      }}
                   >
                     {currentChat.name}
                   </Typography>
+                    <Stack sx={{display:'flex',flexDirection:'row',mb:-1,ml:'10px'}}>
+                  <CircleIcon sx={{ fontSize: 15, color: 'lightgreen' }} />
                   <Typography
                     component="p"
                     sx={{
@@ -112,6 +115,7 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
                   >
                     Online
                   </Typography>
+                      </Stack>
                 </Stack>
               </ListItemText>
               <Stack>
@@ -121,32 +125,34 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
                 <MenuIcon sx={{ marginRigth: "40px" }} />
               </Stack>
             </ListItem>
-          </Stack>
           <Stack sx={{alignItems:'center',marginTop:0}} >
 
           <Divider sx={{width:{xs:'370px',md:'100%'}}} />
+          </Stack>
           </Stack>
           <Box
             sx={{
               flexGrow: 1,
               marginBottom: "5px",
               
+              
             }}
           >
-            <Stack sx={{ margin: "35px" }}>
+            <Stack sx={{ margin: '30px' }}>
               {(chatMessages[currentChat.id] || []).map((msg, index) => (
                 <Stack
                   key={index}
                   sx={{
+                    
+                    display:'flex',
                     padding: "20px",
                    margin:'25px 5px 20px 20px' ,
                     borderRadius: "20px 20px 0px 20px",
                     alignSelf: msg.sender === "Me" ? "flex-end" : "flex-start",
                     backgroundColor:
-                      msg.sender === "Me" ? "#2ea4fe" : "#f5f5f5",
-                    
+                      msg.sender === "Me" ? "#2196F3" : "#f5f5f5",
+                     
                    
-                    color: "white",
                     position: "relative",
                     
                   }}
@@ -157,18 +163,21 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
                       fontFamily: "poppins",
                       fontWeight: "400px",
                       lineHeightL: "27px",
-                      color:{xs:'black'}
+                      padding:'4px',     
+                    color:
+                    msg.sender === 'Me'? "white": 'black',
                     }}
                   >
-                    {msg.sender}: {msg.content}
+                     {msg.content}
                   </Typography>
                   <Typography
                     variant="caption"
                     sx={{
                       color: "#cccccc",
-                      fontSize: "0.8rem",
+                      fontSize: "0.5rem",
                       position: "absolute",
                       bottom: "-25px",
+                      alignSelf:'flexEnd'
                     }}
                   >
                     {msg.time}
@@ -180,16 +189,21 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
           <Stack
             sx={{
               position: "absolute",
-              width: "95%",
-              bottom: 0,
+              width: "100%",
+              bottom: 7,
               left: 0,
-              width: "90%",
+              width: "93%",
               display: "flex",
-              padding: "25px",
+              padding: "20px",
               borderTop: "1px solid #e0e0e0",
               backgroundColor: "white",
               zIndex: 2,
-              height:{xs:'30px',md:'55px'}
+              height:{xs:'30px',md:'55px'},
+        
+             
+
+
+             
             }}
           >
             <InputMessage

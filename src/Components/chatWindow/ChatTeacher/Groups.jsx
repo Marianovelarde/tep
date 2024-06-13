@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, Typography, ListItem, ListItemText, useMediaQuery,useTheme } from "@mui/material";
+import { Box, Typography, ListItem, ListItemText, useMediaQuery,useTheme,Stack } from "@mui/material";
 import ImgAvatar from "../Chat/Avatar";
 
 function Groups({ handleGroupSelect }) {
@@ -33,7 +33,7 @@ function Groups({ handleGroupSelect }) {
       </Box>
 
       {groups.map((group) => (
-        <ListItem
+        <ListItem  button
           sx={{
             borderBottom: "2px solid #C1BBEB",
             borderColor: "#C1BBEB",
@@ -62,11 +62,30 @@ function Groups({ handleGroupSelect }) {
               </Typography>
             </Box>
           </ListItemText>
-          <Typography
+          <Stack>
+
+          <Typography   button
             sx={{ fontFamily: "poppins", fontSize: "14px", color: "#777777" }}
           >
             {lastMessage ? lastMessage : ""}
           </Typography>
+              <Box
+              sx={{
+                backgroundColor: "#2196F3",
+                color: "#fff",
+                borderRadius: "50%",
+                width: "20px",
+                height: "20px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                ml: 1,
+                mb:-2
+              }}
+            >
+              2
+            </Box>
+      </Stack>
         </ListItem>
       ))}
     </Box>

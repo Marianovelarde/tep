@@ -1,10 +1,13 @@
 import { useState } from "react";
-import { Box, Pagination, Stack, Typography, CircularProgress, LinearProgress } from "@mui/material";
+import { Box, Pagination, Stack, Typography, CircularProgress, LinearProgress, useMediaQuery, useTheme } from "@mui/material";
 import CompTableExam from "../../Components/Tables/CompTableExam.jsx";
 import CompCardActivitiesStudent from "../../Components/Cards/CompCardActivitiesStudent.jsx";
 
 const PageStatistics = () => {
   const [activeTab, setActiveTab] = useState("tasks");
+
+  const theme =useTheme();
+  const lg = useMediaQuery(theme.breakpoints.up('lg'))
 
   return (
     <Stack
@@ -14,10 +17,12 @@ const PageStatistics = () => {
         paddingTop: { xs: "100px", sm: "120px" },
         display: "flex",
         alignItems: "start",
-        minHeight: "calc(100vh - 200px)",
-        marginTop: "30px"
+        minHeight: "calc(100vh)",
+       
       }}
     >
+      <Stack sx={{ml:'30px'}}>
+
       <Typography
         variant="h5"
         sx={{
@@ -27,6 +32,7 @@ const PageStatistics = () => {
           fontWeight: 700,
           lineHeight: "48px",
           textAlign: "left",
+          mt:'40px',
         }}
       >
         Mis estadísticas
@@ -38,6 +44,7 @@ const PageStatistics = () => {
         Aquí podrás ver tu progreso en los materiales de estudio, tus exámenes y calificaciones
       </Typography>
 
+          </Stack>
       <Box
         sx={{
           width: "100%",
@@ -53,8 +60,8 @@ const PageStatistics = () => {
             width: "100%",
             display: "flex",
             alignItems: "center",
-            justifyContent: "space-between",
-            gap: "30px",
+          
+            gap: "60px",
             order: { xs: 2, md: 1 },
           }}
         >
@@ -100,8 +107,11 @@ const PageStatistics = () => {
             </Typography>
           </Stack>
 
+          
           {activeTab === "tasks" && (
             <>
+            
+
               <CompCardActivitiesStudent
                 value={100}
                 state="Terminada"
@@ -125,8 +135,10 @@ const PageStatistics = () => {
               >
                 <Pagination count={10} />
               </Stack>
-            </>
+                
+          </>
           )}
+        
 
           {activeTab === "exams" && (
             <>
@@ -141,7 +153,7 @@ const PageStatistics = () => {
                   marginTop: "30px",
                 }}
               >
-                <Pagination count={10} />
+              <Pagination count={10} marginTop={10}/>
               </Stack>
             </>
           )}
@@ -151,12 +163,19 @@ const PageStatistics = () => {
         {activeTab === "tasks" && (
           <Box
             sx={{
+            
+              maxWidth:'385px',
+              height:lg ? '750px' : '650px',
               flex: { xs: "0 0 100%", md: "0 0 30%" },
-              background: "#F2F2F2", // Updated to match the background color in the provided image
+              background: "#FFFFFF", 
               padding: "20px",
               borderRadius: "8px",
               boxShadow: "0 2px 4px rgba(0, 0, 0, 0.1)",
               order: { xs: 1, md: 2 },
+              mt: lg ? -10 : 1,
+              width:lg ? '380px' : '90%',
+              m:'0px auto'
+              
             }}
           >
             <Typography
@@ -174,36 +193,49 @@ const PageStatistics = () => {
               Estadística general
             </Typography>
             <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                marginTop: "20px",
-                position: "relative",
-              }}
-            >
-              <CircularProgress
-                variant="determinate"
-                value={10}
-                size={298.21}
-                thickness={4}
-                sx={{ color: "#46BD84" }}
-              />
-              <Typography
-                variant="caption"
-                component="div"
-                color="textSecondary"
-                sx={{
-                  position: "absolute",
-                  fontSize: "20px",
-                  fontWeight: "bold",
-                  color: "#46BD84",
-                }}
-              >
-                Unit 1
+      sx={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginTop: '20px',
+        position: 'relative',
+       
+      }}
+    >
+      {/* Fondo gris */}
+      <CircularProgress
+        variant="determinate"
+        value={100}
+        size={298.21}
+        thickness={4}
+        sx={{ color: '#E0E0E0', position: 'absolute' }}
+      />
+      <CircularProgress
+        variant="determinate"
+        value={10}
+        size={298.21}
+        thickness={4}
+        sx={{ color: '#46BD84' }}
+      />
+      <Typography
+        variant="caption"
+        component="div"
+        color="textSecondary"
+        sx={{
+          position: 'absolute',
+          fontSize: lg ? '30px' : '20px',
+          fontWeight: 800,
+          color: '#46BD84',
+        }}
+      >
+        Unit 1
+      </Typography>
+    </Box>
+            <Box sx={{ marginTop: "40px" }}>
+              <Stack  sx={{display:'flex',flexDirection:'row'}}>
+              <Typography variant="body2" sx={{ color: "#484964", marginTop: "10px" }}>
+                10%
               </Typography>
-            </Box>
-            <Box sx={{ marginTop: "20px" }}>
               <Stack alignItems="center" spacing={2}>
                 <Typography variant="body2" sx={{ color: "#484964" }}>
                   Contenido realizado con éxito:
@@ -218,13 +250,17 @@ const PageStatistics = () => {
                       backgroundColor: "#D7D7D7",
                       "& .MuiLinearProgress-bar": {
                         backgroundColor: "#4CAF50",
-                      },
-                    }}
-                  />
+                        },
+                        }}
+                        />
                 </Box>
               </Stack>
+             
+                  </Stack>
+                  <Stack  sx={{display:'flex',flexDirection:'row',mt:'35px'}}>
+
               <Typography variant="body2" sx={{ color: "#484964", marginTop: "10px" }}>
-                10%
+                90%
               </Typography>
 
               <Stack alignItems="center" spacing={2} sx={{ marginTop: "20px" }}>
@@ -246,9 +282,7 @@ const PageStatistics = () => {
                   />
                 </Box>
               </Stack>
-              <Typography variant="body2" sx={{ color: "#484964", marginTop: "10px" }}>
-                90%
-              </Typography>
+                  </Stack>
             </Box>
           </Box>
         )}

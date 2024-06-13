@@ -9,7 +9,8 @@ import {
   Divider,
   ListItemText,
   useMediaQuery,
-  useTheme
+  useTheme,
+  IconButton
 } from "@mui/material";
 import Groups from "./Groups";
 import ImgAvatar from "../Chat/Avatar";
@@ -109,7 +110,7 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
                 }}
               >
                 {chats.map((chat) => (
-                  <ListItem
+                  <ListItem button
                     sx={{
                       borderBottom: "2px solid #C1BBEB",
                       borderColor: "#C1BBEB",
@@ -145,19 +146,40 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
                         >
                           Lorem ipsum...
                         </Typography>
+                   
                       </Stack>
                     </ListItemText>
-                    <Typography
-                      sx={{
-                        fontFamily: "poppins",
-                        fontSize: "14px",
-                        color: "#777777",
-                        marginTop: "-20px",
-                      }}
-                    >
-                      {lastMessage ? lastMessage : ""}
-                    </Typography>
-                    <Divider />
+                    <Stack >
+
+<Typography
+  sx={{
+    fontFamily: "poppins",
+    fontSize: "14px",
+    color: "#777777",
+    marginTop: "-20px",
+  }}
+>
+  {lastMessage ? lastMessage : ""}
+</Typography>
+<Box
+sx={{
+backgroundColor: "#2196F3",
+color: "#fff",
+borderRadius: "50%",
+width: "20px",
+height: "20px",
+display: "flex",
+alignItems: "center",
+justifyContent: "center",
+
+mb:-2
+
+
+}}
+>
+2
+</Box>
+</Stack>
                   </ListItem>
                 ))}
               </Box>
@@ -177,9 +199,12 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
           padding: "0px 15px 0px 15px",
         }}
       >
+        <IconButton>
+
         <Typography component="p" sx={{ color: "#2EA4FE", fontSize: "18px", marginTop: "15px" }}>
           Ver Mas
         </Typography>
+        </IconButton>
       </Stack>
     </Box>
   );

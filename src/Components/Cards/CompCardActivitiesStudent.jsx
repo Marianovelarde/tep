@@ -26,14 +26,16 @@ const CompCardActivitiesStudent = ({ state, date, value, finish = false }) => {
   const lg = useMediaQuery(theme.breakpoints.up("lg"));
   const sm = useMediaQuery(theme.breakpoints.up("sm"));
   return (
-    <Box sx={{}} >
+    <Box sx={{width:lg ?'100%':'90%' }} >
       {!lg ? (
         <Stack
           sx={{
-            width: sm ? "95%" : "90%",
+            width: sm ? "100%" : "100%",
             borderRadius: "8px",
             padding: "15px",
             backgroundColor: "#fff",
+             height:'180px'
+          
           }}
         >
           <Stack
@@ -45,6 +47,8 @@ const CompCardActivitiesStudent = ({ state, date, value, finish = false }) => {
               justifyContent: "space-between",
               borderBottom: "1px solid lightgray",
               paddingBottom: "15px",
+            
+              
             }}
           >
             <Typography>Unit 1</Typography>
@@ -64,6 +68,8 @@ const CompCardActivitiesStudent = ({ state, date, value, finish = false }) => {
                 paddingTop: "3px",
                 paddingBottom: "3px",
                 fontSize: "13px",
+                
+                
               }}
             >
               {state}

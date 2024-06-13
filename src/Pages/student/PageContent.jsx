@@ -1,6 +1,6 @@
 import { Stack, Typography, useMediaQuery } from "@mui/material";
 
-import CompTableExercises from "../../Components/Tables/CompTableExercises";
+import CompTableExercisesStudent from "../../Components/Tables/CompTableExerciseStudent";
 import { useTheme } from "@emotion/react";
 
 
@@ -10,19 +10,14 @@ const PageContent = () => {
   return (
     <Stack
       sx={{
-        background: "#EDEDED",
-        padding: sm ? "20px" : "20px",
-        paddingTop: "138px",
-        display: "flex",
-        alignItems: "start",
-        gap: "40px",
+  
       }}
     >
      
   
 
      
-      <CompTableExercises />
+      <CompTableExercisesStudent />
     </Stack>
   );
 };
