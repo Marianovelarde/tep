@@ -1,11 +1,11 @@
 import { Stack } from "@mui/material"
-// import Libro1 from '../Libro01/Unit-01/ModalExercises'
-
+import Libro1 from '../Libro01/Unit-01/ModalExercises'
+import Page80 from "../Components/Libros/Libro-01/Unit-1/Page80"
 
 export const PageLibro = () => {
   return (
-    <Stack>
-        
+    <Stack sx={{display:'flex', alignItems:'center', justifyContent:'center'}}>
+        <Page80/>
     </Stack>
   )
 }
