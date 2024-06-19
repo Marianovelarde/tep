@@ -1,6 +1,6 @@
 import { Stack, Box, Typography } from '@mui/material'
 import React from 'react'
-import imagen1 from '../../assets/imgBookPages/page98_1.png'
+import imagen1 from '../../../../assets/imgBookPages/page98_1.png'
 const Page98 = () => {
     return (
         <Stack sx={{ width: '630px', height: '842px', border: 1 }}>
