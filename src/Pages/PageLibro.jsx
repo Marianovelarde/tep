@@ -2,7 +2,7 @@ import { Stack } from "@mui/material"
 import Libro1 from '../Libro01/Unit-01/ModalExercises'
 import Page80 from "../Components/Libros/Libro-01/Unit-1/Page80"
 import Page98 from "../Components/Libros/Libro-01/Unit-3/Page98"
-import Page12 from "../Components/Libros/Libro-01/Unit-3/Page12"
+import Page12 from "../Components/Libros/Libro-01/Unit-2/Page12"
 
 
 
