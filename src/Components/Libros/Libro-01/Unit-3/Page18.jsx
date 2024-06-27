@@ -4,9 +4,9 @@ import React from 'react'
 
 const page18 = () => {
   return (
-    <Stack sx={{ width: '630px', height: '842px', position: 'relative', border: 1, paddingTop: '43px', display: 'flex', flexDirection: 'column' }}>
+    <Stack sx={{ width: '630px', height: '842px', position: 'relative', border: 1, display: 'flex', flexDirection: 'column' }}>
 
-      <Box sx={{ width: '385px', height: '41px', marginLeft: '33px', bgcolor: '#D9E8FF', borderRadius: '20px' }}>
+      <Box sx={{ width: '385px', height: '41px',marginTop:'43px', marginLeft: '33px', bgcolor: '#D9E8FF', borderRadius: '20px' }}>
         <Typography sx={{ fontSize: '20px', fontWeight: 700, color: '#164773', marginLeft: '35px', marginTop: '5px' }}>
           4.- GRAMMAR FOCUS:
         </Typography>
@@ -22,95 +22,10 @@ const page18 = () => {
         2. Structure:
       </Typography>
 
-      {/* <TableContainer >
-        <Table sx={{ height: '360px', width: '564px',marginLeft:'33px',marginTop:'16px' }}>
-          <TableHead sx={{bgcolor:'#164773'}}>
-            <TableRow sx={{height:'40px'}}>
-                <TableCell sx={{width:'80px',p:0,border:'1px solid #8988AA',fontSize:'12px',fontWeight:700,color:'#F2F2F2',fontFamily:'Inter'}}>
-                  Form
-                </TableCell>
-                <TableCell sx={{width:'65px',p:0,border:'1px solid #8988AA',fontSize:'12px',fontWeight:700,color:'#F2F2F2',fontFamily:'Inter'}}>
-                  Subject
-                </TableCell>
-                <TableCell sx={{minWidth:'56.41px',p:0,border:'1px solid #8988AA',fontSize:'12px',fontWeight:700,color:'#F2F2F2',fontFamily:'Inter'}}>
-                  Verb "Like"
-                </TableCell>
-                <TableCell sx={{minWidth:'157px',p:0,border:'1px solid #8988AA',fontSize:'12px',fontWeight:700,color:'#F2F2F2',fontFamily:'Inter'}}>
-                  Usage
-                </TableCell>
-                <TableCell sx={{minWidth:'206.39px',p:0,border:'1px solid #8988AA',fontSize:'12px',fontWeight:700,color:'#F2F2F2',fontFamily:'Inter'}}>
-                  Examples
-                </TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody sx={{height:'320px'}}>
-              <TableRow>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-                <TableCell></TableCell>
-              </TableRow>
-              
-          </TableBody>
-
-
-
-
-        </Table>
-      </TableContainer> */}
+      
       <table style={{ width: '564px', height: '360px', marginLeft: '33px', marginTop: '16px', borderCollapse: 'collapse' }}>
         <thead style={{ backgroundColor: '#164773'}}>
-          <tr style={{ height: '40px',color:'white' }}>
+          <tr style={{ height: '40px',color:'#F2F2F2' }}>
             <th style={{ width: '80px', border: '1px solid #8988AA' }}><Typography sx={{fontSize: '12px', fontWeight: 700,fontFamily:'Inter'}}>Form</Typography></th>
             <th style={{ width: '65px', border: '1px solid #8988AA' }}><Typography sx={{fontSize: '12px', fontWeight: 700,fontFamily:'Inter'}}>Subject</Typography></th>
             <th style={{ width: '56.41px', border: '1px solid #8988AA' }}><Typography sx={{fontSize: '12px', fontWeight: 700,fontFamily:'Inter'}}>Verb "Like"</Typography></th>
@@ -221,9 +136,9 @@ const page18 = () => {
         </Box>
       </Box>
 
-        <Typography sx={{position:'absolute',fontSize:'12px',fontWeight:600,bottom:'9px',left:'308px'}}>
-          25
-        </Typography>
+      <Box sx={{ width: '100%', textAlign: 'center', position: 'absolute', bottom: '9px',height:'15px' }}>
+                <Typography sx={{ fontSize: '12px', fontWeight: 600 }}>25</Typography>
+            </Box>
 
     </Stack>
   )

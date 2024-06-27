@@ -5,9 +5,9 @@ import imagen1 from '../../../../assets/imgBookPages/page94_1.png'
 
 const Page94 = () => {
     return (
-        <Stack sx={{ width: '630px', height: '842px', position: 'relative', border: 1, paddingTop: '44px', display: 'flex', flexDirection: 'column' }}>
+        <Stack sx={{ width: '630px', height: '842px', position: 'relative', border: 1, display: 'flex', flexDirection: 'column' }}>
 
-            <Box sx={{ width: '553px', height: '41px', marginLeft: '33px', bgcolor: '#D9E8FF', borderRadius: '20px' }}>
+            <Box sx={{ width: '553px', height: '41px', marginLeft: '33px', bgcolor: '#D9E8FF', borderRadius: '20px',marginTop:'44px' }}>
                 <Typography sx={{ fontSize: '20px', fontWeight: 700, color: '#164773', marginLeft: '35px', marginTop: '7px' }}>
                     8.- Vocabulary Exercise: foods and Frequency
                 </Typography>
@@ -38,9 +38,9 @@ const Page94 = () => {
             </Box>
 
             <img style={{ width: '386px', height: '257px', marginLeft: '122px', marginTop: '53.64px' }} src={imagen1} alt="" />
-            <Typography sx={{ position: 'absolute', fontSize: '12px', fontWeight: 600, bottom: '9px', left: '308px' }}>
-                28
-            </Typography>
+            <Box sx={{ width: '100%', textAlign: 'center', position: 'absolute', bottom: '9px',height:'15px' }}>
+                <Typography sx={{ fontSize: '12px', fontWeight: 600 }}>28</Typography>
+            </Box>
         </Stack>
     )
 }

@@ -6,20 +6,21 @@ import image3 from '../../../../assets/imgBookPages/page14_3.png'
 import image4 from '../../../../assets/imgBookPages/page14_4.png'
 import image5 from '../../../../assets/imgBookPages/page14_5.png'
 import volume from '../../../../assets/imgBookPages/page14_volume.png'
+import ModalExercises from '../../../../Libro01/Unit-01/ModalExercises'
 
 const Page14 = () => {
     return (
-        <Stack sx={{ width: '630px', height: '842px', position: 'relative', paddingX: '27px', border: 1, paddingTop: '31px', display: 'flex', flexDirection: 'column' }}>
+        <Stack sx={{ width: '630px', height: '842px', position: 'relative', border: 1, display: 'flex', flexDirection: 'column' }}>
 
-            <Box component='div' sx={{ width: '100%', minHeight: '45px', borderRadius: '20px', bgcolor: '#D9E8FF', display: 'flex', alignItems: 'center' }}>
+            <Box component='div' sx={{ width: '576px', minHeight: '45px', borderRadius: '20px', bgcolor: '#D9E8FF', display: 'flex', alignItems: 'center',marginLeft:'27px',marginTop:'31px' }}>
                 <Typography sx={{ ml: '26px', fontWeight: 700, fontSize: '20px', color: '#164773' }}>
                     11.- Listening Exercise: Numbers and Objects
                 </Typography>
             </Box>
 
-            <Box sx={{ height: '28px', width: '100%', display: 'flex', marginLeft: '5px', marginTop: '19px' }}>
-                <img style={{ width: '27px', height: '28px', marginRight: '12px' }} src="" alt="" />
-                <Typography sx={{ fontSize: '12px', fontWeight: 700, width: '468px' }}>
+            <Box sx={{ height: '28px', width: '100%', display: 'flex', marginLeft: '32px', marginTop: '17px' }}>
+                <ModalExercises/>
+                <Typography sx={{ fontSize: '12px', fontWeight: 700, width: '468px',marginLeft:'12px',lineHeight:'14.63px' }}>
                     Listen to a list of items in a store. Write down the number of each item mentioned.
                 </Typography>
                 <img style={{ width: '18px', height: '18px' }} src={volume} alt="" />
@@ -47,7 +48,7 @@ const Page14 = () => {
             </Box>
 
             <img style={{ position: 'absolute', right: '0', top: '154px', width: '205px', height: '307.5px', objectFit: 'cover' }} src={image1} alt="" />
-            <img style={{ position: 'absolute', left: '0', top: '389px', height: '493px', width: '236px',scale:'crop', objectFit: 'contain' }} src={image2} alt="" />
+            <img style={{ position: 'absolute', left: '0', top: '389px', height: '493px', width: '236px', objectFit: 'contain' }} src={image2} alt="" />
 
 
             <Typography sx={{ fontSize: '12px', fontWeight: 600, position: 'absolute', bottom: '9px', marginLeft: '308.5px' }}>

@@ -27,9 +27,9 @@ const Page16 = () => {
         </Typography>
       </Box>
 
-      <Typography sx={{position:'absolute',fontSize:'12px',fontWeight:600,bottom:'9px',left:'308px'}}>
-          22
-        </Typography>
+      <Box sx={{ width: '100%', textAlign: 'center', position: 'absolute', bottom: '9px',height:'15px' }}>
+                <Typography sx={{ fontSize: '12px', fontWeight: 600 }}>22</Typography>
+            </Box>
 
     </Stack>
   )
