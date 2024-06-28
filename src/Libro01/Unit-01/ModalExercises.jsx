@@ -28,12 +28,25 @@ const ModalExercises = () => {
   ];
 
   return (
-    <Box>
+    <Box sx={{ width: "27px", height: "28px" }}>
       <Button
-        sx={{ bgcolor: Colors.primary.main, p: 2, borderRadius: "50%" }}
+        sx={{
+          bgcolor: Colors.primary.main,
+          p: 0,
+          borderRadius: "50%",
+          minWidth: "100%",
+          height: "100%",
+        }}
         onClick={handleOpen}
       >
-        <NearMeIcon sx={{ color: "white", transform: "rotate(-100deg)" }} />
+        <NearMeIcon
+          sx={{
+            color: "white",
+            transform: "rotate(-100deg)",
+            width: "100%",
+            height: "13px",
+          }}
+        />
       </Button>
       <Modal
         open={open}
