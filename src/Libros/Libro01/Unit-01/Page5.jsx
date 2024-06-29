@@ -30,7 +30,7 @@ const Page5 = () => {
   ];
 
   return (
-    <Stack sx={{ m: '35px auto', minWidth: '700px', border: '1px solid lightgray', p: '35px' }}>
+    <Stack sx={{ m: '35px auto', minWidth: '700px', border: '1px solid lightgray', p: '35px 35px 10px',maxWidth:'1200px' }}>
       <Stack sx={{ bgcolor: '#D9E8FF', borderRadius: '50px', height: '50px', p: '10px' }}>
         <Typography sx={{ fontSize: '25px', m: '5px 40px', color: '#164773', fontWeight: 800 }}>4. INTRODUCE YOURSELF: </Typography>
       </Stack>
@@ -141,6 +141,9 @@ const Page5 = () => {
           </Grid>
         </Box>
       </Box>
+    </Stack>
+    <Stack sx={{m:'10px auto'}}>
+      <Typography sx={{fontWeight:800}}>4</Typography>
     </Stack>
     </Stack>
   );

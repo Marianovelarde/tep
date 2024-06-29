@@ -1,14 +1,19 @@
 import { Stack } from "@mui/material"
 // import Libro1 from '../Libro01/Unit-01/ModalExercises'
-import Page4 from '../Libro01/Unit-01/Page4'
-import Page5 from "../Libro01/Unit-01/Page5"
+// import Page4 from '../Libros/Unit-01/Page4'
+// import Page5 from "../Libros/Unit-01/Page5"
+// import Page83 from '../Libros/Unit-01/Page83'
+// import Page8 from '../Libros/Unit-01/Page8'
+import Page11  from "../Libros/Libro01/Unit-02/Page11"
+import Page88 from "../Libros/Libro01/Unit-02/Page88"
 
 
 export const PageLibro = () => {
   return (
     <Stack>
         {/* <Libro1/> */}
-        <Page5/>
+        <Page88/>
+
     </Stack>
   )
 }
