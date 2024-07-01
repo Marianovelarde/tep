@@ -207,7 +207,7 @@ export default function Page88() {
                         <TableCell
                           rowSpan={section.rules.length}
                           sx={{
-                            fontWeight: 400,
+                            fontWeight: 600,
                             fontSize: md ? "12px" : "18px",
                             borderRight: "1px solid #164773",
                             borderBottom: "1px solid #164773",
