@@ -352,97 +352,57 @@ export default function Page96() {
             }}
           >
             <svg
-              width="226"
-              height="1"
-              viewBox="0 0 226 1"
+              width="248"
+              height="116"
+              viewBox="0 0 248 116"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
             >
               <line
                 x1="2.18557e-08"
                 y1="0.75"
-                x2="226"
-                y2="0.75002"
+                x2="248"
+                y2="0.750022"
                 stroke="black"
                 stroke-width="0.5"
               />
-            </svg>
-            <svg
-              width="226"
-              height="1"
-              viewBox="0 0 226 1"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
               <line
                 x1="2.18557e-08"
-                y1="0.75"
-                x2="226"
-                y2="0.75002"
+                y1="23.75"
+                x2="248"
+                y2="23.75"
                 stroke="black"
                 stroke-width="0.5"
               />
-            </svg>
-            <svg
-              width="226"
-              height="1"
-              viewBox="0 0 226 1"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
               <line
                 x1="2.18557e-08"
-                y1="0.75"
-                x2="226"
-                y2="0.75002"
+                y1="46.75"
+                x2="248"
+                y2="46.75"
                 stroke="black"
                 stroke-width="0.5"
               />
-            </svg>
-            <svg
-              width="226"
-              height="1"
-              viewBox="0 0 226 1"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
               <line
                 x1="2.18557e-08"
-                y1="0.75"
-                x2="226"
-                y2="0.75002"
+                y1="69.75"
+                x2="248"
+                y2="69.75"
                 stroke="black"
                 stroke-width="0.5"
               />
-            </svg>
-            <svg
-              width="226"
-              height="1"
-              viewBox="0 0 226 1"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
               <line
                 x1="2.18557e-08"
-                y1="0.75"
-                x2="226"
-                y2="0.75002"
+                y1="92.75"
+                x2="248"
+                y2="92.75"
                 stroke="black"
                 stroke-width="0.5"
               />
-            </svg>
-            <svg
-              width="226"
-              height="1"
-              viewBox="0 0 226 1"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
               <line
                 x1="2.18557e-08"
-                y1="0.75"
-                x2="226"
-                y2="0.75002"
+                y1="115.75"
+                x2="248"
+                y2="115.75"
                 stroke="black"
                 stroke-width="0.5"
               />
