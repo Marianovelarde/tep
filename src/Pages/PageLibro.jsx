@@ -8,13 +8,17 @@ import Page11  from "../Libros/Libro01/Unit-02/Page11"
 import Page88 from "../Libros/Libro01/Unit-02/Page88"
 import Page91 from '../Libros/Libro01/Unit-02/Page91'
 import Page92 from "../Libros/Libro01/Unit-03/Page92"
+import Page19  from "../Libros/Libro01/Unit-03/Page19"
+import Page95 from '../Libros/Libro01/Unit-03/Page95'
+import Page148 from '../Libros/Libro01/Unit-09/Page148'
+import Page59 from '../Libros//Libro01/Unit-09/Page59'
 
 
 export const PageLibro = () => {
   return (
     <Stack>
         {/* <Libro1/> */}
-        <Page92/>
+        <Page59/>
 
     </Stack>
   )

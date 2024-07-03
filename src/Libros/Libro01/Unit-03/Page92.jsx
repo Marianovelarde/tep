@@ -44,7 +44,7 @@ const items = [
       minWidth: "1000px",
       border: "1px solid lightgray",
       p: "35px 0px 5px",
-      maxWidth: md ? "100%" : "1400px",
+      maxWidth: md ? "100%" : "1800px",
     }}
   >
 <Stack sx={{m:'0px auto 25px'}}>
