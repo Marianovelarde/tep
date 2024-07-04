@@ -1,15 +1,60 @@
-<<<<<<< HEAD
 body {
+  padding: 0;
+  margin: 0;
+  text-decoration: none !important;
+  box-sizing: border-box;
+  font-family: "Montserrat", sans-serif;
+}
 
-    padding: 0;
-    margin: 0;
-=======
-body{
-    margin: 0;
-    padding: 0;
-<<<<<<< HEAD
-    text-decoration: none !important;
-=======
->>>>>>> a174a51d7c14322babddf98b4f2e909e19752bdb
->>>>>>> main
+ul,
+li {
+  padding: 0;
+}
+
+p {
+  margin: 0;
+}
+
+/* ? ------------------------------ CSS PARA EL LIBRO - CODIGO REUTILIZABLE */
+/* *Utilizar etiquetas de html para que todas las etiquetas funcionen correctamente */
+
+/* *Utilizar al comienzo de cada Unidad, por ejemplo: Unit 1 */
+.unit {
+  font-style: italic;
+  background-color: #d9e8ff;
+  border-radius: 0 100px 100px 0;
+  padding: 10px 40px;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* *Utilizar en titulos muy grandes que se encuentran al principio de cada unidad */
+.bigBookTitles {
+  font-style: italic;
+  background-color: "#D9E8FF";
+  border-radius: 100px;
+  padding: 10px;
+  font-size: 1.5rem;
+  font-weight: "700";
+}
+
+/* *Utilizar en titulos de la actividad que lleva fondo */
+/* !El width lo manejan dentro del div que esten utilizando en su momento */
+/* !Recomiendo utilizar etiquetas h3 para este caso para mayor legibilidad del codigo */
+.blueTitleWBG {
+  text-transform: uppercase;
+  background-color: #d9e8ff;
+  color: #164773;
+  padding: 15px 20px;
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* *Utilizar en cada una de las paginas para el margen de las paginas. */
+/* !Se puede utilizar tanto en divs como en etiquetas Box de Material UI */
+.bookContainer {
+  width: 90%;
+  margin: 0 auto;
+  padding-top: "30px";
 }
