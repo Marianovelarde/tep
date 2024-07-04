@@ -12,13 +12,19 @@ import Page19  from "../Libros/Libro01/Unit-03/Page19"
 import Page95 from '../Libros/Libro01/Unit-03/Page95'
 import Page148 from '../Libros/Libro01/Unit-09/Page148'
 import Page59 from '../Libros//Libro01/Unit-09/Page59'
+import Page149 from '../Libros//Libro01/Unit-09/Page149'
+import Page147 from '../Libros//Libro01/Unit-09/Page147'
+import Page60 from '../Libros//Libro01/Unit-09/Page60'
+
+
+
 
 
 export const PageLibro = () => {
   return (
     <Stack>
         {/* <Libro1/> */}
-        <Page59/>
+        <Page60/>
 
     </Stack>
   )

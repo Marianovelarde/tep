@@ -33,7 +33,7 @@ export default function Page59() {
             width: "600px",
             height: "50px",
             p: "10px",
-            
+            m:'0px 40px'
           }}
         >
           <Typography
@@ -80,7 +80,7 @@ export default function Page59() {
             width: "780px",
             height: "50px",
             p: "10px",
-            m: "0px 40px",
+            m: "0px 60px",
           }}
         >
           <Typography
