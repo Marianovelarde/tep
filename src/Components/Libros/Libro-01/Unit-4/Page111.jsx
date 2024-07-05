@@ -1,5 +1,6 @@
 import { Box, Stack, Typography } from "@mui/material";
-import imagen1 from "../../../../assets/imgBookPages/page109_1.png";
+import imagen1 from "../../../../assets/imgBookPages/page111_1.png";
+import imagen2 from "../../../../assets/imgBookPages/page111_2.png";
 
 export default function Page111() {
   return (
@@ -16,7 +17,7 @@ export default function Page111() {
         <h3 className="blueTitleWBG">
           17.- Pronunciation Exercise: Consonant Sounds
         </h3>
-        <p>
+        <p style={{ marginBottom: "30px" }}>
           Practicing the /f/ and /v/ sounds is crucial for clear pronunciation,
           especially in words like "photo" and "video." Here are five words for
           each sound, with the /f/ and /v/ sounds highlighted:
@@ -55,7 +56,70 @@ export default function Page111() {
               </ul>
             </Box>
           </Box>
-          <Box></Box>
+          <Box style={{ position: "relative" }}>
+            <div
+              style={{
+                position: "absolute",
+                top: -12,
+                left: -12,
+                width: "350px",
+                height: "230px",
+                backgroundColor: "#FED98B",
+                transform: "rotate(-3deg)",
+                zIndex: -1,
+                borderRadius: "20px",
+              }}
+            />
+            <img
+              src={imagen1}
+              alt=""
+              style={{
+                width: "320px",
+                height: "200px",
+                objectFit: "cover",
+                borderRadius: "20px",
+              }}
+            />
+          </Box>
+        </Box>
+
+        <p style={{ margin: "30px 0" }}>
+          When practicing these sounds, pay attention to how your mouth and lips
+          move. For the /f/ sound, the upper teeth gently touch the lower lip,
+          and air is pushed out. For the /v/ sound, the vocal cords vibrate as
+          the air is expelled
+        </p>
+
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            position: "relative",
+          }}
+        >
+          <div
+            style={{
+              position: "absolute",
+              top: -8,
+              left: 70,
+              width: "80%",
+              height: "250px",
+              backgroundColor: "#FED98B",
+              transform: "rotate(-3deg)",
+              zIndex: -1,
+              borderRadius: "20px",
+            }}
+          />
+          <img
+            src={imagen2}
+            alt=""
+            style={{
+              width: "80%",
+              height: "250px",
+              objectFit: "cover",
+              borderRadius: "20px",
+            }}
+          />
         </Box>
       </Box>
 
