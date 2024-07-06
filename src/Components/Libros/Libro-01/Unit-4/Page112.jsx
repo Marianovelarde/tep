@@ -1,6 +1,4 @@
 import { Box, Stack, Typography } from "@mui/material";
-import imagen1 from "../../../../assets/imgBookPages/page111_1.png";
-import imagen2 from "../../../../assets/imgBookPages/page111_2.png";
 
 export default function Page112() {
   return (
