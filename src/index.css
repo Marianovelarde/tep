@@ -15,6 +15,17 @@ p {
   margin: 0;
 }
 
+.bold {
+  font-weight: bold;
+}
+
+.gradiente {
+  font-weight: bold;
+  background: linear-gradient(to right, #aeaec1, #c1c1d1, #ffffff);
+  display: inline-block; /* Necesario para aplicar el gradiente solo al texto */
+  padding: 8px 12px;
+}
+
 /* ? ------------------------------ CSS PARA EL LIBRO - CODIGO REUTILIZABLE */
 /* *Utilizar etiquetas de html para que todas las etiquetas funcionen correctamente */
 
