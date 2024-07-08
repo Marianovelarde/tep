@@ -141,30 +141,6 @@ export default function Page119() {
                 border: "6px solid #718EBF",
               }}
             />
-
-            {/* <Box
-              style={{
-                overflow: "hidden",
-                width: "350px",
-                height: "300px",
-                position: "relative",
-                clipPath: "polygon(0 0, 80% 0, 100% 50%, 80% 100%, 0 100%)",
-                margin: "0 0 50px 0",
-                border: "6px solid #718EBF",
-              }}
-            >
-              <img
-                src={imagen1}
-                alt=""
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                  transform: "skewX(20deg)",
-                  margin: "0 -20% 0 -10%",
-                }}
-              />
-            </Box> */}
           </Box>
         </Box>
       </Box>
