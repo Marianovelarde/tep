@@ -15,7 +15,7 @@ const Page132 = () => {
             <Box sx={{ width: '605px', height: '130px', marginLeft: '25px', marginTop: '42px', display: 'flex' }}>
                 <Box sx={{ height: '100%', width: '100%' }}>
                     <Box sx={{ width: '302px', minHeight: '41px', bgcolor: '#D9E8FF', borderRadius: '20px', display: 'flex', alignItems: 'center', marginLeft: '11px' }}>
-                        <Typography sx={{ fontSize: '20px', fontWeight: 700, lineHeight: '24.38px', marginLeft: '36px', height: '24px' }}>1.- A Pair Work</Typography>
+                        <Typography sx={{ fontSize: '20px', fontWeight: 700, lineHeight: '24.38px', marginLeft: '36px', height: '24px',color:'#164773' }}>1.- A Pair Work</Typography>
                     </Box>
                     <ul style={{ fontSize: '8px', height: '38px', marginTop: '31px', padding: '0', marginLeft: '15px' }}>
                         <li><Typography sx={{ fontSize: '12px', fontWeight: 400, lineHeight: '14.63px' }}>With a partner, discuss the following questions:<br /> Have you ever gone window shopping?</Typography></li>
@@ -26,7 +26,7 @@ const Page132 = () => {
             <Box sx={{ width: '100%', marginLeft: '36px', display: 'flex', alignItems: 'center', marginTop: '30px' }}>
                 <ModalExercises />
                 <Box sx={{ width: '256px', minHeight: '41px', bgcolor: '#D9E8FF', borderRadius: '20px', display: 'flex', alignItems: 'center', marginLeft: '3px' }}>
-                    <Typography sx={{ fontSize: '20px', fontWeight: 700, lineHeight: '24.38px', marginLeft: '18px', height: '24px' }}>
+                    <Typography sx={{ fontSize: '20px', fontWeight: 700, lineHeight: '24.38px', marginLeft: '18px', height: '24px',color:'#164773' }}>
                         2.- Speak up!
                     </Typography>
                 </Box>
