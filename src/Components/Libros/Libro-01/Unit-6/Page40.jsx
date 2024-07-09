@@ -83,7 +83,6 @@ export default function Page40() {
             width: "300px",
             height: "300px",
             objectFit: "cover",
-            borderRadius: "100%",
             position: "absolute",
             right: -30,
             bottom: -30,
