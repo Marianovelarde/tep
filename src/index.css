@@ -6,6 +6,10 @@ body {
   font-family: "Montserrat", sans-serif;
 }
 
+ul {
+  list-style: none;
+}
+
 ul,
 li {
   padding: 0;
@@ -42,11 +46,11 @@ p {
 /* *Utilizar en titulos muy grandes que se encuentran al principio de cada unidad */
 .bigBookTitles {
   font-style: italic;
-  background-color: "#D9E8FF";
+  background-color: #d9e8ff;
   border-radius: 100px;
   padding: 10px;
   font-size: 1.5rem;
-  font-weight: "700";
+  font-weight: 700;
 }
 
 /* *Utilizar en titulos de la actividad que lleva fondo */
@@ -79,4 +83,13 @@ p {
   width: 90%;
   margin: 0 auto;
   padding-top: "30px";
+}
+
+.pageForm {
+  width: 630px;
+  height: 842px;
+  border: 1px solid #ccc;
+  position: relative;
+  font-size: 0.8rem;
+  overflow: hidden;
 }
