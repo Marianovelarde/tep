@@ -56,10 +56,21 @@ p {
   text-transform: uppercase;
   background-color: #d9e8ff;
   color: #164773;
-  padding: 15px 20px;
-  border-radius: 100px;
+  padding: 10px 20px;
+  border-radius: 30px;
   font-weight: 700;
   font-size: 1.1rem;
+  line-height: 1.5rem;
+}
+
+/* *Utilizar en titulos de la actividad que NO lleva fondo */
+.blueTitleWithoutBG {
+  text-transform: uppercase;
+  color: #164773;
+  padding: 15px 20px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.5rem;
 }
 
 /* *Utilizar en cada una de las paginas para el margen de las paginas. */
