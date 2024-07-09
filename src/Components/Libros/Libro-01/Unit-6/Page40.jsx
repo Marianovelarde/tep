@@ -1,7 +1,7 @@
 import { Box, Stack, Typography } from "@mui/material";
 import imagen1 from "../../../../assets/imgBookPages/page40_1.png";
 import imagen2 from "../../../../assets/imgBookPages/page40_2.png";
-import imagen3 from "../../../../assets/imgBookPages/page40_3.jpeg";
+import imagen3 from "../../../../assets/imgBookPages/page40_3.png";
 
 export default function Page40() {
   return (
@@ -86,7 +86,6 @@ export default function Page40() {
             position: "absolute",
             right: -30,
             bottom: -30,
-            border: "6px solid #718EBF",
           }}
         />
       </Box>
