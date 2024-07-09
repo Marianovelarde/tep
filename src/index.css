@@ -84,3 +84,12 @@ p {
   margin: 0 auto;
   padding-top: "30px";
 }
+
+.pageForm {
+  width: 630px;
+  height: 842px;
+  border: 1px solid #ccc;
+  position: relative;
+  font-size: 0.8rem;
+  overflow: hidden;
+}
