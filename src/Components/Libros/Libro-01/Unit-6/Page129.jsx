@@ -118,11 +118,11 @@ export default function Page129() {
                   Fill in the blanks with an adverb of frequency:
                 </p>
               </Box>
-              <p>
+              <p style={{ marginLeft: "38px" }}>
                 <span className="bold">1. </span>I ___ (sometimes) play football
                 after school.
               </p>
-              <p>
+              <p style={{ marginLeft: "38px" }}>
                 <span className="bold">2. </span>My sister ___ (never) watches
                 horror movies.
               </p>
@@ -143,10 +143,10 @@ export default function Page129() {
                     Make sentences using adverbs of frequency:
                   </p>
                 </Box>
-                <p>
+                <p style={{ marginLeft: "38px" }}>
                   <span className="bold">1. </span>(Use 'usually')
                 </p>
-                <p>
+                <p style={{ marginLeft: "38px" }}>
                   <span className="bold">2. </span>(Use 'sometimes')
                 </p>
               </Box>
