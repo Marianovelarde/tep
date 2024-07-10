@@ -23,13 +23,6 @@ p {
   font-weight: bold;
 }
 
-.gradiente {
-  font-weight: bold;
-  background: linear-gradient(to right, #aeaec1, #c1c1d1, #ffffff);
-  display: inline-block; /* Necesario para aplicar el gradiente solo al texto */
-  padding: 8px 12px;
-}
-
 /* ? ------------------------------ CSS PARA EL LIBRO - CODIGO REUTILIZABLE */
 /* *Utilizar etiquetas de html para que todas las etiquetas funcionen correctamente */
 
@@ -85,6 +78,7 @@ p {
   padding-top: "30px";
 }
 
+/* *Forma de la pagina, colocar dentro de la etiqueta Stack de MUI */
 .pageForm {
   width: 630px;
   height: 842px;
@@ -92,4 +86,28 @@ p {
   position: relative;
   font-size: 0.8rem;
   overflow: hidden;
+}
+
+/* *------------------------------- Gradiente utilizado para "COMMON MISTAKES" */
+.gradiente {
+  font-weight: bold;
+  background: linear-gradient(to right, #aeaec1, #c1c1d1, #ffffff);
+  display: inline-block;
+  padding: 8px 12px;
+}
+
+/* *Contenedor de pie de página */
+/* !Con posición absoluta */
+.pageFooter {
+  width: 100%;
+  text-align: center;
+  position: absolute;
+  bottom: 9px;
+  height: 15px;
+}
+
+/* *Numero de página */
+.numberPage {
+  font-size: 0.8rem;
+  font-weight: 600;
 }
