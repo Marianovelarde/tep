@@ -28,7 +28,14 @@ const ModalExercises = () => {
   ];
 
   return (
-    <Box sx={{ width: "27px", height: "28px" }}>
+    <Box
+      sx={{
+        width: "27px",
+        height: "28px",
+        minWidth: "27px",
+        minHeight: "28px",
+      }}
+    >
       <Button
         sx={{
           bgcolor: Colors.primary.main,
