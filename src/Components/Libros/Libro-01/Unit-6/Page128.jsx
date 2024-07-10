@@ -62,7 +62,7 @@ export default function Page128() {
             display: "flex",
             gap: "10px",
             alignItems: "center",
-            marginTop: "30px",
+            margin: "30px 0 60px 0",
           }}
         >
           <ModalExercises />
