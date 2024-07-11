@@ -5,7 +5,7 @@ import image2 from '../../../../assets/imgBookPages/page14_2.png'
 import image3 from '../../../../assets/imgBookPages/page14_3.png'
 import image4 from '../../../../assets/imgBookPages/page14_4.png'
 import image5 from '../../../../assets/imgBookPages/page14_5.png'
-import volume from '../../../../assets/imgBookPages/page14_volume.png'
+import volume from '../../../../assets/imgBookPages/volume.png'
 import ModalExercises from '../../../../Libro01/Unit-01/ModalExercises'
 
 const Page14 = () => {
