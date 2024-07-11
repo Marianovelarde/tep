@@ -2,6 +2,7 @@ import { Box, Stack } from "@mui/material";
 import { useNavigate, useLocation } from "react-router-dom";
 import ArrowLeft from "../Icons/ArrowLeft";
 import ArrowRight from "../Icons/ArrowRight";
+import BookHeader from "../Components/BookHeader/BookHeader";
 
 const maxPagesPerUnit = {
   unit1: 10,
@@ -51,16 +52,7 @@ export const PageLibro = ({ Page }) => {
         position: "relative",
       }}
     >
-      <Box
-        sx={{
-          padding: "25px 0",
-          width: "100%",
-          borderBottom: "1px solid #CCC",
-          marginBottom: "30px",
-        }}
-      >
-        <Box sx={{ width: "90%", margin: "0 auto" }}>Header</Box>
-      </Box>
+      <BookHeader />
 
       {currentPage > 1 && (
         <Box
@@ -102,7 +94,7 @@ export const PageLibro = ({ Page }) => {
           marginTop: "30px",
         }}
       >
-        <Box sx={{ width: "90%", margin: "0 auto" }}>Footer</Box>
+        <Box sx={{ width: "90%", margin: "0 auto", height: "60px" }}></Box>
       </Box>
     </Stack>
   );
