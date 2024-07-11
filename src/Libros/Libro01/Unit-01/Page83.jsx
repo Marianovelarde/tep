@@ -1,7 +1,7 @@
 import { Stack, Typography } from "@mui/material";
-import ModalExercises from "./ModalExercises";
-import ImgPage83 from '../../assets/ImgLibro1/Unit1/ImgPage83.png'
-import ImgPages83 from '../../assets/ImgLibro1/Unit1/ImgPages83.png'
+import ModalExercises from "../ModalExercises";
+import ImgPage83 from '../../../assets/ImgLibro1/Unit1/ImgPage83.png'
+import ImgPages83 from '../../../assets/ImgLibro1/Unit1/ImgPages83.png'
 
 function Page83(){
    

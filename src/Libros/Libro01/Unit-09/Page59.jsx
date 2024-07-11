@@ -8,7 +8,6 @@ import ImgWoman from '../../../assets/ImgLibro1/Unit-9/ImgWoman.png'
 import ImgCouple from '../../../assets/ImgLibro1/Unit-9/ImgCouple.png'
 
 
-
 export default function Page59() {
 
     const theme = useTheme();

@@ -1,6 +1,6 @@
 import { Stack, Typography,Table, TableBody, TableCell, TableHead, TableRow } from '@mui/material'
 import React from 'react'
-import ImgFocopg8 from '../../assets/ImgLibro1/Unit1/ImgFocopg8.svg'
+import ImgFocopg8 from '../../../assets/ImgLibro1/Unit1/ImgFocopg8.svg'
 
 export default function Page8 (){
 

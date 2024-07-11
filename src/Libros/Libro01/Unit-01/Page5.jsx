@@ -1,10 +1,10 @@
 import React from 'react';
 import { Typography, IconButton, Stack, TableContainer, Table, TableHead, Box, TableRow, TableCell, TableBody, Paper, Grid } from '@mui/material';
-import ModalExercises from './ModalExercises';
+import ModalExercises from '../ModalExercises';
 import VolumeUpIcon from '@mui/icons-material/VolumeUp';
-import ImgPage5 from '../../assets/ImgLibro1/Unit1/ImgPage5.png';
-import DueDateTimePage5 from '../../assets/ImgLibro1/Unit1/DueDateTimePage5.png';
-import Vector19Page5 from '../../assets/ImgLibro1/Unit1/Vector19Page5.png';
+import ImgPage5 from '../../../assets/ImgLibro1/Unit1/ImgPage5.png';
+import DueDateTimePage5 from '../../../assets/ImgLibro1/Unit1/DueDateTimePage5.png';
+import Vector19Page5 from '../../../assets/ImgLibro1/Unit1/Vector19Page5.png';
 
 const Page5 = () => {
   const dialogo = [

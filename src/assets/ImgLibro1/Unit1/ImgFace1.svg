@@ -1,4 +1,7 @@
-<svg width="51" height="50" viewBox="0 0 51 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path fill-rule="evenodd" clip-rule="evenodd" d="M46.0098 12.5685C41.0215 4.15649 30.4241 0.820404 21.8891 2.3677C7.18038 5.03363 -1.37318 22.5756 3.97153 34.026C9.86468 46.6527 23.4964 49.4263 32.0977 46.1299C43.2463 41.8579 51.5284 30.9312 47.9543 19.0263" fill="#FFD859"/>
-<path d="M46.0098 12.5685C41.0215 4.15649 30.4241 0.820404 21.8891 2.3677C7.18038 5.03363 -1.37318 22.5756 3.97153 34.026C9.86468 46.6527 23.4964 49.4263 32.0977 46.1299C43.2463 41.8579 51.5284 30.9312 47.9543 19.0263" stroke="black" stroke-width="3.33333" stroke-miterlimit="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<svg width="74" height="74" viewBox="0 0 74 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M57.0098 24.5685C52.0215 16.1565 41.4241 12.8204 32.8891 14.3677C18.1804 17.0336 9.62682 34.5756 14.9715 46.026C20.8647 58.6527 34.4964 61.4263 43.0977 58.1299C54.2463 53.8579 62.5284 42.9312 58.9543 31.0263" fill="#FFD859"/>
+<path d="M57.0098 24.5685C52.0215 16.1565 41.4241 12.8204 32.8891 14.3677C18.1804 17.0336 9.62682 34.5756 14.9715 46.026C20.8647 58.6527 34.4964 61.4263 43.0977 58.1299C54.2463 53.8579 62.5284 42.9312 58.9543 31.0263" stroke="black" stroke-width="3.33333" stroke-miterlimit="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M31.6234 26.9294C31.4852 27.3492 31.3349 27.7644 31.1985 28.1848" stroke="black" stroke-width="3.33333" stroke-miterlimit="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M44.5691 30.3363C44.4338 30.8316 44.3023 31.3274 44.1728 31.8249" stroke="black" stroke-width="3.33333" stroke-miterlimit="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M39.1374 38.7338C38.7902 37.6636 37.9493 36.4147 36.8816 35.9277C31.2141 33.344 27.143 43.3891 30.6305 47.1285C32.442 49.0719 35.1788 48.7495 37.0276 47.0406C38.9928 45.2248 40.0385 41.5078 39.1374 38.7338V38.7338Z" stroke="black" stroke-width="3.33333" stroke-miterlimit="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
