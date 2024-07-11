@@ -35,67 +35,52 @@ import IconRedirect from "../../assets/icons/iconRedirect.svg";
 const initialActividades = [
   {
     id: 1,
-    nombre: "Vocabulary Exercise: Match Greetings with Times of Day",
+    nombre: "Pagina 1",
     seleccionado: true,
-    url: "http://localhost:5173/book/unit1/page1",
+    url: "http://localhost:5173/book/unit2/page1",
   },
   {
     id: 2,
-    nombre: "Grammar Exercise: Formal vs. Informal Address",
+    nombre: "Pagina 2",
     seleccionado: false,
-    url: "http://localhost:5173/book/unit1/page2",
+    url: "http://localhost:5173/book/unit2/page2",
   },
   {
     id: 3,
-    nombre: "Introduce Yourself",
+    nombre: "Pagina 3",
     seleccionado: false,
-    url: "http://localhost:5173/book/unit1/page3",
+    url: "http://localhost:5173/book/unit2/page3",
   },
   {
     id: 4,
-    nombre: "Vocabulary Exercise: Match the Country with the Correct Adjective",
+    nombre: "Pagina 4",
     seleccionado: false,
-    url: "http://localhost:5173/book/unit1/page4",
+    url: "http://localhost:5173/book/unit2/page4",
   },
   {
     id: 5,
-    nombre: "Grammar Exercise: Fill in the Blanks with 'am', 'is', or 'are'",
+    nombre: "Pagina 5",
     seleccionado: false,
-    url: "http://localhost:5173/book/unit1/page5",
+    url: "http://localhost:5173/book/unit2/page5",
   },
   {
     id: 6,
-    nombre: "Pronunciation Exercise: Stressed Syllables",
+    nombre: "Pagina 6",
     seleccionado: false,
-    url: "http://localhost:5173/book/unit1/page6",
+    url: "http://localhost:5173/book/unit2/page6",
   },
   {
     id: 7,
-    nombre: "Reading Activity: Comprehension Questions",
+    nombre: "Pagina 7",
     seleccionado: false,
-    url: "http://localhost:5173/book/unit1/page7",
+    url: "http://localhost:5173/book/unit2/page7",
   },
   {
     id: 8,
-    nombre: "Listening Exercise: Identify Nationalities",
+    nombre: "Pagina 8",
     seleccionado: false,
-    url: "http://localhost:5173/book/unit1/page8",
+    url: "http://localhost:5173/book/unit2/page8",
   },
-  {
-    id: 9,
-    nombre:
-      "Choose the correct personal pronoun or possessive adjective to fill in the blanks.",
-    seleccionado: false,
-    url: "http://localhost:5173/book/unit1/page9",
-  },
-  {
-    id: 10,
-    nombre:
-      'Listen and repeat these greetings with the correct intonation: "Good morning!", "How are you?"',
-    seleccionado: false,
-    url: "http://localhost:5173/book/unit1/page10",
-  },
-  { id: 11, nombre: "Speaking Activity: Role-Play", seleccionado: false },
 ];
 
 const Unit2 = () => {
@@ -140,7 +125,7 @@ const Unit2 = () => {
             fontFamily="Montserrat"
             sx={{ m: "40px 0px 10px 40px" }}
           >
-            Unit 1: Hello world!
+            Unit 2: Hello world!
           </Typography>
         </Box>
 

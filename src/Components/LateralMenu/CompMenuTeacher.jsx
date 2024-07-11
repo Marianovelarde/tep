@@ -23,30 +23,37 @@ const CompMenuTeacher = ({ open, setOpen }) => {
     {
       name: "Unit 2: Look at that book",
       state: "En progreso",
+      to: "unit2",
     },
     {
       name: "Unit 3: Let's eat",
       state: "En progreso",
+      to: "unit3",
     },
     {
       name: "Unit 4: My family and Friends",
       state: "En progreso",
+      to: "unit4",
     },
     {
       name: "Unit 5: Places and Directions",
       state: "Sin iniciar",
+      to: "unit5",
     },
     {
       name: "Unit 6: Work and Leisure",
       state: "Sin iniciar",
+      to: "unit6",
     },
     {
       name: "Unit 7: Shopping and fashion",
       state: "Sin iniciar",
+      to: "unit7",
     },
     {
       name: "Aditional Exercises",
       state: "Sin iniciar",
+      to: "unit7",
     },
   ];
 

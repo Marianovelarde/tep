@@ -26,6 +26,11 @@ import PageChatWindow from "../Pages/student/PageChatWindow";
 
 import Unit1 from "../Pages/teacher/Unit1";
 import Unit2 from "../Pages/teacher/Unit2";
+import Unit3 from "../Pages/teacher/Unit3";
+import Unit4 from "../Pages/teacher/Unit4";
+import Unit5 from "../Pages/teacher/Unit5";
+import Unit6 from "../Pages/teacher/Unit6";
+import Unit7 from "../Pages/teacher/Unit7";
 
 // ?------------------------------------ Paginas de unidad 1
 
@@ -467,6 +472,11 @@ export const router = createBrowserRouter([
       },
       { path: "unit1", element: <Unit1 /> },
       { path: "unit2", element: <Unit2 /> },
+      { path: "unit3", element: <Unit3 /> },
+      { path: "unit4", element: <Unit4 /> },
+      { path: "unit5", element: <Unit5 /> },
+      { path: "unit6", element: <Unit6 /> },
+      { path: "unit7", element: <Unit7 /> },
     ],
   },
   {
