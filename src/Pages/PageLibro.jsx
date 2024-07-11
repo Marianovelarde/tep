@@ -3,7 +3,6 @@ import { useNavigate, useLocation } from "react-router-dom";
 import ArrowLeft from "../Icons/ArrowLeft";
 import ArrowRight from "../Icons/ArrowRight";
 
-// Objeto que contiene el número máximo de páginas por unidad
 const maxPagesPerUnit = {
   unit1: 10,
   unit2: 10,
@@ -17,7 +16,6 @@ export const PageLibro = ({ Page }) => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Función para manejar el click en la flecha izquierda
   const handleLeftArrowClick = () => {
     const currentPathParts = location.pathname.split("/");
     const currentPage = parseInt(currentPathParts.pop().replace("page", ""));
@@ -28,7 +26,6 @@ export const PageLibro = ({ Page }) => {
     }
   };
 
-  // Función para manejar el click en la flecha derecha
   const handleRightArrowClick = () => {
     const currentPathParts = location.pathname.split("/");
     const currentPage = parseInt(currentPathParts.pop().replace("page", ""));
@@ -41,7 +38,6 @@ export const PageLibro = ({ Page }) => {
     location.pathname.split("/").pop().replace("page", "")
   );
 
-  // Obtener la unidad actual de la ruta
   const currentUnit = location.pathname.split("/")[2];
   const maxPage = maxPagesPerUnit[currentUnit];
 
