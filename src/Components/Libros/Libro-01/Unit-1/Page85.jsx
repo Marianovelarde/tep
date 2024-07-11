@@ -1,6 +1,6 @@
 import { Box, List, ListItem, ListItemIcon, ListItemText, Stack, Typography } from '@mui/material'
 import React from 'react'
-import volume from '../../../../assets/imgBookPages/page85_volume.png'
+import volume from '../../../../assets/imgBookPages/blueVolume.png'
 import ModalExercises from '../../../../Libro01/Unit-01/ModalExercises'
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 import imagen1 from '../../../../assets/imgBookPages/page85_1.png'
