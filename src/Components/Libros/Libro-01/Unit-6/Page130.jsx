@@ -1,5 +1,5 @@
 import { Box, Modal, Stack, Typography } from "@mui/material";
-import ModalExercises from "../../../../Libro01/Unit-01/ModalExercises";
+import ModalExercises from "../../../ModalExercises/ModalExercises";
 import imagen1 from "../../../../assets/imgBookPages/page130_1.jpeg";
 import imagen2 from "../../../../assets/imgBookPages/page130_2.jpeg";
 import imagen3 from "../../../../assets/imgBookPages/page130_3.jpeg";

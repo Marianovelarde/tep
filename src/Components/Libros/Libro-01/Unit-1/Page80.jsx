@@ -1,6 +1,6 @@
 import { Box, Stack, Typography } from "@mui/material";
 import React from "react";
-import ModalExercises from "../../../../Libro01/Unit-01/ModalExercises";
+import ModalExercises from "../../../ModalExercises/ModalExercises";
 import imagen1 from "../../../../assets/imgBookPages/page80_1.png";
 import imagen2 from "../../../../assets/imgBookPages/page80_2.png";
 

@@ -9,7 +9,7 @@ import {
 } from "@mui/material";
 import React from "react";
 import volume from "../../../../assets/imgBookPages/page85_volume.png";
-import ModalExercises from "../../../../Libro01/Unit-01/ModalExercises";
+import ModalExercises from "../../../ModalExercises/ModalExercises";
 import FiberManualRecordIcon from "@mui/icons-material/FiberManualRecord";
 import imagen1 from "../../../../assets/imgBookPages/page9_1.jfif";
 import imagen2 from "../../../../assets/imgBookPages/page9_2.jfif";

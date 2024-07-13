@@ -4,7 +4,7 @@ import imagen1 from "../../../../assets/imgBookPages/page82_1.png";
 import imagen2 from "../../../../assets/imgBookPages/page82_2.png";
 import imagen3 from "../../../../assets/imgBookPages/page82_3.png";
 import imagen4 from "../../../../assets/imgBookPages/page82_4.png";
-import volume from "../../../../assets/imgBookPages/page82_volume.png";
+import volume from "../../../../assets/imgBookPages/blueVolume.png";
 import bandera1 from "../../../../assets/imgBookPages/page82_bandera1.png";
 import bandera2 from "../../../../assets/imgBookPages/page82_bandera2.png";
 import bandera3 from "../../../../assets/imgBookPages/page82_bandera3.png";
@@ -15,7 +15,7 @@ import bandera7 from "../../../../assets/imgBookPages/page82_bandera7.png";
 import bandera8 from "../../../../assets/imgBookPages/page82_bandera8.png";
 import bandera9 from "../../../../assets/imgBookPages/page82_bandera9.png";
 import bandera10 from "../../../../assets/imgBookPages/page82_bandera10.png";
-import ModalExercises from "../../../../Libro01/Unit-01/ModalExercises";
+import ModalExercises from "../../../ModalExercises/ModalExercises";
 
 const Page82 = () => {
   return (

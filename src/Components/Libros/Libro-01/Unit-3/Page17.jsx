@@ -5,7 +5,7 @@ import imagen2 from "../../../../assets/imgBookPages/page17_2.png";
 import imagen3 from "../../../../assets/imgBookPages/page17_3.png";
 import imagen4 from "../../../../assets/imgBookPages/page17_4.png";
 import imagen5 from "../../../../assets/imgBookPages/page17_5.png";
-import ModalExercises from "../../../../Libro01/Unit-01/ModalExercises";
+import ModalExercises from "../../../ModalExercises/ModalExercises";
 
 export default function Page17() {
   return (

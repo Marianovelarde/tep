@@ -2,8 +2,7 @@ import { Box, List, ListItem, Stack, Typography } from "@mui/material";
 import React from "react";
 import imagen1 from "../../../../assets/imgBookPages/page15_1.png";
 import imagen2 from "../../../../assets/imgBookPages/page15_2.png";
-
-import ModalExercises from "../../../../Libro01/Unit-01/ModalExercises";
+import ModalExercises from "../../../ModalExercises/ModalExercises";
 
 export default function Page15() {
   return (
