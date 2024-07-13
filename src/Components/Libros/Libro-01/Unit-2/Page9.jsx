@@ -8,7 +8,6 @@ import {
   Typography,
 } from "@mui/material";
 import React from "react";
-import volume from "../../../../assets/imgBookPages/page85_volume.png";
 import ModalExercises from "../../../ModalExercises/ModalExercises";
 import FiberManualRecordIcon from "@mui/icons-material/FiberManualRecord";
 import imagen1 from "../../../../assets/imgBookPages/page9_1.jfif";
