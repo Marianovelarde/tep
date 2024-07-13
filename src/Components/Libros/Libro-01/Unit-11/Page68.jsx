@@ -1,7 +1,7 @@
 import { Box, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material'
 import React from 'react'
 import imagen1 from '../../../../assets/imgBookPages/page68_1.png'
-import ModalExercises from '../../../../Libro01/Unit-01/ModalExercises'
+import ModalExercises from "../../../ModalExercises/ModalExercises";
 
 const Page68 = () => {
     return (

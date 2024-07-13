@@ -12,7 +12,7 @@ import {
   TableHead,
   TableRow,
 } from "@mui/material";
-import ModalExercises from "../ModalExercises";
+import ModalExercises from "../../../ModalExercises/ModalExercises";
 import ImgAula from "../../../../assets/ImgLibro1/Unit-2/ImgAula.png";
 import IconBrain from "../../../../assets/ImgLibro1/Unit-2/IconBrain.svg";
 
@@ -102,7 +102,7 @@ export default function Page88() {
             Look around the classroom and write down five objects you see.
           </Typography>
         </Stack>
-        <Stack sx={{m:{xs:'auto'}}}>
+        <Stack sx={{ m: { xs: "auto" } }}>
           <img src={ImgAula} alt="foto" style={{ width: "350px" }} />
         </Stack>
       </Stack>
@@ -112,13 +112,13 @@ export default function Page88() {
           borderRadius: "50px",
           height: "50px",
           p: "10px",
-          width:{xs:'90%'}
+          width: { xs: "90%" },
         }}
       >
         <Typography
           sx={{
             fontSize: md ? "14px" : "25px",
-            m:xs ? 'auto' : "5px 40px",
+            m: xs ? "auto" : "5px 40px",
             color: "#164773",
             fontWeight: 800,
           }}
@@ -129,14 +129,16 @@ export default function Page88() {
       <Stack
         sx={{
           bgcolor: "#FFDA7B",
-          height:md? '110px': "130px",
+          height: md ? "110px" : "130px",
           borderRadius: "12px",
           m: "40px 35px",
-          p:'5px'
+          p: "5px",
         }}
       >
         <Stack sx={{ display: "flex", flexDirection: "row" }}>
-          <Typography sx={{ m: "20px 20px 15px 35px", fontSize:md ? '16px': "20px" }}>
+          <Typography
+            sx={{ m: "20px 20px 15px 35px", fontSize: md ? "16px" : "20px" }}
+          >
             Total Tips:
           </Typography>
           <img
@@ -146,7 +148,11 @@ export default function Page88() {
           />
         </Stack>
         <Typography
-          sx={{ marginLeft: "30px", fontSize:md?'10px': "18px", fontWeight: 400 }}
+          sx={{
+            marginLeft: "30px",
+            fontSize: md ? "10px" : "18px",
+            fontWeight: 400,
+          }}
         >
           keep in mind that only nouns can change from singular to plural
         </Typography>
