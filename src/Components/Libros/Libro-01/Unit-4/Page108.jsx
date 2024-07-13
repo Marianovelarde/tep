@@ -1,5 +1,5 @@
 import { Box, Stack, Typography } from "@mui/material";
-import ModalExercises from "../../../../Libro01/Unit-01/ModalExercises";
+import ModalExercises from "../../../ModalExercises/ModalExercises";
 import imagen1 from "../../../../assets/imgBookPages/page108_1.png";
 
 export default function Page108() {
