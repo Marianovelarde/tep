@@ -31,30 +31,44 @@ import Unit4 from "../Pages/teacher/Unit4";
 import Unit5 from "../Pages/teacher/Unit5";
 import Unit6 from "../Pages/teacher/Unit6";
 import Unit7 from "../Pages/teacher/Unit7";
+import Unit8 from "../Pages/teacher/Unit8";
+import Unit9 from "../Pages/teacher/Unit9";
+import Unit10 from "../Pages/teacher/Unit10";
+import Unit11 from "../Pages/teacher/Unit11";
 
 // ?------------------------------------ Paginas de unidad 1
 
+import Page4 from "../Components/Libros/Libro-01/Unit-1/Page4";
+import Page5 from "../Components/Libros/Libro-01/Unit-1/Page5";
+import Page8 from "../Components/Libros/Libro-01/Unit-1/Page8";
 import Page80 from "../Components/Libros/Libro-01/Unit-1/Page80";
-import Page85 from "../Components/Libros/Libro-01/Unit-1/Page85";
 import Page82 from "../Components/Libros/Libro-01/Unit-1/Page82";
+import Page83 from "../Components/Libros/Libro-01/Unit-1/Page82";
+import Page85 from "../Components/Libros/Libro-01/Unit-1/Page85";
 
 // ?------------------------------------ Paginas de unidad 2
 
 import Page9 from "../Components/Libros/Libro-01/Unit-2/Page9";
+import Page11 from "../Components/Libros/Libro-01/Unit-2/Page11";
 import Page12 from "../Components/Libros/Libro-01/Unit-2/Page12";
 import Page13 from "../Components/Libros/Libro-01/Unit-2/Page13";
 import Page14 from "../Components/Libros/Libro-01/Unit-2/Page14";
 import Page15 from "../Components/Libros/Libro-01/Unit-2/Page15";
 import Page86 from "../Components/Libros/Libro-01/Unit-2/Page86";
 import Page87 from "../Components/Libros/Libro-01/Unit-2/Page87";
+import Page88 from "../Components/Libros/Libro-01/Unit-2/Page88";
+import Page91 from "../Components/Libros/Libro-01/Unit-2/Page91";
 
 // ?------------------------------------ Paginas de unidad 3
 
 import Page16 from "../Components/Libros/Libro-01/Unit-3/Page16";
 import Page17 from "../Components/Libros/Libro-01/Unit-3/Page17";
 import Page18 from "../Components/Libros/Libro-01/Unit-3/Page18";
+import Page19 from "../Components/Libros/Libro-01/Unit-3/Page19";
+import Page92 from "../Components/Libros/Libro-01/Unit-3/Page92";
 import Page93 from "../Components/Libros/Libro-01/Unit-3/Page93";
 import Page94 from "../Components/Libros/Libro-01/Unit-3/Page94";
+import Page95 from "../Components/Libros/Libro-01/Unit-3/Page95";
 import Page96 from "../Components/Libros/Libro-01/Unit-3/Page96";
 import Page98 from "../Components/Libros/Libro-01/Unit-3/Page98";
 
@@ -103,6 +117,69 @@ import Page129 from "../Components/Libros/Libro-01/Unit-6/Page129";
 import Page130 from "../Components/Libros/Libro-01/Unit-6/Page130";
 import Page131 from "../Components/Libros/Libro-01/Unit-6/Page131";
 
+// ?------------------------------------ Paginas de unidad 7
+
+import Page46 from "../Components/Libros/Libro-01/Unit-7/Page46";
+import Page48 from "../Components/Libros/Libro-01/Unit-7/Page48";
+import Page49 from "../Components/Libros/Libro-01/Unit-7/Page49";
+import Page50 from "../Components/Libros/Libro-01/Unit-7/Page50";
+import Page132 from "../Components/Libros/Libro-01/Unit-7/Page132";
+import Page133 from "../Components/Libros/Libro-01/Unit-7/Page133";
+import Page134 from "../Components/Libros/Libro-01/Unit-7/Page134";
+import Page142 from "../Components/Libros/Libro-01/Unit-7/Page142";
+import Page143 from "../Components/Libros/Libro-01/Unit-7/Page143";
+import Page144 from "../Components/Libros/Libro-01/Unit-7/Page144";
+import Page145 from "../Components/Libros/Libro-01/Unit-7/Page145";
+import Page146 from "../Components/Libros/Libro-01/Unit-7/Page146";
+
+// ?------------------------------------ Paginas de unidad 8
+
+import Page51 from "../Components/Libros/Libro-01/Unit-8/Page51";
+import Page52 from "../Components/Libros/Libro-01/Unit-8/Page52";
+import Page53 from "../Components/Libros/Libro-01/Unit-8/Page53";
+import Page54 from "../Components/Libros/Libro-01/Unit-8/Page54";
+import Page55 from "../Components/Libros/Libro-01/Unit-8/Page55";
+import Page57 from "../Components/Libros/Libro-01/Unit-8/Page57";
+import Page136 from "../Components/Libros/Libro-01/Unit-8/Page136";
+import Page137 from "../Components/Libros/Libro-01/Unit-8/Page137";
+import Page138 from "../Components/Libros/Libro-01/Unit-8/Page138";
+import Page139 from "../Components/Libros/Libro-01/Unit-8/Page139";
+import Page140 from "../Components/Libros/Libro-01/Unit-8/Page140";
+import Page141 from "../Components/Libros/Libro-01/Unit-8/Page141";
+
+// ?------------------------------------ Paginas de unidad 9
+
+import Page58 from "../Components/Libros/Libro-01/Unit-9/Page58";
+import Page59 from "../Components/Libros/Libro-01/Unit-9/Page59";
+import Page60 from "../Components/Libros/Libro-01/Unit-9/Page60";
+import Page147 from "../Components/Libros/Libro-01/Unit-9/Page147";
+import Page148 from "../Components/Libros/Libro-01/Unit-9/Page148";
+import Page149 from "../Components/Libros/Libro-01/Unit-9/Page149";
+
+// ?------------------------------------ Paginas de unidad 10
+
+import Page62 from "../Components/Libros/Libro-01/Unit-10/Page62";
+import Page63 from "../Components/Libros/Libro-01/Unit-10/Page63";
+import Page64 from "../Components/Libros/Libro-01/Unit-10/Page64";
+import Page65 from "../Components/Libros/Libro-01/Unit-10/Page65";
+import Page150 from "../Components/Libros/Libro-01/Unit-10/Page150";
+import Page151 from "../Components/Libros/Libro-01/Unit-10/Page151";
+import Page152 from "../Components/Libros/Libro-01/Unit-10/Page152";
+import Page153 from "../Components/Libros/Libro-01/Unit-10/Page153";
+
+// ?------------------------------------ Paginas de unidad 11
+
+import Page66 from "../Components/Libros/Libro-01/Unit-11/Page66";
+import Page67 from "../Components/Libros/Libro-01/Unit-11/Page67";
+import Page68 from "../Components/Libros/Libro-01/Unit-11/Page68";
+import Page69 from "../Components/Libros/Libro-01/Unit-11/Page69";
+import Page70 from "../Components/Libros/Libro-01/Unit-11/Page70";
+import Page71 from "../Components/Libros/Libro-01/Unit-11/Page71";
+import Page154 from "../Components/Libros/Libro-01/Unit-11/Page154";
+import Page155 from "../Components/Libros/Libro-01/Unit-11/Page155";
+import Page156 from "../Components/Libros/Libro-01/Unit-11/Page156";
+import Page158 from "../Components/Libros/Libro-01/Unit-11/Page158";
+
 //import Libro1
 import { PageLibro } from "../Pages/PageLibro";
 
@@ -123,7 +200,7 @@ export const router = createBrowserRouter([
         children: [
           {
             path: "page1",
-            element: <PageLibro Page={Page80} />,
+            element: <PageLibro Page={Page4} />,
           },
           {
             path: "page2",
@@ -135,11 +212,11 @@ export const router = createBrowserRouter([
           },
           {
             path: "page4",
-            element: <PageLibro Page={Page80} />,
+            element: <PageLibro Page={Page5} />,
           },
           {
             path: "page5",
-            element: <PageLibro Page={Page80} />,
+            element: <PageLibro Page={Page5} />,
           },
           {
             path: "page6",
@@ -147,11 +224,11 @@ export const router = createBrowserRouter([
           },
           {
             path: "page7",
-            element: <PageLibro Page={Page80} />,
+            element: <PageLibro Page={Page83} />,
           },
           {
             path: "page8",
-            element: <PageLibro Page={Page80} />,
+            element: <PageLibro Page={Page83} />,
           },
           {
             path: "page9",
@@ -159,7 +236,7 @@ export const router = createBrowserRouter([
           },
           {
             path: "page10",
-            element: <PageLibro Page={Page80} />,
+            element: <PageLibro Page={Page8} />,
           },
         ],
       },
@@ -181,7 +258,7 @@ export const router = createBrowserRouter([
           },
           {
             path: "page4",
-            element: <PageLibro Page={Page87} />,
+            element: <PageLibro Page={Page11} />,
           },
           {
             path: "page5",
@@ -193,7 +270,7 @@ export const router = createBrowserRouter([
           },
           {
             path: "page7",
-            element: <PageLibro Page={Page12} />,
+            element: <PageLibro Page={Page88} />,
           },
           {
             path: "page8",
@@ -205,10 +282,10 @@ export const router = createBrowserRouter([
           },
           {
             path: "page10",
-            element: <PageLibro Page={Page15} />,
+            element: <PageLibro Page={Page91} />,
           },
           {
-            path: "page10",
+            path: "page11",
             element: <PageLibro Page={Page15} />,
           },
         ],
@@ -222,7 +299,7 @@ export const router = createBrowserRouter([
           },
           {
             path: "page2",
-            element: <PageLibro Page={Page16} />,
+            element: <PageLibro Page={Page92} />,
           },
           {
             path: "page3",
@@ -234,11 +311,11 @@ export const router = createBrowserRouter([
           },
           {
             path: "page5",
-            element: <PageLibro Page={Page93} />,
+            element: <PageLibro Page={Page19} />,
           },
           {
             path: "page6",
-            element: <PageLibro Page={Page94} />,
+            element: <PageLibro Page={Page93} />,
           },
           {
             path: "page7",
@@ -246,7 +323,7 @@ export const router = createBrowserRouter([
           },
           {
             path: "page8",
-            element: <PageLibro Page={Page96} />,
+            element: <PageLibro Page={Page95} />,
           },
           {
             path: "page9",
@@ -423,6 +500,231 @@ export const router = createBrowserRouter([
           },
         ],
       },
+      {
+        path: "unit7",
+        children: [
+          {
+            path: "page1",
+            element: <PageLibro Page={Page46} />,
+          },
+          {
+            path: "page2",
+            element: <PageLibro Page={Page132} />,
+          },
+          {
+            path: "page3",
+            element: <PageLibro Page={Page133} />,
+          },
+          {
+            path: "page4",
+            element: <PageLibro Page={Page134} />,
+          },
+          {
+            path: "page5",
+            element: <PageLibro Page={Page126} />,
+          },
+          {
+            path: "page6",
+            element: <PageLibro Page={Page142} />,
+          },
+          {
+            path: "page7",
+            element: <PageLibro Page={Page48} />,
+          },
+          {
+            path: "page8",
+            element: <PageLibro Page={Page49} />,
+          },
+          {
+            path: "page9",
+            element: <PageLibro Page={Page50} />,
+          },
+          {
+            path: "page10",
+            element: <PageLibro Page={Page142} />,
+          },
+          {
+            path: "page11",
+            element: <PageLibro Page={Page143} />,
+          },
+          {
+            path: "page12",
+            element: <PageLibro Page={Page144} />,
+          },
+          {
+            path: "page13",
+            element: <PageLibro Page={Page145} />,
+          },
+          {
+            path: "page14",
+            element: <PageLibro Page={Page146} />,
+          },
+        ],
+      },
+      {
+        path: "unit8",
+        children: [
+          {
+            path: "page1",
+            element: <PageLibro Page={Page51} />,
+          },
+          {
+            path: "page2",
+            element: <PageLibro Page={Page136} />,
+          },
+          {
+            path: "page3",
+            element: <PageLibro Page={Page52} />,
+          },
+          {
+            path: "page4",
+            element: <PageLibro Page={Page137} />,
+          },
+          {
+            path: "page5",
+            element: <PageLibro Page={Page53} />,
+          },
+          {
+            path: "page6",
+            element: <PageLibro Page={Page54} />,
+          },
+          {
+            path: "page7",
+            element: <PageLibro Page={Page138} />,
+          },
+          {
+            path: "page8",
+            element: <PageLibro Page={Page139} />,
+          },
+          {
+            path: "page9",
+            element: <PageLibro Page={Page55} />,
+          },
+          {
+            path: "page10",
+            element: <PageLibro Page={Page57} />,
+          },
+          {
+            path: "page11",
+            element: <PageLibro Page={Page140} />,
+          },
+          {
+            path: "page12",
+            element: <PageLibro Page={Page141} />,
+          },
+        ],
+      },
+      {
+        path: "unit9",
+        children: [
+          {
+            path: "page1",
+            element: <PageLibro Page={Page58} />,
+          },
+          {
+            path: "page2",
+            element: <PageLibro Page={Page148} />,
+          },
+          {
+            path: "page3",
+            element: <PageLibro Page={Page59} />,
+          },
+          {
+            path: "page4",
+            element: <PageLibro Page={Page149} />,
+          },
+          {
+            path: "page5",
+            element: <PageLibro Page={Page147} />,
+          },
+          {
+            path: "page6",
+            element: <PageLibro Page={Page60} />,
+          },
+        ],
+      },
+      {
+        path: "unit10",
+        children: [
+          {
+            path: "page1",
+            element: <PageLibro Page={Page62} />,
+          },
+          {
+            path: "page2",
+            element: <PageLibro Page={Page150} />,
+          },
+          {
+            path: "page3",
+            element: <PageLibro Page={Page151} />,
+          },
+          {
+            path: "page4",
+            element: <PageLibro Page={Page63} />,
+          },
+          {
+            path: "page5",
+            element: <PageLibro Page={Page64} />,
+          },
+          {
+            path: "page6",
+            element: <PageLibro Page={Page65} />,
+          },
+          {
+            path: "page7",
+            element: <PageLibro Page={Page152} />,
+          },
+          {
+            path: "page8",
+            element: <PageLibro Page={Page153} />,
+          },
+        ],
+      },
+      {
+        path: "unit11",
+        children: [
+          {
+            path: "page1",
+            element: <PageLibro Page={Page66} />,
+          },
+          {
+            path: "page2",
+            element: <PageLibro Page={Page154} />,
+          },
+          {
+            path: "page3",
+            element: <PageLibro Page={Page67} />,
+          },
+          {
+            path: "page4",
+            element: <PageLibro Page={Page156} />,
+          },
+          {
+            path: "page5",
+            element: <PageLibro Page={Page155} />,
+          },
+          {
+            path: "page6",
+            element: <PageLibro Page={Page68} />,
+          },
+          {
+            path: "page7",
+            element: <PageLibro Page={Page70} />,
+          },
+          {
+            path: "page8",
+            element: <PageLibro Page={Page69} />,
+          },
+          {
+            path: "page9",
+            element: <PageLibro Page={Page71} />,
+          },
+          {
+            path: "page10",
+            element: <PageLibro Page={Page158} />,
+          },
+        ],
+      },
     ],
   },
   {
@@ -477,6 +779,10 @@ export const router = createBrowserRouter([
       { path: "unit5", element: <Unit5 /> },
       { path: "unit6", element: <Unit6 /> },
       { path: "unit7", element: <Unit7 /> },
+      { path: "unit8", element: <Unit8 /> },
+      { path: "unit9", element: <Unit9 /> },
+      { path: "unit10", element: <Unit10 /> },
+      { path: "unit11", element: <Unit11 /> },
     ],
   },
   {

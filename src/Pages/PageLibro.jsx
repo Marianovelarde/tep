@@ -6,11 +6,16 @@ import BookHeader from "../Components/BookHeader/BookHeader";
 
 const maxPagesPerUnit = {
   unit1: 10,
-  unit2: 10,
+  unit2: 11,
   unit3: 10,
   unit4: 17,
   unit5: 10,
   unit6: 10,
+  unit7: 14,
+  unit8: 12,
+  unit9: 6,
+  unit10: 8,
+  unit11: 10,
 };
 
 export const PageLibro = ({ Page }) => {

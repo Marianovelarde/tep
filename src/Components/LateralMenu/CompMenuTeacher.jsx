@@ -51,6 +51,26 @@ const CompMenuTeacher = ({ open, setOpen }) => {
       to: "unit7",
     },
     {
+      name: "Unit 8: Shopping and fashion",
+      state: "Sin iniciar",
+      to: "unit8",
+    },
+    {
+      name: "Unit 9: Shopping and fashion",
+      state: "Sin iniciar",
+      to: "unit9",
+    },
+    {
+      name: "Unit 10: Shopping and fashion",
+      state: "Sin iniciar",
+      to: "unit10",
+    },
+    {
+      name: "Unit 11: Shopping and fashion",
+      state: "Sin iniciar",
+      to: "unit11",
+    },
+    {
       name: "Aditional Exercises",
       state: "Sin iniciar",
       to: "unit7",
@@ -71,9 +91,8 @@ const CompMenuTeacher = ({ open, setOpen }) => {
   const menuItems = [
     {
       id: 1,
-
       text: "Real World A1",
-      to: "", // Define la ruta correspondiente
+      to: "",
     },
     {
       id: 2,
@@ -189,7 +208,7 @@ const CompMenuTeacher = ({ open, setOpen }) => {
                     justifyContent: "start",
                     gap: "8px",
                     cursor: "pointer",
-                    fontSize: xs ? "16px" : "20px",
+                    fontSize: xs ? "14px" : "16px",
                     width: "300px",
                   }}
                   onClick={() => {
@@ -224,14 +243,15 @@ const CompMenuTeacher = ({ open, setOpen }) => {
                         variant="p"
                         key={index}
                         sx={{
-                          fontSize: "20px",
+                          fontSize: "1rem",
                           fontWeight: "400",
                           lineHeigth: "20px",
                           marginTop: "10px",
-                          color: "#8A99A6",
                         }}
                       >
-                        <Link to={item.to}>{item.name.split(":")[0]}</Link>
+                        <Link style={{ color: "#8A99A6" }} to={item.to}>
+                          {item.name.split(":")[0]}
+                        </Link>
                       </Typography>
                     ))}
                   </Stack>
