@@ -65,7 +65,7 @@ const Page5 = () => {
       <Box className="bookContainer">
         <h3 className="blueTitleWBG">4. INTRODUCE YOURSELF</h3>
 
-        <Box sx={{ display: "flex", flexDirection: "row", m: "20px 0px" }}>
+        <Box sx={{ display: "flex", flexDirection: "row", marginTop: "20px" }}>
           <Box>
             <Box
               sx={{
