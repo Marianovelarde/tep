@@ -14,27 +14,27 @@ export default function Page151() {
   const dialog = [
     {
       name: "Alice",
-      color: "orange",
+      color: "#FEC200",
       text: "Hey, John! I'm redecorating my apartment. Do you want to come over and help me choose where to put my new sofa and coffee table?",
     },
     {
       name: "John",
-      color: "blue",
+      color: "#4F8AE3",
       text: "Sure, Alice! I think the sofa would look great under the window in your living room. And maybe put the coffee table in front of it?",
     },
     {
       name: "Alice",
-      color: "orange",
+      color: "#FEC200",
       text: "Good idea! I also bought a new bed for my bedroom. Can you help me decide where to put it?",
     },
     {
       name: "John",
-      color: "blue",
+      color: "#4F8AE3",
       text: "How about next to the wardrobe? That way, you'll have space to walk around.",
     },
     {
       name: "Alice",
-      color: "orange",
+      color: "#FEC200",
       text: "Perfect! Thanks for your help, John.",
     },
   ];
@@ -54,49 +54,47 @@ export default function Page151() {
 
   return (
     <Stack
-      sx={{
-        m: "20px auto",
-        minWidth: "900px",
-        border: "1px solid lightgray",
-        p: "35px 0px 5px",
-        maxWidth: "1400px",
-      }}
+      sx={{ width: '630px', height: '842px', border: 1, position: 'relative' }}
     >
       <Stack
         sx={{
           display: "flex",
           flexDirection: "row",
           ml: "40px",
+          mt: "48px",
           width: "650px",
         }}
       >
-        <Stack sx={{ m: "auto 0px" }}>
+        <Stack sx={{ mt: "6px" }}>
           <ModalExercises />
         </Stack>
 
-        <Stack
+        <Box
           sx={{
+            width: "232px",
+            height: "41px",
+            borderRadius: "20px",
             bgcolor: "#D9E8FF",
-            borderRadius: "50px",
-            width: "320px",
-            height: "50px",
-            p: "10px",
-            m: "0px 20px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            marginLeft: "5px",
+
           }}
         >
           <Typography
             sx={{
-              fontSize: "25px",
-              m: "auto",
+              fontSize: "20px",
+              fontWeight: 700,
+              lineHeight: "24.38px",
               color: "#164773",
-              fontWeight: 800,
             }}
           >
-            2.- Conversation
+            2.- CONVERSATION
           </Typography>
-        </Stack>
+        </Box>
       </Stack>
-      <Typography sx={{ m: "30px 200px" }}>My new apartment</Typography>
+      <Typography sx={{ mt: "36px", width: "100%", textAlign: "center" }}>My new apartment</Typography>
 
       <Stack
         sx={{
@@ -104,18 +102,21 @@ export default function Page151() {
           display: "flex",
           flexDirection: "row",
           justifyContent: "space-evenly",
+          ml:"40px",
+
         }}
       >
-        <Stack spacing={2} sx={{ width: "500px" }}>
+        <Stack spacing={2} sx={{ width: "355px", height:"235px" }}>
           {dialog.map((line, index) => (
             <Typography
               key={index}
               sx={{
                 display: "flex",
                 flexDirection: "row",
+                mt:"0px",
                 fontWeight: 400,
-                mt: "20px",
-                fontSize: "14px",
+                fontSize: "12px",
+                
               }}
             >
               <Stack
@@ -124,7 +125,7 @@ export default function Page151() {
                   color: line.color,
                   fontWeight: "bold",
                   mr: "15px",
-                  fontSize: "16px",
+                  fontSize: "12px",
                 }}
               >
                 {line.name}:
@@ -133,30 +134,47 @@ export default function Page151() {
             </Typography>
           ))}
         </Stack>
-        <img src={ImgCouple} style={{ width: "250px", marginRight: "-50px" }} />
+        <Stack style={{ position: "relative", overflow: "hidden", width: "221px", height: "auto", left:"20px"}}>
+          <img
+            src={ImgCouple}
+            style={{
+              position: "absolute",
+              top: "0",
+              right: "-0px",
+              width: "225px",
+              height:"259px"
+            }}
+          />
+        </Stack>
       </Stack>
 
-      <Stack
+      <Box
         sx={{
+          width: "365px",
+          height: "41px",
+          borderRadius: "20px",
           bgcolor: "#D9E8FF",
-          borderRadius: "50px",
-          width: "500px",
-          height: "50px",
-          p: "10px",
-          m: "0px 50px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          marginLeft: "5px",
+          p: "8px",
+          ml:"40px",
+          mt:"36px"
         }}
       >
         <Typography
           sx={{
-            fontSize: "22px",
-            m: "auto",
+            fontSize: "20px",
+            fontWeight: 700,
+            lineHeight: "24.38px",
             color: "#164773",
-            fontWeight: 800,
           }}
         >
           3.- FILL IN THE BLANKS ACTIVITY
         </Typography>
-      </Stack>
+      </Box>
+
       <Stack
         sx={{ display: "flex", flexDirection: "row", m: "35px 60px 20px" }}
       >
