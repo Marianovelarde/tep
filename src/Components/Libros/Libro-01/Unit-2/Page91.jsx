@@ -1,162 +1,159 @@
-import { Stack, Typography, useMediaQuery, useTheme } from '@mui/material'
-import ImgApple from '../../../../assets/ImgLibro1/Unit-2/ImgApple.png'
-import ImgCat from '../../../../assets/ImgLibro1/Unit-2/ImgCat.png'
-import ImgDog from '../../../../assets/ImgLibro1/Unit-2/ImgDog.png'
-import ImgChair from  '../../../../assets/ImgLibro1/Unit-2/ImgChair.png'
+import { Stack, Box } from "@mui/material";
+import imagen1 from "../../../../assets/ImgLibro1/Unit-2/ImgApple.png";
+import imagen2 from "../../../../assets/ImgLibro1/Unit-2/ImgCat.png";
+import imagen3 from "../../../../assets/ImgLibro1/Unit-2/ImgDog.png";
+import imagen4 from "../../../../assets/ImgLibro1/Unit-2/ImgChair.png";
 
-
-export default function Page91  () {
-
-    const theme = useTheme()
-    const md =useMediaQuery(theme.breakpoints.down('md'))
-    const xs =useMediaQuery(theme.breakpoints.down('sm'))
-
+export default function Page91() {
   return (
-     <Stack
-    sx={{
-      m: "35px auto",
-      minWidth: "800px",
-      border: "1px solid lightgray",
-      p: "35px 0px 5px",
-      maxWidth: md ? "100%" : "1400px",
-    }}
-  >
-<Stack sx={{m:'0px auto 25px'}}>
-    <Typography sx={{color:'#164773',fontSize:'25px',fontWeight:800}}>REAL-LIFE ENGLISH</Typography>
-</Stack>
+    <Stack className="pageForm">
+      <Box className="bookContainer">
+        <h3 className="blueTitleWithoutBG" style={{ textAlign: "center" }}>
+          REAL-LIFE ENGLISH
+        </h3>
 
-    <Stack
-      sx={{
-        bgcolor: "#D9E8FF",
-        borderRadius: "50px",
-        width: md ? "90%" : "90%",
-        height: "50px",
-        p: "10px",
-        m:'0px auto ',
-      }}
-    >
-      <Typography
-        sx={{
-          fontSize: "25px",
-          m: "5px 50px",
-          color: "#164773",
-          fontWeight: 800,
-        }}
-      >
-        DESCRIBING A PHOTO: SAYING WHERE THINGS ARE
-      </Typography>
-    </Stack>
-     
-     <Stack sx={{display:'flex',flexDirection:'row',m:'35px'}}>
-        <Typography sx={{fontWeight:700,fontSize:'20px',ml:'50px'}} > 
+        <h3 className="blueTitleWBG">
+          Describing a photo: saying where things are
+        </h3>
+
+        <p style={{ marginBottom: "30px" }}>
+          <span style={{ fontWeight: "bold" }}>
             1. Start with Basic Prepositions:
-        </Typography>
-        <Typography sx={{fontWeight:400,fontSize:'20px',ml:'15px'}}>
-        Focus on easy-to-understand prepositions like: 
-        </Typography>
-     </Stack>
-     
-     <Stack sx={{display:'flex',flexDirection:'row',justifyContent:'space-evenly'}}>
-        
-        <Stack sx={{p:'10px',mr:'25px'}}>
-            <img  src={ImgApple} alt='foto1' style={{width:'450px'}} />
-            <Typography sx={{fontSize:'20px',fontWeight:400,m:'25px 0px',width:'410px'}}><strong>• "On":</strong> Something is on top of something else</Typography>
-        <Stack
-            sx={{
-              border: '3px solid #00C938',
-              height: '60px',
-              justifyContent: 'center',
-              borderRadius: '50px',
-              display: 'flex',
-              flexDirection: 'row',
-              alignItems: 'center',
-              px: 2,
-              width: xs ? '100%' : '400px'
-            }}
-          >
-            <Typography sx={{ fontWeight: 'bold', mr: 1, fontSize: xs ? '16px' : '20px' }}>Example:</Typography>
-            <Typography sx={{  fontSize: xs ? '16px' : '18px', fontWeight: 600 }}>"The book is on the table"</Typography>
-          </Stack>
-        </Stack>
+          </span>
+          Focus on easy-to-understand prepositions like:
+        </p>
 
-          <Stack sx={{p:'10px',ml:'25px'}}>
-            <img  src={ImgCat} alt='foto1' style={{width:'450px'}} />
-            <Typography sx={{fontSize:'20px',fontWeight:400,m:'25px 0px',width:'410px'}}><strong>• "In":</strong> Something is inside something else.</Typography>
-        <Stack
-            sx={{
-              border: '3px solid #00C938',
-              height: '60px',
-              justifyContent: 'center',
-              borderRadius: '50px',
-              display: 'flex',
-              flexDirection: 'row',
-              alignItems: 'center',
-              px: 2,
-              width: xs ? '100%' : '400px'
-            }}
-          >
-            <Typography sx={{ fontWeight: 'bold', mr: 1, fontSize: xs ? '16px' : '20px' }}>Example:</Typography>
-            <Typography sx={{  fontSize: xs ? '16px' : '18px', fontWeight: 600 }}>"The cat is in the box"</Typography>
-          </Stack>
-        </Stack>
-     </Stack>
+        <Box
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr",
+            gap: "30px",
+          }}
+        >
+          <Box sx={{ display: "flex", flexDirection: "column", gap: "15px" }}>
+            <img
+              src={imagen1}
+              alt=""
+              style={{ width: "100%", objectFit: "cover" }}
+            />
+            <p>
+              <span className="bold">• "On": </span>Something is on top of
+              something else.
+            </p>
+            <p
+              style={{
+                fontWeight: "bold",
+                border: "2px solid #00C938",
+                borderRadius: "20px",
+                padding: "10px",
+              }}
+            >
+              Example: "The book is on the table."
+            </p>
+          </Box>
 
+          <Box sx={{ display: "flex", flexDirection: "column", gap: "15px" }}>
+            <img
+              src={imagen2}
+              alt=""
+              style={{ width: "100%", objectFit: "cover" }}
+            />
+            <p>
+              <span className="bold">• "In": </span>Something is inside
+              something else.
+            </p>
+            <p
+              style={{
+                fontWeight: "bold",
+                border: "2px solid #00C938",
+                borderRadius: "20px",
+                padding: "10px",
+              }}
+            >
+              Example: "The cat is in the box."
+            </p>
+          </Box>
 
-     <Stack sx={{display:'flex',flexDirection:'row',mt:'40px',justifyContent:'space-evenly'}}>
-        
-        <Stack sx={{p:'10px',mr:'25px'}}>
-            <img  src={ImgDog} alt='foto1' style={{width:'450px'}} />
-            <Typography sx={{fontSize:'20px',fontWeight:400,m:'25px 0px',width:'410px'}}><strong>• "Under":</strong> Something is below something else.</Typography>
-        <Stack
-            sx={{
-              border: '3px solid #00C938',
-              height: '60px',
-              justifyContent: 'center',
-              borderRadius: '50px',
-              display: 'flex',
-              flexDirection: 'row',
-              alignItems: 'center',
-              px: 2,
-              width: xs ? '100%' : '400px'
-            }}
-          >
-            <Typography sx={{ fontWeight: 'bold', mr: 1, fontSize: xs ? '16px' : '20px' }}>Example:</Typography>
-            <Typography sx={{  fontSize: xs ? '16px' : '18px', fontWeight: 600 }}>"The dog is under the table"</Typography>
-          </Stack>
-        </Stack>
-          <Stack sx={{p:'10px',ml:'25px'}}>
-            <img  src={ImgChair} alt='foto1' style={{width:'450px'}} />
-            <Typography sx={{fontSize:'20px',fontWeight:400,m:'25px 0px',width:'410px'}}><strong>• "Next to":</strong> Something is beside something else</Typography>
-        <Stack
-            sx={{
-              border: '3px solid #00C938',
-              height: '60px',
-              justifyContent: 'center',
-              borderRadius: '50px',
-              display: 'flex',
-              flexDirection: 'row',
-              alignItems: 'center',
-              px: 2,
-              width: xs ? '100%' : '400px'
-            }}
-          >
-            <Typography sx={{ fontWeight: 'bold', mr: 1, fontSize: xs ? '16px' : '20px' }}>Example:</Typography>
-            <Typography sx={{  fontSize: xs ? '16px' : '18px', fontWeight: 600 }}>"The chair is next to the door"</Typography>
-          </Stack>
-        </Stack>
-     </Stack>
-     <Stack sx={{width:'90%',m:'35px auto'}}>
+          <Box sx={{ display: "flex", flexDirection: "column", gap: "15px" }}>
+            <img
+              src={imagen3}
+              alt=""
+              style={{ width: "100%", objectFit: "cover" }}
+            />
+            <p>
+              <span className="bold">• "Under": </span>Something is below
+              something else.
+            </p>
+            <p
+              style={{
+                fontWeight: "bold",
+                border: "2px solid #00C938",
+                borderRadius: "20px",
+                padding: "10px",
+              }}
+            >
+              Example: "The dog is under the table."
+            </p>
+          </Box>
 
-        <Typography sx={{m:'15px 40px',fontSize:'18px',fontWeight:400}}><strong>2. Use Simple Sentences:</strong> Keep sentences short and clear</Typography>
-        <Typography sx={{m:'0px 40px',fontSize:'18px',fontWeight:400}} >Example: "The lamp is on the table"</Typography>
-        <Typography sx={{m:'15px 40px',fontSize:'18px',fontWeight:400}}><strong>3. Describe Obvious Things</strong> Focus on the most noticeable objects in the photo.</Typography>
-        <Typography sx={{m:'15px 40px',fontSize:'18px',fontWeight:400}}><strong>4. Avoid Complex Realationships:</strong>  At this level, it's better to avoid complicated spatial  descriptions like <strong>"across from" </strong> or <strong>"between".</strong> </Typography>
-        <Typography sx={{m:'15px 40px',fontSize:'18px',fontWeight:400}}><strong>5. Practice with Familiar Objects:</strong> Use objects and settings that are familiar to the learner.</Typography>
-     </Stack>
-  <Stack>
-    <Typography sx={{m:'55px auto 10px',fontSize:'18px',fontWeight:700}}>20</Typography>
-  </Stack>
+          <Box sx={{ display: "flex", flexDirection: "column", gap: "15px" }}>
+            <img
+              src={imagen4}
+              alt=""
+              style={{ width: "100%", objectFit: "cover" }}
+            />
+            <p>
+              <span className="bold">• "Next to": </span>Something is beside
+              something else.
+            </p>
+            <p
+              style={{
+                fontWeight: "bold",
+                border: "2px solid #00C938",
+                borderRadius: "20px",
+                padding: "10px",
+              }}
+            >
+              Example: "The chair is next to the door."
+            </p>
+          </Box>
+        </Box>
 
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "10px",
+            marginTop: "20px",
+          }}
+        >
+          <Box>
+            <p>
+              <span className="bold">2. Use Simple Sentences: </span>Keep
+              sentences short and clear.
+            </p>
+            <p className="bold">Example: "The lamp is on the table."</p>
+          </Box>
+          <p>
+            <span className="bold">3. Describe Obvious Things: </span>
+            Focus on the most noticeable objects in the photo.
+          </p>
+          <p>
+            <span className="bold">4. Avoid Complex Relationships: </span>
+            At this level, it's better to avoid complicated spatial descriptions
+            like <span className="bold">"across from" </span>or
+            <span className="bold"> "between."</span>
+          </p>
+          <p>
+            <span className="bold">5. Practice with Familiar Objects: </span>
+            Use objects and settings that are familiar to the learner.
+          </p>
+        </Box>
+      </Box>
+
+      <Box className="pageFooter">
+        <p className="numberPage">20</p>
+      </Box>
     </Stack>
-  )
+  );
 }
