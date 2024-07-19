@@ -1,139 +1,107 @@
-import { Stack, Typography, useMediaQuery, useTheme } from "@mui/material";
+import { Stack, Box } from "@mui/material";
 import React from "react";
 import ModalExercises from "../../../ModalExercises/ModalExercises";
-import ImgBus from "../../../../assets/ImgLibro1/Unit-9/ImgBus.png";
-import ImgGroupWords from "../../../../assets/ImgLibro1/Unit-9/ImgGroupWords.svg";
+import imagen1 from "../../../../assets/ImgLibro1/Unit-9/ImgBus.png";
+import imagen2 from "../../../../assets/ImgLibro1/Unit-9/ImgGroupWords.svg";
 
 export default function Page148() {
-  const theme = useTheme();
-  const md = useMediaQuery(theme.breakpoints.down("md"));
-  const xs = useMediaQuery(theme.breakpoints.down("sm"));
-
-  const word = [
-    "airplane",
-    "Bus",
-    "car",
-    "train",
-    "Bicycle",
-    "Ship",
-    "Scooter",
-    "Motorcycle",
-    "SubWay",
-    "Tram",
-    "Taxi",
-    "Helicopter",
-    "Motorbike",
-    "Ferry",
-    "Yatch",
-    "Balloon (Hot Air Balloon)",
-    " Truck",
-    "Van",
-    "Sailboat",
-    "Boat",
-    "Cable Car",
-    "Hovercraft",
-  ];
-
   return (
-    <Stack
-      sx={{
-        m: "35px auto",
-        minWidth: "1000px",
-        border: "1px solid lightgray",
-        p: "35px 0px 5px",
-        maxWidth: md ? "100%" : "1800px",
-      }}
-    >
-      <Stack sx={{ display: "flex", flexDirection: "row", ml: "40px" }}>
-        <ModalExercises />
-        <Stack
-          sx={{
-            bgcolor: "#D9E8FF",
-            borderRadius: "50px",
-            width: "500px",
-            height: "50px",
-            p: "10px",
-            m: "0px 20px",
-          }}
-        >
-          <Typography
-            sx={{
-              fontSize: "25px",
-              m: "5px 10px",
-              color: "#164773",
-              fontWeight: 800,
-            }}
-          >
-            1.- SPEAK UP!
-          </Typography>
-        </Stack>
-      </Stack>
-      <Stack sx={{ display: "flex", flexDirection: "row", m: "40px 40px" }}>
-        <Stack>
-          <Typography sx={{ width: "410px", fontSize: "18px", ml: "20px" }}>
-            Get in pairs and identify as many means of transportation as
-            possible!{" "}
-          </Typography>
-          <Typography sx={{ fontWeight: 400, m: "40px 0px 0px 30px" }}>
-            • What is the means of transportation that you use the most?{" "}
-          </Typography>
-          <Typography sx={{ fontWeight: 400, m: "15px 0px 0px 30px" }}>
-            • How do you get home?
-          </Typography>
-        </Stack>
-        <Stack sx={{ ml: "130px" }}>
-          <img src={ImgBus} alt="foto" style={{ width: "200px" }} />
-        </Stack>
-      </Stack>
-      <Stack sx={{ display: "flex", flexDirection: "row", ml: "40px" }}>
-        <ModalExercises />
-        <Stack
-          sx={{
-            bgcolor: "#D9E8FF",
-            borderRadius: "50px",
-            width: "500px",
-            height: "50px",
-            p: "10px",
-            m: "0px 20px",
-          }}
-        >
-          <Typography
-            sx={{
-              fontSize: "25px",
-              m: "5px 10px",
-              color: "#164773",
-              fontWeight: 800,
-            }}
-          >
-            2.- WORD SEARCH
-          </Typography>
-        </Stack>
-      </Stack>
-      <Stack sx={{ width: "620px", m: "30px 0 30px 60px" }}>
-        <Typography sx={{ fontWeight: 500, fontSize: "16px" }}>
-          <strong>Instructions:</strong> Find the words from the vocabulary list
-          in the grid below. Words can be vertical, horizontal, or diagonal.{" "}
-        </Typography>
-        <Typography sx={{ fontWeight: 500, fontSize: "16px", mt: "25px" }}>
-          Circle each word you find.
-        </Typography>
-      </Stack>
+    <Stack className="pageForm">
+      <Box className="bookContainer">
+        <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
+          <ModalExercises />
+          <h3 className="blueTitleWBG" style={{ width: "40%" }}>
+            1.- Speak up!
+          </h3>
+        </Box>
 
-      <Stack sx={{ display: "flex", flexDirection: "row", m: "auto" }}>
-        <Stack sx={{ m: "30px 80px 0 -80px" }}>
-          {word.map((item, index) => (
-            <Typography key={index} sx={{ fontWeight: 700 }}>
-              {item}
-            </Typography>
-          ))}
-        </Stack>
-        <Stack>
-          <img src={ImgGroupWords} alt="foto" style={{ width: "450px" }} />
-        </Stack>
-      </Stack>
-      <Stack sx={{ m: "120px auto 5px" }}>
-        <Typography sx={{ fontWeight: 700 }}>95</Typography>
-      </Stack>
+        <Box
+          style={{
+            display: "grid",
+            gridTemplateColumns: "3fr 1fr",
+            gap: "20px",
+          }}
+        >
+          <Box>
+            <p
+              style={{
+                fontWeight: "bold",
+                marginBottom: "20px",
+                width: "300px",
+              }}
+            >
+              Get in pairs and identify as many means of transportation as
+              possible!
+            </p>
+            <p>• What is the means of transportation that you use the most? </p>
+            <p>• How do you get home?</p>
+          </Box>
+
+          <Box>
+            <img
+              src={imagen1}
+              alt="autobuses"
+              style={{ width: "100%", objectFit: "cover" }}
+            />
+          </Box>
+        </Box>
+
+        <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
+          <ModalExercises />
+          <h3 className="blueTitleWBG" style={{ width: "40%" }}>
+            2.- Word Search
+          </h3>
+        </Box>
+
+        <p style={{ marginBottom: "20px" }}>
+          <span className="bold">Instructions: </span>
+          Find the words from the vocabulary list in the grid below. Words can
+          be vertical, horizontal, or diagonal.
+        </p>
+
+        <p>Circle each word you find.</p>
+
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr",
+            gap: "20px",
+            marginTop: "50px",
+          }}
+        >
+          <Box>
+            <ul style={{ fontWeight: "semibold" }}>
+              <li>Airplane</li>
+              <li>Bus</li>
+              <li>Train</li>
+              <li>Taxi</li>
+              <li>Bicycle</li>
+              <li>Ship</li>
+              <li>Scooter</li>
+              <li>Subway</li>
+              <li>Car</li>
+              <li>Tram</li>
+              <li>Helicopter</li>
+              <li>Motorbike</li>
+              <li>Ferry</li>
+              <li>Yacht</li>
+              <li>Balloon (Hot Air Balloon)</li>
+              <li>Truck</li>
+              <li>Van</li>
+              <li>Sailboat</li>
+              <li>Cable Car</li>
+              <li>Hovercraft</li>
+            </ul>
+          </Box>
+          <Box>
+            <img src={imagen2} alt="" />
+          </Box>
+        </Box>
+      </Box>
+
+      <Box className="pageFooter">
+        <p className="numberPage">95</p>
+      </Box>
     </Stack>
   );
 }
