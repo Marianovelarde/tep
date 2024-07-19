@@ -98,26 +98,26 @@ export default function Page151() {
 
       <Stack
         sx={{
-          padding: "20px",
           display: "flex",
           flexDirection: "row",
           justifyContent: "space-evenly",
-          ml:"40px",
+          ml: "20px",
+          mt: "20px",
+          textAlign: "justify"
 
         }}
       >
-        <Stack spacing={2} sx={{ width: "355px", height:"235px" }}>
+        <Stack spacing={2} sx={{ width: "355px" }}>
           {dialog.map((line, index) => (
             <Typography
               key={index}
               sx={{
                 display: "flex",
                 flexDirection: "row",
-                mt:"0px",
-                mt:"0px",
+
                 fontWeight: 400,
                 fontSize: "12px",
-                
+
               }}
             >
               <Stack
@@ -135,15 +135,13 @@ export default function Page151() {
             </Typography>
           ))}
         </Stack>
-        <Stack style={{ position: "relative", overflow: "hidden", width: "221px", height: "auto", left:"20px"}}>
+        <Stack style={{ position: "relative", overflow: "hidden", width: "221px", height: "259px", left: "12px" }}>
           <img
             src={ImgCouple}
             style={{
               position: "absolute",
-              top: "0",
-              right: "-0px",
-              width: "225px",
-              height:"259px"
+              width: "221px",
+              height: "259px"
             }}
           />
         </Stack>
@@ -158,10 +156,10 @@ export default function Page151() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          marginLeft: "5px",
           p: "8px",
-          ml:"40px",
-          mt:"36px"
+          ml: "40px",
+          mt: "26px",
+
         }}
       >
         <Typography
@@ -176,123 +174,90 @@ export default function Page151() {
         </Typography>
       </Box>
 
-      <Stack
-        sx={{ display: "flex", flexDirection: "row", m: "35px 60px 20px" }}
-      >
+      <Box sx={{ display: "flex", gap: "10px", ml: "36px", mt: "12px" }}>
         <ModalExercises />
-        <Typography sx={{ ml: "25px" }}>
+        <p className="bold" style={{ fontSize: "12px", width: "534px" }}>
           Fill in the blanks with the appropriate words from the word bank.
-        </Typography>
-      </Stack>
+        </p>
+      </Box>
 
-      <Stack sx={{ display: "flex", flexDirection: "row" }}>
-        <Container sx={{ width: "500px" }}>
-          <Box my={4}>
-            <Grid container spacing={3}>
-              <Grid item xs={12}>
-                <Typography sx={{ fontWeight: 500, lineHeight: "30px" }}>
-                  <strong>1.</strong> I have a cozy{" "}
-                  <TextField
-                    sx={{ mt: "-3px", width: "110px" }}
-                    variant="standard"
-                  />{" "}
-                  with a great view of the city.
-                </Typography>
-              </Grid>
-              <Grid item xs={12}>
-                <Typography sx={{ fontWeight: 500, lineHeight: "30px" }}>
-                  <strong>2.</strong> In the{" "}
-                  <TextField
-                    sx={{ mt: "-3px", width: "110px" }}
-                    variant="standard"
-                  />{" "}
-                  there's a comfortable{" "}
-                  <TextField
-                    sx={{ mt: "-3px", width: "110px" }}
-                    variant="standard"
-                  />{" "}
-                  where i like to read.
-                </Typography>
-              </Grid>
-              <Grid item xs={12}>
-                <Typography sx={{ fontWeight: 500, lineHeight: "40px" }}>
-                  <strong>3.</strong> I put my magazines on the{" "}
-                  <TextField
-                    sx={{ mt: "-3px", width: "110px" }}
-                    variant="standard"
-                  />{" "}
-                  <TextField
-                    sx={{ mt: "-3px", width: "110px", ml: "20px" }}
-                    variant="standard"
-                  />{" "}
-                  sofa.
-                </Typography>
-              </Grid>
-              <Grid item xs={12}>
-                <Typography sx={{ fontWeight: 500, lineHeight: "40px" }}>
-                  <strong>4.</strong> My{" "}
-                  <TextField
-                    sx={{ mt: "-3px", width: "110px" }}
-                    variant="standard"
-                  />
-                  has a large{" "}
-                  <TextField
-                    sx={{ mt: "-3px", width: "110px", ml: "15px" }}
-                    variant="standard"
-                  />{" "}
-                  that lets in plenty of sunlight.
-                </Typography>
-              </Grid>
-              <Grid item xs={12}>
-                <Typography sx={{ fontWeight: 500, lineHeight: "40px" }} s>
-                  <strong>5.</strong> I placed my new{" "}
-                  <TextField
-                    sx={{ mt: "-3px", width: "110px" }}
-                    variant="standard"
-                  />{" "}
-                  <TextField
-                    sx={{ mt: "-3px", width: "110px", ml: "15px" }}
-                    variant="standard"
-                  />{" "}
-                  the bedside table in my{" "}
-                  <TextField
-                    sx={{ mt: "-3px", width: "110px", ml: "15px" }}
-                    variant="standard"
-                  />
-                </Typography>
-              </Grid>
-              <Grid item xs={12}>
-                <Typography sx={{ fontWeight: 500, lineHeight: "40px" }} s>
-                  <strong>6.</strong> There is spacious{" "}
-                  <TextField
-                    sx={{ mt: "-3px", width: "110px" }}
-                    variant="standard"
-                  />
-                  for my clothes{" "}
-                  <TextField
-                    sx={{ mt: "-3px", width: "110px", ml: "15px" }}
-                    variant="standard"
-                  />{" "}
-                  my bed.
-                </Typography>
-              </Grid>
-            </Grid>
-          </Box>
-        </Container>
+      <Stack sx={{ display: "flex", flexDirection: "row", ml: "36px", mt: "27px", width: "100%" }}>
 
-        <Stack sx={{ m: "auto", mr: "150px" }}>
-          <Typography sx={{ m: "10px" }}>Word Blank</Typography>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            mt:"-10px",
+            height: "273px",
+            width: "325",
+          }}
+        >
+          <Typography
+            sx={{ fontSize: "12px", fontWeight: 400, height: "55px", width: "325px", textAlign: "justify" }}
+          >
+            <span className="bold">1.</span>  I have a cozy ________ with a great view of the city.
+          </Typography>
+
+          <Typography
+            sx={{ fontSize: "12px", fontWeight: 400, height: "55px", width: "325px", textAlign: "justify", mt: "-10px", }}
+          >
+            <span className="bold">2.</span> In the ________ there's a comfortable ________ where I like to read.
+          </Typography>
+
+          <Typography
+            sx={{ fontSize: "12px", fontWeight: 400, height: "55px", width: "325px", textAlign: "justify", mt: "-8px", }}
+          >
+            <span className="bold">3.</span>  I put my magazines on the __________ __________ sofa.
+          </Typography>
+
+          <Typography
+            sx={{ fontSize: "12px", fontWeight: 400, height: "55px", width: "325px", textAlign: "justify", mt: "-8px", }}
+          >
+            <span className="bold">4.</span> My __________ has a large __________ that lets in plenty of sunlight.
+          </Typography>
+
+          <Typography
+            sx={{ fontSize: "12px", fontWeight: 400, height: "55px", width: "325px", textAlign: "justify", mt: "-8px", }}
+          >
+            <span className="bold">5.</span>  I placed my new __________ __________ the bedside table in my __________.
+          </Typography>
+
+          <Typography
+            sx={{
+              fontSize: "12px",
+              fontWeight: 400,
+              height: "55px",
+              marginBottom: "12px",
+              width: "325px", textAlign: "justify", mt: "-8px",
+            }}
+          >
+            <span className="bold">6.</span>  There is a spacious __________ for clothes __________ my bed.
+          </Typography>
+
+        </Box>
+
+        <Stack sx={{ mr: "150px", ml: "95px", width: "107px", height: "165px" }}>
+          <Typography sx={{}}>Word Blank</Typography>
           {words.map((item, index) => (
-            <Typography key={index} sx={{ fontWeight: "500" }}>
+            <Typography key={index} sx={{ fontWeight: "600", fontSize: "12px", width: "107px", textAlign: "justify" }}>
               {item.n}. {item.word}{" "}
             </Typography>
           ))}
         </Stack>
       </Stack>
 
-      <Stack sx={{ m: "50px auto 10px" }}>
-        <Typography sx={{ fontWeight: 700 }}>102</Typography>
-      </Stack>
-    </Stack>
+      <Box
+        sx={{
+          width: "100%",
+          textAlign: "center",
+          position: "absolute",
+          bottom: "9px",
+          height: "15px",
+        }}
+      >
+        <Typography sx={{ fontSize: "12px", fontWeight: 600 }}>102</Typography>
+      </Box>
+    </Stack >
   );
 }
