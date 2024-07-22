@@ -35,7 +35,7 @@ export default function Page152() {
       <Stack sx={{ display: "flex", justifyContent: "center", alignItems: "center", mt: "40px", textAlign: "center" }}>
         <Typography sx={{ fontSize: '20PX', width: '300px', color: '#164773', fontWeight: 700 }} >REAL-LIFE ENGLISH DESCRIBING A HOUSE</Typography>
       </Stack>
-      <Stack sx={{ ml: "32px", mt:"-10px" }}>
+      <Stack sx={{ ml: "32px", mt: "-10px" }}>
         <Stack
           sx={{
             bgcolor: "#D9E8FF",
@@ -150,16 +150,14 @@ export default function Page152() {
             </Typography>
           ))}
         </Stack>
-        <Stack sx={{justifyContent:"center", alignItems:"center"}}>
+        <Stack sx={{ m: "60px auto 5px" }}>
           <Box
-        sx={{
-          textAlign: "center",
-          position: "absolute",
-          bottom: "148px",
-          alignItems:"center",
-          left:"539px"
-
-        }}
+            sx={{
+              position: "absolute",
+              bottom: "150px",
+              left: "50%",
+              transform: "translateX(-50%)",
+            }}
           >
             <Typography sx={{ fontSize: "12px", fontWeight: 600 }}>106</Typography>
           </Box>

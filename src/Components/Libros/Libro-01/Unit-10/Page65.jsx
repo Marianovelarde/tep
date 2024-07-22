@@ -123,18 +123,17 @@ export default function Pge65() {
           />
         </Stack>
         <Stack sx={{ m: "60px auto 5px" }}>
-          <Box
-            sx={{
-              textAlign: "center",
-              position: "absolute",
-              bottom: "148px",
-              alignItems:"center",
-              left:"539px"
-            }}
-          >
-            <Typography sx={{ fontSize: "12px", fontWeight: 600 }}>105</Typography>
-          </Box>
-        </Stack>
+      <Box
+        sx={{
+          position: "absolute",
+          bottom: "150px",
+          left: "50%",
+          transform: "translateX(-50%)",
+        }}
+      >
+        <Typography sx={{ fontSize: "12px", fontWeight: 600 }}>105</Typography>
+      </Box>
+      </Stack>
       </Stack>
     </Stack>
   );

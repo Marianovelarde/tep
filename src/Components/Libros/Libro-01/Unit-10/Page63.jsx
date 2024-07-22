@@ -85,12 +85,10 @@ export default function Page63() {
       <Stack sx={{ m: "60px auto 5px" }}>
       <Box
         sx={{
-          textAlign: "center",
           position: "absolute",
-          bottom: "148px",
-          alignItems:"center",
-          left:"539px"
-
+          bottom: "150px",
+          left: "50%",
+          transform: "translateX(-50%)",
         }}
       >
         <Typography sx={{ fontSize: "12px", fontWeight: 600 }}>103</Typography>
