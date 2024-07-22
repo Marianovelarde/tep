@@ -99,7 +99,7 @@ export default function Page60() {
           position: "absolute",
           bottom: "148px",
           alignItems:"center",
-          left:"680px"
+          left:"816px"
         }}
       >
         <Typography sx={{ fontSize: "12px", fontWeight: 600 }}>99</Typography>
