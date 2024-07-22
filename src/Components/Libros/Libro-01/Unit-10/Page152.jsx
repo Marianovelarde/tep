@@ -40,7 +40,7 @@ export default function Page152() {
           sx={{
             bgcolor: "#D9E8FF",
             borderRadius: "50px",
-            width: "500px",
+            width: "550px",
             height: "41px",
             p: "6px",
             mt: '33px',
@@ -152,12 +152,14 @@ export default function Page152() {
         </Stack>
         <Stack sx={{justifyContent:"center", alignItems:"center"}}>
           <Box
-            sx={{
-              textAlign: "center",
-              position: "absolute",
-              bottom: "150px",
+        sx={{
+          textAlign: "center",
+          position: "absolute",
+          bottom: "148px",
+          alignItems:"center",
+          left:"539px"
 
-            }}
+        }}
           >
             <Typography sx={{ fontSize: "12px", fontWeight: 600 }}>106</Typography>
           </Box>

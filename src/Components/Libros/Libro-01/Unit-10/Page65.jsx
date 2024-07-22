@@ -127,8 +127,9 @@ export default function Pge65() {
             sx={{
               textAlign: "center",
               position: "absolute",
-              bottom: "150px",
-
+              bottom: "148px",
+              alignItems:"center",
+              left:"539px"
             }}
           >
             <Typography sx={{ fontSize: "12px", fontWeight: 600 }}>105</Typography>

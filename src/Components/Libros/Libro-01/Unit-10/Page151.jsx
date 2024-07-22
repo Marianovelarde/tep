@@ -62,7 +62,7 @@ export default function Page151() {
           flexDirection: "row",
           ml: "40px",
           mt: "48px",
-          width: "650px",
+          width: "550px",
         }}
       >
         <Stack sx={{ mt: "6px" }}>

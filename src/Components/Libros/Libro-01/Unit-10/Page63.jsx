@@ -87,7 +87,9 @@ export default function Page63() {
         sx={{
           textAlign: "center",
           position: "absolute",
-          bottom: "150px",
+          bottom: "148px",
+          alignItems:"center",
+          left:"539px"
 
         }}
       >
