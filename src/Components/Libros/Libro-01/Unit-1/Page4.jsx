@@ -1,4 +1,4 @@
-import { Stack, Typography, useMediaQuery, useTheme } from "@mui/material";
+import { Stack, Typography, Box, useMediaQuery, useTheme } from "@mui/material";
 import ImgGroup from "../../../../assets/ImgLibro1/Unit1/ImgGroup.png";
 import Vector1 from "../../../../assets/ImgLibro1/Unit1/Vector1.svg";
 import ImgCelular from "../../../../assets/ImgLibro1/Unit1/Imgcelular.png";
@@ -12,46 +12,35 @@ export default function Page4() {
   const md = useMediaQuery(theme.breakpoints.down("md"));
 
   return (
-    <Stack
-      sx={{
-        m: "20px auto",
-        minWidth: "900px",
-        border: "1px solid lightgray",
-        p: "0px 0px 5px",
-        maxWidth: "1400px",
-      }}
-    >
-      <Stack>
-        <Stack sx={{ position: "relative", display: "inline-block" }}>
+    <Stack className="pageForm">
+      <Box>
+        <Box sx={{ position: "relative", display: "inline-block" }}>
           <img src={ImgGroup} alt="" style={{ width: "100%" }} />
-          <Stack
+          <Box
             sx={{
               position: "absolute",
               top: 0,
               bgcolor: "#D9E8FF",
               borderRadius: "0px 50px 50px 0px",
-              width: "280px",
-              height: "50px",
+              width: "130px",
               p: "10px",
             }}
           >
             <Typography
               sx={{
-                fontSize: "36px",
-                m: "auto",
-                color: "BLACK",
+                fontSize: "1.6rem",
                 fontWeight: 700,
                 fontStyle: "italic",
               }}
             >
               UNIT 1:
             </Typography>
-          </Stack>
-          <Stack
+          </Box>
+          <Box
             sx={{
               position: "absolute",
-              bottom: 100,
-              m: "40px 35px 30px 40px  ",
+              bottom: 60,
+              left: 30,
             }}
           >
             <Typography
@@ -65,62 +54,60 @@ export default function Page4() {
             >
               Greeting People
             </Typography>
-          </Stack>
-        </Stack>
-      </Stack>
-      <Stack sx={{ display: "flex", flexDirection: "row" }}>
-        <Stack sx={{ width: "450px", p: "20px 20px 0px 20px" }}>
-          <Stack
-            sx={{
-              bgcolor: "#D9E8FF",
-              borderRadius: "50px",
-              width: "240px",
-              height: "30px",
-              p: "10px",
-              m: "-50px 0px 0px 30px",
-            }}
-          >
-            <Typography
-              sx={{
-                fontSize: "20px",
-                m: "auto",
-                color: "#164773",
-                fontWeight: 700,
-                fontStyle: "italic",
-              }}
-            >
-              GRAMMAR:
-            </Typography>
-          </Stack>
+          </Box>
+        </Box>
+      </Box>
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: "20px",
+          marginTop: "-30px",
+        }}
+        className="bookContainer"
+      >
+        <Box>
           <Typography
             sx={{
-              width: "350px",
-              m: "20px 0px 10px 10px",
+              width: "180px",
+              padding: "10px 40px",
+              fontSize: "20px",
+              color: "#164773",
+              fontWeight: 700,
+              fontStyle: "italic",
+              bgcolor: "#D9E8FF",
+              borderRadius: "50px",
+              marginBottom: "20px",
+            }}
+          >
+            GRAMMAR:
+          </Typography>
+
+          <Typography
+            sx={{
+              fontSize: ".8rem",
               fontWeight: 600,
             }}
           >
             Verb to be present, Greetings, Subject Pronouns
           </Typography>
-          <img
-            src={Vector1}
-            alt="vector1"
-            style={{ margin: "10px 10px", width: "390px" }}
-          />
+          <img src={Vector1} alt="vector1" style={{ width: "100%" }} />
           <Typography sx={{ m: "10px", fontStyle: "italic", fontWeight: 400 }}>
             Introductory Reading
           </Typography>
           <img
             src={ImgCelular}
-            style={{ width: "330px", height: "220px", margin: "10px 20px 0px" }}
+            style={{ width: "100%", height: "170px", objectFit: "cover" }}
           />
-        </Stack>
+        </Box>
 
-        <Stack sx={{ width: "90%" }}>
-          <Stack
+        <Box sx={{ marginTop: "60px" }}>
+          <Box
             sx={{
               display: "flex",
               flexDirection: "row",
               justifyContent: "space-evenly",
+              fontSize: ".9rem",
             }}
           >
             <img
@@ -139,34 +126,46 @@ export default function Page4() {
               src={ImgHeart2}
               style={{ width: "35px", marginBottom: "-100px" }}
             />
-          </Stack>
+          </Box>
 
-          <Stack
+          <Box
             sx={{
               bgcolor: "#FFD859",
-              width: "400px",
-              height: "300px",
               borderRadius: "25px",
-              margin: "50px auto 0px",
               border: "4px solid black",
+              padding: "20px 20px 40px 20px",
             }}
           >
-            <Typography
-              sx={{ m: "55px auto 10px", fontSize: "20px", fontWeight: 700 }}
+            <p
+              style={{
+                fontWeight: 700,
+                fontSize: "1rem",
+                textAlign: "center",
+                margin: "20px 0",
+              }}
             >
               Emoji Greetings
-            </Typography>
-            <Typography sx={{ width: "300px", m: "0px auto", fontWeight: 500 }}>
+            </p>
+            <p style={{ fontWeight: 500 }}>
               In the digital age, emojis have become a modern form of greeting.
               From smiling faces to hand waves, these tiny characters express a
-              multitude of emotions in our text-based conversations.{" "}
-            </Typography>
-          </Stack>
-        </Stack>
-      </Stack>
-      <Stack sx={{ m: "20px auto 0px" }}>
-        <Typography sx={{ fontWeight: 700 }}>1</Typography>
-      </Stack>
+              multitude of emotions in our text-based conversations.
+            </p>
+          </Box>
+        </Box>
+      </Box>
+
+      <Box
+        sx={{
+          width: "100%",
+          textAlign: "center",
+          position: "absolute",
+          bottom: "9px",
+          height: "15px",
+        }}
+      >
+        <Typography sx={{ fontSize: "12px", fontWeight: 600 }}>70</Typography>
+      </Box>
     </Stack>
   );
 }

@@ -1,4 +1,4 @@
-import { Stack, Typography } from "@mui/material";
+import { Stack, Typography, Box } from "@mui/material";
 import React from "react";
 import ImgRoom1 from "../../../../assets/ImgLibro1/Unit-10/ImgRoom1.png";
 import ImgRoom2 from "../../../../assets/ImgLibro1/Unit-10/ImgRoom2.png";
@@ -28,78 +28,77 @@ export default function Page150() {
 
   return (
     <Stack
-      sx={{
-        m: "20px auto",
-        minWidth: "900px",
-        border: "1px solid lightgray",
-        p: "35px 0px 5px",
-        maxWidth: "1400px",
-      }}
+      sx={{ width: '630px', height: '842px', border: 1, position: 'relative' }}
     >
-      <Stack
+
+      <Box
         sx={{
+          width: "370px",
+          height: "41px",
+          borderRadius: "20px",
           bgcolor: "#D9E8FF",
-          borderRadius: "50px",
-          width: "550px",
-          height: "50px",
-          p: "10px",
-          m: "0px 20px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          marginLeft: "5px",
+          mt: "42px",
+          ml: "36px"
         }}
       >
         <Typography
           sx={{
-            fontSize: "25px",
-            m: "5px 25px",
+            fontSize: "20px",
+            fontWeight: 700,
+            lineHeight: "24.38px",
             color: "#164773",
-            fontWeight: 800,
           }}
         >
-          1.- VOCABULARY INTRDUCTION
+          1.- VOCABULARY INTRODUCTION
         </Typography>
-      </Stack>
+      </Box>
 
       <Stack
         sx={{
           display: "flex",
           flexDirection: "row",
           justifyContent: "space-evenly",
-          mt: "40px",
+          mt: "10px",
         }}
       >
-        <Stack sx={{ width: "400px", m: "auto 0px" }}>
-          <Typography>1. Rooms in the House</Typography>
+        <Stack sx={{ width: "260px", height: "173px", m: "auto 0px", ml: "37px" }}>
+          <Typography sx={{ fontSize: "12px", textAlign:"justify" }}>1. Rooms in the House</Typography>
           {text.map((item, index) => (
             <Typography
               key={index}
-              sx={{ fontSize: "16px", fontWeight: 400, mt: "5px", mr: " 35px" }}
+              sx={{ fontSize: "12px", fontWeight: 400, mt: "5px", mr: " 35px", textAlign:"justify" }}
             >
               {item}
             </Typography>
           ))}
         </Stack>
-        <Stack sx={{ display: "flex", flexDirection: "row" }}>
+        <Stack sx={{ display: "flex", flexDirection: "row", mr: "40px" }}>
           <Stack>
             <img
               src={ImgRoom1}
               alt="foto"
-              style={{ width: "150px", margin: "5px" }}
+              style={{ height: "120.1px", width: "125px", marginRight: "10px", marginBottom: "10px" }}
             />
             <img
               src={ImgRoom3}
               alt="foto"
-              style={{ width: "150px", margin: "5px" }}
+              style={{ height: "120.1px", width: "125px" }}
             />
           </Stack>
           <Stack>
             <img
               src={ImgRoom2}
               alt="foto"
-              style={{ width: "150px", margin: "5px" }}
+              style={{ height: "120.1px", width: "125px", marginRight: "10px", marginBottom: "10px" }}
             />
             <img
               src={ImgRoom4}
               alt="foto"
-              style={{ width: "150px", margin: "5px" }}
+              style={{ height: "120.1px", width: "125px" }}
             />
           </Stack>
         </Stack>
@@ -109,44 +108,44 @@ export default function Page150() {
           display: "flex",
           flexDirection: "row",
           justifyContent: "space-evenly",
-          mt: "60px",
+          mt: "31px",
         }}
       >
-        <Stack sx={{ m: "auto 0px", width: "400px" }}>
-          <Typography>2. Furniture and Items in Each Room </Typography>
+        <Stack sx={{ mt: "31px", ml: "37px", width: "268.65px", height: "212.17px" }}>
+          <Typography sx={{ fontSize: "12px" }}>2. Furniture and Items in Each Room </Typography>
           {text2.map((item, index) => (
             <Typography
               key={index}
-              sx={{ fontSize: "16px", fontWeight: 400, mt: "5px", mr: " 35px" }}
+              sx={{ fontSize: "12px", textAlign:"justify" , fontWeight: 400, mt: "5px", mr: " 35px" }}
             >
               {item}
             </Typography>
           ))}
         </Stack>
 
-        <Stack sx={{ display: "flex", flexDirection: "row" }}>
+        <Stack sx={{ display: "flex", flexDirection: "row", mr: "40px" }}>
           <Stack>
             <img
               src={ImgRoom5}
               alt="foto"
-              style={{ width: "150px", margin: "5px" }}
+              style={{ height: "120.1px", width: "125px", marginRight: "10px", marginBottom: "10px" }}
             />
             <img
               src={ImgRoom7}
               alt="foto"
-              style={{ width: "150px", margin: "5px" }}
+              style={{ height: "120.1px", width: "125px" }}
             />
           </Stack>
           <Stack>
             <img
               src={ImgRoom6}
               alt="foto"
-              style={{ width: "150px", margin: "5px" }}
+              style={{ height: "120.1px", width: "125px", marginRight: "10px", marginBottom: "10px" }}
             />
             <img
               src={ImgRoom8}
               alt="foto"
-              style={{ width: "150px", margin: "5px" }}
+              style={{ height: "120.1px", width: "125px" }}
             />
           </Stack>
         </Stack>
@@ -154,24 +153,26 @@ export default function Page150() {
 
       <Stack
         sx={{
-          m: "35px auto",
-          width: "800px",
+          mt: "12px",
+          ml: "42px",
+          width: "542px",
+          height: "158px",
           bgcolor: "#D9E8FF",
-          height: "220px",
           borderRadius: "35px",
           boxShadow: "10px 10px 0px 0px #4F8AE3",
         }}
       >
-        <Stack sx={{ m: "20px auto" }}>
-          <Typography sx={{ fontSize: "18px", fontWeight: 700 }}>
+        <Stack sx={{ mt: "12px", ml: "24px" }}>
+          <Typography sx={{ fontSize: "15px", fontWeight: 700, width: "200px" }}>
             Total Tip: Keep in mind
           </Typography>
           <Typography
             sx={{
               fontWeight: 400,
-              mt: "10px",
-              width: "720px",
-              fontSize: "16px",
+              mt: "5px",
+              width: "513px",
+              height: "35px",
+              fontSize: "12px",
             }}
           >
             A <strong>house</strong> is a building where people live. It is made
@@ -181,9 +182,10 @@ export default function Page150() {
           <Typography
             sx={{
               fontWeight: 400,
-              mt: "10px",
-              width: "720px",
-              fontSize: "16px",
+              mt: "5px",
+              width: "513px",
+              height: "35px",
+              fontSize: "12px",
             }}
           >
             A <strong>home</strong> is where you feel happy and safe. It's where
@@ -192,9 +194,9 @@ export default function Page150() {
           <Typography
             sx={{
               fontWeight: 400,
-              mt: "10px",
-              width: "720px",
-              fontSize: "16px",
+              width: "513px",
+              height: "35px",
+              fontSize: "12px",
             }}
           >
             So, a house is a place you can see and touch, but a home is about
@@ -203,9 +205,17 @@ export default function Page150() {
         </Stack>
       </Stack>
 
-      <Stack sx={{ m: "10px auto 5px" }}>
-        <Typography sx={{ fontWeight: 700 }}>101</Typography>
-      </Stack>
+      <Box
+        sx={{
+          width: "100%",
+          textAlign: "center",
+          position: "absolute",
+          bottom: "9px",
+          height: "15px",
+        }}
+      >
+        <Typography sx={{ fontSize: "12px", fontWeight: 600 }}>101</Typography>
+      </Box>
     </Stack>
   );
 }
