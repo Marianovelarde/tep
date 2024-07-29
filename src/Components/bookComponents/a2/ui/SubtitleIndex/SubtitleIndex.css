@@ -13,9 +13,9 @@
 	transform: translateY(-50%);
 	width: 0;
 	height: 0;
-	border-right: 80px solid white;
-	border-top: 40px solid transparent;
-	border-bottom: 40px solid transparent;
+	border-right: 40px solid white;
+	border-top: 15px solid transparent;
+	border-bottom: 15px solid transparent;
 }
 .subtitle-index {
 	color: #fff;
@@ -30,9 +30,7 @@
 		padding: 3px 0 3px 5px;
 	}
 	.subtitle-index-container::after {
-		border-right: 40px solid white;
-		border-top: 20px solid transparent;
-		border-bottom: 20px solid transparent;
+		border-right: 30px solid white;
 	}
 	.subtitle-index {
 		font-size: 14px;
