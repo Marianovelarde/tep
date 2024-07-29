@@ -1,0 +1,16 @@
+.page-container {
+	height: 850px;
+	width: 600px;
+	border: 1px solid #ccc;
+	max-width: 100%;
+	box-sizing: border-box;
+	background-color: #fff;
+}
+
+@media screen and (max-width: 750px) {
+	.page-container {
+		width: 400px;
+		max-width: calc(100% - 30px);
+		height: 560px;
+	}
+}
