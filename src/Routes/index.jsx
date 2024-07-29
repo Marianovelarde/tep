@@ -183,6 +183,10 @@ import Page158 from "../Components/Libros/Libro-01/Unit-11/Page158";
 //import Libro1
 import { PageLibro } from "../Pages/PageLibro";
 
+// import A2 book
+import A2RouteHandler from '../Components/Libros/Libro-02/Routes/A2RouteHandler'
+
+
 export const router = createBrowserRouter([
   {
     path: "/",
@@ -195,6 +199,11 @@ export const router = createBrowserRouter([
   {
     path: "/book",
     children: [
+      {
+        // A2 book route handler
+        path:'A2/:unit/:page',
+        element: <A2RouteHandler />
+      },
       {
         path: "unit1",
         children: [
