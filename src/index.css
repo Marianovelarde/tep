@@ -41,6 +41,10 @@ p {
 }
 
 /* *Utilizar en titulos muy grandes que se encuentran al principio de cada unidad */
+/*
+
+Este contenido se agrego al componente BigTitle en NooknComponentes/a1/ui/titles
+
 .bigBookTitles {
   font-style: italic;
   background-color: #d9e8ff;
@@ -48,7 +52,7 @@ p {
   padding: 10px;
   font-size: 1.5rem;
   font-weight: 700;
-}
+} */
 
 /* *Utilizar en titulos de la actividad que lleva fondo */
 /* !El width lo manejan dentro del div que esten utilizando en su momento */
