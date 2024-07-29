@@ -1,12 +1,16 @@
-import { useParams } from 'react-router-dom'
-
 export default function A2Page1() {
-	const { unit, page } = useParams()
+	// conseguir desktop mejor calidad
 	return (
-		<div>
-			<h1>
-				{unit}-{page}
-			</h1>
-		</div>
+		<picture>
+			<source
+				media='(min-width:750px)'
+				srcSet='/src/assets/Libro2/portada-mobile.webp'
+			/>
+			<img
+				src='/src/assets/Libro2/portada-desktop.webp'
+				alt='book cover A2'
+				style={{ height: '100%', width: '100%' }}
+			/>
+		</picture>
 	)
 }
