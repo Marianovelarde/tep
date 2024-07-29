@@ -1,18 +1,11 @@
-import { Autocomplete, TextField, Stack, Button, Typography, Grid, useMediaQuery,Box, useTheme } from "@mui/material";
-import { Colors } from "../utils/Colors";
+import { Stack, Box, Button, Typography } from "@mui/material";
 import logo from "../assets/imgLogin/LOGO.png";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-const PageLogin = () => {
+export default function PageLogin() {
   const navigate = useNavigate();
   const [valor, setValor] = useState("");
-
-  const theme = useTheme()
-  const xs = useMediaQuery( theme.breakpoints.down('sm'));
-  const md = useMediaQuery(theme.breakpoints.down('md'));
-  const lg = useMediaQuery( theme.breakpoints.up('lg'));
-  const lgsx = useMediaQuery(theme.breakpoints.up('md'))
 
   const handleLogin = () => {
     if (valor === "Docente") {
@@ -22,148 +15,197 @@ const PageLogin = () => {
     }
   };
 
-  const options = [
-    { label: "Docente", value: "10" },
-    { label: "Estudiante", value: "20" },
-  ];
-
-  const Content = (
-    <Stack sx={{  width:{xs:'300px',md:'300px',lgsx:'550px' , lg:'650px'}, marginLeft: '1%', marginTop:lg ? '-20px':'20px', alignItems: { xs: 'center', md: 'center', lg: 'flex-start' } }} >
-    <img
-      src={logo}
-      alt="Logo TEP"
-      style={{ width: xs ? '176px' : '80%', maxWidth: '360px', height: xs ? '115px' : 'auto', marginBottom: xs ? '30px' : '20px', margin:lg ? '': '0px auto' }}
-    />
-    <Typography
-      variant="h2"
+  return (
+    <Stack
       sx={{
-        color: Colors.primary.contrastText,
-        fontWeight: 800,
-        fontSize: { xs: '20px', md: '30px', lg: '64px' },
-        textAlign: 'left',
-
-        width:{xs:'350px',md:'350px',lgsx:'80%',lg:'90%'},
-        margin:lg? "50px 0px": '25px auto 0px'
+        display: "grid",
+        gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
+        height: "100vh",
       }}
     >
-      Bienvenido a Total Education Program
-    </Typography>
-  </Stack>
-  );
-
-  const Form = (
-    <Stack spacing={4} sx={{  width: xs ? '346px' : '550px', maxWidth: md ? '450px' : '600px', background: 'white', height: { xs: '600px' ,lg: '430px' }, borderRadius: '24px', alignItems: 'center', marginTop: lg ? '-40px' :'60px', justifyContent: 'top',padding:'35px' }}>
-      <Stack sx={{ marginTop: '45px', padding: '15px' }} >
-        <Typography
-          variant="h4"
-          sx={{ fontWeight: 800, fontSize: { xs: '24px', md: '32px', lg: '48px' }, textAlign: 'center', marginTop: '20px', marginBottom: '-20px', width: '100%' }}
-          color={"primary"}
-        >
-          Ingresa a tu cuenta
-        </Typography>
-      </Stack>
-      <Stack spacing={4} sx={{ width: '100%', padding: '0 20px' }}>
-        <TextField label="Correo electrónico" size={xs ? 'small' : 'none'} sx={{ fontSize: { xs: '10px' }, width: '100%', padding: '3px 0px 10px' }} />
-        <TextField label="Contraseña" size={xs ? 'small' : 'none'} type="password" sx={{ fontSize: { xs: '10px' }, width: '100%', padding: '3px 0px 10px' }} />
-        <Autocomplete
-          options={options}
-          getOptionLabel={(option) => option.label}
-          onChange={(event, newValue) => setValor(newValue?.label || "")}
-          renderInput={(params) => (
-            <TextField
-              {...params}
-              placeholder="Elegir rol"
-              variant="outlined"
-              size={xs ? 'small' : 'medium'}
-              sx={{ width: '100%', backgroundColor: 'white', color: 'black' }}
-            />
-          )}
-          sx={{ width: '100%', marginBottom: '16px' }}
-        />
-      </Stack>
-
-      {(md || xs) ? (
-        <Stack sx={{ width: '100%', padding: '0 20px' }}>
-          <Button sx={{ height: xs ? '35px' : "56px", width: '100%',marginTop:{md: '50px',xs:'80px'} }} onClick={handleLogin}>
-            <Typography sx={{ fontWeight: 700, fontSize: xs ? '16px' : "30px" }}>
-              Ingresar
-            </Typography>
-          </Button>
-        </Stack>
-      ) :(
-        <Stack sx={{ width: '100%', padding: '0 20px' }}>
-          <Button sx={{ height: xs ? '35px' : "56px", width: '100%', marginTop: '70px' }} onClick={handleLogin}>
-            <Typography sx={{ fontWeight: 700, fontSize: xs ? '16px' : "30px" }}>
-              Ingresar
-            </Typography>
-          </Button>
-        </Stack>
-      ) }
-
-      {md && (
-        <Stack sx={{ textAlign: 'center', marginTop: '20px' }}>
-          <Typography sx={{ color: '#8988AA', fontSize:{xs: '12px',md:'15px'}, width: { xs: '255px' }, margin: '10px auto' }}>¿Olvidaste la Contraseña?</Typography>
-          <Typography sx={{ color: '#8988AA', fontSize:{xs: '12px',md:'15px'}, width: { xs: '255px' }, margin: '10px auto' }}>¿Necesitas ayuda para iniciar sesión?</Typography>
-        </Stack>
-      )}
-    </Stack>
-  );
-
-  return (
-
-    <Grid container rowSpacing={4} sx={{ height: '100vh' }}>
-      {md ? (
-        <Stack
+      <Box
+        sx={{
+          backgroundColor: "#164773",
+          color: "#fff",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          padding: { xs: "20px", md: "0" },
+          height: { md: "100vh" },
+        }}
+      >
+        <Box
           sx={{
-            backgroundColor: Colors.primary.main,
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
-            alignItems: 'center',
-            padding: '20px',
-            height: '100vh',
-            width:'100%'
+            width: { xs: "90%", md: "70%" },
+            margin: "0 auto",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: { xs: "center", md: "normal" },
+            gap: { xs: "20px", md: "30px" },
+            textAlign: { xs: "center", md: "left" },
+            paddingTop: { xs: "60px", md: "0" },
           }}
         >
-          {Content}
-          {Form}
-        </Stack>
-      ) : (
-        <>
-          <Grid
-            item
-            xs={12}
-            md={6}
-            sx={{
-              backgroundColor: Colors.primary.main,
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              alignItems: 'center',
-              padding: '20px',
-              width: { xs: '336px' }
-            }}
+          <img
+            src={logo}
+            alt="logo"
+            style={{ width: "100%", maxWidth: "250px" }}
+          />
+          <Typography
+            sx={{ fontSize: "2.3rem", display: { xs: "none", md: "block" } }}
           >
-            {Content}
-          </Grid>
-          <Grid
-            item
-            xs={12}
-            md={6}
-            sx={{
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-              padding: '20px',
-            }}
-          >
-            {Form}
-          </Grid>
-        </>
-      )}
-    </Grid>
-          
-  );
-};
+            Bienvenido a<br /> Total Education
+            <br /> Program
+          </Typography>
 
-export default PageLogin;
+          <Typography
+            sx={{
+              fontSize: "1.5rem",
+              display: { xs: "block", md: "none" },
+              textAlign: "left",
+              marginTop: "20px",
+            }}
+          >
+            Bienvenido a Total Education Program
+          </Typography>
+        </Box>
+      </Box>
+
+      <Box
+        sx={{
+          backgroundColor: { xs: "#164773", md: "#ffffff" },
+          height: { xs: "auto", md: "100vh" },
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          alignItems: "center",
+          padding: { xs: "20px", md: "0" },
+        }}
+      >
+        <Box
+          sx={{
+            width: { xs: "100%", md: "60%" },
+            margin: "0 auto",
+          }}
+        >
+          <Box
+            sx={{
+              padding: { xs: "40px", md: "0px" },
+              backgroundColor: { xs: "#fff", md: "none" },
+              borderRadius: { xs: "20px", md: "0px" },
+            }}
+          >
+            <Typography
+              sx={{
+                color: "#164773",
+                fontWeight: "800",
+                textAlign: "center",
+                fontSize: { xs: "1.5rem", md: "1.8rem" },
+                marginBottom: "30px",
+              }}
+            >
+              Ingresa a tu cuenta
+            </Typography>
+            <form
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "20px",
+              }}
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleLogin();
+              }}
+            >
+              <input
+                type="text"
+                placeholder="Correo electrónico"
+                style={{
+                  padding: "10px 20px",
+                  fontFamily: "Montserrat, sans-serif",
+                  fontWeight: "500",
+                  fontSize: { xs: "0.9rem", md: "1rem" },
+                }}
+                className="outlineEditInput"
+              />
+              <input
+                type="password"
+                placeholder="Contraseña"
+                style={{
+                  padding: "10px 20px",
+                  fontFamily: "Montserrat, sans-serif",
+                  fontWeight: "500",
+                  border: "1px solid #9E9E9E",
+                  fontSize: { xs: "0.9rem", md: "1rem" },
+                }}
+                className="outlineEditInput"
+              />
+              <select
+                value={valor}
+                onChange={(e) => setValor(e.target.value)}
+                style={{
+                  padding: "10px 20px",
+                  fontFamily: "Montserrat, sans-serif",
+                  fontWeight: "500",
+                  fontSize: { xs: "0.9rem", md: "1rem" },
+                }}
+                className="outlineEditSelect"
+              >
+                <option value="" disabled>
+                  Elegir rol
+                </option>
+                <option value="Docente">Docente</option>
+                <option value="Estudiante">Estudiante</option>
+              </select>
+              <Button
+                type="submit"
+                sx={{
+                  width: "100%",
+                  backgroundColor: "#164773",
+                  color: "#fff",
+                  border: "none",
+                  padding: "10px",
+                  fontSize: { xs: "1rem", md: "1.1rem" },
+                  fontWeight: 700,
+                  fontFamily: "Montserrat, sans-serif",
+                  cursor: "pointer",
+                  borderRadius: "3px",
+                  marginTop: "40px",
+                  "&:hover": {
+                    backgroundColor: "#0F3150",
+                  },
+                }}
+              >
+                Ingresar
+              </Button>
+            </form>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                marginTop: "30px",
+                gap: "20px",
+                fontSize: ".8rem",
+                fontWeight: "600",
+              }}
+            >
+              <a
+                href="#"
+                style={{
+                  color: "#164773",
+                }}
+              >
+                ¿Olvidaste la contraseña?
+              </a>
+
+              <a href="#" style={{ color: "#164773" }}>
+                ¿Necesitas ayuda para iniciar sesión?
+              </a>
+            </Box>
+          </Box>
+        </Box>
+      </Box>
+    </Stack>
+  );
+}
