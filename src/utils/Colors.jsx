@@ -58,4 +58,12 @@ export const Colors = {
 		main: '#0768BF',
 		contrast: '#ffffff',
 	},
+	bookA2Square: {
+		lightCyan: '#DDF8FE',
+		cyan: '#24CCF3',
+		orange: '#FFDA7B',
+		lightBlue: '#D9E8FF',
+		blue: '#0768BF',
+	},
+	bookA2Pill: '#DDF8FE',
 }

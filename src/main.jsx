@@ -6,6 +6,7 @@ import { RouterProvider } from "react-router-dom";
 import { ThemeProvider } from "@emotion/react";
 import theme from "../theme";
 import Paragraph from "./Components/bookComponents/a2/ui/Paragraph/Paragraph";
+import SquareContainers from "./Components/bookComponents/a2/ui/SquareContainers/SquareContainers";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
@@ -13,12 +14,29 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     
     {/*   <RouterProvider router={router} /> */}
 
-<div style={{background: "#ccc"}}>
+<div style={{ display: "flex", gap:"1rem"}}>
+<SquareContainers orange={true} height={200} width={300}>
+  <Paragraph>texto</Paragraph>
+</SquareContainers>
 
-    <Paragraph> texto de prueba </Paragraph>
-    <Paragraph bold={true}> texto de prueba </Paragraph>
-    <Paragraph bold={true} white={true}> texto de prueba </Paragraph>
-    <Paragraph bold={true} accent={true}> texto de prueba </Paragraph>
+<SquareContainers blue={true}>
+  <Paragraph>texto</Paragraph>
+</SquareContainers>
+
+<SquareContainers lightBlue={true}>
+  <Paragraph>texto</Paragraph>
+</SquareContainers>
+
+<SquareContainers lightCyan={true}>
+  <Paragraph>texto</Paragraph>
+</SquareContainers>
+
+<SquareContainers cyan={true}>
+  <Paragraph>texto</Paragraph>
+</SquareContainers>
+
+
+
 
     </div>
   
