@@ -15,24 +15,28 @@ export default function SquareContainers({
 	lightCyan = false,
 	blue = false,
 	lightBlue = false,
-	height,
-	width,
+	white = false,
+	height = "auto",
+	width = "auto",
 }) {
 	let color =
-		(orange && Colors.bookA2Square.orange) ||
-		(cyan && Colors.bookA2Square.cyan) ||
-		(lightCyan && Colors.bookA2Square.lightCyan) ||
-		(blue && Colors.bookA2Square.blue) ||
-		(lightBlue && Colors.bookA2Square.lightBlue)
+	(blue && Colors.bookA2Square.blue) ||
+	(lightBlue && Colors.bookA2Square.lightBlue) ||
+	(cyan && Colors.bookA2Square.cyan) ||
+	(lightCyan && Colors.bookA2Square.lightCyan) ||
+	(orange && Colors.bookA2Square.orange) ||
+	(white && Colors.bookA2Square.white.bg)
 
 	return (
 		<Box
 			sx={{
-				borderRadius: 8,
+				borderRadius: 4,
 				backgroundColor: color,
 				height: height,
 				width: width,
 				display: 'flex',
+				border: white ? `solid 1px ${Colors.bookA2Square.white.border}`	: 0,
+				padding: "0.15rem 0.4rem",
 			}}
 		>
 			{children}

@@ -68,6 +68,9 @@ export const Colors = {
 		orange: '#FFDA7B',
 		lightBlue: '#D9E8FF',
 		blue: '#0768BF',
+    white:{bg: '#ffffff',
+      border: 'rgba(0, 0, 0, 0.15)'
+    }
 	},
 	bookA2Pill: {
 		bg: '#DDF8FE',
