@@ -58,8 +58,7 @@ export const PageLibro = ({ Page }) => {
       }}
     >
       <BookHeader />
-
-      {currentPage > 1 && (
+=      {currentPage > 1 && (
         <Box
           sx={{
             position: "absolute",

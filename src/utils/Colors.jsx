@@ -22,5 +22,31 @@ export const Colors = {
   sextarian: {
     main: "#D3D3D3",
     contrastText: "#000"
+  },
+
+  // cambio de nombre de variables
+  blue: {
+    main: "#164773",
+    contrast: "#fff",
+  },
+  orange: {
+    main: "#FEC200",
+    contrast: "#0E2233",
+  },
+  darkGray: {
+    main: "#2F2F2F",
+    contrast: "#fff",
+  },
+  gray: {
+    main: "#5D5D5D",
+    contrast: "#fff",
+  },
+  green: {
+    main: "#46BD84",
+    contrast: "#E0FAE8"
+  },
+  lightGray: {
+    main: "#D3D3D3",
+    contrast: "#000"
   }
 };
