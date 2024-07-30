@@ -1,52 +1,61 @@
 export const Colors = {
-  primary: {
-    main: "#164773",
-    contrastText: "#fff",
-  },
-  secondary: {
-    main: "#FEC200",
-    contrastText: "#0E2233",
-  },
-  terciary: {
-    main: "#2F2F2F",
-    contrastText: "#fff",
-  },
-  cuaternary: {
-    main: "#5D5D5D",
-    contrastText: "#fff",
-  },
-  quinary: {
-    main: "#46BD84",
-    contrastText: "#E0FAE8"
-  },
-  sextarian: {
-    main: "#D3D3D3",
-    contrastText: "#000"
-  },
+	primary: {
+		main: '#164773',
+		contrastText: '#fff',
+	},
+	secondary: {
+		main: '#FEC200',
+		contrastText: '#0E2233',
+	},
+	terciary: {
+		main: '#2F2F2F',
+		contrastText: '#fff',
+	},
+	cuaternary: {
+		main: '#5D5D5D',
+		contrastText: '#fff',
+	},
+	quinary: {
+		main: '#46BD84',
+		contrastText: '#E0FAE8',
+	},
+	sextarian: {
+		main: '#D3D3D3',
+		contrastText: '#000',
+	},
 
-  // cambio de nombre de variables
-  blue: {
-    main: "#164773",
-    contrast: "#fff",
-  },
-  orange: {
-    main: "#FEC200",
-    contrast: "#0E2233",
-  },
-  darkGray: {
-    main: "#2F2F2F",
-    contrast: "#fff",
-  },
-  gray: {
-    main: "#5D5D5D",
-    contrast: "#fff",
-  },
-  green: {
-    main: "#46BD84",
-    contrast: "#E0FAE8"
-  },
-  lightGray: {
-    main: "#D3D3D3",
-    contrast: "#000"
-  }
-};
+	// cambio de nombre de variables
+	blue: {
+		main: '#164773',
+		contrast: '#fff',
+	},
+	orange: {
+		main: '#FEC200',
+		contrast: '#0E2233',
+	},
+	darkGray: {
+		main: '#2F2F2F',
+		contrast: '#fff',
+	},
+	gray: {
+		main: '#5D5D5D',
+		contrast: '#fff',
+	},
+	green: {
+		main: '#46BD84',
+		contrast: '#E0FAE8',
+	},
+	lightGray: {
+		main: '#D3D3D3',
+		contrast: '#000',
+	},
+	bookA2Paragraph: {
+		main: '#000000',
+		contrast: '#ffffff',
+		accent: '#0768BF',
+	},
+	bookA2Title: {
+		main: '#0768BF',
+		contrast: '#ffffff',
+	},
+}
