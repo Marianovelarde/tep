@@ -1,5 +1,4 @@
 import { Stack, Typography, Box } from "@mui/material";
-import React from "react";
 import ImgRoom1 from "../../../../assets/ImgLibro1/Unit-10/ImgRoom1.png";
 import ImgRoom2 from "../../../../assets/ImgLibro1/Unit-10/ImgRoom2.png";
 import ImgRoom3 from "../../../../assets/ImgLibro1/Unit-10/ImgRoom3.png";
@@ -8,6 +7,7 @@ import ImgRoom5 from "../../../../assets/ImgLibro1/Unit-10/ImgRoom5.png";
 import ImgRoom6 from "../../../../assets/ImgLibro1/Unit-10/ImgRoom6.png";
 import ImgRoom7 from "../../../../assets/ImgLibro1/Unit-10/ImgRoom7.png";
 import ImgRoom8 from "../../../../assets/ImgLibro1/Unit-10/ImgRoom8.png";
+import { BoxShadowContainer } from "../../../bookComponents/globals/BoxShadowContainer";
 
 export default function Page150() {
   const text = [
@@ -151,17 +151,7 @@ export default function Page150() {
         </Stack>
       </Stack>
 
-      <Stack
-        sx={{
-          mt: "12px",
-          ml: "42px",
-          width: "542px",
-          height: "158px",
-          bgcolor: "#D9E8FF",
-          borderRadius: "35px",
-          boxShadow: "10px 10px 0px 0px #4F8AE3",
-        }}
-      >
+      <BoxShadowContainer>
         <Stack sx={{ mt: "12px", ml: "24px" }}>
           <Typography sx={{ fontSize: "15px", fontWeight: 700, width: "200px" }}>
             Total Tip: Keep in mind
@@ -203,7 +193,7 @@ export default function Page150() {
             how you feel inside it.
           </Typography>
         </Stack>
-      </Stack>
+      </BoxShadowContainer>
 
       <Box
         sx={{
