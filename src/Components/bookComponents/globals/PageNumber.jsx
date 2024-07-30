@@ -2,7 +2,7 @@ import { Box, Container, Typography } from "@mui/material"
 
 export const PageNumber = ({number}) => {
     return (
-        <Container>
+
             <Box
                 sx={{
                     width: "100%",
@@ -14,6 +14,6 @@ export const PageNumber = ({number}) => {
             >
                 <Typography sx={{ fontSize: "12px", fontWeight: 600 }}>{number}</Typography>
             </Box>
-        </Container >
+
     )
 }

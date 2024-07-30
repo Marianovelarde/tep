@@ -1,4 +1,5 @@
 import { Stack, Typography, Box } from "@mui/material";
+import React from "react";
 import ImgRoom1 from "../../../../assets/ImgLibro1/Unit-10/ImgRoom1.png";
 import ImgRoom2 from "../../../../assets/ImgLibro1/Unit-10/ImgRoom2.png";
 import ImgRoom3 from "../../../../assets/ImgLibro1/Unit-10/ImgRoom3.png";
@@ -8,6 +9,7 @@ import ImgRoom6 from "../../../../assets/ImgLibro1/Unit-10/ImgRoom6.png";
 import ImgRoom7 from "../../../../assets/ImgLibro1/Unit-10/ImgRoom7.png";
 import ImgRoom8 from "../../../../assets/ImgLibro1/Unit-10/ImgRoom8.png";
 import { BoxShadowContainer } from "../../../bookComponents/globals/BoxShadowContainer";
+import { PageNumber } from "../../../bookComponents/globals/PageNumber";
 
 export default function Page150() {
   const text = [
@@ -66,11 +68,11 @@ export default function Page150() {
         }}
       >
         <Stack sx={{ width: "260px", height: "173px", m: "auto 0px", ml: "37px" }}>
-          <Typography sx={{ fontSize: "12px", textAlign:"justify" }}>1. Rooms in the House</Typography>
+          <Typography sx={{ fontSize: "12px", textAlign: "justify" }}>1. Rooms in the House</Typography>
           {text.map((item, index) => (
             <Typography
               key={index}
-              sx={{ fontSize: "12px", fontWeight: 400, mt: "5px", mr: " 35px", textAlign:"justify" }}
+              sx={{ fontSize: "12px", fontWeight: 400, mt: "5px", mr: " 35px", textAlign: "justify" }}
             >
               {item}
             </Typography>
@@ -116,7 +118,7 @@ export default function Page150() {
           {text2.map((item, index) => (
             <Typography
               key={index}
-              sx={{ fontSize: "12px", textAlign:"justify" , fontWeight: 400, mt: "5px", mr: " 35px" }}
+              sx={{ fontSize: "12px", textAlign: "justify", fontWeight: 400, mt: "5px", mr: " 35px" }}
             >
               {item}
             </Typography>
@@ -194,18 +196,7 @@ export default function Page150() {
           </Typography>
         </Stack>
       </BoxShadowContainer>
-
-      <Box
-        sx={{
-          width: "100%",
-          textAlign: "center",
-          position: "absolute",
-          bottom: "9px",
-          height: "15px",
-        }}
-      >
-        <Typography sx={{ fontSize: "12px", fontWeight: 600 }}>101</Typography>
-      </Box>
+      <PageNumber number="101" />
     </Stack>
   );
 }
