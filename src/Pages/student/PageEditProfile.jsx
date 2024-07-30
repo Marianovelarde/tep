@@ -1,10 +1,10 @@
 import React from 'react'
-import EditProfile from '../../Components/EditProfile/EditProfile'
+import { Settings } from '../../Components'
 
 export default function PageEditProfile ()  {
   return (
     <>
-    <EditProfile />
+    <Settings />
     </>
   )
 }
