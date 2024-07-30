@@ -4,7 +4,7 @@
  */
 
 import { Typography } from '@mui/material'
-import SquareContainers from '../SquareContainersA2/SquareContainers'
+import SquareContainers from '../SquareContainersA2/SquareContainersA2'
 import { Colors } from '@/utils/Colors'
 
 export const UnitTitleA2 = ({ children }) => {
