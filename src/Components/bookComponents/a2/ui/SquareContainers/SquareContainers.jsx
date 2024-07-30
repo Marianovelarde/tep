@@ -30,13 +30,13 @@ export default function SquareContainers({
 	return (
 		<Box
 			sx={{
-				borderRadius: 4,
+				borderRadius: 2,
 				backgroundColor: color,
 				height: height,
 				width: width,
 				display: 'flex',
 				border: white ? `solid 1px ${Colors.bookA2Square.white.border}`	: 0,
-				padding: "0.15rem 0.4rem",
+				padding: white ? "0.15rem 0.4rem" : ".5rem 1rem"
 			}}
 		>
 			{children}
