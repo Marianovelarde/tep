@@ -25,6 +25,10 @@ export const Colors = {
 	},
 
 	// cambio de nombre de variables
+	//  # modo de uso
+	//  import { Colors } from '@/utils/Colors'
+	//  color = Colors.blue.main
+
 	blue: {
 		main: '#164773',
 		contrast: '#fff',
@@ -65,5 +69,8 @@ export const Colors = {
 		lightBlue: '#D9E8FF',
 		blue: '#0768BF',
 	},
-	bookA2Pill: '#DDF8FE',
+	bookA2Pill: {
+		bg: '#DDF8FE',
+		text: '#000000',
+	},
 }
