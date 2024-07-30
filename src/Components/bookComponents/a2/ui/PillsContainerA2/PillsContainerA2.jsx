@@ -1,11 +1,11 @@
 /* 
         # Modo de uso
-        <PillsContainer label="texto de prueba" />
+        <PillsContainerA2 label="texto de prueba" />
  */
 import { Chip } from '@mui/material'
 import { Colors } from '@/utils/Colors'
 
-export default function PillsContainer({label}) {
+export default function PillsContainerA2({label}) {
 	return (
 		<Chip
 			label={label}

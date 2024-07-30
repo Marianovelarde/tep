@@ -1,12 +1,14 @@
 /* 
         # Modo de uso
-        <Paragraph bold={true} accent={true}> Texto de prueba </Paragraph>
+		
+        Ej. parrafo azul en negrita
+        <ParagraphA2 bold={true} accent={true}> Texto de prueba </ParagraphA2>
  */
 
 import { Colors } from '@/utils/Colors'
 import { Typography } from '@mui/material'
 
-export default function Paragraph({
+export default function ParagraphA2({
 	children,
 	bold = false,
 	white = false,
@@ -18,8 +20,8 @@ export default function Paragraph({
 	
     return (
 		<Typography
-			variant='p'
 			sx={{
+				fontSize:"0.8rem",
 				color: color,
 				fontWeight: bold && 600,
 				margin: '0.5rem',

@@ -1,5 +1,10 @@
+/* 		
+		# Modo de uso
+		<UnitTitleA2>4. Grammar: Present Simple vs Present Continuous</UnitTitleA2>
+ */
+
 import { Typography } from '@mui/material'
-import SquareContainers from '../SquareContainers/SquareContainers'
+import SquareContainers from '../SquareContainersA2/SquareContainers'
 import { Colors } from '@/utils/Colors'
 
 export const UnitTitleA2 = ({ children }) => {
