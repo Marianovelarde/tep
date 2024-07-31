@@ -10,7 +10,8 @@
 @media screen and (max-width: 750px) {
 	.page-container {
 		width: 400px;
-		max-width: calc(100% - 30px);
+		max-width: 98%;
 		height: 560px;
+		max-height: fit-content;
 	}
 }
