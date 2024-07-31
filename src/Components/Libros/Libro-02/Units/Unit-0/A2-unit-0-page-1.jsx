@@ -2,7 +2,7 @@ import { Box } from '@mui/material'
 
 export default function A2Unit0Page1() {
 	return (
-		<picture className='picture'>
+		<picture>
 			<source
 				media='(max-width:750px)'
 				srcSet='/src/assets/Libro2/portada-mobile.webp'
