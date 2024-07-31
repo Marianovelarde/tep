@@ -78,4 +78,8 @@ export const Colors = {
 		bg: '#DDF8FE',
 		text: '#000000',
 	},
+	bookA2Table:{
+		header: '#0768BF',
+		body: '#ffffff'
+	}
 }
