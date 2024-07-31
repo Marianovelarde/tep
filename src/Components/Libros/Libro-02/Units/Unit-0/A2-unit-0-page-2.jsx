@@ -5,7 +5,7 @@ import ObjectivesItem from '@/Components/bookComponents/a2/ui/IndexComponents/Li
 import TitleList from '@/Components/bookComponents/a2/ui/IndexComponents/ListIndex/TitleList'
 import ListIndex from '@/Components/bookComponents/a2/ui/IndexComponents/ListIndex/ListIndex'
 
-export default function A2Page2() {
+export default function A2Unit0Page2() {
 	return (
 		<Box
 			sx={{

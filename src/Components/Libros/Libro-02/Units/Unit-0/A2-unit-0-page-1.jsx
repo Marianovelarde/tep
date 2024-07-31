@@ -1,16 +1,23 @@
-export default function A2Page1() {
+import { Box } from '@mui/material'
+
+export default function A2Unit0Page1() {
 	return (
-		<picture>
+		<picture className='picture'>
 			<source
 				media='(max-width:750px)'
 				srcSet='/src/assets/Libro2/portada-mobile.webp'
 			/>
-			<img
+			<Box
+				component='img'
 				src='/src/assets/Libro2/portada-desktop.webp'
 				alt='book cover A2'
-				style={{
+				sx={{
 					height: '100%',
 					width: '100%',
+					maxWidth: '100%',
+					maxHeight: '100%',
+					objectFit: 'cover',
+					objectPosition: 'center',
 				}}
 			/>
 		</picture>

@@ -5,7 +5,7 @@ import ObjectivesItem from '@/Components/bookComponents/a2/ui/IndexComponents/Li
 import TitleList from '@/Components/bookComponents/a2/ui/IndexComponents/ListIndex/TitleList'
 import ListIndex from '@/Components/bookComponents/a2/ui/IndexComponents/ListIndex/ListIndex'
 
-export default function A2Page4() {
+export default function A2Unit0Page4() {
 	return (
 		<Box
 			sx={{
@@ -16,7 +16,6 @@ export default function A2Page4() {
 			}}
 		>
 			<TitleIndex />
-			{/* cuidado mobile con examfocus */}
 			<ExamFocus />
 			<Unit7 />
 			<Unit8 />
@@ -105,7 +104,7 @@ const ExamFocus = () => {
 			<Box
 				component='p'
 				sx={{
-					fontSize: '12px',
+					fontSize: { xs: '8px', sm: '12px' },
 					fontWeight: 'bold',
 					paddingLeft: '30px',
 				}}
