@@ -8,6 +8,8 @@ import ImgRoom5 from "../../../../assets/ImgLibro1/Unit-10/ImgRoom5.png";
 import ImgRoom6 from "../../../../assets/ImgLibro1/Unit-10/ImgRoom6.png";
 import ImgRoom7 from "../../../../assets/ImgLibro1/Unit-10/ImgRoom7.png";
 import ImgRoom8 from "../../../../assets/ImgLibro1/Unit-10/ImgRoom8.png";
+import { BoxShadowContainer } from "../../../bookComponents/globals/BoxShadowContainer";
+import { PageNumber } from "../../../bookComponents/globals/PageNumber";
 
 export default function Page150() {
   const text = [
@@ -66,11 +68,11 @@ export default function Page150() {
         }}
       >
         <Stack sx={{ width: "260px", height: "173px", m: "auto 0px", ml: "37px" }}>
-          <Typography sx={{ fontSize: "12px", textAlign:"justify" }}>1. Rooms in the House</Typography>
+          <Typography sx={{ fontSize: "12px", textAlign: "justify" }}>1. Rooms in the House</Typography>
           {text.map((item, index) => (
             <Typography
               key={index}
-              sx={{ fontSize: "12px", fontWeight: 400, mt: "5px", mr: " 35px", textAlign:"justify" }}
+              sx={{ fontSize: "12px", fontWeight: 400, mt: "5px", mr: " 35px", textAlign: "justify" }}
             >
               {item}
             </Typography>
@@ -116,7 +118,7 @@ export default function Page150() {
           {text2.map((item, index) => (
             <Typography
               key={index}
-              sx={{ fontSize: "12px", textAlign:"justify" , fontWeight: 400, mt: "5px", mr: " 35px" }}
+              sx={{ fontSize: "12px", textAlign: "justify", fontWeight: 400, mt: "5px", mr: " 35px" }}
             >
               {item}
             </Typography>
@@ -151,17 +153,7 @@ export default function Page150() {
         </Stack>
       </Stack>
 
-      <Stack
-        sx={{
-          mt: "12px",
-          ml: "42px",
-          width: "542px",
-          height: "158px",
-          bgcolor: "#D9E8FF",
-          borderRadius: "35px",
-          boxShadow: "10px 10px 0px 0px #4F8AE3",
-        }}
-      >
+      <BoxShadowContainer>
         <Stack sx={{ mt: "12px", ml: "24px" }}>
           <Typography sx={{ fontSize: "15px", fontWeight: 700, width: "200px" }}>
             Total Tip: Keep in mind
@@ -203,19 +195,8 @@ export default function Page150() {
             how you feel inside it.
           </Typography>
         </Stack>
-      </Stack>
-
-      <Box
-        sx={{
-          width: "100%",
-          textAlign: "center",
-          position: "absolute",
-          bottom: "9px",
-          height: "15px",
-        }}
-      >
-        <Typography sx={{ fontSize: "12px", fontWeight: 600 }}>101</Typography>
-      </Box>
+      </BoxShadowContainer>
+      <PageNumber number="101" />
     </Stack>
   );
 }
