@@ -1,5 +1,6 @@
 import { Box, Stack, Typography } from '@mui/material'
 import React from 'react'
+import { ColorBoxContainer } from '../../../bookComponents/globals/ColorBoxContainer'
 
 const Page133 = () => {
     return (
@@ -33,13 +34,13 @@ const Page133 = () => {
                 <Typography sx={{fontSize:'12px',fontWeight:400,lineHeight:'14.63px',textAlign:'justify'}}><b style={{fontWeight:600}}>2.</b> I used to drive that kind of car. (Pointing to a car that is far away or not presently near)</Typography>
                 </Box>
             </Box>
-            <Box sx={{width:'582px',height:'139px',borderRadius:'15px',marginTop:'11px',bgcolor:'#FFE5E5',marginLeft:'21.87px',display:'flex',flexDirection:'column',justifyContent:'center',gap:'9px'}}>
+            <ColorBoxContainer height={"9rem"}>
                 <Typography sx={{fontSize:'12px',fontWeight:600,lineHeight:'14.63px',marginLeft:'12px',width:'549px',height:'60px'}}>These<br/> Use: "These" is used for multiple objects that are near the speaker. <br/><br/> Examples:</Typography>
                 <Box sx={{marginLeft:'14px',width:'555px'}}>
                 <Typography sx={{fontSize:'12px',fontWeight:400,lineHeight:'14.63px',textAlign:'justify'}}><b style={{fontWeight:600}}>1.</b> These cookies are delicious. (Referring to cookies that are close to the speaker, likely on the  same table)</Typography>
                 <Typography sx={{fontSize:'12px',fontWeight:400,lineHeight:'14.63px',textAlign:'justify'}}><b style={{fontWeight:600}}>2.</b> These shoes are too tight on my feet. (Referring to shoes that the speaker is probably trying  on or holding</Typography>
                 </Box>
-            </Box>
+            </ColorBoxContainer>
             <Box sx={{width:'582px',height:'151px',borderRadius:'15px',marginTop:'11px',bgcolor:'#FFFDC5',marginLeft:'21.87px',display:'flex',flexDirection:'column',justifyContent:'center',gap:'9px'}}>
                 <Typography sx={{fontSize:'12px',fontWeight:600,lineHeight:'14.63px',marginLeft:'12px',width:'549px',height:'60px'}}>Those<br/> Use: "Those" is used for multiple objects that are far from the speaker.<br/><br/> Examples:</Typography>
                 <Box sx={{marginLeft:'14px',width:'555px'}}>

@@ -38,6 +38,10 @@ import Unit11 from "../Pages/teacher/Unit11";
 
 // ?------------------------------------ Paginas de unidad 1
 
+import Page0 from "../Components/Libros/Libro-01/Unit-1/Page0";
+import Page1 from "../Components/Libros/Libro-01/Unit-1/Page1";
+import Page2 from "../Components/Libros/Libro-01/Unit-1/Page2";
+import Page3 from "../Components/Libros/Libro-01/Unit-1/Page3";
 import Page4 from "../Components/Libros/Libro-01/Unit-1/Page4";
 import Page5 from "../Components/Libros/Libro-01/Unit-1/Page5";
 import Page8 from "../Components/Libros/Libro-01/Unit-1/Page8";
@@ -208,20 +212,24 @@ export const router = createBrowserRouter([
         path: "unit1",
         children: [
           {
+            path: "page0",
+            element: <PageLibro Page={Page0} />,
+          },
+          {
             path: "page1",
-            element: <PageLibro Page={Page4} />,
+            element: <PageLibro Page={Page1} />,
           },
           {
             path: "page2",
-            element: <PageLibro Page={Page80} />,
+            element: <PageLibro Page={Page2} />,
           },
           {
             path: "page3",
-            element: <PageLibro Page={Page80} />,
+            element: <PageLibro Page={Page3} />,
           },
           {
             path: "page4",
-            element: <PageLibro Page={Page5} />,
+            element: <PageLibro Page={Page4} />,
           },
           {
             path: "page5",
