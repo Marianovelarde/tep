@@ -2,7 +2,7 @@
         # Modo de uso
 		
         Ej. parrafo azul en negrita
-        <ParagraphA2 bold={true} accent={true}> Texto de prueba </ParagraphA2>
+        <ParagraphA2 bold={true} accent={true} align='center'> Texto de prueba centrado </ParagraphA2>
  */
 
 import { Colors } from '@/utils/Colors'
@@ -13,7 +13,8 @@ export default function ParagraphA2({
 	bold = false,
 	white = false,
 	accent = false,
-	margin = '0.5rem'
+	margin = '0.5rem',
+	align = 'left'
 }) {
 	let color = Colors.bookA2Paragraph.main
 	if (white) {
@@ -30,6 +31,7 @@ export default function ParagraphA2({
 				color: color,
 				fontWeight: bold && 600,
 				margin: margin,
+				textAlign: align
 			}}
 		>
 			{children}

@@ -1,9 +1,24 @@
+/* 
+        # Modo de uso
+               
+        <EmailFormA2 titleWindow='New Email' from='my' to='you' subject='Hi!'>
+        ... texto del cuerpo del email ...
+        </EmailFormA2>
+ */
+
 import { Colors } from '@/utils/Colors'
 import { Box, Stack } from '@mui/material'
 import buttons from './buttons.svg'
 import ParagraphA2 from '../ParagraphA2/ParagraphA2'
 
-export default function EmailFormA2({ titleWindow, from, to, subject, children, width = '33.3rem' }) {
+export default function EmailFormA2({
+	titleWindow,
+	from,
+	to,
+	subject,
+	children,
+	width = '33.3rem',
+}) {
 	const stackStyle = {
 		display: 'flex',
 		flexDirection: 'row',
@@ -20,7 +35,7 @@ export default function EmailFormA2({ titleWindow, from, to, subject, children, 
 		borderRadius: 4,
 		display: 'flex',
 		alignItems: 'center',
-        marginRight: '0.5rem'
+		marginRight: '0.5rem',
 	}
 
 	const radius = 8
@@ -28,7 +43,9 @@ export default function EmailFormA2({ titleWindow, from, to, subject, children, 
 
 	return (
 		<Box sx={{ width: width }}>
-			<Stack
+			
+            {/* Window decoration */}
+            <Stack
 				sx={{
 					...stackStyle,
 					backgroundColor: Colors.bookA2Email.windowFill,
@@ -42,6 +59,7 @@ export default function EmailFormA2({ titleWindow, from, to, subject, children, 
 				<img src={buttons} alt='buttons' width={98} height={12} />
 			</Stack>
 
+            {/* Email Header */}
 			<Box
 				sx={{
 					backgroundColor: Colors.bookA2Email.emailHeader,
@@ -56,6 +74,7 @@ export default function EmailFormA2({ titleWindow, from, to, subject, children, 
 						<ParagraphA2 margin='0 1rem'>{from}</ParagraphA2>
 					</Box>
 				</Stack>
+
 				<Stack sx={{ ...stackStyle }}>
 					<ParagraphA2 bold={true}>To:</ParagraphA2>
 					<Box sx={{ ...boxInput }}>
@@ -69,8 +88,10 @@ export default function EmailFormA2({ titleWindow, from, to, subject, children, 
 						<ParagraphA2 margin='0 1rem'>{subject}</ParagraphA2>
 					</Box>
 				</Stack>
-			</Box>
 
+			</Box>
+            
+            {/* email body */}
 			<Box
 				sx={{
 					backgroundColor: Colors.bookA2Email.emailBody,
@@ -81,7 +102,7 @@ export default function EmailFormA2({ titleWindow, from, to, subject, children, 
 					borderBottomRightRadius: radius,
 				}}
 			>
-				<ParagraphA2>{children}</ParagraphA2>
+				{children}
 			</Box>
 		</Box>
 	)
