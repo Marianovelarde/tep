@@ -18,6 +18,7 @@ export default function SquareContainersA2({
 	white = false,
 	height = 'auto',
 	width = 'auto',
+	padding = '.5rem 1rem'
 }) {
 	let color =
 		(blue && Colors.bookA2Square.blue) ||
@@ -26,7 +27,7 @@ export default function SquareContainersA2({
 		(lightCyan && Colors.bookA2Square.lightCyan) ||
 		(orange && Colors.bookA2Square.orange) ||
 		(white && Colors.bookA2Square.white.bg)
-
+// padding white '0.15rem 0.4rem'
 	return (
 		<Box
 			sx={{
@@ -36,7 +37,10 @@ export default function SquareContainersA2({
 				width: width,
 				display: 'flex',
 				border: white ? `solid 1px ${Colors.bookA2Square.white.border}` : 0,
-				padding: white ? '0.15rem 0.4rem' : '.5rem 1rem',
+				padding: {
+					xs: '5px 5px 5px 15px',
+					sm: padding
+				}
 			}}
 		>
 			{children}

@@ -7,14 +7,17 @@ import { Typography } from '@mui/material'
 import SquareContainers from '../SquareContainersA2/SquareContainersA2'
 import { Colors } from '@/utils/Colors'
 
-export const UnitTitleA2 = ({ children }) => {
+export const UnitTitleA2 = ({ children, width = '100%', padding }) => {
 	return (
-		<SquareContainers blue={true} width='32.3rem'>
+		<SquareContainers blue={true} width={width} padding={padding}>
 			<Typography
 				sx={{
 					color: Colors.bookA2Title.contrast,
-					fontSize: '1.25rem',
 					fontWeight: 700,
+					fontSize: {
+						xs: 14,
+						sm: '1.25rem'
+					},
 				}}
 			>
 				{children}
