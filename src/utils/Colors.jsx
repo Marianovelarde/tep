@@ -54,7 +54,7 @@ export const Colors = {
 		contrast: '#000',
 	},
 
-  // Libro A2
+	// Libro A2
 	bookA2Paragraph: {
 		main: '#000000',
 		contrast: '#ffffff',
@@ -70,16 +70,20 @@ export const Colors = {
 		orange: '#FFDA7B',
 		lightBlue: '#D9E8FF',
 		blue: '#0768BF',
-    white:{bg: '#ffffff',
-      border: 'rgba(0, 0, 0, 0.15)'
-    }
+		white: { bg: '#ffffff', border: 'rgba(0, 0, 0, 0.15)' },
 	},
 	bookA2Pill: {
 		bg: '#DDF8FE',
 		text: '#000000',
 	},
-	bookA2Table:{
+	bookA2Table: {
 		header: '#0768BF',
-		body: '#ffffff'
-	}
+		body: '#ffffff',
+	},
+	bookA2Email: {
+		windowFill: '#24CCF3',
+		windowBorder: 'rgba(0, 0, 0, 0.15)',
+		emailHeader: '#DDF8FE',
+		emailBody: '#ffffff',
+	},
 }

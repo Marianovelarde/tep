@@ -13,19 +13,23 @@ export default function ParagraphA2({
 	bold = false,
 	white = false,
 	accent = false,
+	margin = '0.5rem'
 }) {
 	let color = Colors.bookA2Paragraph.main
-	if (white) { color = Colors.bookA2Paragraph.contrast }
-	if (accent) { color = Colors.bookA2Paragraph.accent }
-	
-    return (
+	if (white) {
+		color = Colors.bookA2Paragraph.contrast
+	}
+	if (accent) {
+		color = Colors.bookA2Paragraph.accent
+	}
+
+	return (
 		<Typography
 			sx={{
-				fontSize:"0.8rem",
+				fontSize: '0.8rem',
 				color: color,
 				fontWeight: bold && 600,
-				margin: '0.5rem',
-				display: 'block',
+				margin: margin,
 			}}
 		>
 			{children}
