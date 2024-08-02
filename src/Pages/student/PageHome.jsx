@@ -1,23 +1,46 @@
-import { Pagination, Stack, Typography, useMediaQuery } from "@mui/material";
-import CompCardStudyMaterial from "../../Components/Cards/CompCardStudyMaterial.jsx"
-import { useTheme } from "@emotion/react";
+import {
+	Box,
+	Pagination,
+	Stack,
+	Typography,
+	useMediaQuery,
+} from '@mui/material'
+import CompCardStudyMaterial from '../../Components/Cards/CompCardStudyMaterial.jsx'
+import { useTheme } from '@emotion/react'
+import { AdvertisingLetter, BookCardContainer } from '../../Components/index.js'
 
 const PageHomeStudent = () => {
+	const theme = useTheme()
+	const isDesktop = useMediaQuery(theme.breakpoints.up('md'))
 
-  const theme = useTheme();
-  const sm = useMediaQuery(theme.breakpoints.up("sm"));
+	return (
+		<Box sx={{ backgroundColor: '#EDEDED' }}>
+			<Stack
+				sx={{
+					mt: '80px',
+					ml: isDesktop ? '88px' : '30px',
+					mr: isDesktop ? '88px' : '30px',
+				}}
+			>
+				<AdvertisingLetter />
 
-  return (
-    <Stack sx={{ background: "#EDEDED", padding: sm ? "50px" : "20px", paddingTop: "138px", display: "flex", alignItems: "start", gap:"40px" }}>
+				<Typography
+					sx={{
+						color: '#1F2633',
+						fontSize: isDesktop ? '25px' : '16px',
+						fontWeight: '700',
+						lineHeight: '48px',
+						mt: isDesktop ? '76px' : '41px',
+						mb: isDesktop ? '16px' : '20px',
+					}}
+				>
+					Mi material de estudio
+				</Typography>
 
-       <CompCardStudyMaterial/>
-       <CompCardStudyMaterial/>
-
-      <CompCardStudyMaterial title="REAL WORD A1" progress={80} date="12/02/2024" color="primary" link="/homeStudent/content"/>
-      <CompCardStudyMaterial title="REAL WORD A2" progress={20} date="12/04/2024" color="primary" link="/homeStudent/content"/>
-
-    </Stack>
-  )
+				<BookCardContainer />
+			</Stack>
+		</Box>
+	)
 }
 
 export default PageHomeStudent
