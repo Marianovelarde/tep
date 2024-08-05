@@ -27,6 +27,20 @@ p {
   font-weight: bold;
 }
 
+/* ?------------------------------- Login */
+
+.outlineEditInput:focus {
+  outline: 2px solid #164773;
+  border-radius: 3px;
+  border: 2px solid transparent;
+}
+
+.outlineEditSelect:focus {
+  outline: 2px solid #164773;
+  border-radius: 3px;
+  border: 1px solid transparent;
+}
+
 /* ? ------------------------------ CSS PARA EL LIBRO - CODIGO REUTILIZABLE */
 /* *Utilizar etiquetas de html para que todas las etiquetas funcionen correctamente */
 
@@ -41,6 +55,10 @@ p {
 }
 
 /* *Utilizar en titulos muy grandes que se encuentran al principio de cada unidad */
+/*
+
+Este contenido se agrego al componente BigTitle en NooknComponentes/a1/ui/titles
+
 .bigBookTitles {
   font-style: italic;
   background-color: #d9e8ff;
@@ -48,7 +66,7 @@ p {
   padding: 10px;
   font-size: 1.5rem;
   font-weight: 700;
-}
+} */
 
 /* *Utilizar en titulos de la actividad que lleva fondo */
 /* !El width lo manejan dentro del div que esten utilizando en su momento */
@@ -114,4 +132,11 @@ p {
 .numberPage {
   font-size: 0.8rem;
   font-weight: 600;
+}
+
+/* *------------------------------- Plataforma */
+
+.rightContainer {
+  width: 90%;
+  margin: 0 auto;
 }

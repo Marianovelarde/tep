@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import ArrowLeft from "../Icons/ArrowLeft";
 import ArrowRight from "../Icons/ArrowRight";
 import BookHeader from "../Components/BookHeader/BookHeader";
-
+import ModalActivitySound from "../Components/bookComponents/a1/ui/titles/ModalActivitySound";
 const maxPagesPerUnit = {
   unit1: 10,
   unit2: 11,
@@ -58,7 +58,6 @@ export const PageLibro = ({ Page }) => {
       }}
     >
       <BookHeader />
-
       {currentPage > 1 && (
         <Box
           sx={{

@@ -1,422 +1,290 @@
-import {
-  Box,
-  Divider,
-  Paper,
-  Stack,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  TextField,
-  Typography,
-  useMediaQuery,
-  useTheme,
-} from "@mui/material";
 import React from "react";
+import { Box, Stack } from "@mui/material";
 import ModalExercises from "../../../ModalExercises/ModalExercises";
 
 export default function Page95() {
-  const theme = useTheme();
-  const md = useMediaQuery(theme.breakpoints.down("md"));
-  const xs = useMediaQuery(theme.breakpoints.down("sm"));
-
-  const frequencyData = [
-    {
-      adverb: "Always",
-      percentage: "100%",
-      example: '"I always wake up early."',
-      meaning: "Indicates something happens all the time.",
-    },
-    {
-      adverb: "Usually",
-      percentage: "80%",
-      example: '"She usually drinks tea in the morning."',
-      meaning: "Something happens most of the time.",
-    },
-    {
-      adverb: "Often",
-      percentage: "60%",
-      example: '"They often go to the park."',
-      meaning: "Indicates regular occurrence, but not all the time.",
-    },
-    {
-      adverb: "Sometimes",
-      percentage: "40%",
-      example: '"We sometimes watch movies on weekends."',
-      meaning: "Occurs at regular intervals, but less than often.",
-    },
-    {
-      adverb: "Hardly Ever",
-      percentage: "20%",
-      example: '"He hardly ever eats out."',
-      meaning:
-        "Not happening often (Hardly Ever means even less frequent than Rarely/seldom).",
-    },
-    {
-      adverb: "Never",
-      percentage: "0%",
-      example: '"She never arrives late."',
-      meaning: "Indicates something does not happen at all.",
-    },
-  ];
-
   return (
-    <Stack
-      sx={{
-        m: "35px auto",
-        minWidth: "1000px",
-        border: "1px solid lightgray",
-        p: "35px 0px 5px",
-        maxWidth: md ? "100%" : "1800px",
-      }}
-    >
-      <Stack
-        sx={{
-          bgcolor: "#D9E8FF",
-          borderRadius: "50px",
-          width: md ? "90%" : "90%",
-          height: "50px",
-          p: "10px",
-          m: "0px auto ",
-        }}
-      >
-        <Typography
-          sx={{
-            fontSize: "25px",
-            m: "5px 50px",
-            color: "#164773",
-            fontWeight: 800,
+    <Stack className="pageForm">
+      <Box className="bookContainer">
+        <h3 className="blueTitleWBG">9.- Common Adverbs of Frequency:</h3>
+
+        <table
+          style={{
+            borderCollapse: "collapse",
+            width: "100%",
+            fontSize: ".8rem",
+            fontWeight: "500",
+            margin: "15px 0",
           }}
         >
-          9.- COMMON ADVERBS OF FREQUENCY:
-        </Typography>
-      </Stack>
-      <Stack sx={{ m: "35px auto", maxWidth: "900px" }}>
-        <TableContainer
-          component={Paper}
-          sx={{ boxShadow: "none", border: "1px solid gray" }}
+          <tr
+            style={{
+              backgroundColor: "#164773",
+              color: "white",
+              border: "1px solid #8988AA",
+              fontSize: ".7rem",
+            }}
+          >
+            <th
+              style={{
+                border: "1px solid #8988AA",
+                width: "70px",
+                padding: "10px",
+              }}
+            >
+              Frecuency Adverb
+            </th>
+            <th
+              style={{
+                border: "1px solid #8988AA",
+                padding: "10px",
+              }}
+            >
+              Percentage
+            </th>
+            <th
+              style={{
+                border: "1px solid #8988AA",
+                padding: "10px",
+              }}
+            >
+              Example
+            </th>
+            <th
+              style={{
+                border: "1px solid #8988AA",
+                padding: "10px",
+              }}
+            >
+              Meaning
+            </th>
+          </tr>
+
+          <tr style={{ border: "1px solid #8988AA" }}>
+            <td style={{ border: "1px solid #8988AA", padding: "5px" }}>
+              Always
+            </td>
+            <td style={{ border: "1px solid #8988AA", padding: "5px" }}>
+              100%
+            </td>
+            <td style={{ border: "1px solid #8988AA", padding: "5px" }}>
+              “I always wake up early.”
+            </td>
+            <td
+              style={{
+                border: "1px solid #8988AA",
+                padding: "5px",
+              }}
+            >
+              Indicates something happens all the time.
+            </td>
+          </tr>
+
+          <tr style={{ border: "1px solid #8988AA", padding: "5px" }}>
+            <td style={{ border: "1px solid #8988AA", padding: "5px" }}>
+              Usually
+            </td>
+            <td style={{ border: "1px solid #8988AA", padding: "5px" }}>80%</td>
+            <td style={{ border: "1px solid #8988AA" }}>
+              “She usually drinks tea in the morning.”
+            </td>
+            <td
+              style={{
+                border: "1px solid #8988AA",
+                padding: "5px",
+              }}
+            >
+              Something happens most of the time.
+            </td>
+          </tr>
+
+          <tr style={{ border: "1px solid #8988AA", padding: "5px" }}>
+            <td style={{ border: "1px solid #8988AA", padding: "5px" }}>
+              Often
+            </td>
+            <td style={{ border: "1px solid #8988AA", padding: "5px" }}>60%</td>
+            <td style={{ border: "1px solid #8988AA", padding: "5px" }}>
+              “They often go to the park.”
+            </td>
+            <td
+              style={{
+                border: "1px solid #8988AA",
+                padding: "5px",
+              }}
+            >
+              Indicates regular occurrence, but not all the time.
+            </td>
+          </tr>
+
+          <tr style={{ border: "1px solid #8988AA" }}>
+            <td style={{ border: "1px solid #8988AA", padding: "5px" }}>
+              Sometimes
+            </td>
+            <td style={{ border: "1px solid #8988AA", padding: "5px" }}>40%</td>
+            <td style={{ border: "1px solid #8988AA", padding: "5px" }}>
+              “We sometimes watch movies on weekends.”
+            </td>
+            <td
+              style={{
+                border: "1px solid #8988AA",
+                padding: "5px",
+              }}
+            >
+              Occurs at regular intervals, but less than often.
+            </td>
+          </tr>
+
+          <tr style={{ border: "1px solid #8988AA" }}>
+            <td style={{ border: "1px solid #8988AA", padding: "5px" }}>
+              Hardly Ever
+            </td>
+            <td style={{ border: "1px solid #8988AA", padding: "5px" }}>20%</td>
+            <td style={{ border: "1px solid #8988AA", padding: "5px" }}>
+              “He hardly ever eats out.”
+            </td>
+            <td
+              style={{
+                border: "1px solid #8988AA",
+                padding: "5px",
+              }}
+            >
+              Not happeninf often (Hardly Ever means even less frequent than
+              Rarely/seldom).
+            </td>
+          </tr>
+
+          <tr style={{ border: "1px solid #8988AA" }}>
+            <td style={{ border: "1px solid #8988AA", padding: "5px" }}>
+              Never
+            </td>
+            <td style={{ border: "1px solid #8988AA", padding: "5px" }}>0%</td>
+            <td style={{ border: "1px solid #8988AA", padding: "5px" }}>
+              “She never arrives late.”
+            </td>
+            <td
+              style={{
+                border: "1px solid #8988AA",
+                padding: "5px",
+              }}
+            >
+              Indicates something does not happen at all.
+            </td>
+          </tr>
+        </table>
+
+        <p className="bold" style={{ marginBottom: "20px" }}>
+          3. Placement in Sentences:{" "}
+        </p>
+        <Box
+          sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "30px" }}
         >
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableCell
-                  sx={{
-                    fontSize: "16px",
-                    bgcolor: "#164773",
-                    color: "white",
-                    fontWeight: 600,
-                    borderRight: "1px solid gray",
-                    m: "0px 15px",
-                  }}
-                >
-                  Frequency Adverb
-                </TableCell>
-                <TableCell
-                  sx={{
-                    fontSize: "16px",
-                    bgcolor: "#164773",
-                    color: "white",
-                    fontWeight: 600,
-                    borderRight: "1px solid gray",
-                    m: "0px 15px",
-                  }}
-                >
-                  {" "}
-                  Percentage
-                </TableCell>
-                <TableCell
-                  sx={{
-                    fontSize: "16px",
-                    bgcolor: "#164773",
-                    color: "white",
-                    fontWeight: 600,
-                    borderRight: "1px solid gray",
-                    m: "0px 15px",
-                  }}
-                >
-                  Example
-                </TableCell>
-                <TableCell
-                  sx={{
-                    fontSize: "16px",
-                    bgcolor: "#164773",
-                    color: "white",
-                    fontWeight: 600,
-                    borderRight: "1px solid gray",
-                    m: "0px 15px",
-                  }}
-                >
-                  Meaning
-                </TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {frequencyData.map((row, index) => (
-                <TableRow key={index}>
-                  <TableCell
-                    sx={{
-                      fontSize: "14px",
-                      fontWeight: 600,
-                      borderRight: "1px solid gray",
-                      borderBottom: "1px solid gray",
-                    }}
-                  >
-                    {row.adverb}
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      fontSize: "14px",
-                      fontWeight: 600,
-                      borderRight: "1px solid gray",
-                      borderBottom: "1px solid gray",
-                    }}
-                  >
-                    {row.percentage}
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      fontSize: "14px",
-                      fontWeight: 600,
-                      borderRight: "1px solid gray",
-                      borderBottom: "1px solid gray",
-                    }}
-                  >
-                    {row.example}
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      fontSize: "14px",
-                      fontWeight: 600,
-                      borderBottom: "1px solid gray",
-                      width: "250px",
-                    }}
-                  >
-                    {row.meaning}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
-      </Stack>
+          <p>• Before the main verb: They usually play soccer.</p>
+          <p>• After the verb "to be": He is always happy.</p>
+        </Box>
 
-      <Typography sx={{ fontSize: "18px", m: "35px 60px", fontWeight: "700" }}>
-        3. Placement in Sentences:
-      </Typography>
+        <Box
+          sx={{
+            marginTop: "5px",
+            width: "100%",
+            height: "5px",
+            borderBottom: "4px solid #D9E8FF",
+          }}
+        />
 
-      <Stack
-        sx={{
-          display: "flex",
-          flexDirection: "row",
-          justifyContent: "space-around",
-        }}
-      >
-        <Typography sx={{ fontWeight: 500, width: "350px" }}>
-          • Before the main verb: They usually play soccer.
-        </Typography>
-        <Typography sx={{ fontWeight: 500, width: "350px", ml: "35px" }}>
-          • After the verb "to be": He is always happy
-        </Typography>
-      </Stack>
-      <Stack
-        sx={{ m: "10px auto", height: "5px", bgcolor: "#D9E8FF", width: "90%" }}
-      />
-      <Stack sx={{ fisplay: "flex", flexDirection: "row", m: "10px auto" }}>
-        <Stack sx={{}}>
-          <Stack sx={{ display: "flex", flexDirection: "row", m: "25px 10px" }}>
-            <ModalExercises />
-            <Typography
-              sx={{ m: "auto 25px", fontWeight: 700, fontSize: "20px" }}
-            >
-              4. Practice Exercises
-            </Typography>
-          </Stack>
-          <Stack>
-            <Typography
-              sx={{
-                fontWeight: 400,
-                m: "5px 35px ",
-                width: "320px",
-                fontSize: "20px",
+        <Box
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr",
+            gap: "30px",
+            marginTop: "30px",
+          }}
+        >
+          <Box>
+            <Box
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "5px",
+                marginBottom: "20px",
               }}
             >
-              Fill in the blanks with the correct adverb of frequency:
-            </Typography>
-            <Stack>
-              <Stack my={2} sx={{ ml: "25px", fontSize: "16px" }}>
-                <Typography sx={{ fontWeight: 400 }}>
-                  <strong>1.</strong> I
-                  <TextField
-                    variant="standard"
-                    inputProps={{
-                      style: { width: "60px", margin: "auto 10px" },
-                    }}
-                  />
-                  (often) go to bed late.
-                </Typography>
-              </Stack>
-              <Stack my={2} sx={{ ml: "25px", fontSize: "16px" }}>
-                <Typography sx={{ fontWeight: 400 }}>
-                  <strong>2.</strong> She
-                  <TextField
-                    variant="standard"
-                    inputProps={{ style: { width: "60px", margin: "0 10px" } }}
-                  />
-                  (never) skips breakfast.
-                </Typography>
-              </Stack>
-              <Stack my={2} sx={{ ml: "25px", fontSize: "16px" }}>
-                <Typography sx={{ fontWeight: 400 }}>
-                  <strong>3.</strong> They
-                  <TextField
-                    variant="standard"
-                    inputProps={{ style: { width: "60px", margin: "0 10px" } }}
-                  />
-                  (sometimes) walk to school.
-                </Typography>
-              </Stack>
-              <Stack my={2} sx={{ ml: "25px", fontSize: "16px" }}>
-                <Typography sx={{ fontWeight: 400 }}>
-                  <strong>4.</strong> We
-                  <TextField
-                    variant="standard"
-                    inputProps={{ style: { width: "60px", margin: "0 10px" } }}
-                  />
-                  (always) start our <br /> meetings on time.
-                </Typography>
-              </Stack>
-              <Typography
-                variant="h6"
-                mt={2}
-                sx={{ fontWeight: 400, width: "400px", ml: "25px" }}
-              >
-                Create sentences using adverbs of frequency:
-              </Typography>
-              <Stack my={2} sx={{ ml: "25px" }}>
-                <Typography sx={{ fontSize: "16px", fontWeight: 600 }}>
-                  1. (Use 'rarely')
-                </Typography>
-              </Stack>
-              <Stack my={2} sx={{ ml: "25px" }}>
-                <Typography sx={{ fontSize: "16px", fontWeight: 600 }}>
-                  2. (Use 'usually')
-                </Typography>
-              </Stack>
-            </Stack>
-          </Stack>
-        </Stack>
-        <Stack>
-          <Stack sx={{ width: "500px" }}>
-            <Stack
-              sx={{
-                background:
-                  "linear-gradient(to left ,#FFFFFF, #E8E8EA, #AEAEC1)",
-                height: "50px",
-                width: md ? "100%" : "470px",
-                m: "60px 20px 40px",
-              }}
-            >
-              <Typography
-                sx={{
-                  m: "auto 25px",
-                  fontWeight: 700,
-                  fontSize: md ? "16px" : "20px",
-                }}
-              >
-                5. Common Mistakes:
-              </Typography>
-            </Stack>
-            <Typography
-              sx={{
-                width: "450px",
-                fontSize: "18px",
-                fontWeight: 500,
-                m: "10px 5px 10px 25px",
-              }}
-            >
+              <ModalExercises />
+              <p className="bold">4. Practice Exercises: </p>
+            </Box>
+
+            <Box sx={{ marginBottom: "30px" }}>
+              <p style={{ marginBottom: "5px" }}>
+                Fill in the blanks with an adverb of frequency:
+              </p>
+              <p>
+                <span className="bold">1. </span>I _____________ (often) go to
+                bed late.
+              </p>
+              <p>
+                <span className="bold">2. </span>She ____________ (never) skips
+                breakfast.
+              </p>
+              <p>
+                <span className="bold">3. </span>They ________ (sometimes) walk
+                to school.
+              </p>
+              <p>
+                <span className="bold">4. </span>We ___________ (always) start
+                our meetings on time.
+              </p>
+            </Box>
+            <p style={{ marginBottom: "10px" }}>
+              Create sentences using adverbs of frequency:
+            </p>
+            <p className="bold">1. (Use 'rarely')</p>
+            <p className="bold">2. (Use 'usually')</p>
+          </Box>
+          <Box>
+            <p className="gradiente">5. Common Mistakes:</p>
+
+            <p style={{ margin: "20px 0" }}>
               • Misplacing the adverb of frequency can change the meaning of the
-              sentence or make it grammatically incorrect.{" "}
-            </Typography>
+              sentence or make it grammatically incorrect.
+            </p>
 
-            <Stack>
-              <Stack
-                sx={{
-                  border: "3px solid red",
-                  height: "100px",
-                  justifyContent: "center",
-                  borderRadius: "30px",
-                  display: "flex",
-                  flexDirection: "row",
-                  alignItems: "center",
-                  px: 2,
-                  width: xs ? "100%" : "450px",
-                  m: "35px auto",
-                }}
-              >
-                <Typography
-                  sx={{
-                    fontWeight: "bold",
-                    color: "red",
-                    mr: 1,
-                    fontSize: xs ? "16px" : "20px",
-                    mt: "-25px",
-                  }}
-                >
-                  • Incorrect:
-                </Typography>
-                <Typography
-                  sx={{
-                    color: "black",
-                    fontSize: xs ? "16px" : "18px",
-                    fontWeight: 500,
-                  }}
-                >
-                  I wake up always <br /> early. (Adverb misplaced).{" "}
-                </Typography>
-              </Stack>
-              <Stack
-                sx={{
-                  border: "3px solid #00C938",
-                  height: "100px",
-                  justifyContent: "center",
-                  borderRadius: "30px",
-                  display: "flex",
-                  flexDirection: "row",
-                  alignItems: "center",
-                  px: 2,
-                  width: xs ? "100%" : "450px",
-                  m: "35px auto",
-                }}
-              >
-                <Typography
-                  sx={{
-                    fontWeight: "bold",
-                    color: "#00C938",
-                    mr: 1,
-                    fontSize: xs ? "16px" : "20px",
-                  }}
-                >
-                  • Correct:
-                </Typography>
-                <Typography
-                  sx={{
-                    color: "black",
-                    fontSize: xs ? "16px" : "20px",
-                    fontWeight: 500,
-                  }}
-                >
-                  I always wake up early.
-                </Typography>
-              </Stack>
-            </Stack>
-          </Stack>
-        </Stack>
-      </Stack>
-      <Stack sx={{ m: "10px auto", fontWeight: 700 }}>
-        <Typography>29</Typography>
-      </Stack>
+            <p
+              style={{
+                border: "2px solid #FF462D",
+                borderRadius: "20px",
+                padding: "15px 10px",
+                width: "80%",
+                display: "inline-block",
+                marginBottom: "20px",
+              }}
+            >
+              <span style={{ color: "#FF385C", fontWeight: "bold" }}>
+                • Incorrect:{" "}
+              </span>
+              I wake up always early. (Adverb misplaced)
+            </p>
+
+            <p
+              style={{
+                border: "2px solid #00C938",
+                borderRadius: "20px",
+                padding: "20px 10px",
+                width: "80%",
+                display: "inline-block",
+                marginBottom: "20px",
+              }}
+            >
+              <span style={{ color: "#00C938", fontWeight: "bold" }}>
+                • Correct:{" "}
+              </span>
+              I always wake up early.
+            </p>
+          </Box>
+        </Box>
+      </Box>
+
+      <Box className="pageFooter">
+        <p className="numberPage">29</p>
+      </Box>
     </Stack>
   );
 }
