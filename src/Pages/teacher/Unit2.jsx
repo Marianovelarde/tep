@@ -32,54 +32,56 @@ import { useTheme } from "@mui/material";
 import CompCardGray from "../../Components/Cards/CompCardGray";
 import IconRedirect from "../../assets/icons/iconRedirect.svg";
 
+const BASE_URL = import.meta.env.VITE_BASE_URL;
+
 const initialActividades = [
   {
     id: 1,
     nombre: "Pagina 1",
     seleccionado: true,
-    url: "http://localhost:5173/book/unit2/page1",
+    url: `/book/unit2/page1`,
   },
   {
     id: 2,
     nombre: "Pagina 2",
     seleccionado: false,
-    url: "http://localhost:5173/book/unit2/page2",
+    url: `/book/unit2/page2`,
   },
   {
     id: 3,
     nombre: "Pagina 3",
     seleccionado: false,
-    url: "http://localhost:5173/book/unit2/page3",
+    url: `/book/unit2/page3`,
   },
   {
     id: 4,
     nombre: "Pagina 4",
     seleccionado: false,
-    url: "http://localhost:5173/book/unit2/page4",
+    url: `/book/unit2/page4`,
   },
   {
     id: 5,
     nombre: "Pagina 5",
     seleccionado: false,
-    url: "http://localhost:5173/book/unit2/page5",
+    url: `/book/unit2/page5`,
   },
   {
     id: 6,
     nombre: "Pagina 6",
     seleccionado: false,
-    url: "http://localhost:5173/book/unit2/page6",
+    url: `/book/unit2/page6`,
   },
   {
     id: 7,
     nombre: "Pagina 7",
     seleccionado: false,
-    url: "http://localhost:5173/book/unit2/page7",
+    url: `/book/unit2/page7`,
   },
   {
     id: 8,
     nombre: "Pagina 8",
     seleccionado: false,
-    url: "http://localhost:5173/book/unit2/page8",
+    url: `/book/unit2/page8`,
   },
 ];
 
