@@ -1,0 +1,1 @@
+export { default as ImagenLibros } from "./imgCardsStudyMaterial/imagen1.png";
