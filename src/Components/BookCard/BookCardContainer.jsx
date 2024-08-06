@@ -1,5 +1,8 @@
 import React from 'react'
+import { useSelector } from 'react-redux'
+
 import BookCard from './BookCard'
+
 import { Box, useMediaQuery } from '@mui/material'
 import { useTheme } from '@emotion/react'
 
@@ -9,26 +12,13 @@ export default function BookCardContainer() {
 	//===========================================
 	const theme = useTheme()
 	const isDesktop = useMediaQuery(theme.breakpoints.up('md'))
+	//===========================================
+	// Libros desde estado global redux
+	//===========================================
+	const books = useSelector((state) => state.books.books)
 
-	//===========================================
-	// Objeto hardcoded
-	//===========================================
-	const books = [
-		{
-			title: 'REAL WORLD A1',
-			description: 'Descripción del material asignado.',
-			progress: 50,
-			date: 'xx/xx/xxxx',
-			link: '/contenido/real-world-a1',
-		},
-		{
-			title: 'REAL WORLD A2',
-			description: 'Descripción del material asignado.',
-			progress: 70,
-			date: 'yy/yy/yyyy',
-			link: '/contenido/real-world-a2',
-		},
-	]
+	
+
 	//===========================================
 	// Mapeado para generar BookCards
 	//===========================================

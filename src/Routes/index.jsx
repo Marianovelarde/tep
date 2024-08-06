@@ -813,17 +813,21 @@ export const router = createBrowserRouter([
       },
       {
         path: "content",
-        children: [
-          {
-            index: true,
-            element: <PageContent />,
-          },
-          {
-            path: "activities",
-            element: <PageActivities />,
-          },
-        ],
-      },
+      children: [
+        {
+          index: true,
+          element: <PageContent />,
+        },
+        {
+          path: ":bookId",  // Nueva ruta para manejar el ID del libro
+          element: <PageContent />,
+        },
+        {
+          path: "activities",
+          element: <PageActivities />,
+        },
+      ],
+    },
       {
         path: "statistics",
         element: <PageStatistics />,
