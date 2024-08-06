@@ -1,7 +1,7 @@
 // /Components/PaginasEjemplo.js
 
 import { useEffect, useState } from 'react';
-import { loadPages } from '@/Components/Libros/libro_A1-webp_fullHD';
+import { loadPages } from '@/Components/Libros/libro_A2-webp_fullHD';
 
 export default function PaginasEjemplo() {
   const [pages, setPages] = useState({});
