@@ -2,7 +2,11 @@ import Button from '@mui/material/Button'
 import Menu from '@mui/material/Menu'
 import { lazy, Suspense, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import styles from './ModalHandler.module.css'
+/* import styles from './ModalHandler.module.css' */
+import { MenuBook } from '@mui/icons-material'
+
+import { Typography } from '@mui/material'
+import { Colors } from '@/utils/Colors'
 
 export default function ModalHandler({ exercises }) {
 	const [anchorEl, setAnchorEl] = useState(null)
@@ -16,9 +20,37 @@ export default function ModalHandler({ exercises }) {
 	return (
 		// falta mobile
 		<>
-			<Button onClick={handleClick} className={styles.button}>
+			{/* <Button onClick={handleClick} className={styles.button}>
 				Exercises
+			</Button> */}
+
+			<Button
+				onClick={handleClick}
+				variant='contained'
+				size='small'
+				startIcon={<MenuBook />}
+				sx={{
+					margin: '.5rem',
+					backgroundColor: Colors.blue.main,
+					padding: {xs:'.25rem .5rem',
+						sm: '.5rem 1rem'
+					}
+				}}
+			>
+				<Typography
+					sx={{
+						fontSize: {
+							xs: '.65rem',
+							sm: '0.8rem'},
+						color: Colors.bookA2Paragraph.contrast,
+						fontWeight: 600,
+						
+					}}
+				>
+					Exercises
+				</Typography>
 			</Button>
+
 			<Menu anchorEl={anchorEl} open={open} onClose={handleClose}>
 				{exercises.map((exercise, index) => (
 					<CustomMenuItem
