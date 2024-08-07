@@ -2,6 +2,7 @@ import { Box, Stack, Typography } from "@mui/material";
 import imagen1 from "../../../../assets/imgBookPages/page66_1.png";
 import imagen2 from "../../../../assets/imgBookPages/page66_2.png";
 import imagen3 from "../../../../assets/imgBookPages/page66_3.png";
+import { UnitTitle } from "../../../bookComponents/a1/ui/titles/UnitTitle";
 
 export default function Page66() {
   return (
@@ -21,12 +22,7 @@ export default function Page66() {
           alt=""
           style={{ width: "100%", height: "300px", objectFit: "cover" }}
         />
-        <h3
-          className="unit"
-          style={{ position: "absolute", top: -30, left: 0 }}
-        >
-          Unit 11:
-        </h3>
+        <UnitTitle name="Unit 11:"/>
         <h3
           className="bigBookTitles"
           style={{

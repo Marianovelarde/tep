@@ -1,7 +1,7 @@
 import { Box, Typography } from '@mui/material'
 import React from 'react'
 
-const ColorConteiner = ({text, w = '14rem', h = '2.75rem', textW = '10.5rem', option = true}) => {
+const ColorConteiner = (text, w = '14rem', h = '2.75rem', textWidth = '10.5rem', option = true) => {
 ///Ingresando true o false a travez de la prop option cambia su color y el correct e incorrect
  
   return (
