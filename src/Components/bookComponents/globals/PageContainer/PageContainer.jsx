@@ -4,7 +4,7 @@ import './PageContainer.css'
 import { Colors } from '@/utils/Colors'
 
 export default function PageContainer({ firstPage, secondPage }) {
-	const img_shadow = "0 3px 3px rgba(0, 0, 0, 0.15)"
+	const img_shadow = '0 3px 3px rgba(0, 0, 0, 0.15)'
 	return (
 		<Stack
 			sx={{
@@ -16,7 +16,7 @@ export default function PageContainer({ firstPage, secondPage }) {
 				width: '85%',
 				rowGap: '1rem',
 				columnGap: '1rem',
-				padding:'.5rem',
+				padding: '.5rem',
 			}}
 		>
 			{/* Pagina par */}
@@ -24,7 +24,12 @@ export default function PageContainer({ firstPage, secondPage }) {
 				{firstPage.exercises && (
 					<ModalHandler exercises={firstPage.exercises} />
 				)}
-				<img src={firstPage.urlImage} alt='pag1' width='100%' style={{boxShadow:img_shadow}}/>
+				<img
+					src={firstPage.urlImage}
+					alt='pag1'
+					width='100%'
+					style={{ boxShadow: img_shadow }}
+				/>
 			</Box>
 
 			{/* Pagina impar */}
@@ -32,29 +37,13 @@ export default function PageContainer({ firstPage, secondPage }) {
 				{secondPage.exercises && (
 					<ModalHandler exercises={secondPage.exercises} />
 				)}
-				<img src={secondPage.urlImage} alt='pag2' width='100%' style={{boxShadow:img_shadow}}/>
+				<img
+					src={secondPage.urlImage}
+					alt='pag2'
+					width='100%'
+					style={{ boxShadow: img_shadow }}
+				/>
 			</Box>
 		</Stack>
 	)
-}
-
-{
-	/* <div className='page-container'>
-			<div className='image-and-exercise'>
-				<img src={firstPage.urlImage} alt='' />
-				{firstPage.exercises && (
-					<div className='exercise-container'>
-						<ModalHandler exercises={firstPage.exercises} />
-					</div>
-				)}
-			</div>
-			<div className='image-and-exercise'>
-				<img src={secondPage.urlImage} alt='' />
-				{secondPage.exercises && (
-					<div className='exercise-container'>
-						<ModalHandler exercises={secondPage.exercises} />
-					</div>
-				)}
-			</div>
-		</div> */
 }

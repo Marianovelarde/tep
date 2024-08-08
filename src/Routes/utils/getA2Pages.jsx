@@ -20,7 +20,7 @@ export const getA2Pages = () => {
 				secondPage: null,
 			},
 		},
-		// de ejemplo
+		// De ejemplo
 		'unit-1': {
 			'page-1': {
 				firstPage: {
@@ -39,7 +39,6 @@ export const getA2Pages = () => {
 					],
 				},
 			},
-			// de ejemplo
 			'page-2': {
 				firstPage: {
 					exercises: [
@@ -57,7 +56,6 @@ export const getA2Pages = () => {
 					],
 				},
 			},
-			// de ejemplo
 			'page-3': {
 				firstPage: {
 					exercises: [

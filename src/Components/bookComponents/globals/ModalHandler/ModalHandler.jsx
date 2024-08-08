@@ -1,12 +1,11 @@
 import Button from '@mui/material/Button'
 import Menu from '@mui/material/Menu'
-import { lazy, Suspense, useState } from 'react'
+import { useState, useEffect, Suspense } from 'react'
 import { useParams } from 'react-router-dom'
-/* import styles from './ModalHandler.module.css' */
 import { MenuBook } from '@mui/icons-material'
 
-import { Typography } from '@mui/material'
 import { Colors } from '@/utils/Colors'
+import { Typography } from '@mui/material'
 
 export default function ModalHandler({ exercises }) {
 	const [anchorEl, setAnchorEl] = useState(null)
@@ -18,12 +17,7 @@ export default function ModalHandler({ exercises }) {
 		setAnchorEl(null)
 	}
 	return (
-		// falta mobile
 		<>
-			{/* <Button onClick={handleClick} className={styles.button}>
-				Exercises
-			</Button> */}
-
 			<Button
 				onClick={handleClick}
 				variant='contained'
@@ -32,19 +26,17 @@ export default function ModalHandler({ exercises }) {
 				sx={{
 					margin: '.5rem',
 					backgroundColor: Colors.blue.main,
-					padding: {xs:'.25rem .5rem',
-						sm: '.5rem 1rem'
-					}
+					padding: { xs: '.25rem .5rem', sm: '.5rem 1rem' },
 				}}
 			>
 				<Typography
 					sx={{
 						fontSize: {
 							xs: '.65rem',
-							sm: '0.8rem'},
+							sm: '0.8rem',
+						},
 						color: Colors.bookA2Paragraph.contrast,
 						fontWeight: 600,
-						
 					}}
 				>
 					Exercises
@@ -66,12 +58,36 @@ export default function ModalHandler({ exercises }) {
 
 const CustomMenuItem = ({ exercise, closeMenu }) => {
 	const { book, unit, page } = useParams()
-	const ModalComponent = lazy(() =>
-		import(`../Exercises/${book}/${unit}/${page}/${exercise.element}`),
-	)
+	const [ModalComponent, setModalComponent] = useState(null)
+	const [error, setError] = useState(false)
+
+	useEffect(() => {
+		const loadModalComponent = async () => {
+			try {
+				const { default: Component } = await import(
+					`../Exercises/${book}/${unit}/${page}/${exercise.element}`
+				)
+				setModalComponent(() => Component)
+			} catch (err) {
+				console.error('Failed to load component:', err)
+				setError(true)
+			}
+		}
+
+		loadModalComponent()
+	}, [book, unit, page, exercise.element])
+
+	if (error) {
+		return <div>Exercise not found.</div>
+	}
+
 	return (
-		<Suspense fallback={<div>Loading..</div>}>
-			<ModalComponent exercise={exercise} closeMenu={closeMenu} />
-		</Suspense>
+		<>
+			<Suspense fallback={<div>Loading...</div>}>
+				{ModalComponent && (
+					<ModalComponent exercise={exercise} closeMenu={closeMenu} />
+				)}
+			</Suspense>
+		</>
 	)
 }
