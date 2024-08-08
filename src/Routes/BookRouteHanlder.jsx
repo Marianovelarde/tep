@@ -1,0 +1,24 @@
+import NavigationLayout from '@/Components/bookComponents/globals/NavigationLayout/NavigationLayout'
+import PageContainer from '@/Components/bookComponents/globals/PageContainer/PageContainer'
+import { Navigate, useParams } from 'react-router-dom'
+import SearchPageBook from './utils/SearchPageBook'
+
+export default function BookRouteHandler() {
+	const { book, unit, page } = useParams()
+	const { information, numberOfPages } = SearchPageBook(book, unit, page)
+	if (information != undefined) {
+		// page = page-1 => currentPage = 1
+		const currentPage = Number(page.split('-').pop())
+
+		if (isNaN(currentPage)) return <Navigate replace to='/404' />
+
+		return (
+			<NavigationLayout current={currentPage} pages={numberOfPages}>
+				<PageContainer
+					firstPage={information.firstPage}
+					secondPage={information.secondPage}
+				/>
+			</NavigationLayout>
+		)
+	} else return <Navigate replace to='/404' />
+}

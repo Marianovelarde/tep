@@ -1,7 +1,14 @@
+import { Skeleton } from '@mui/material'
+
 export default function PageSkeleton() {
 	return (
-		<div>
-			<h1>Esto es un skeleton</h1>
-		</div>
+		<Skeleton
+			variant='rectangular'
+			sx={{
+				bgcolor: '#eee',
+				height: '100%',
+				width: '100%',
+			}}
+		/>
 	)
 }
