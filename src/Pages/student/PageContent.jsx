@@ -53,6 +53,7 @@ const PageContent = () => {
 						progress={selectedBook.progress}
 						date={selectedBook.date}
 						link={selectedBook.link}
+						
 					/>
 				)}
 
@@ -70,7 +71,7 @@ const PageContent = () => {
 					Contenido
 				</Typography>
 
-        <ContentTable />
+				<ContentTable />
 			</Stack>
 		</Box>
 	)
