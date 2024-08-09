@@ -8,12 +8,16 @@ export default function getImages(exercises, book, unit, page) {
 		A2: '/src/assets/bookPages/book_A2-webp_fullHD',
 	}
 
-	const images =
-		book === 'A1'
-			? A1Images.units[unit][currentPage - 1]
-			: A2Images.units[unit][currentPage - 1]
+	let baseUrl = ''
+	let images = []
 
-	const baseUrl = basePaths[book]
+	if (book === 'A1' || book === 'a1') {
+		images = A1Images.units[unit][currentPage - 1]
+		baseUrl = basePaths.A1
+	} else {
+		images = A2Images.units[unit][currentPage - 1]
+		baseUrl = basePaths.A2
+	}
 
 	return {
 		...exercises,
