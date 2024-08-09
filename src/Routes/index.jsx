@@ -822,7 +822,7 @@ export const router = createBrowserRouter([
 						element: <PageContent />,
 					},
 					{
-						path: 'activities',
+						path: 'activities/:bookId', 
 						element: <PageActivities />,
 					},
 				],
