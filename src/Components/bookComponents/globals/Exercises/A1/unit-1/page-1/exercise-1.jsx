@@ -4,6 +4,7 @@ import * as React from 'react'
 import QuizIcon from '@mui/icons-material/Quiz'
 import { MenuItem, ListItemIcon, ListItemText } from '@mui/material'
 
+import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 const style = {
 	position: 'absolute',
 	top: '50%',
@@ -35,10 +36,17 @@ export default function BasicModal({ exercise }) {
 				aria-labelledby='modal-modal-title'
 				aria-describedby='modal-modal-description'
 			>
-				<Box sx={style}>
-					<Box sx={{ background: '#fff', height: '100%', width: '100%' }}></Box>
-				</Box>
+				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'1-DSADASDSADADSADDASDSA'}/>
 			</Modal>
+		</>
+	)
+}
+
+export function Content(){
+
+	return (
+		<>
+		<h1>Hola</h1>
 		</>
 	)
 }
