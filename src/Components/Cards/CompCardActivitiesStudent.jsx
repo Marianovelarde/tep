@@ -1,3 +1,10 @@
+//===========================================
+// Importaciones de React y Redux
+//===========================================
+import React from 'react'
+//===========================================
+// Importaciones de MUI
+//===========================================
 import {
   Box,
   Button,
@@ -9,10 +16,25 @@ import {
   styled,
   useMediaQuery,
 } from "@mui/material";
+import { useTheme } from '@emotion/react';
+//===========================================
+// Importaciones de componentes
+//===========================================
 import CompProgressActivities from "../Progress/CompProgressActivities";
-import { useTheme } from "@mui/material";
 
+//===========================================
+// Componente principal
+//===========================================
 const CompCardActivitiesStudent = ({ state, date, value, finish = false }) => {
+  //===========================================
+  // Constantes para breakpoints
+  //===========================================
+  const theme = useTheme();
+  const isDesktop = useMediaQuery(theme.breakpoints.up('md'));
+
+  //===========================================
+  // Estilo personalizado para el botón
+  //===========================================
   const StyledButton = styled(Button)(() => ({
     color: "#000",
     backgroundColor: "#2EA4FE",
@@ -22,20 +44,16 @@ const CompCardActivitiesStudent = ({ state, date, value, finish = false }) => {
     },
   }));
 
-  const theme = useTheme();
-  const lg = useMediaQuery(theme.breakpoints.up("lg"));
-  const sm = useMediaQuery(theme.breakpoints.up("sm"));
   return (
-    <Box sx={{width:lg ?'100%':'90%' }} >
-      {!lg ? (
+    <Box sx={{ width: '100%' }}>
+      {!isDesktop ? (
         <Stack
           sx={{
-            width: sm ? "100%" : "100%",
+            width: "100%",
             borderRadius: "8px",
             padding: "15px",
             backgroundColor: "#fff",
-             height:'180px'
-          
+            height: '180px',
           }}
         >
           <Stack
@@ -47,29 +65,20 @@ const CompCardActivitiesStudent = ({ state, date, value, finish = false }) => {
               justifyContent: "space-between",
               borderBottom: "1px solid lightgray",
               paddingBottom: "15px",
-            
-              
             }}
           >
             <Typography>Unit 1</Typography>
             <Typography
               sx={{
-                color:
-                  state === "En progreso" || state === "Terminada"
-                    ? "#036B26"
-                    : "#344054",
-                backgroundColor:
-                  state === "En progreso" || state === "Terminada"
-                    ? "#E0FAE8"
-                    : "#F0F2F5",
+                color: state === "En progreso" || state === "Terminada"
+                  ? "#036B26"
+                  : "#344054",
+                backgroundColor: state === "En progreso" || state === "Terminada"
+                  ? "#E0FAE8"
+                  : "#F0F2F5",
                 borderRadius: "20px",
-                paddingRight: "10px",
-                paddingLeft: "10px",
-                paddingTop: "3px",
-                paddingBottom: "3px",
+                padding: "3px 10px",
                 fontSize: "13px",
-                
-                
               }}
             >
               {state}
@@ -89,15 +98,15 @@ const CompCardActivitiesStudent = ({ state, date, value, finish = false }) => {
             }}
           >
             <Typography
-  variant="body1" 
-  sx={{
-    fontSize: { xs: "12px", sm: "14px", md: "16px" }, 
-    fontWeight: 500,
-    width: "70%"
-  }}
->
-  Vocabulary Exercise: Match greetings with Times of Day
-</Typography>
+              variant="body1"
+              sx={{
+                fontSize: { xs: "12px", sm: "14px", md: "16px" },
+                fontWeight: 500,
+                width: "70%",
+              }}
+            >
+              Vocabulary Exercise: Match greetings with Times of Day
+            </Typography>
 
             <Stack
               sx={{
@@ -122,17 +131,17 @@ const CompCardActivitiesStudent = ({ state, date, value, finish = false }) => {
           </Stack>
 
           {!finish && (
-              <Stack
-                sx={{
-                  paddingTop: "10px",
-                  display: "flex",
-                  alignItems: "start",
-                  justifyContent: "center",
-                }}
-              >
-                <StyledButton>IR A LA TAREA</StyledButton>
-              </Stack>
-            )}
+            <Stack
+              sx={{
+                paddingTop: "10px",
+                display: "flex",
+                alignItems: "start",
+                justifyContent: "center",
+              }}
+            >
+              <StyledButton>IR A LA TAREA</StyledButton>
+            </Stack>
+          )}
         </Stack>
       ) : (
         <TableContainer
@@ -143,7 +152,6 @@ const CompCardActivitiesStudent = ({ state, date, value, finish = false }) => {
             padding: "15px",
             backgroundColor: "#fff",
           }}
-          boxShadow="0px 0px 5px 0px rgba(0,0,0,0.5)"
         >
           <TableBody
             sx={{
@@ -201,7 +209,7 @@ const CompCardActivitiesStudent = ({ state, date, value, finish = false }) => {
                   paddingBottom: "45px",
                   width: "20%",
                 }}
-              ></Stack>
+              />
             )}
           </TableBody>
 
@@ -223,7 +231,7 @@ const CompCardActivitiesStudent = ({ state, date, value, finish = false }) => {
               }}
             >
               <Typography
-                variant="p"
+                variant="body2"
                 sx={{ fontSize: "12px", fontWeight: 500 }}
               >
                 Vocabulary Exercise: Match greetings with Times of Day
@@ -246,19 +254,14 @@ const CompCardActivitiesStudent = ({ state, date, value, finish = false }) => {
             >
               <Typography
                 sx={{
-                  color:
-                    state === "En progreso" || state === "Terminada"
-                      ? "#036B26"
-                      : "#344054",
-                  backgroundColor:
-                    state === "En progreso" || state === "Terminada"
-                      ? "#E0FAE8"
-                      : "#F0F2F5",
+                  color: state === "En progreso" || state === "Terminada"
+                    ? "#036B26"
+                    : "#344054",
+                  backgroundColor: state === "En progreso" || state === "Terminada"
+                    ? "#E0FAE8"
+                    : "#F0F2F5",
                   borderRadius: "20px",
-                  paddingRight: "10px",
-                  paddingLeft: "10px",
-                  paddingTop: "3px",
-                  paddingBottom: "3px",
+                  padding: "3px 10px",
                   fontSize: "13px",
                 }}
               >

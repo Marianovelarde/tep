@@ -15,12 +15,15 @@ import {
 import OpenInNewIcon from '@mui/icons-material/OpenInNew'
 import { selectItems } from '../../Redux/Slices/tableSlice'
 import { useTheme } from '@emotion/react'
+import { Link as RouterLink } from 'react-router-dom'
+import { selectBook } from '@/Redux/Slices/bookSlice'
 
 export default function ContentTable() {
 	const theme = useTheme()
 	const isDesktop = useMediaQuery(theme.breakpoints.up('md'))
 
 	const items = useSelector(selectItems)
+	const selectedBook = useSelector((state) => state.books.selectedBook)
 
 	return (
 		<TableContainer
@@ -72,7 +75,7 @@ export default function ContentTable() {
 						</TableCell>
 						<TableCell
 							sx={{
-								textAlign: 'right',
+								textAlign: isDesktop ? 'right' : 'center',
 								paddingRight: isDesktop ? '40px' : '0',
 								fontWeight: isDesktop ? '700' : '600',
 								fontSize: isDesktop ? '12px' : '10px',
@@ -130,12 +133,13 @@ export default function ContentTable() {
 							</TableCell>
 							<TableCell
 								sx={{
-									textAlign: 'right',
+									textAlign: isDesktop ? 'right' : 'center',
 									paddingRight: isDesktop ? '40px' : '0',
 								}}
 							>
 								<Link
-									href='#'
+									component={RouterLink}
+									to={`/homeStudent/content/activities/${selectedBook.id}`}
 									color='inherit'
 									underline='hover'
 									sx={{
