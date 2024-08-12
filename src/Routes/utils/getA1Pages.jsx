@@ -29,15 +29,14 @@ export const getA1Pages = () => {
 					exercises: [
 						{
 							element: 'exercise-1',
-							title: 'Match the routines page 2',
+							title: 'Match Greetings with intention',
 						},
-						{ element: 'exercise-1', title: 'Answer question page 2' },
+						{ element: 'exercise-2', title: 'Formal vs. Informal Address' },
 					],
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 2' },
-						{ element: 'exercise-1', title: 'Answer question page 2' },
+						{ element: 'exercise-3', title: 'Dialogue' },
 					],
 				},
 			},
