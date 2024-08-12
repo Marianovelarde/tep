@@ -7,7 +7,7 @@ import { MenuBook } from '@mui/icons-material'
 import { Colors } from '@/utils/Colors'
 import { Typography } from '@mui/material'
 
-export default function ModalHandler({ exercises }) {
+export default function ModalHandler({ exercises = [] }) {
 	const [anchorEl, setAnchorEl] = useState(null)
 	const open = Boolean(anchorEl)
 	const handleClick = (event) => {
@@ -19,6 +19,7 @@ export default function ModalHandler({ exercises }) {
 	return (
 		<>
 			<Button
+				disabled={exercises.length === 0}
 				onClick={handleClick}
 				variant='contained'
 				size='small'

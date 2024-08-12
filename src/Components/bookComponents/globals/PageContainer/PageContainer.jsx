@@ -20,10 +20,8 @@ export default function PageContainer({ firstPage, secondPage }) {
 			}}
 		>
 			{/* Pagina par */}
-			<Box>
-				{firstPage.exercises && (
-					<ModalHandler exercises={firstPage.exercises} />
-				)}
+			<Box sx={{ width: '100%' }}>
+				<ModalHandler exercises={firstPage.exercises} />
 				<img
 					src={firstPage.urlImage}
 					alt='pag1'
@@ -33,16 +31,18 @@ export default function PageContainer({ firstPage, secondPage }) {
 			</Box>
 
 			{/* Pagina impar */}
-			<Box>
-				{secondPage.exercises && (
-					<ModalHandler exercises={secondPage.exercises} />
+			<Box sx={{ width: '100%' }}>
+				{secondPage.urlImage && (
+					<>
+						<ModalHandler exercises={secondPage.exercises} />
+						<img
+							src={secondPage.urlImage}
+							alt='pag2'
+							width='100%'
+							style={{ boxShadow: img_shadow }}
+						/>
+					</>
 				)}
-				<img
-					src={secondPage.urlImage}
-					alt='pag2'
-					width='100%'
-					style={{ boxShadow: img_shadow }}
-				/>
 			</Box>
 		</Stack>
 	)
