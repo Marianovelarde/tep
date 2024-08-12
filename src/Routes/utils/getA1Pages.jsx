@@ -9,19 +9,10 @@ export const getA1Pages = () => {
 		'unit-1': {
 			'page-1': {
 				firstPage: {
-					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines ' },
-						{ element: 'exercise-1', title: 'Answer question ' },
-					],
+					
 				},
 				secondPage: {
-					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines  ' },
-						{
-							element: 'exercise-1',
-							title: 'Answer question ',
-						},
-					],
+					
 				},
 			},
 			'page-2': {
@@ -43,14 +34,13 @@ export const getA1Pages = () => {
 			'page-3': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 3' },
-						{ element: 'exercise-1', title: 'Answer question page 3' },
+						{ element: 'exercise-1', title: 'Nationalities and countries' },
 					],
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 3' },
-						{ element: 'exercise-1', title: 'Answer question page 3' },
+						{ element: 'exercise-1', title: 'Grammar Exercise' },
+						{ element: 'exercise-1', title: 'Pronunciation Exercise: Stressed Syllables' },
 					],
 				},
 			},

@@ -54,7 +54,7 @@ export function Content() {
 		setAnswer(arrayAnswers)
 	}
 	return (
-		<Box sx={{display:'flex',flexDirection:'column',paddingLeft:'2rem',gap:'2rem',paddingY:'1rem'}}>
+		<Box sx={{display:'flex',flexDirection:'column',paddingLeft:'2rem',gap:'2rem',paddingTop:'1rem',paddingBottom:'2rem'}}>
 			<Typography sx={{ fontSize: '16px', fontWeight: 400 }}>
 				Match Greetings with intention
 			</Typography>
