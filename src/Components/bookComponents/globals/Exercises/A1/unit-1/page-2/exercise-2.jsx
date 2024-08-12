@@ -37,7 +37,7 @@ export default function BasicModal({ exercise }) {
 				aria-labelledby='modal-modal-title'
 				aria-describedby='modal-modal-description'
 			>
-				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'3. Grammar Exercise:'} />
+				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'2. Vocabulary Exercise:'} />
 			</Modal>
 		</>
 	)
@@ -47,77 +47,107 @@ export function Content() {
 
 	const [answer, setAnswer] = useState([])
 
-	const changeAnswer = (index, ans) => {
-		const arrayAnswers = [...answer]
+	const changeAnswer = (index,ans) =>{
+		const arrayAnswers=[...answer]
 		console.log(answer);
-		arrayAnswers[index] = ans
+		arrayAnswers[index]=ans
 		setAnswer(arrayAnswers)
 	}
 	return (
-		<Box sx={{ display: 'flex', flexDirection: 'column', paddingLeft: '2rem', gap: '2rem',paddingTop:'1rem',paddingBottom:'2rem' }}>
+		<Box sx={{display:'flex',flexDirection:'column',paddingLeft:'2rem',gap:'2rem',paddingTop:'1rem',paddingBottom:'2rem'}}>
 			<Typography sx={{ fontSize: '16px', fontWeight: 400 }}>
-				Formal vs. Informal Address
+				Match Greetings with intention
 			</Typography>
-			<Box sx={{ display: 'flex',flexDirection:'column',height:'12.5rem',justifyContent:'space-between' }}>
-				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'1rem' }}>
-					<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}><b>1.</b> "Hi there! How are you doing?"</Typography>
-					<Box sx={{ display: 'flex', alignItems: 'center' }}>
-						<Typography>(</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(0, 'Informal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[0]=='Informal' ? 'blue': 'black' }}>
-							Informal
+			<Box sx={{ display: 'flex', flexWrap: 'wrap', rowGap: '4rem', columnGap: '5rem' }}>
+				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+					<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+						<img style={{ width: '8.75rem', height: '5.625rem' }} src="" alt="" />
+						<Typography sx={{ fontSize: '16px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
+							<b>1.</b> Good Evening
+						</Typography>
+					</Box>
+					<input style={{ maxWidth: '8.375rem', height: '1.8125rem', borderRadius: '1.25rem', display: 'flex', textAlign: 'center', border: '1px solid black' }} value={ answer[0] || ''} type="text" disabled />
+					<Box sx={{ display: 'flex', gap: '1rem' }}>
+						<Button variant='text' onClick={() => { changeAnswer(0,'Morning') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
+							Morning
 						</Button>
-						<Typography>/</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(0, 'Formal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[0]=='Formal' ? 'blue' : 'black' }}>
-							Formal
+						<Button variant='text' onClick={() => { changeAnswer(0,'Evening')}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
+							Evening
 						</Button>
-						<Typography>)</Typography>
 					</Box>
 				</Box>
-				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'1rem' }}>
-					<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}><b>2.</b> "Good evening, Professor Smith. May I enter?"</Typography>
-					<Box sx={{ display: 'flex', alignItems: 'center' }}>
-						<Typography>(</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(1, 'Informal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[1]=='Informal' ? 'blue': 'black', height: '1.25rem' }}>
-							Informal
+				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+					<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+						<img style={{ width: '8.75rem', height: '5.625rem' }} src="" alt="" />
+						<Typography sx={{ fontSize: '16px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
+							<b>2.</b> Hello, how are you?
+						</Typography>
+					</Box>
+					<input style={{ maxWidth: '8.375rem', height: '1.8125rem', borderRadius: '1.25rem', display: 'flex', textAlign: 'center', border: '1px solid black' }} value={ answer[1] || ''} type="text" disabled />
+					<Box sx={{ display: 'flex', gap: '1rem' }}>
+						<Button variant='text' onClick={() => { changeAnswer(1,'Anytime') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
+							Anytime
 						</Button>
-						<Typography>/</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(1, 'Formal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[1]=='Formal' ? 'blue': 'black', height: '1.25rem' }}>
-							Formal
+						<Button variant='text' onClick={() => { changeAnswer(1,'Night')}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
+							Night
 						</Button>
-						<Typography>)</Typography>
 					</Box>
 				</Box>
-				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'1rem' }}>
-					<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}><b>3.</b>  "Sup? Anything fun happening tonight?"</Typography>
-					<Box sx={{ display: 'flex', alignItems: 'center' }}>
-						<Typography>(</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(2, 'Informal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[2]=='Informal' ? 'blue': 'black', height: '1.25rem' }}>
-							Informal
+				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+					<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+						<img style={{ width: '8.75rem', height: '5.625rem' }} src="" alt="" />
+						<Typography sx={{ fontSize: '16px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
+							<b>3.</b> "Good afternoon, it's nice to see <br/>you."
+						</Typography>
+					</Box>
+					<input style={{ maxWidth: '8.375rem', height: '1.8125rem', borderRadius: '1.25rem', display: 'flex', textAlign: 'center', border: '1px solid black' }} value={ answer[2] || ''} type="text" disabled />
+					<Box sx={{ display: 'flex', gap: '1rem' }}>
+						<Button variant='text' onClick={() => { changeAnswer(2,'Afternoon') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
+							Afternoon
 						</Button>
-						<Typography>/</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(2, 'Formal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[2]=='Formal' ? 'blue': 'black', height: '1.25rem' }}>
-							Formal
+						<Button variant='text' onClick={() => { changeAnswer(2,'Anytime')}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
+							Anytime
 						</Button>
-						<Typography>)</Typography>
 					</Box>
 				</Box>
-				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'1rem' }}>
-					<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}><b>4.</b> "Hey, buddy! Long time no see!"</Typography>
-					<Box sx={{ display: 'flex', alignItems: 'center' }}>
-						<Typography>(</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(3, 'Informal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[3]=='Informal' ? 'blue': 'black', height: '1.25rem' }}>
-							Informal
+				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+					<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+						<img style={{ width: '8.75rem', height: '5.625rem' }} src="" alt="" />
+						<Typography sx={{ fontSize: '16px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem'}}>
+							<b>4.</b> "Have a good night, see <br/> you tomorrow."
+						</Typography>
+					</Box>
+					<input style={{ maxWidth: '8.375rem', height: '1.8125rem', borderRadius: '1.25rem', display: 'flex', textAlign: 'center', border: '1px solid black' }} value={ answer[3] || ''} type="text" disabled />
+					<Box sx={{ display: 'flex', gap: '1rem' }}>
+						<Button variant='text' onClick={() => { changeAnswer(3,'Night') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
+							Night
 						</Button>
-						<Typography>/</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(3, 'Formal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[3]=='Formal' ? 'blue': 'black', height: '1.25rem' }}>
-							Formal
+						<Button variant='text' onClick={() => { changeAnswer(3,'Evening')}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
+							Evening
 						</Button>
-						<Typography>)</Typography>
 					</Box>
 				</Box>
-			</Box>                      
+				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+					<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+						<img style={{ width: '8.75rem', height: '5.625rem' }} src="" alt="" />
+						<Typography sx={{ fontSize: '16px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
+							<b>5.</b> "Take care, good night!"
+						</Typography>
+					</Box>
+					<input style={{ maxWidth: '8.375rem', height: '1.8125rem', borderRadius: '1.25rem', display: 'flex', textAlign: 'center', border: '1px solid black' }} value={ answer[4] || ''} type="text" disabled />
+					<Box sx={{ display: 'flex', gap: '1rem' }}>
+						<Button variant='text' onClick={() => { changeAnswer(4,'Night') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
+							Night
+						</Button>
+						<Button variant='text' onClick={() => { changeAnswer(4,'Evening')}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
+							Evening
+						</Button>
+					</Box>
+				</Box>
+				
 
-
+			</Box>
+			
 		</Box>
 	)
 }

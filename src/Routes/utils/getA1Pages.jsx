@@ -8,39 +8,35 @@ export const getA1Pages = () => {
 	const pages = {
 		'unit-1': {
 			'page-1': {
-				firstPage: {
-					
-				},
-				secondPage: {
-					
-				},
+				firstPage: null,
+				secondPage: null
 			},
 			'page-2': {
 				firstPage: {
 					exercises: [
 						{
-							element: 'exercise-1',
+							element: 'exercise-2',
 							title: 'Match Greetings with intention',
 						},
-						{ element: 'exercise-2', title: 'Formal vs. Informal Address' },
+						{ element: 'exercise-3', title: 'Formal vs. Informal Address' },
 					],
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-3', title: 'Dialogue' },
+						{ element: 'exercise-4', title: 'Dialogue' },
 					],
 				},
 			},
 			'page-3': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Nationalities and countries' },
+						{ element: 'exercise-6', title: 'Nationalities and countries' },
 					],
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Grammar Exercise' },
-						{ element: 'exercise-1', title: 'Pronunciation Exercise: Stressed Syllables' },
+						{ element: 'exercise-7', title: 'Grammar Exercise' },
+						{ element: 'exercise-8', title: 'Pronunciation Exercise: Stressed Syllables' },
 					],
 				},
 			},
