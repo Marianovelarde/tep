@@ -19,15 +19,16 @@ export default function getImages(exercises, book, unit, page) {
 		baseUrl = basePaths.A2
 	}
 
-	return {
+	const result = {
 		...exercises,
 		firstPage: {
 			...exercises.firstPage,
-			urlImage: `${baseUrl}/${images[0]}`,
+			urlImage: images[0] ? `${baseUrl}/${images[0]}` : null,
 		},
 		secondPage: {
 			...exercises.secondPage,
-			urlImage: `${baseUrl}/${images[1]}`,
+			urlImage: images[1] ? `${baseUrl}/${images[1]}` : null,
 		},
 	}
+	return result
 }
