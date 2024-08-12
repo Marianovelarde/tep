@@ -4,7 +4,7 @@ import getImages from './getImages'
 
 export default function SearchPageBook(book, unit, page) {
 	let pages = {}
-	if (book === 'A2') {
+	if (book === 'A2' || book === 'a2') {
 		pages = getA2Pages()
 	} else pages = getA1Pages()
 
