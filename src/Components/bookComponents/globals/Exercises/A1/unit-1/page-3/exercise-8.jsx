@@ -49,7 +49,6 @@ export function Content() {
 
 	const changeAnswer = (index, ans) => {
 		const arrayAnswers = [...answer]
-		console.log(answer);
 		arrayAnswers[index] = ans
 		setAnswer(arrayAnswers)
 	}

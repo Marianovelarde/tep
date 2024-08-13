@@ -11,40 +11,58 @@ export const getA1Pages = () => {
 				firstPage: null,
 				secondPage: null
 			},
-
 			'page-2': {
 				firstPage: {
 					exercises: [
 						{
-							element: 'exercise-1',
-							title: 'Match the routines page 2',
+							element: 'exercise-2',
+							title: 'Vocabulary Exercise',
 						},
-						{ element: 'exercise-1', title: 'Answer question page 2' },
+						{ element: 'exercise-3', title: 'Grammar Exercise' },
 					],
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 2' },
-						{ element: 'exercise-1', title: 'Answer question page 2' },
+						{ element: 'exercise-4', title: 'Introduce Yourself' }
+						
 					],
 				},
 			},
 			'page-3': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 3' },
-						{ element: 'exercise-1', title: 'Answer question page 3' },
+						{ element: 'exercise-6', title: 'Nationalities and countries' }
 					],
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 3' },
-						{ element: 'exercise-1', title: 'Answer question page 3' },
+						{ element: 'exercise-7', title: 'Grammar Exercise:' },
+						{ element: 'exercise-8', title: 'Pronunciation Exercise: Stressed Syllables' },
 					],
 				},
 			},
+			'page-4': {
+				firstPage: {
+					exercises: [
+						{ element: 'exercise-9', title: 'Reading Activity: Comprehension Questions' }
+					],
+				},
+				secondPage: {
+					exercises: [
+						{ element: 'exercise-10', title: 'Listening Exercise: Identify Nationalities' },
+						{ element: 'exercise-11', title: 'People You Know' },
+					],
+				},
+			},
+			'page-5': {
+				firstPage: {
+					exercises: [
+						{ element: 'exercise-1', title: 'Greetings and Introductions' }
+					],
+				},
+				secondPage: null
+			},
 		},
-
 
 		'unit-2': {
 			'page-1': {
@@ -96,7 +114,6 @@ export const getA1Pages = () => {
 				},
 			},
 		},
-
 
 		'unit-3': {
 			'page-1': {
@@ -302,7 +319,6 @@ export const getA1Pages = () => {
 			},
 		}, 
 		
-		
 		'unit-7': {
 			'page-1': {
 				firstPage: {
@@ -353,8 +369,6 @@ export const getA1Pages = () => {
 				},
 			},
 		}, 
-		
-		
 		
 		'unit-8': {
 			'page-1': {
@@ -407,7 +421,6 @@ export const getA1Pages = () => {
 			},
 		}, 
 		
-		
 		'unit-9': {
 			'page-1': {
 				firstPage: {
@@ -458,8 +471,6 @@ export const getA1Pages = () => {
 				},
 			},
 		}, 
-		
-		
 		
 		'unit-10': {
 			'page-1': {
@@ -512,8 +523,6 @@ export const getA1Pages = () => {
 			},
 		}, 
 		
-		
-		
 		'unit-11': {
 			'page-1': {
 				firstPage: {
@@ -565,8 +574,6 @@ export const getA1Pages = () => {
 			},
 		}, 
 		
-		
-		
 		'unit-12': {
 			'page-1': {
 				firstPage: {
@@ -617,54 +624,7 @@ export const getA1Pages = () => {
 				},
 			},
 		},
-		'unit-7': {
-			'page-1': {
-				firstPage: {
-					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines ' },
-						{ element: 'exercise-1', title: 'Answer question ' },
-					],
-				},
-				secondPage: {
-					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines  ' },
-						{
-							element: 'exercise-1',
-							title: 'Answer question ',
-						},
-					],
-				},
-			},
-			'page-2': {
-				firstPage: {
-					exercises: [
-						{
-							element: 'exercise-2',
-							title: 'Match Greetings with intention',
-						},
-						{ element: 'exercise-3', title: 'Formal vs. Informal Address' },
-					],
-				},
-				secondPage: {
-					exercises: [
-						{ element: 'exercise-4', title: 'Dialogue' },
-					],
-				},
-			},
-			'page-3': {
-				firstPage: {
-					exercises: [
-						{ element: 'exercise-6', title: 'Nationalities and countries' },
-					],
-				},
-				secondPage: {
-					exercises: [
-						{ element: 'exercise-7', title: 'Grammar Exercise' },
-						{ element: 'exercise-8', title: 'Pronunciation Exercise: Stressed Syllables' },
-					],
-				},
-			},
-		},
+		
 	}
 	return pages
 }
