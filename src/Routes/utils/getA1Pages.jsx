@@ -164,6 +164,43 @@ export const getA1Pages = () => {
 					],
 				},
 			},
+			'page-4': {
+				firstPage: {
+					exercises: [
+						{ element: 'exercise-1', title: 'Match the routines page 4' },
+						{ element: 'exercise-1', title: 'Answer question page 4' },
+					],
+				},
+				secondPage: {
+					exercises: [
+						{ element: 'exercise-1', title: 'Match the routines page 4' },
+						{ element: 'exercise-1', title: 'Answer question page 4' },
+					],
+				},
+			},
+			'page-5': {
+				firstPage: {
+					exercises: [
+						{ element: 'exercise-1', title: 'Match the routines page 5' },
+						{ element: 'exercise-1', title: 'Answer question page 5' },
+					],
+				},
+				secondPage: {
+					exercises: [
+						{ element: 'exercise-1', title: 'Match the routines page 5' },
+						{ element: 'exercise-1', title: 'Answer question page 5' },
+					],
+				},
+			},
+			'page-6': {
+				firstPage: {
+					exercises: [
+						{ element: 'exercise-1', title: 'Match the routines page 6' },
+						{ element: 'exercise-1', title: 'Answer question page 6' },
+					],
+				},
+				secondPage: null
+			},
 		}, 
 		
 		'unit-4': {
@@ -214,6 +251,87 @@ export const getA1Pages = () => {
 						{ element: 'exercise-1', title: 'Answer question page 3' },
 					],
 				},
+			},
+			'page-4': {
+				firstPage: {
+					exercises: [
+						{ element: 'exercise-1', title: 'Match the routines page 4' },
+						{ element: 'exercise-1', title: 'Answer question page 4' },
+					],
+				},
+				secondPage: {
+					exercises: [
+						{ element: 'exercise-1', title: 'Match the routines page 4' },
+						{ element: 'exercise-1', title: 'Answer question page 4' },
+					],
+				},
+			},
+			'page-5': {
+				firstPage: {
+					exercises: [
+						{ element: 'exercise-1', title: 'Match the routines page 5' },
+						{ element: 'exercise-1', title: 'Answer question page 5' },
+					],
+				},
+				secondPage: {
+					exercises: [
+						{ element: 'exercise-1', title: 'Match the routines page 5' },
+						{ element: 'exercise-1', title: 'Answer question page 5' },
+					],
+				},
+			},
+			'page-6': {
+				firstPage: {
+					exercises: [
+						{ element: 'exercise-1', title: 'Match the routines page 6' },
+						{ element: 'exercise-1', title: 'Answer question page 6' },
+					],
+				},
+				secondPage: {
+					exercises: [
+						{ element: 'exercise-1', title: 'Match the routines page 6' },
+						{ element: 'exercise-1', title: 'Answer question page 6' },
+					],
+				},
+			},
+
+
+			'page-7': {
+				firstPage: {
+					exercises: [
+						{ element: 'exercise-1', title: 'Match the routines page 7' },
+						{ element: 'exercise-1', title: 'Answer question page 7' },
+					],
+				},
+				secondPage: {
+					exercises: [
+						{ element: 'exercise-1', title: 'Match the routines page 7' },
+						{ element: 'exercise-1', title: 'Answer question page 7' },
+					],
+				},
+			},
+			'page-8': {
+				firstPage: {
+					exercises: [
+						{ element: 'exercise-1', title: 'Match the routines page 8' },
+						{ element: 'exercise-1', title: 'Answer question page 8' },
+					],
+				},
+				secondPage: {
+					exercises: [
+						{ element: 'exercise-1', title: 'Match the routines page 8' },
+						{ element: 'exercise-1', title: 'Answer question page 8' },
+					],
+				},
+			},
+			'page-9': {
+				firstPage: {
+					exercises: [
+						{ element: 'exercise-1', title: 'Match the routines page 9' },
+						{ element: 'exercise-1', title: 'Answer question page 9' },
+					],
+				},
+				secondPage: null,
 			},
 		}, 
 		
