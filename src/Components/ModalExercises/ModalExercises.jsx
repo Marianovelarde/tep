@@ -48,16 +48,16 @@ const ModalExercises = ({ close, Content, exerciseTitle }) => {
             justifyContent: "center",
             flexDirection: "row",  // Cambia la dirección en pantallas pequeñas
             alignItems: isSmallScreen ? "center" : "inherit",
-            marginTop: isSmallScreen ? 8 : 0
+            marginTop: isSmallScreen ? 5 : 0
           }}
         >
           <IconButton
             onClick={close}
-            sx={{ position: "absolute", right: isSmallScreen ? 0 : 16, top: isSmallScreen ? 0 : "" }}
+            sx={{ position: "absolute", right: isSmallScreen ? 0 : 16, top: isSmallScreen ? -2 : ""}}
           >
             <CloseIcon sx={{ color: "white" }} />
           </IconButton>
-          <Box sx={{ display:'flex', flexDirection: "row", alignItems:"top", justifyContent:"center" }}>
+          {/* <Box sx={{ display:'flex', flexDirection: "row", alignItems:"top", justifyContent:"center" }}>
             <IconButton sx={{ ml: isSmallScreen ? 0 : 5}}>
               <ArrowBackIcon sx={{ color: "white" }} />
               <Typography color="white" sx={{ mr: 1 }}>
@@ -70,7 +70,7 @@ const ModalExercises = ({ close, Content, exerciseTitle }) => {
               </Typography>
               <ArrowForwardIcon sx={{ color: "white" }} />
             </IconButton>
-          </Box>
+          </Box> */}
         </Box>
       </Stack>
 
