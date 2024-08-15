@@ -2,9 +2,10 @@ import Box from '@mui/material/Box'
 import Modal from '@mui/material/Modal'
 import * as React from 'react'
 import QuizIcon from '@mui/icons-material/Quiz'
-import { MenuItem, ListItemIcon, ListItemText } from '@mui/material'
+import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
 
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
+
 const style = {
 	position: 'absolute',
 	top: '50%',
@@ -36,17 +37,24 @@ export default function BasicModal({ exercise }) {
 				aria-labelledby='modal-modal-title'
 				aria-describedby='modal-modal-description'
 			>
-				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'1-DSADASDSADADSADDASDSA'}/>
+				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'4. Introduce Yourself:'} />
 			</Modal>
 		</>
 	)
 }
 
-export function Content(){
+export function Content() {
 
 	return (
-		<>
-		<h1>Hola</h1>
-		</>
+		<Box sx={{display:'flex',flexDirection:'column',paddingLeft:'2rem',gap:'2rem',paddingTop:'1rem',paddingBottom:'2rem'}}>
+			<Typography sx={{ fontSize: '16px', fontWeight: 400 }}>
+				- Dialogue
+			</Typography>
+			
+			<Box sx={{display:'flex',flexDirection:"column",alignItems:'center',gap:'1.5rem'}}>
+                <img style={{width:'17.125rem',height:'10.875rem'}} src="" alt="" />
+                <audio style={{width:'35.75rem'}} controls src='https://drive.google.com/file/d/1qXRrig7oSlRsWDaIo7gQHCsLgNWgYeVY/view'></audio>
+            </Box>
+		</Box>
 	)
 }
