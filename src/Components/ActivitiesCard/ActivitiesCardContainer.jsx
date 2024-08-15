@@ -2,7 +2,9 @@ import React, { useState } from 'react'
 import { useSelector } from 'react-redux'
 import { selectActivities } from '../../Redux/Slices/tableActivitiesSlice'
 import ActivitiesCard from './ActivitiesCard'
-import { Box, Pagination } from '@mui/material'
+import { Box, Pagination, useMediaQuery } from '@mui/material'
+import { useTheme } from '@emotion/react'
+import { ActivitiesCardMobile } from '..'
 
 export default function ActivitiesCardContainer() {
 	const activities = useSelector(selectActivities)
@@ -15,13 +17,25 @@ export default function ActivitiesCardContainer() {
 		setPage(value)
 	}
 
+	const theme = useTheme()
+	const isDesktop = useMediaQuery(theme.breakpoints.up('md'))
+
 	return (
 		<Box>
-			{activities
-				.slice((page - 1) * itemsPerPage, page * itemsPerPage)
-				.map((activity) => (
-					<ActivitiesCard key={activity.id} {...activity} />
-				))}
+			<Box sx={{ display: isDesktop ? 'block' : 'none' }}>
+				{activities
+					.slice((page - 1) * itemsPerPage, page * itemsPerPage)
+					.map((activity) => (
+						<ActivitiesCard key={activity.id} {...activity} />
+					))}
+			</Box>
+			<Box sx={{ display: isDesktop ? 'none' : 'block' }}>
+				{activities
+					.slice((page - 1) * itemsPerPage, page * itemsPerPage)
+					.map((activity) => (
+						<ActivitiesCardMobile key={activity.id} {...activity} />
+					))}
+			</Box>
 
 			<Box sx={{ display: 'flex', justifyContent: 'center', marginTop: 2 }}>
 				<Pagination
