@@ -117,18 +117,13 @@ export const getA1Pages = () => {
 
 		'unit-3': {
 			'page-1': {
-				firstPage: {
-					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines ' },
-						{ element: 'exercise-1', title: 'Answer question ' },
-					],
-				},
+				firstPage: null,
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines  ' },
+						{ element: 'exercise-1', title: '1.- Vocabulary exercise: match food with quantities' },
 						{
 							element: 'exercise-1',
-							title: 'Answer question ',
+							title: '2.- Speaking: what do you have for breakfast ',
 						},
 					],
 				},
