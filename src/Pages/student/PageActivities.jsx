@@ -9,7 +9,12 @@ import {
 import CompCardActivitiesStudent from '../../Components/Cards/CompCardActivitiesStudent'
 import { useTheme } from '@mui/material'
 import CompCardStudyMaterial from '../../Components/Cards/CompCardStudyMaterial'
-import { ActivitiesCard, ActivitiesCardContainer, BookCard } from '@/Components'
+import {
+	ActivitiesCard,
+	ActivitiesCardContainer,
+	ActivitiesCardMobile,
+	BookCard,
+} from '@/Components'
 import { selectBook } from '../../Redux/Slices/bookSlice'
 import { useParams } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
@@ -22,7 +27,7 @@ const PageActivities = () => {
 	const selectedBook = useSelector((state) => state.books.selectedBook)
 	const dispatch = useDispatch()
 
-  useEffect(() => {
+	useEffect(() => {
 		if (bookId) {
 			dispatch(selectBook(Number(bookId))) // Asegúrate de pasar bookId como número si es necesario
 		}
@@ -54,7 +59,7 @@ const PageActivities = () => {
 					Mi material de estudio
 				</Typography>
 
-        {selectedBook && (
+				{selectedBook && (
 					<BookCard
 						id={selectedBook.id}
 						title={selectedBook.title}
@@ -62,7 +67,6 @@ const PageActivities = () => {
 						progress={selectedBook.progress}
 						date={selectedBook.date}
 						link={selectedBook.link}
-						
 					/>
 				)}
 
@@ -80,7 +84,7 @@ const PageActivities = () => {
 					Actividades asignadas
 				</Typography>
 
-        <ActivitiesCardContainer />
+				<ActivitiesCardContainer />
 			</Stack>
 		</Box>
 	)
