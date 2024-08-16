@@ -24,7 +24,12 @@ export default function ActivitiesCard({
 	const isDesktop = useMediaQuery(theme.breakpoints.up('md'))
 
 	return (
-		<Box sx={{ marginBottom: '28px' }}>
+		<Box
+			sx={{
+				marginBottom: isDesktop ? '28px' : '18px',
+				marginTop: isDesktop ? '0' : '18px',
+			}}
+		>
 			<Table
 				sx={{ width: '100%', backgroundColor: '#FFFFFF', borderRadius: '8px' }}
 			>
