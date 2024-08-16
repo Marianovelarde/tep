@@ -32,7 +32,6 @@ import { useTheme } from "@mui/material";
 import CompCardGray from "../../Components/Cards/CompCardGray";
 import IconRedirect from "../../assets/icons/iconRedirect.svg";
 
-const BASE_URL = import.meta.env.VITE_BASE_URL;
 
 const initialActividades = [
   {

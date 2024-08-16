@@ -61,12 +61,13 @@ const CustomMenuItem = ({ exercise, closeMenu }) => {
 	const { book, unit, page } = useParams()
 	const [ModalComponent, setModalComponent] = useState(null)
 	const [error, setError] = useState(false)
+	const newBook = book.toUpperCase()
 
 	useEffect(() => {
 		const loadModalComponent = async () => {
 			try {
 				const { default: Component } = await import(
-					`../Exercises/${book}/${unit}/${page}/${exercise.element}`
+					`../Exercises/${newBook}/${unit}/${page}/${exercise.element}`
 				)
 				setModalComponent(() => Component)
 			} catch (err) {
