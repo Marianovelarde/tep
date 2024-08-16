@@ -5,17 +5,15 @@ import {
 	MenuItem,
 	ListItemIcon,
 	ListItemText,
-	Typography,
 	Button,
 	Stack,
 } from '@mui/material'
 
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
-import { useEffect, useState } from 'react'
-import Paragraph from '@/Components/bookComponents/globals/ParagraphModal'
+import { useState } from 'react'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import { Colors } from '@/utils/Colors'
-import { image } from '@/assets/modalMedia/A1/unit-3/page-1/modal_1.jpg'
+import modalImg1 from '@/assets/modalMedia/A1/unit-3/page-1/modal_1.jpg'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -46,15 +44,6 @@ export default function BasicModal({ exercise }) {
 }
 
 export function Content() {
-	/* const [answer, setAnswer] = useState([])
-
-	const changeAnswer = (index, ans) => {
-		const arrayAnswers = [...answer]
-		arrayAnswers[index] = ans
-		setAnswer(arrayAnswers)
-	} */
-
-	
 	const [answer, setAnswer] = useState({
 		'1. Cheese': false,
 		'2. Milk': false,
@@ -73,9 +62,12 @@ export function Content() {
 		}))
 	}
 
+	
+/* 	// control
 	useEffect(() => {
 		console.log(answer)
 	}, [answer])
+ */
 
 	return (
 		<Box
@@ -93,41 +85,49 @@ export function Content() {
 				correct answers:
 			</ParagraphModal>
 
+			<Stack
+				direction='row'
+				sx={{
+					width: '75%',
+					justifyContent: 'space-between',
+					alignSelf: 'center',	
+				}}
+			>
+				<Stack direction='column'>
+					{
+						// Buttons
+						Object.keys(answer).map((item) => (
+							<Button
+								variant='text'
+								key={item}
+								onClick={() => changeAnswer(item)}
+								sx={{ justifyContent: 'flex-start' }}
+							>
+								<Box
+									sx={{
+										width: '32px',
+										height: '32px',
+										border: `1px solid ${Colors.lightGray.main}`,
+										borderRadius: '4px',
+										backgroundColor: answer[item]
+											? Colors.bookA2Square.blue
+											: 'transaprent',
+										marginRight: '1rem',
+									}}
+								></Box>
 
-<Stack direction='column' sx={{
-	width: '50%'
-}}>
+								<ParagraphModal>
+									<span style={{ fontWeight: 'bold' }}>
+										{item.split('.')[0]}.
+									</span>
+									{item.split('.')[1]}
+								</ParagraphModal>
+							</Button>
+						))
+					}
+				</Stack>
 
-<img src={image} alt='modal'  />
-
-			{
-			// Buttons
-			Object.keys(answer).map((item) => (
-				<Button
-					variant='text'
-					key={item}
-					onClick={() => changeAnswer(item)}
-					sx={{ width: '200px', justifyContent: 'flex-start' }}
-				>
-					<Box
-						sx={{
-							width: 32,
-							height: 32,
-							border: `1px solid ${Colors.lightGray.main}`,
-							borderRadius: '4px',
-							backgroundColor: answer[item]
-								? Colors.bookA2Square.blue
-								: 'transaprent',
-							marginRight: '1rem',
-						}}
-					></Box>
-
-					<Paragraph>
-						<span style={{ fontWeight: 'bold' }}> {item.split('.')[0]}. </span>
-						{item.split('.')[1]}
-					</Paragraph>
-				</Button>
-			))}
+				<img src={modalImg1} alt='modal' width="379px" />
 			</Stack>
 		</Box>
 	)
