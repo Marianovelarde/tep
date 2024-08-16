@@ -687,54 +687,61 @@ export const getA1Pages = () => {
 		
 		'unit-12': {
 			'page-1': {
-				firstPage: {
-					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines ' },
-						{ element: 'exercise-1', title: 'Answer question ' },
-					],
-				},
-				secondPage: {
-					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines  ' },
-						{
-							element: 'exercise-1',
-							title: 'Answer question ',
-						},
-					],
-				},
+				firstPage: null,
+				secondPage: null
 			},
 			'page-2': {
-				firstPage: {
-					exercises: [
-						{
-							element: 'exercise-1',
-							title: 'Match the routines page 2',
-						},
-						{ element: 'exercise-1', title: 'Answer question page 2' },
-					],
-				},
+				firstPage: null, 
+
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 2' },
-						{ element: 'exercise-1', title: 'Answer question page 2' },
+						{ element: 'exercise-1', title: 'READING' },
 					],
 				},
 			},
 			'page-3': {
-				firstPage: {
-					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 3' },
-						{ element: 'exercise-1', title: 'Answer question page 3' },
-					],
-				},
-				secondPage: {
-					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 3' },
-						{ element: 'exercise-1', title: 'Answer question page 3' },
-					],
-				},
+				firstPage: null,
+				secondPage: null 
 			},
+		
+
+		'page-4': {
+			firstPage: null,
+			secondPage: {
+				exercises: [
+					{ element: 'exercise-2', title: 'WORD POWER' },
+				 ],
+			},		
 		},
+
+		'page-5': {
+			firstPage: {
+				exercises: [
+					{ element: 'exercise-3', title: 'WORD POWER' },
+				 ],
+			},		
+			secondPage: {
+				exercises: [
+					{ element: 'exercise-4', title: 'WORD POWER' },
+				 ],
+			},		
+		},
+		'page-6': {
+			firstPage: {
+				exercises: [
+					{ element: 'exercise-5', title: 'WORD POWER' },
+				 ],
+			},		
+			secondPage: null,
+		},
+
+		'page-7': {
+			firstPage: null,
+			secondPage: null,
+		},
+		
+	},
+
 		
 	}
 	return pages
