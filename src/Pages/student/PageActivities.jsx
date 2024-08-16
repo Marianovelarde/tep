@@ -1,48 +1,93 @@
-import { Pagination, Stack, Typography, useMediaQuery } from "@mui/material";
+import {
+	Box,
+	Pagination,
+	Stack,
+	Typography,
+	useMediaQuery,
+} from '@mui/material'
 
-import CompCardActivitiesStudent from "../../Components/Cards/CompCardActivitiesStudent";
-import { useTheme } from "@mui/material";
-import CompCardStudyMaterial from "../../Components/Cards/CompCardStudyMaterial";
+import CompCardActivitiesStudent from '../../Components/Cards/CompCardActivitiesStudent'
+import { useTheme } from '@mui/material'
+import CompCardStudyMaterial from '../../Components/Cards/CompCardStudyMaterial'
+import {
+	ActivitiesCard,
+	ActivitiesCardContainer,
+	ActivitiesCardMobile,
+	BookCard,
+} from '@/Components'
+import { selectBook } from '../../Redux/Slices/bookSlice'
+import { useParams } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
+import { useEffect } from 'react'
 
 const PageActivities = () => {
+	const { bookId } = useParams() // Extrae el parámetro bookId de la URL
+	const theme = useTheme()
+	const isDesktop = useMediaQuery(theme.breakpoints.up('md'))
+	const selectedBook = useSelector((state) => state.books.selectedBook)
+	const dispatch = useDispatch()
 
-  const theme = useTheme();
-  const sm = useMediaQuery(theme.breakpoints.up("sm"));
+	useEffect(() => {
+		if (bookId) {
+			dispatch(selectBook(Number(bookId))) // Asegúrate de pasar bookId como número si es necesario
+		}
+	}, [dispatch, bookId])
 
-  return (
-    <Stack
-      sx={{
-        background: "#EDEDED",
-        padding: sm ? "50px" : "20px",
-        paddingTop: "138px",
-        display: "flex",
-        alignItems: "start",
-        gap: "40px",
-      }}
-    >
-      <Typography variant="h5" sx={{ color: "#1F2633"}} fontSize={!sm && "16px"} >
-        Mi material de estudio
-      </Typography>
-      <CompCardStudyMaterial
-        title="REAL WORD A1"
-        progress={80}
-        date="12/02/2024"
-        content={false}
-        color="quinary"
-      />
+	if (!selectedBook) {
+		return <Typography>Loading...</Typography>
+	}
 
-      <Typography variant="h5" sx={{ color: "#1F2633" }} fontSize={!sm && "16px"} >
-        Actividades Asignada
-      </Typography>
-      
-      <CompCardActivitiesStudent state="En progreso" date="12/03/2024" value={50} />
-      <CompCardActivitiesStudent state="Sin iniciar" date="20/05/2024" value={0}/>
+	return (
+		<Box sx={{ backgroundColor: '#EDEDED' }}>
+			<Stack
+				sx={{
+					mt: '80px',
+					ml: isDesktop ? '88px' : '30px',
+					mr: isDesktop ? '88px' : '30px',
+				}}
+			>
+				<Typography
+					sx={{
+						color: '#1F2633',
+						fontSize: isDesktop ? '25px' : '16px',
+						fontWeight: '700',
+						lineHeight: '48px',
+						mt: isDesktop ? '63px' : '46px',
+						mb: isDesktop ? '16px' : '20px',
+					}}
+				>
+					Mi material de estudio
+				</Typography>
 
-      <Stack sx={{display: "flex", alignItems: "center", justifyContent: "center", width: "100%", marginTop: "10px" }}> 
-        <Pagination count={10} />
-      </Stack>
-    </Stack>
-  );
-};
+				{selectedBook && (
+					<BookCard
+						id={selectedBook.id}
+						title={selectedBook.title}
+						description={selectedBook.description}
+						progress={selectedBook.progress}
+						date={selectedBook.date}
+						link={selectedBook.link}
+					/>
+				)}
 
-export default PageActivities;
+				<Typography
+					sx={{
+						color: '#1F2633',
+						fontSize: isDesktop ? '25px' : '16px',
+						fontWeight: '700',
+						lineHeight: '48px',
+						mt: isDesktop ? '35px' : '46px',
+						mb: isDesktop ? '19px' : '20px',
+						display: isDesktop ? 'block' : 'none',
+					}}
+				>
+					Actividades asignadas
+				</Typography>
+
+				<ActivitiesCardContainer />
+			</Stack>
+		</Box>
+	)
+}
+
+export default PageActivities
