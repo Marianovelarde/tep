@@ -3,7 +3,16 @@ import Modal from '@mui/material/Modal'
 import * as React from 'react'
 import QuizIcon from '@mui/icons-material/Quiz'
 import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
-
+import australia from '../../../../../../../assets/modalImages/unit1/exercise8/1.png'
+import mexico from '../../../../../../../assets/modalImages/unit1/exercise8/2.png'
+import switzerland from '../../../../../../../assets/modalImages/unit1/exercise8/3.png'
+import canada from '../../../../../../../assets/modalImages/unit1/exercise8/4.png'
+import japan from '../../../../../../../assets/modalImages/unit1/exercise8/5.png'
+import brazil from '../../../../../../../assets/modalImages/unit1/exercise8/6.png'
+import egypt from '../../../../../../../assets/modalImages/unit1/exercise8/7.png'
+import italy from '../../../../../../../assets/modalImages/unit1/exercise8/8.png'
+import india from '../../../../../../../assets/modalImages/unit1/exercise8/9.png'
+import kenya from '../../../../../../../assets/modalImages/unit1/exercise8/10.png'
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import { useState } from 'react'
 const style = {
@@ -37,7 +46,7 @@ export default function BasicModal({ exercise }) {
 				aria-labelledby='modal-modal-title'
 				aria-describedby='modal-modal-description'
 			>
-				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'3. Grammar Exercise:'} />
+				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'8. Pronunciation Exercise: Stressed Syllables'} />
 			</Modal>
 		</>
 	)
@@ -45,77 +54,100 @@ export default function BasicModal({ exercise }) {
 
 export function Content() {
 
-	const [answer, setAnswer] = useState([])
-
-	const changeAnswer = (index, ans) => {
-		const arrayAnswers = [...answer]
-		arrayAnswers[index] = ans
-		setAnswer(arrayAnswers)
-	}
+	let url = 'https://drive.google.com/uc?export=download&id=1qXRrig7oSlRsWDaIo7gQHCsLgNWgYeVY'
 	return (
-		<Box sx={{ display: 'flex', flexDirection: 'column', paddingLeft: '2rem', gap: '2rem',paddingTop:'1rem',paddingBottom:'2rem' }}>
-			<Typography sx={{ fontSize: '16px', fontWeight: 400 }}>
-				Formal vs. Informal Address
+		<Box sx={{ display: 'flex', flexDirection: 'column',alignItems:'center', paddingLeft: '2rem', gap: '3rem', paddingTop: '1rem', paddingBottom: '2rem' }}>
+			<Typography sx={{ fontSize: '1rem', fontWeight: 400, lineHeight: '1.25rem' }}>
+				Listen carefully and repeat the names of these countries. Pay close attention to the stressed syllables, which are marked in bold.
 			</Typography>
-			<Box sx={{ display: 'flex',flexDirection:'column',height:'12.5rem',justifyContent:'space-between' }}>
-				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'1rem' }}>
-					<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}><b>1.</b> "Hi there! How are you doing?"</Typography>
-					<Box sx={{ display: 'flex', alignItems: 'center' }}>
-						<Typography>(</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(0, 'Informal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[0]=='Informal' ? 'blue': 'black' }}>
-							Informal
-						</Button>
-						<Typography>/</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(0, 'Formal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[0]=='Formal' ? 'blue' : 'black' }}>
-							Formal
-						</Button>
-						<Typography>)</Typography>
-					</Box>
-				</Box>
-				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'1rem' }}>
-					<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}><b>2.</b> "Good evening, Professor Smith. May I enter?"</Typography>
-					<Box sx={{ display: 'flex', alignItems: 'center' }}>
-						<Typography>(</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(1, 'Informal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[1]=='Informal' ? 'blue': 'black', height: '1.25rem' }}>
-							Informal
-						</Button>
-						<Typography>/</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(1, 'Formal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[1]=='Formal' ? 'blue': 'black', height: '1.25rem' }}>
-							Formal
-						</Button>
-						<Typography>)</Typography>
-					</Box>
-				</Box>
-				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'1rem' }}>
-					<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}><b>3.</b>  "Sup? Anything fun happening tonight?"</Typography>
-					<Box sx={{ display: 'flex', alignItems: 'center' }}>
-						<Typography>(</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(2, 'Informal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[2]=='Informal' ? 'blue': 'black', height: '1.25rem' }}>
-							Informal
-						</Button>
-						<Typography>/</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(2, 'Formal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[2]=='Formal' ? 'blue': 'black', height: '1.25rem' }}>
-							Formal
-						</Button>
-						<Typography>)</Typography>
-					</Box>
-				</Box>
-				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'1rem' }}>
-					<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}><b>4.</b> "Hey, buddy! Long time no see!"</Typography>
-					<Box sx={{ display: 'flex', alignItems: 'center' }}>
-						<Typography>(</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(3, 'Informal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[3]=='Informal' ? 'blue': 'black', height: '1.25rem' }}>
-							Informal
-						</Button>
-						<Typography>/</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(3, 'Formal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[3]=='Formal' ? 'blue': 'black', height: '1.25rem' }}>
-							Formal
-						</Button>
-						<Typography>)</Typography>
-					</Box>
-				</Box>
-			</Box>                      
+			<audio style={{width:'35.75rem'}} controls>
+				<source src='https://drive.google.com/uc?export=download&id=1qXRrig7oSlRsWDaIo7gQHCsLgNWgYeVY' type="audio/mp3" />
+				Tu navegador no soporta la reproducción de audio.
+			</audio>
 
+			<Box sx={{ display: 'flex',flexWrap:'wrap',columnGap:'1rem',rowGap:'2rem',justifyContent:'center' }}>
+
+				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'end', gap: '0.25rem' }}>
+					<img style={{ width: '4.375rem', height: '4.25rem',marginRight:'1rem' }} src={australia} alt="" />
+					<Box sx={{ width: '7rem', height: '2.5rem', borderRadius: '1.25rem', border: '1px solid #000000', paddingLeft: '0.75rem', display: 'flex', alignItems: 'center' }}>
+						<Typography sx={{ fontSize: '0.875rem', fontWeight: 400, lineHeight: '1rem' }}>
+							<b>1. Aus</b>tralia
+						</Typography>
+					</Box>
+				</Box>
+				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'end', gap: '0.25rem' }}>
+					<img style={{ width: '4.375rem', height: '4.25rem',marginRight:'1rem' }} src={mexico} alt="" />
+					<Box sx={{ width: '7rem', height: '2.5rem', borderRadius: '1.25rem', border: '1px solid #000000', paddingLeft: '0.75rem', display: 'flex', alignItems: 'center' }}>
+						<Typography sx={{ fontSize: '0.875rem', fontWeight: 400, lineHeight: '1rem' }}>
+							<b>2. Mex</b>ico
+						</Typography>
+					</Box>
+				</Box>
+				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'end', gap: '0.25rem' }}>
+					<img style={{ width: '4.375rem', height: '4.25rem',marginRight:'1rem' }} src={switzerland} alt="" />
+					<Box sx={{ width: '7rem', height: '2.5rem', borderRadius: '1.25rem', border: '1px solid #000000', paddingLeft: '0.75rem', display: 'flex', alignItems: 'center' }}>
+						<Typography sx={{ fontSize: '0.875rem', fontWeight: 400, lineHeight: '1rem' }}>
+							<b>3.</b> Switzer<b>land</b>
+						</Typography>
+					</Box>
+				</Box>
+				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'end', gap: '0.25rem' }}>
+					<img style={{ width: '4.375rem', height: '4.25rem',marginRight:'1rem' }} src={canada} alt="" />
+					<Box sx={{ width: '7rem', height: '2.5rem', borderRadius: '1.25rem', border: '1px solid #000000', paddingLeft: '0.75rem', display: 'flex', alignItems: 'center' }}>
+						<Typography sx={{ fontSize: '0.875rem', fontWeight: 400, lineHeight: '1rem' }}>
+							<b>4. Can</b>ada
+						</Typography>
+					</Box>
+				</Box>
+				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'end', gap: '0.25rem' }}>
+					<img style={{ width: '4.375rem', height: '4.25rem',marginRight:'1rem' }} src={japan} alt="" />
+					<Box sx={{ width: '7rem', height: '2.5rem', borderRadius: '1.25rem', border: '1px solid #000000', paddingLeft: '0.75rem', display: 'flex', alignItems: 'center' }}>
+						<Typography sx={{ fontSize: '0.875rem', fontWeight: 400, lineHeight: '1rem' }}>
+							<b>5. Ja</b>pan
+						</Typography>
+					</Box>
+				</Box>
+				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'end', gap: '0.25rem' }}>
+					<img style={{ width: '4.375rem', height: '4.25rem',marginRight:'1rem' }} src={brazil} alt="" />
+					<Box sx={{ width: '7rem', height: '2.5rem', borderRadius: '1.25rem', border: '1px solid #000000', paddingLeft: '0.75rem', display: 'flex', alignItems: 'center' }}>
+						<Typography sx={{ fontSize: '0.875rem', fontWeight: 400, lineHeight: '1rem' }}>
+							<b>6. Bra</b>zil
+						</Typography>
+					</Box>
+				</Box>
+				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'end', gap: '0.25rem' }}>
+					<img style={{ width: '4.375rem', height: '4.25rem',marginRight:'1rem' }} src={egypt} alt="" />
+					<Box sx={{ width: '7rem', height: '2.5rem', borderRadius: '1.25rem', border: '1px solid #000000', paddingLeft: '0.75rem', display: 'flex', alignItems: 'center' }}>
+						<Typography sx={{ fontSize: '0.875rem', fontWeight: 400, lineHeight: '1rem' }}>
+							<b>7. E</b>gypt
+						</Typography>
+					</Box>
+				</Box>
+				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'end', gap: '0.25rem' }}>
+					<img style={{ width: '4.375rem', height: '4.25rem',marginRight:'1rem' }} src={italy} alt="" />
+					<Box sx={{ width: '7rem', height: '2.5rem', borderRadius: '1.25rem', border: '1px solid #000000', paddingLeft: '0.75rem', display: 'flex', alignItems: 'center' }}>
+						<Typography sx={{ fontSize: '0.875rem', fontWeight: 400, lineHeight: '1rem' }}>
+							<b>8. It</b>aly
+						</Typography>
+					</Box>
+				</Box>
+				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'end', gap: '0.25rem' }}>
+					<img style={{ width: '4.375rem', height: '4.25rem',marginRight:'1rem' }} src={india} alt="" />
+					<Box sx={{ width: '7rem', height: '2.5rem', borderRadius: '1.25rem', border: '1px solid #000000', paddingLeft: '0.75rem', display: 'flex', alignItems: 'center' }}>
+						<Typography sx={{ fontSize: '0.875rem', fontWeight: 400, lineHeight: '1rem' }}>
+							<b>9. In</b>dia
+						</Typography>
+					</Box>
+				</Box>
+				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'end', gap: '0.25rem' }}>
+					<img style={{ width: '4.375rem', height: '4.25rem',marginRight:'1rem' }} src={kenya } alt="" />
+					<Box sx={{ width: '7rem', height: '2.5rem', borderRadius: '1.25rem', border: '1px solid #000000', paddingLeft: '0.75rem', display: 'flex', alignItems: 'center' }}>
+						<Typography sx={{ fontSize: '0.875rem', fontWeight: 400, lineHeight: '1rem' }}>
+							<b>10. Ken</b>ya
+						</Typography>
+					</Box>
+				</Box>
+			</Box>
 
 		</Box>
 	)

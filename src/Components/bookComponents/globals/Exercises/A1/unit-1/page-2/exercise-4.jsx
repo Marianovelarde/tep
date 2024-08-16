@@ -3,7 +3,7 @@ import Modal from '@mui/material/Modal'
 import * as React from 'react'
 import QuizIcon from '@mui/icons-material/Quiz'
 import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
-
+import img from '../../../../../../../assets/modalImages/unit1/exercise4/1.png'
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 
 const style = {
@@ -52,7 +52,7 @@ export function Content() {
 			</Typography>
 			
 			<Box sx={{display:'flex',flexDirection:"column",alignItems:'center',gap:'1.5rem'}}>
-                <img style={{width:'17.125rem',height:'10.875rem'}} src="" alt="" />
+                <img style={{width:'17.125rem',height:'10.875rem'}} src={img} alt="" />
                 <audio style={{width:'35.75rem'}} controls src='https://drive.google.com/file/d/1qXRrig7oSlRsWDaIo7gQHCsLgNWgYeVY/view'></audio>
             </Box>
 		</Box>

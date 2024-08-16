@@ -3,7 +3,11 @@ import Modal from '@mui/material/Modal'
 import * as React from 'react'
 import QuizIcon from '@mui/icons-material/Quiz'
 import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
-
+import img1 from '../../../../../../../assets/modalImages/unit1/exercise2/1.png'
+import img2 from '../../../../../../../assets/modalImages/unit1/exercise2/2.png'
+import img3 from '../../../../../../../assets/modalImages/unit1/exercise2/3.png'
+import img4 from '../../../../../../../assets/modalImages/unit1/exercise2/4.png'
+import img5 from '../../../../../../../assets/modalImages/unit1/exercise2/5.png'
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import { useState } from 'react'
 const style = {
@@ -60,7 +64,7 @@ export function Content() {
 			<Box sx={{ display: 'flex', flexWrap: 'wrap', rowGap: '4rem', columnGap: '5rem' }}>
 				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
 					<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
-						<img style={{ width: '8.75rem', height: '5.625rem' }} src="" alt="" />
+						<img style={{ width: '8.75rem', height: '5.625rem' }} src={img1} alt="" />
 						<Typography sx={{ fontSize: '16px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
 							<b>1.</b> Good Evening
 						</Typography>
@@ -77,7 +81,7 @@ export function Content() {
 				</Box>
 				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
 					<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
-						<img style={{ width: '8.75rem', height: '5.625rem' }} src="" alt="" />
+						<img style={{ width: '8.75rem', height: '5.625rem' }} src={img2} alt="" />
 						<Typography sx={{ fontSize: '16px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
 							<b>2.</b> Hello, how are you?
 						</Typography>
@@ -94,7 +98,7 @@ export function Content() {
 				</Box>
 				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
 					<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
-						<img style={{ width: '8.75rem', height: '5.625rem' }} src="" alt="" />
+						<img style={{ width: '8.75rem', height: '5.625rem' }} src={img3} alt="" />
 						<Typography sx={{ fontSize: '16px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
 							<b>3.</b> "Good afternoon, it's nice to see <br/>you."
 						</Typography>
@@ -111,7 +115,7 @@ export function Content() {
 				</Box>
 				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
 					<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
-						<img style={{ width: '8.75rem', height: '5.625rem' }} src="" alt="" />
+						<img style={{ width: '8.75rem', height: '5.625rem' }} src={img4} alt="" />
 						<Typography sx={{ fontSize: '16px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem'}}>
 							<b>4.</b> "Have a good night, see <br/> you tomorrow."
 						</Typography>
@@ -128,7 +132,7 @@ export function Content() {
 				</Box>
 				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
 					<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
-						<img style={{ width: '8.75rem', height: '5.625rem' }} src="" alt="" />
+						<img style={{ width: '8.75rem', height: '5.625rem' }} src={img5} alt="" />
 						<Typography sx={{ fontSize: '16px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
 							<b>5.</b> "Take care, good night!"
 						</Typography>

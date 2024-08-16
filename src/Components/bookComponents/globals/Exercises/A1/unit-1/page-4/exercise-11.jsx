@@ -37,7 +37,7 @@ export default function BasicModal({ exercise }) {
 				aria-labelledby='modal-modal-title'
 				aria-describedby='modal-modal-description'
 			>
-				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'3. Grammar Exercise:'} />
+				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'11. People You Know'} />
 			</Modal>
 		</>
 	)
@@ -45,78 +45,161 @@ export default function BasicModal({ exercise }) {
 
 export function Content() {
 
-	const [answer, setAnswer] = useState([])
 
-	const changeAnswer = (index, ans) => {
-		const arrayAnswers = [...answer]
-		console.log(answer);
-		arrayAnswers[index] = ans
-		setAnswer(arrayAnswers)
-	}
 	return (
-		<Box sx={{ display: 'flex', flexDirection: 'column', paddingLeft: '2rem', gap: '2rem',paddingTop:'1rem',paddingBottom:'2rem' }}>
-			<Typography sx={{ fontSize: '16px', fontWeight: 400 }}>
-				Formal vs. Informal Address
+		<Box sx={{ display: 'flex', flexDirection: 'column', gap: '2rem', paddingTop: '1rem', paddingBottom: '2rem' }}>
+			<Typography sx={{ fontSize: '16px', fontWeight: 400, paddingLeft: '2rem', width: '100%' }}>
+				Choose the correct personal pronoun or possessive adjective to fill in the blanks.
 			</Typography>
-			<Box sx={{ display: 'flex',flexDirection:'column',height:'12.5rem',justifyContent:'space-between' }}>
-				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'1rem' }}>
-					<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}><b>1.</b> "Hi there! How are you doing?"</Typography>
-					<Box sx={{ display: 'flex', alignItems: 'center' }}>
-						<Typography>(</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(0, 'Informal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[0]=='Informal' ? 'blue': 'black' }}>
-							Informal
-						</Button>
-						<Typography>/</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(0, 'Formal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[0]=='Formal' ? 'blue' : 'black' }}>
-							Formal
-						</Button>
-						<Typography>)</Typography>
-					</Box>
+			<Box sx={{display:'flex',flexDirection:'column',gap:'0.75rem',paddingLeft:'4rem'}}> 
+				<Box sx={{ display: 'flex',alignItems:'end',gap:'0.25rem' }}>
+					<b style={{height:'1rem'}}>1.</b>
+					<input style={{ border: '0', borderBottom: '1px solid black', outline: 'none', fontSize: '1rem', width: '5rem',height:'1rem', textAlign: 'center' }} type="text" />
+					<Typography sx={{ fontWeight: 400, lineHeight: '1rem' }}>name is Jhon.</Typography>
+					<b>(</b>
+					<Button variant='text' sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1rem', minWidth: 'auto' }}>
+						He
+					</Button>
+					<b>/</b>
+					<Button variant='text' sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1rem', minWidth: 'auto' }}>
+						His
+					</Button>
+					<b>)</b>
 				</Box>
-				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'1rem' }}>
-					<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}><b>2.</b> "Good evening, Professor Smith. May I enter?"</Typography>
-					<Box sx={{ display: 'flex', alignItems: 'center' }}>
-						<Typography>(</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(1, 'Informal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[1]=='Informal' ? 'blue': 'black', height: '1.25rem' }}>
-							Informal
-						</Button>
-						<Typography>/</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(1, 'Formal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[1]=='Formal' ? 'blue': 'black', height: '1.25rem' }}>
-							Formal
-						</Button>
-						<Typography>)</Typography>
-					</Box>
+				<Box sx={{ display: 'flex',alignItems:'end',gap:'0.25rem' }}>
+					<b>2.</b>
+					<Typography sx={{ fontWeight: 400, lineHeight: '1rem' }}>This is Mary and</Typography>
+					<input style={{ border: '0', borderBottom: '1px solid black', outline: 'none', fontSize: '1rem', width: '5rem',height:'1rem', textAlign: 'center' }} type="text" />
+					<Typography sx={{ fontWeight: 400, lineHeight: '1rem' }}>dog.</Typography>
+					<b>(</b>
+					<Button variant='text' sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1rem', minWidth: 'auto' }}>
+						her
+					</Button>
+					<b>/</b>
+					<Button variant='text' sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1rem', minWidth: 'auto' }}>
+						she
+					</Button>
+					<b>)</b>
 				</Box>
-				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'1rem' }}>
-					<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}><b>3.</b>  "Sup? Anything fun happening tonight?"</Typography>
-					<Box sx={{ display: 'flex', alignItems: 'center' }}>
-						<Typography>(</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(2, 'Informal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[2]=='Informal' ? 'blue': 'black', height: '1.25rem' }}>
-							Informal
-						</Button>
-						<Typography>/</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(2, 'Formal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[2]=='Formal' ? 'blue': 'black', height: '1.25rem' }}>
-							Formal
-						</Button>
-						<Typography>)</Typography>
-					</Box>
+				<Box sx={{ display: 'flex',alignItems:'end',gap:'0.25rem' }}> 
+					<b>3.</b>
+					<Typography sx={{ fontWeight: 400, lineHeight: '1rem' }}>We are friends.</Typography>
+					<input style={{ border: '0', borderBottom: '1px solid black', outline: 'none', fontSize: '1rem', width: '5rem',height:'1rem', textAlign: 'center' }} type="text" />
+					<Typography sx={{ fontWeight: 400, lineHeight: '1rem' }}>friends are kind.</Typography>
+					<b>(</b>
+					<Button variant='text' sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1rem', minWidth: 'auto' }}>
+						Our
+					</Button>
+					<b>/</b>
+					<Button variant='text' sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1rem', minWidth: 'auto' }}>
+						We
+					</Button>
+					<b>)</b>
 				</Box>
-				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'1rem' }}>
-					<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}><b>4.</b> "Hey, buddy! Long time no see!"</Typography>
-					<Box sx={{ display: 'flex', alignItems: 'center' }}>
-						<Typography>(</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(3, 'Informal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[3]=='Informal' ? 'blue': 'black', height: '1.25rem' }}>
-							Informal
-						</Button>
-						<Typography>/</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(3, 'Formal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[3]=='Formal' ? 'blue': 'black', height: '1.25rem' }}>
-							Formal
-						</Button>
-						<Typography>)</Typography>
-					</Box>
+				<Box sx={{ display: 'flex',alignItems:'end',gap:'0.25rem' }}>
+					<b>4.</b>
+					<Typography sx={{ fontWeight: 400, lineHeight: '1rem' }}>I have a book.</Typography>
+					<input style={{ border: '0', borderBottom: '1px solid black', outline: 'none', fontSize: '1rem', width: '5rem',height:'1rem', textAlign: 'center' }} type="text" />
+					<Typography sx={{ fontWeight: 400, lineHeight: '1rem' }}>book is new.</Typography>
+					<b>(</b>
+					<Button variant='text' sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1rem', minWidth: 'auto' }}>
+						My
+					</Button>
+					<b>/</b>
+					<Button variant='text' sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1rem', minWidth: 'auto' }}>
+						I
+					</Button>
+					<b>)</b>
 				</Box>
-			</Box>                      
-
+				<Box sx={{ display: 'flex',alignItems:'end',gap:'0.25rem' }}>
+					<b style={{height:'1rem'}}>5.</b>
+					<input style={{ border: '0', borderBottom: '1px solid black', outline: 'none', fontSize: '1rem', width: '5rem',height:'1rem', textAlign: 'center' }} type="text" />
+					<Typography sx={{ fontWeight: 400, lineHeight: '1rem' }}>are in the same class.</Typography>
+					<b>(</b>
+					<Button variant='text' sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1rem', minWidth: 'auto' }}>
+						They
+					</Button>
+					<b>/</b>
+					<Button variant='text' sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1rem', minWidth: 'auto' }}>
+						Their
+					</Button>
+					<b>)</b>
+				</Box>
+				<Box sx={{ display: 'flex',alignItems:'end',gap:'0.25rem' }}>
+					<b>6.</b>
+					<Typography sx={{ fontWeight: 400, lineHeight: '1rem' }}>Tom is a student.</Typography>
+					<input style={{ border: '0', borderBottom: '1px solid black', outline: 'none', fontSize: '1rem', width: '5rem',height:'1rem', textAlign: 'center' }} type="text" />
+					<Typography sx={{ fontWeight: 400, lineHeight: '1rem' }}>school is big.</Typography>
+					<b>(</b>
+					<Button variant='text' sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1rem', minWidth: 'auto' }}>
+						His
+					</Button>
+					<b>/</b>
+					<Button variant='text' sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1rem', minWidth: 'auto' }}>
+						He
+					</Button>
+					<b>)</b>
+				</Box>
+				<Box sx={{ display: 'flex',alignItems:'end',gap:'0.25rem' }}>
+					<b>7.</b>
+					<Typography sx={{ fontWeight: 400, lineHeight: '1rem' }}>She has a cat.</Typography>
+					<input style={{ border: '0', borderBottom: '1px solid black', outline: 'none', fontSize: '1rem', width: '5rem',height:'1rem', textAlign: 'center' }} type="text" />
+					<Typography sx={{ fontWeight: 400, lineHeight: '1rem' }}>cat is small.</Typography>
+					<b>(</b>
+					<Button variant='text' sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1rem', minWidth: 'auto' }}>
+						Her
+					</Button>
+					<b>/</b>
+					<Button variant='text' sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1rem', minWidth: 'auto' }}>
+						She
+					</Button>
+					<b>)</b>
+				</Box>
+				<Box sx={{ display: 'flex',alignItems:'end',gap:'0.25rem' }}>
+					<b>8.</b>
+					<Typography sx={{ fontWeight: 400, lineHeight: '1rem' }}>These are my parents.</Typography>
+					<input style={{ border: '0', borderBottom: '1px solid black', outline: 'none', fontSize: '1rem', width: '5rem',height:'1rem', textAlign: 'center' }} type="text" />
+					<Typography sx={{ fontWeight: 400, lineHeight: '1rem' }}>are very nice.</Typography>
+					<b>(</b>
+					<Button variant='text' sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1rem', minWidth: 'auto' }}>
+						They
+					</Button>
+					<b>/</b>
+					<Button variant='text' sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1rem', minWidth: 'auto' }}>
+						Their
+					</Button>
+					<b>)</b>
+				</Box>
+				<Box sx={{ display: 'flex',alignItems:'end',gap:'0.25rem' }}>
+					<b>9.</b>
+					<Typography sx={{ fontWeight: 400, lineHeight: '1rem' }}>Is this</Typography>
+					<input style={{ border: '0', borderBottom: '1px solid black', outline: 'none', fontSize: '1rem', width: '5rem',height:'1rem', textAlign: 'center' }} type="text" />
+					<Typography sx={{ fontWeight: 400, lineHeight: '1rem' }}>pen?</Typography>
+					<b>(</b>
+					<Button variant='text' sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1rem', minWidth: 'auto' }}>
+						your
+					</Button>
+					<b>/</b>
+					<Button variant='text' sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1rem', minWidth: 'auto' }}>
+						you
+					</Button>
+					<b>)</b>
+				</Box>
+				<Box sx={{ display: 'flex',alignItems:'end',gap:'0.25rem' }}>
+					<b style={{height:'1rem'}}>10.</b>
+					<input style={{ border: '0', borderBottom: '1px solid black', outline: 'none', fontSize: '1rem', width: '5rem',height:'1rem', textAlign: 'center' }} type="text" />
+					<Typography sx={{ fontWeight: 400, lineHeight: '1rem' }}>is my best friend.</Typography>
+					<b>(</b>
+					<Button variant='text' sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1rem', minWidth: 'auto' }}>
+						He
+					</Button>
+					<b>/</b>
+					<Button variant='text' sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1rem', minWidth: 'auto' }}>
+						His
+					</Button>
+					<b>)</b>
+				</Box>
+			</Box>
 
 		</Box>
 	)
