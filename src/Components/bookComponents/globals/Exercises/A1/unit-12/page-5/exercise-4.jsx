@@ -3,7 +3,7 @@ import Modal from '@mui/material/Modal'
 import * as React from 'react'
 import QuizIcon from '@mui/icons-material/Quiz'
 import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
-import exerciseImage from 'C:/Users/Mary Cairo/Desktop/TEP-Frontend/src/assets/img-exercise/exercise4-unit-12.png'
+import exerciseImage from 'C:/Users/Mary Cairo/Desktop/TEP-Frontend/src/assets/modalMedia/A1/unit-12/exercise4-unit-12.png';
 
 
 
