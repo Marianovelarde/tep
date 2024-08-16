@@ -43,43 +43,28 @@ export function Content() {
 	}
 	return (
 		<Box sx={{display:'flex',flexDirection:'column',paddingLeft:'2rem',gap:'2rem',paddingTop:'1rem',paddingBottom:'2rem'}}>
-			<Box sx={{ display: 'flex', rowGap: '4rem', columnGap: '5rem' }}>
-				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
-					<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+			<Box sx={{ display: 'flex', flexDirection:'column',rowGap: '4rem', alignItems:'center', columnGap: '5rem' }}>
+			<img alt='Maria'/>
+				<Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '7rem' }}>
+					<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem' }}>
 						<Typography sx={{ fontSize: '16px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
-							Where did Maria go when she was 18?
+							<b>Where did Maria go when she was 18?</b>
 						</Typography>
+						<Box sx={{ display: 'flex', flexDirection:'column', alignItems:'flex-start',gap: '1rem' }}>
+							<p>A) Thailand</p>
+							<p>B) Barcelona</p>
+							<p>C) A small village</p>
+						</Box>
 					</Box>
-					<input style={{ maxWidth: '8.375rem', height: '1.8125rem', borderRadius: '1.25rem', display: 'flex', textAlign: 'center', border: '1px solid black' }} value={ answer[0] || ''} type="text" disabled />
-					<Box sx={{ display: 'flex', gap: '1rem' }}>
-						<Button variant='text' onClick={() => { changeAnswer(0,'Thailand') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-							Thailand
-						</Button>
-						<Button variant='text' onClick={() => { changeAnswer(0,'Barcelona')}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-							Barcelona
-						</Button>
-						<Button variant='text' onClick={() => { changeAnswer(0,'A small village')}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-							A small village
-						</Button>
-					</Box>
-				</Box>
-				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
-					<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+					<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem' }}>
 						<Typography sx={{ fontSize: '16px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
-						What did Maria do in 2012?
+						<b>What did Maria do in 2012?</b>
 						</Typography>
-					</Box>
-					<input style={{ maxWidth: '8.375rem', height: '1.8125rem', borderRadius: '1.25rem', display: 'flex', textAlign: 'center', border: '1px solid black' }} value={ answer[1] || ''} type="text" disabled />
-					<Box sx={{ display: 'flex', gap: '1rem' }}>
-						<Button variant='text' onClick={() => { changeAnswer(1,'Started working as a teacher') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-							Started working as a teacher
-						</Button>
-						<Button variant='text' onClick={() => { changeAnswer(1,'Graduated from the University')}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-							Graduated from the University
-						</Button>
-						<Button variant='text' onClick={() => { changeAnswer(1,'Traveled to Thailand')}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-							Traveled to Thailand						
-						</Button>
+						<Box sx={{ display: 'flex', flexDirection:'column', alignItems:'flex-start',gap: '1rem' }}>
+							<p>A) Started working as a teacher</p>
+							<p>B) Graduated from the University</p>
+							<p>C) Traveled to Thailand</p>					
+						</Box>
 					</Box>
 				</Box>
 			</Box>
