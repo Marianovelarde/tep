@@ -488,6 +488,20 @@ export const getA1Pages = () => {
 					],
 				},
 			},
+			'page-4': {
+				firstPage: {
+					exercises: [
+						{ element: 'exercise-1', title: 'Match the routines page 3' },
+						{ element: 'exercise-1', title: 'Answer question page 3' },
+					],
+				},
+				secondPage: {
+					exercises: [
+						{ element: 'exercise-1', title: 'Match the routines page 3' },
+						{ element: 'exercise-1', title: 'Answer question page 3' },
+					],
+				},
+			},
 		}, 
 		
 		'unit-8': {
