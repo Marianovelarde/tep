@@ -1,12 +1,15 @@
-import Box from '@mui/material/Box'
 import Modal from '@mui/material/Modal'
 import QuizIcon from '@mui/icons-material/Quiz'
-import { MenuItem, ListItemIcon, ListItemText } from '@mui/material'
+import {
+	MenuItem,
+	ListItemIcon,
+	ListItemText,
+	Stack,
+	TextField,
+} from '@mui/material'
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
-import { useState } from 'react'
-import modalImg2 from '@/assets/modalMedia/A1/unit-3/page-1/modal_2.jpg'
-import AudioPlayer from '@/Components/bookComponents/globals/AudioPlayer'
-import audioModal from '@/assets/modalMedia/A1/unit-3/audio/A1_Unit_3_Modal_2.mp3'
+import { useEffect, useState } from 'react'
+import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -37,23 +40,74 @@ export default function BasicModal({ exercise }) {
 }
 
 export function Content() {
+	const questions = {
+		1: "I.(like/don't like). spicy food.",
+		2: "You.(like/don't like). watching movies.",
+		3: "We.(like/don't like). playing soccer.",
+		4: "They.(like/don't like). studying at night",
+	}
+
+	const [answers, setAnswers] = useState({
+		1: '',
+		2: '',
+		3: '',
+		4: '',
+	})
+
+	const changeAnswers = (questionNumber, value) => {
+		setAnswers((prevAnswers) => ({
+			...prevAnswers,
+			[questionNumber]: value,
+		}))
+	}
+
+	useEffect(() => {
+		console.log(answers)
+	}, [answers])
+
 	return (
-		<Box
+		<Stack
+			direction='column'
 			sx={{
-				display: 'flex',
-				flexDirection: 'column',
 				gap: '2rem',
 				paddingTop: '2rem',
 				paddingBottom: {
 					xs: 0,
-					sm:"2rem"
+					sm: '2rem',
 				},
-				width: '75%',
+				width: '80%',
 				margin: 'auto',
 			}}
 		>
-			<img src={modalImg2} alt='modalImg2' />
-			<AudioPlayer archive={audioModal} />
-		</Box>
+			<ParagraphModal>
+				Write sentences expressing likes or dislikes:
+			</ParagraphModal>
+			<Stack
+				sx={{
+					marginTop: '2rem',
+					gap: '1rem',
+				}}
+			>
+				{Object.keys(questions).map((key) => (
+					<ParagraphModal key={key}>
+						<span style={{ fontWeight: 'bold' }}>{key}. </span>
+						{questions[key].split('.')[0]}
+
+						<TextField
+							id={`standard-basic-${key}`}
+							variant='standard'
+							size='small'
+							sx={{ margin: '0 .5rem' }}
+							onChange={(event) => changeAnswers(key, event.target.value)}
+						/>
+
+						<span style={{ fontWeight: 'bold' }}>
+							{questions[key].split('.')[1]}
+						</span>
+						{questions[key].split('.')[2]}
+					</ParagraphModal>
+				))}
+			</Stack>
+		</Stack>
 	)
 }

@@ -11,6 +11,7 @@
         export default function ParagraphModal({
             children,
             bold = false,
+            italic = false,
             white = false,
             accent = false,
             margin = '0.5rem',
@@ -31,7 +32,8 @@
                         color: color,
                         fontWeight: bold && 600,
                         margin: margin,
-                        textAlign: align
+                        textAlign: align,
+                        fontStyle: italic && 'italic',
                     }}
                 >
                     {children}

@@ -106,7 +106,7 @@ export function Content() {
 				}}
 			/>
 
-			<ParagraphModal bold={true} margin='auto 10%'>
+			<ParagraphModal bold={true} italic={true} margin='auto 10%'>
 				Ever y day, people eat dif ferent meals. In the morning, they eat
 				breakfast . Breakfast is the first meal. Many people eat eggs or cereal
 				for breakfast . In the af ternoon, people eat lunch. Lunch is a small
@@ -118,7 +118,7 @@ export function Content() {
 			<Stack
 				sx={{
 					marginTop: '2rem',
-					gap: '1rem',
+					gap: '1.5rem',
 				}}
 			>
 				{Object.keys(questions).map((key) => (
@@ -136,7 +136,7 @@ export function Content() {
 						<Stack
 							direction='row'
 							sx={{
-								height: '2.5rem',
+								height: '2rem',
 								gap: '1rem',
 							}}
 						>
