@@ -57,136 +57,57 @@ export function Content() {
 <Typography sx={{ fontSize: '16px', fontWeight: 400 }}>
 			Rearrange the words to form correct sentences using 'can' or 'can't'.
 			</Typography>
-			<Box sx={{ display: 'flex', flexDirection: 'column', gap: '5rem' }}>
-				<Box sx={{ display: 'flex', flexDirection: 'row',  gap: '1rem' }}>
-					<Box sx={{ width: '250px' }}>
-						<input style={{ maxWidth: '8.375rem', height: '1.8125rem', borderRadius: '1.25rem', display: 'flex', textAlign: 'center', border: '1px solid black' }} value={ answer[0] || ''} type="text" disabled />
-						<Box>
-							<Button variant='text' onClick={() => {}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-								speak
-							</Button>
-							<Button variant='text' onClick={() => {}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-								can
-							</Button>
-							<Button variant='text' onClick={() => {}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-								I
-							</Button>
-							<Button variant='text' onClick={() => {}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-								English
-							</Button>
-						</Box>
-					</Box>
-					<Box sx={{ width: '250px' }}>
-						<input style={{ maxWidth: '8.375rem', height: '1.8125rem', borderRadius: '1.25rem', display: 'flex', textAlign: 'center', border: '1px solid black' }} value={ answer[1] || ''} type="text" disabled />
-						<Box>
-							<Button variant='text' onClick={() => {}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-								we
-							</Button>
-							<Button variant='text' onClick={() => {}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-								the
-							</Button>
-							<Button variant='text' onClick={() => {}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-								can't
-							</Button>
-							<Button variant='text' onClick={() => {}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-								park
-							</Button>
-							<Button variant='text' onClick={() => {}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-								in
-							</Button>
-							<Button variant='text' onClick={() => {}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-								play
-							</Button>
-						</Box>
-					</Box>
-					<Box sx={{ width: '250px' }}>
-						<input style={{ maxWidth: '8.375rem', height: '1.8125rem', borderRadius: '1.25rem', display: 'flex', textAlign: 'center', border: '1px solid black' }} value={ answer[2] || ''} type="text" disabled />
-						<Box>
-							<Button variant='text' onClick={() => {}} sx={{ fontSize: '14px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-								can
-							</Button>
-							<Button variant='text' onClick={() => {}} sx={{ fontSize: '14px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-								drive
-							</Button>
-							<Button variant='text' onClick={() => {}} sx={{ fontSize: '14px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-								she
-							</Button>
-							<Button variant='text' onClick={() => {}} sx={{ fontSize: '14px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-								a
-							</Button>
-							<Button variant='text' onClick={() => {}} sx={{ fontSize: '14px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-								car
-							</Button>
-						</Box>
+			<Box sx={{ display: 'flex', flexDirection: 'column', gap: '1.5rem'}}>
+				<Box sx={{ display:'flex', gap:'15rem' }}>
+					<Typography sx={{ fontSize: '16px', fontWeight: 400 }}>
+						1. speak/can/I/English
+					</Typography>
+					<Box>
+						<input style={{ border:'none', borderBottom:'2px solid', width:'1000px', padding:'0',margin: '0',maxWidth: '8.375rem', display: 'flex', textAlign: 'center' }} value={ answer[0] || ''} type="text" disabled />
 					</Box>
 				</Box>
-				<Box sx={{ display: 'flex', flexDirection: 'row',  gap: '1rem' }}>
-                <Box sx={{ width:'250px' }}>
-						<input style={{ maxWidth: '8.375rem', height: '1.8125rem', borderRadius: '1.25rem', display: 'flex', textAlign: 'center', border: '1px solid black' }} value={ answer[3] || ''} type="text" disabled />
+
+					<Box sx={{ display:'flex', gap:'12.2rem' }}>
+						<Typography sx={{ fontSize: '16px', fontWeight: 400 }}>
+							2. we/the/can't/park/in/play
+						</Typography>
 						<Box>
-							<Button variant='text' onClick={() => {}} sx={{ fontSize: '14px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-								can't
-							</Button>
-							<Button variant='text' onClick={() => {}} sx={{ fontSize: '14px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-								I
-							</Button>
-							<Button variant='text' onClick={() => {}} sx={{ fontSize: '14px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-								early
-							</Button>
-							<Button variant='text' onClick={() => {}} sx={{ fontSize: '14px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-								up
-							</Button>
-							<Button variant='text' onClick={() => {}} sx={{ fontSize: '14px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-								wake
-							</Button>
+						<input style={{ border:'none', borderBottom:'2px solid', width:'1000px', padding:'0',margin: '0',maxWidth: '8.375rem', display: 'flex', textAlign: 'center' }} value={ answer[0] || ''} type="text" disabled />
 						</Box>
 					</Box>
-					<Box sx={{ width: '250px' }}>
-						<input style={{ maxWidth: '8.375rem', height: '1.8125rem', borderRadius: '1.25rem', display: 'flex', textAlign: 'center', border: '1px solid black' }} value={ answer[4] || ''} type="text" disabled />
+					<Box sx={{ display:'flex', gap:'15.3rem' }}>
+						<Typography sx={{ fontSize: '16px', fontWeight: 400 }}>
+							3. can/drive/she/a/car
+						</Typography>
 						<Box>
-								<Button variant='text' onClick={() => {}} sx={{ fontSize: '14px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-									you
-								</Button>
-								<Button variant='text' onClick={() => {}} sx={{ fontSize: '14px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-									can
-								</Button>
-								<Button variant='text' onClick={() => {}} sx={{ fontSize: '14px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-									tonight
-								</Button>
-								<Button variant='text' onClick={() => {}} sx={{ fontSize: '14px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-									come
-								</Button>
-								<Button variant='text' onClick={() => {}} sx={{ fontSize: '14px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-									over
-								</Button>
+						<input style={{ border:'none', borderBottom:'2px solid', width:'1000px', padding:'0',margin: '0',maxWidth: '8.375rem', display: 'flex', textAlign: 'center' }} value={ answer[0] || ''} type="text" disabled />
 						</Box>
 					</Box>
-					<Box sx={{ width:'250px' }}>
-						<input style={{ maxWidth: '8.375rem', height: '1.8125rem', borderRadius: '1.25rem', display: 'flex', textAlign: 'center', border: '1px solid black' }} value={ answer[5] || ''} type="text" disabled />
-						<Box>
-							<Button variant='text' onClick={() => {}} sx={{ fontSize: '14px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-								they
-							</Button>
-							<Button variant='text' onClick={() => {}} sx={{ fontSize: '14px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-								in
-							</Button>
-							<Button variant='text' onClick={() => {}} sx={{ fontSize: '14px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-								can't
-							</Button>
-							<Button variant='text' onClick={() => {}} sx={{ fontSize: '14px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-								the
-							</Button>
-							<Button variant='text' onClick={() => {}} sx={{ fontSize: '14px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-								library
-							</Button>
-							<Button variant='text' onClick={() => {}} sx={{ fontSize: '14px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-							talk
-							</Button>
-						</Box>
+					<Box sx={{ display:'flex', gap:'14.3rem' }}>
+					<Typography sx={{ fontSize: '16px', fontWeight: 400 }}>
+						4. can't/I/early/up/wake
+					</Typography>
+					<Box>
+						<input style={{ border:'none', borderBottom:'2px solid', width:'1000px', padding:'0',margin: '0',maxWidth: '8.375rem', display: 'flex', textAlign: 'center' }} value={ answer[0] || ''} type="text" disabled />
+					</Box>
+				</Box>
+				<Box sx={{ display:'flex', gap:'11.2rem' }}>
+					<Typography sx={{ fontSize: '16px', fontWeight: 400 }}>
+						5. you/can/tonight/come/over
+					</Typography>
+					<Box>
+						<input style={{ border:'none', borderBottom:'2px solid', width:'1000px', padding:'0',margin: '0',maxWidth: '8.375rem', display: 'flex', textAlign: 'center' }} value={ answer[0] || ''} type="text" disabled />
+					</Box>
+				</Box>
+				<Box sx={{ display:'flex', gap:'10.9rem' }}>
+					<Typography sx={{ fontSize: '16px', fontWeight: 400 }}>
+						6. they/in/can't/the/library/talk
+					</Typography>
+					<Box>
+						<input style={{ border:'none', borderBottom:'2px solid', width:'1000px', padding:'0',margin: '0',maxWidth: '8.375rem', display: 'flex', textAlign: 'center' }} value={ answer[0] || ''} type="text" disabled />
 					</Box>
 				</Box>
 			</Box>
-			
 		</Box>
 	)
 }
