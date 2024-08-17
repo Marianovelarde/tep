@@ -141,16 +141,16 @@ export const getA1Pages = () => {
 				firstPage: {
 					exercises: [
 						{
-							element: 'exercise-1',
-							title: 'Match the routines page 2',
+							element: 'exercise-3',
+							title: '3.- Reading: Meals of the day',
 						},
-						{ element: 'exercise-1', title: 'Answer question page 2' },
+						
 					],
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 2' },
-						{ element: 'exercise-1', title: 'Answer question page 2' },
+						{ element: 'exercise-4-a', title: '4.a. - Grammar Focus:' },
+						{ element: 'exercise-4-b', title: '4.b. - Grammar Focus:' },
 					],
 				},
 			},
