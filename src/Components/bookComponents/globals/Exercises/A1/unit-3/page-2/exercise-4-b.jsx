@@ -4,9 +4,6 @@ import QuizIcon from '@mui/icons-material/Quiz'
 import { MenuItem, ListItemIcon, ListItemText } from '@mui/material'
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import { useState } from 'react'
-import modalImg2 from '@/assets/modalMedia/A1/unit-3/page-1/modal_2.jpg'
-import AudioPlayer from '@/Components/bookComponents/globals/AudioPlayer'
-import audioModal from '@/assets/modalMedia/A1/unit-3/audio/A1_Unit_3_Modal_2.mp3'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 
 export default function BasicModal({ exercise }) {
