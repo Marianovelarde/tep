@@ -14,6 +14,7 @@ import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import img1 from '@/assets/modalMedia/A1/unit-3/page-3/modal_4_1.webp'
 import img2 from '@/assets/modalMedia/A1/unit-3/page-3/modal_4_2.webp'
 import useInput from '../../../useInput'
+import { ModalStyle } from '../../../unit3-ModalStyle'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -55,18 +56,7 @@ export function Content() {
 
 	return (
 		<Box
-			sx={{
-				display: 'flex',
-				flexDirection: 'column',
-				gap: '2rem',
-				paddingTop: '2rem',
-				paddingBottom: {
-					xs: 0,
-					sm: '2rem',
-				},
-				width: '75%',
-				margin: 'auto',
-			}}
+			sx={ModalStyle.boxContainer}
 		>
 			<ParagraphModal>
 				Convert these sentences to negative or affirmative:

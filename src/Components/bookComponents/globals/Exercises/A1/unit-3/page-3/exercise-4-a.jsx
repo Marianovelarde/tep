@@ -11,6 +11,7 @@ import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import { useState } from 'react'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import useInput from '../../../useInput'
+import { ModalStyle } from '../../../unit3-ModalStyle'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -60,16 +61,7 @@ export function Content() {
 	return (
 		<Stack
 			direction='column'
-			sx={{
-				gap: '2rem',
-				paddingTop: '2rem',
-				paddingBottom: {
-					xs: 0,
-					sm: '2rem',
-				},
-				width: '80%',
-				margin: 'auto',
-			}}
+			sx={ModalStyle.boxContainer}
 		>
 			<ParagraphModal>
 				Write sentences expressing likes or dislikes:
@@ -82,7 +74,7 @@ export function Content() {
 			>
 				{Object.keys(questions).map((key) => (
 					<ParagraphModal key={key}>
-						<span style={{ fontWeight: 'bold' }}>{key}. </span>
+						<span style={ModalStyle.textBold}>{key}. </span>
 						{questions[key].split('.')[0]}
 
 						<TextField
@@ -93,7 +85,7 @@ export function Content() {
 							onChange={(event) => changeAnswers(key, event.target.value)}
 						/>
 
-						<span style={{ fontWeight: 'bold' }}>
+						<span style={ModalStyle.textBold}>
 							{questions[key].split('.')[1]}
 						</span>
 						{questions[key].split('.')[2]}

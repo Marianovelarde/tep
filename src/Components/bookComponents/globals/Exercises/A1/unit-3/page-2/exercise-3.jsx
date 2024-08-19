@@ -12,6 +12,7 @@ import { useState } from 'react'
 import modalImg3 from '@/assets/modalMedia/A1/unit-3/page-2/modal_3.webp'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import { Colors } from '@/utils/Colors'
+import { ModalStyle } from '../../../unit3-ModalStyle'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -77,20 +78,8 @@ export function Content() {
 	return (
 		<Stack
 			direction='column'
-			sx={{
-				gap: '2rem',
-				paddingTop: '2rem',
-				paddingBottom: {
-					xs: 0,
-					sm: '4rem',
-				},
-				paddingX: '1rem',
-				width: '80%',
-				margin: 'auto',
-				maxHeight: '60vh',
-				overflowY: 'scroll',
-				scrollbarWidth: 'thin',
-			}}
+			sx={ModalStyle.stackContainerScroll		
+			}
 		>
 			<ParagraphModal>
 				Read the paragraph about meals of the day and then decide if the
@@ -130,7 +119,7 @@ export function Content() {
 						}}
 					>
 						<ParagraphModal>
-							<span style={{ fontWeight: 'bold' }}>{key}.</span>{' '}
+							<span style={ModalStyle.textBold}>{key}.</span>{' '}
 							{questions[key]}
 						</ParagraphModal>
 						<Stack

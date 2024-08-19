@@ -14,6 +14,7 @@ import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import img1 from '@/assets/modalMedia/A1/unit-3/page-3/modal_5_1.png'
 import img2 from '@/assets/modalMedia/A1/unit-3/page-3/modal_5_2.png'
 import useInput from '../../../useInput'
+import { ModalStyle } from '../../../unit3-ModalStyle'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -50,29 +51,16 @@ export function Content() {
 
 	const [answersLike, changeAnswersLike] = useInput({ answersList })
 	const [answersDontLike, changeAnswersDontLike] = useInput({ answersList })
-/* 
+	/* 
     control
-    
+
 	useEffect(() => {
 		console.log('Like', answersLike)
 		console.log('Dont Like', answersDontLike)
 	}, [answersLike, answersDontLike])
  */
 	return (
-		<Box
-			sx={{
-				display: 'flex',
-				flexDirection: 'column',
-				gap: '2rem',
-				paddingTop: '2rem',
-				paddingBottom: {
-					xs: 0,
-					sm: '2rem',
-				},
-				width: '75%',
-				margin: 'auto',
-			}}
-		>
+		<Box sx={ModalStyle.boxContainer}>
 			<ParagraphModal>
 				Write a list of items you LIKE and DON’ T LIKE then share it with your
 				classmates
@@ -84,13 +72,13 @@ export function Content() {
 					gap: '5rem',
 				}}
 			>
-				<Stack sx={{ gap: '1rem', alignItems: 'center' }}>
+				<Stack sx={ModalStyle.stackColumn}>
 					<img src={img1} alt='image' width='66px' />
 
 					{questions.map((key) => (
 						<Stack key={key} direction='row'>
 							<ParagraphModal>
-								<span style={{ fontWeight: 'bold' }}>{key} .</span>
+								<span style={ModalStyle.textBold}>{key} .</span>
 							</ParagraphModal>
 							<TextField
 								id={`standard-basic-${key}`}
@@ -109,7 +97,7 @@ export function Content() {
 					{questions.map((key) => (
 						<Stack key={key} direction='row'>
 							<ParagraphModal>
-								<span style={{ fontWeight: 'bold' }}>{key} .</span>
+								<span style={ModalStyle.textBold}>{key} .</span>
 							</ParagraphModal>
 							<TextField
 								id={`standard-basic-${key}`}
