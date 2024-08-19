@@ -1,5 +1,5 @@
 import { Box } from "@mui/material";
-import imagen from "../../assets/imgBookPages/bookheader.png";
+import imagen from "../../../../../public/bookheader.png";
 
 export default function BookHeader() {
   return (
@@ -11,11 +11,11 @@ export default function BookHeader() {
       }}
     >
       <Box sx={{ width: "90%", margin: "0 auto" }}>
-        <a href="http://localhost:5173/homeTeacher/contenido">
+        <a href="/homeTeacher/unit1">
           <img
             src={imagen}
             alt=""
-            style={{ width: "120px", height: "100px", objectFit: "cover" }}
+            style={{ width: "7.5rem", height: "6.25rem", objectFit: "cover" }}
           />
         </a>
       </Box>
