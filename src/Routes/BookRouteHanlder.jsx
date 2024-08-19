@@ -18,7 +18,6 @@ export default function BookRouteHandler() {
 				<BookHeader/>
 				<NavigationLayout current={currentPage} pages={numberOfPages}>
 
-					{/* <BookHeader /> */}
 					<PageContainer
 						firstPage={information.firstPage}
 						secondPage={information.secondPage}
