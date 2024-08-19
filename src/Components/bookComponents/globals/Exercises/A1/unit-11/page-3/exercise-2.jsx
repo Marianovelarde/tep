@@ -43,43 +43,28 @@ export function Content() {
 	}
 	return (
 		<Box sx={{display:'flex',flexDirection:'column',paddingLeft:'2rem',gap:'2rem',paddingTop:'1rem',paddingBottom:'2rem'}}>
-			<Box sx={{ display: 'flex', rowGap: '4rem', columnGap: '5rem' }}>
-				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem', width:'350px'}}>
-					<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+			<Box sx={{ display: 'flex', flexDirection:'column',rowGap: '4rem', alignItems:'center', columnGap: '5rem' }}>
+			<img alt='Alex'/>
+				<Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '7rem' }}>
+					<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem' }}>
 						<Typography sx={{ fontSize: '16px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
-							What did Alex's band win in 2008?
+							<b>What did Alex's band win in 2008?</b>
 						</Typography>
+						<Box sx={{ display: 'flex', flexDirection:'column', alignItems:'flex-start',gap: '1rem' }}>
+							<p>A) A trip to Thailand</p>
+							<p>B) A music competition</p>
+							<p>C) A chance to record an album</p>
+						</Box>
 					</Box>
-					<input style={{ maxWidth: '8.375rem', height: '1.8125rem', borderRadius: '1.25rem', display: 'flex', textAlign: 'center', border: '1px solid black' }} value={ answer[0] || ''} type="text" disabled />
-					<Box sx={{ display: 'flex', gap: '1rem', paddingTop:'10px' }}>
-						<Button variant='text' onClick={() => { changeAnswer(0,'A trip to Thailand') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-							A trip to Thailand
-						</Button>
-						<Button variant='text' onClick={() => { changeAnswer(0,'A music competition')}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-							A music competition
-						</Button>
-						<Button variant='text' onClick={() => { changeAnswer(0,'A chance to record an album')}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-							A chance to record an album
-						</Button>
-					</Box>
-				</Box>
-				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
-					<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+					<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem' }}>
 						<Typography sx={{ fontSize: '16px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
-						When did Alex achieve his dream?
+						<b>When did Alex achieve his dream?</b>
 						</Typography>
-					</Box>
-					<input style={{ maxWidth: '8.375rem', height: '1.8125rem', borderRadius: '1.25rem', display: 'flex', textAlign: 'center', border: '1px solid black' }} value={ answer[1] || ''} type="text" disabled />
-					<Box sx={{ display: 'flex', gap: '1rem' }}>
-						<Button variant='text' onClick={() => { changeAnswer(1,'In 2008') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-							In 2008
-						</Button>
-						<Button variant='text' onClick={() => { changeAnswer(1,'In 2015')}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-							In 2015
-						</Button>
-						<Button variant='text' onClick={() => { changeAnswer(1,'When he was 15')}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-							When he was 15						
-						</Button>
+						<Box sx={{ display: 'flex', flexDirection:'column', alignItems:'flex-start',gap: '1rem' }}>
+							<p>A) In 2008</p>
+							<p>B) In 2015</p>
+							<p>C) When he was 15</p>					
+						</Box>
 					</Box>
 				</Box>
 			</Box>

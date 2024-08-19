@@ -3,7 +3,7 @@ import Modal from '@mui/material/Modal';
 import * as React from 'react';
 import QuizIcon from '@mui/icons-material/Quiz';
 import { MenuItem, ListItemIcon, ListItemText, Typography } from '@mui/material';
-import exerciseImage from 'C:/Users/Mary Cairo/Desktop/TEP-Frontend/src/assets/modalMedia/A1/unit-12/exercise1-unit-12.png';
+import exerciseImage from '@/assets/modalMedia/A1/unit-12/exercise1-unit-12.png';
 import ModalExercises from '@/Components/ModalExercises/ModalExercises';
 import { useState } from 'react';
 
@@ -145,7 +145,7 @@ export function Content() {
   </Box>
 
   <Box sx={{ display: 'flex', alignItems: 'flex-start' }}>
-    <Box sx={{ marginRight: '8px, ',  fontSize: '13px' }}>
+    <Box sx={{ marginRight: '8px',  fontSize: '13px' }}>
       <b>5.</b>
     </Box>
     <Box sx={{ display: 'flex', flexDirection: 'column' }}>

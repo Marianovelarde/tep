@@ -1,6 +1,6 @@
 /* 
 
-        Usa el reproductor nativo del navegador, toma el ancho del contenedor
+        Usa el reproductor nativo del navegador, por defecto toma el ancho del contenedor
 
         Ejemplo 
         import u3_m2 from "../src/assets/modalMedia/A1/unit-3/audios/A1_Unit_3_Modal_2.mp3"
@@ -8,9 +8,9 @@
         <AudioPlayer archive={u3_m2} />
 
 */
-export default function AudioPlayer({ archive }) {
+export default function AudioPlayer({ archive, width = '100%' }) {
 	return (
-		<audio controls style={{ width: '100%' }}>
+		<audio controls style={{ width: width }}>
 			<source
 				id='audio-player'
 				name='audio-player'

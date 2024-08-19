@@ -9,7 +9,7 @@ export const getA1Pages = () => {
 		'unit-1': {
 			'page-1': {
 				firstPage: null,
-				secondPage: null
+				secondPage: null,
 			},
 			'page-2': {
 				firstPage: {
@@ -22,34 +22,40 @@ export const getA1Pages = () => {
 					],
 				},
 				secondPage: {
-					exercises: [
-						{ element: 'exercise-4', title: 'Introduce Yourself' }
-						
-					],
+					exercises: [{ element: 'exercise-4', title: 'Introduce Yourself' }],
 				},
 			},
 			'page-3': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-6', title: 'Nationalities and countries' }
+						{ element: 'exercise-6', title: 'Nationalities and countries' },
 					],
 				},
 				secondPage: {
 					exercises: [
 						{ element: 'exercise-7', title: 'Grammar Exercise:' },
-						{ element: 'exercise-8', title: 'Pronunciation Exercise: Stressed Syllables' },
+						{
+							element: 'exercise-8',
+							title: 'Pronunciation Exercise: Stressed Syllables',
+						},
 					],
 				},
 			},
 			'page-4': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-9', title: 'Reading Activity: Comprehension Questions' }
+						{
+							element: 'exercise-9',
+							title: 'Reading Activity: Comprehension Questions',
+						},
 					],
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-10', title: 'Listening Exercise: Identify Nationalities' },
+						{
+							element: 'exercise-10',
+							title: 'Listening Exercise: Identify Nationalities',
+						},
 						{ element: 'exercise-11', title: 'People You Know' },
 					],
 				},
@@ -57,10 +63,10 @@ export const getA1Pages = () => {
 			'page-5': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Greetings and Introductions' }
+						{ element: 'exercise-1', title: 'Greetings and Introductions' },
 					],
 				},
-				secondPage: null
+				secondPage: null,
 			},
 		},
 
@@ -117,18 +123,16 @@ export const getA1Pages = () => {
 
 		'unit-3': {
 			'page-1': {
-				firstPage: {
-					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines ' },
-						{ element: 'exercise-1', title: 'Answer question ' },
-					],
-				},
+				firstPage: null,
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines  ' },
 						{
 							element: 'exercise-1',
-							title: 'Answer question ',
+							title: '1.- Vocabulary exercise: match food with quantities',
+						},
+						{
+							element: 'exercise-2',
+							title: '2.- Speaking: What do you have for breakfast? ',
 						},
 					],
 				},
@@ -137,16 +141,15 @@ export const getA1Pages = () => {
 				firstPage: {
 					exercises: [
 						{
-							element: 'exercise-1',
-							title: 'Match the routines page 2',
+							element: 'exercise-3',
+							title: '3.- Reading: Meals of the day',
 						},
-						{ element: 'exercise-1', title: 'Answer question page 2' },
 					],
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 2' },
-						{ element: 'exercise-1', title: 'Answer question page 2' },
+						{ element: 'exercise-4-a', title: '4.a. - Grammar Focus:' },
+						{ element: 'exercise-4-b', title: '4.b. - Grammar Focus:' },
 					],
 				},
 			},
@@ -199,10 +202,10 @@ export const getA1Pages = () => {
 						{ element: 'exercise-1', title: 'Answer question page 6' },
 					],
 				},
-				secondPage: null
+				secondPage: null,
 			},
-		}, 
-		
+		},
+
 		'unit-4': {
 			'page-1': {
 				firstPage: {
@@ -295,7 +298,6 @@ export const getA1Pages = () => {
 				},
 			},
 
-
 			'page-7': {
 				firstPage: {
 					exercises: [
@@ -333,8 +335,8 @@ export const getA1Pages = () => {
 				},
 				secondPage: null,
 			},
-		}, 
-		
+		},
+
 		'unit-5': {
 			'page-1': {
 				firstPage: {
@@ -384,8 +386,8 @@ export const getA1Pages = () => {
 					],
 				},
 			},
-		}, 
-		
+		},
+
 		'unit-6': {
 			'page-1': {
 				firstPage: {
@@ -435,17 +437,14 @@ export const getA1Pages = () => {
 					],
 				},
 			},
-		}, 
-		
+		},
+
 		'unit-7': {
 			'page-1': {
 				firstPage: null,
-					
-				
+
 				secondPage: {
-					exercises: [
-						{ element: 'exercise-2', title: 'Speak up!' },
-					],
+					exercises: [{ element: 'exercise-2', title: 'Speak up!' }],
 				},
 			},
 			'page-2': {
@@ -479,8 +478,8 @@ export const getA1Pages = () => {
 					],
 				},
 			},
-		}, 
-		
+		},
+
 		'unit-8': {
 			'page-1': {
 				firstPage: {
@@ -530,59 +529,48 @@ export const getA1Pages = () => {
 					],
 				},
 			},
-		}, 
-		
+		},
+
 		'unit-9': {
 			'page-1': {
-				firstPage: {
-					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines ' },
-						{ element: 'exercise-1', title: 'Answer question ' },
-					],
-				},
+				firstPage: null,
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines  ' },
+						{ element: 'exercise-1', title: '1.- Speak up!' },
 						{
-							element: 'exercise-1',
-							title: 'Answer question ',
+							element: 'exercise-2',
+							title: '2.- Word search',
 						},
 					],
 				},
 			},
 			'page-2': {
-				firstPage: {
-					exercises: [
-						{
-							element: 'exercise-1',
-							title: 'Match the routines page 2',
-						},
-						{ element: 'exercise-1', title: 'Answer question page 2' },
-					],
-				},
+				firstPage: null,
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 2' },
-						{ element: 'exercise-1', title: 'Answer question page 2' },
+						{ element: 'exercise-1', title: 'Activity 1: True or False' },
 					],
 				},
 			},
 			'page-3': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 3' },
-						{ element: 'exercise-1', title: 'Answer question page 3' },
+						{
+							element: 'exercise-1',
+							title: 'Use the vocabulary words to complete the sentences.',
+						},
+						{
+							element: 'exercise-5',
+							title: '5.- Listening Activity: Weather and Seasons Tour',
+						},
 					],
 				},
 				secondPage: {
-					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 3' },
-						{ element: 'exercise-1', title: 'Answer question page 3' },
-					],
+					exercises: [{ element: 'exercise-6', title: '6.- SPEAK UP!' }],
 				},
 			},
-		}, 
-		
+		},
+
 		'unit-10': {
 			'page-1': {
 				firstPage: {
@@ -632,8 +620,8 @@ export const getA1Pages = () => {
 					],
 				},
 			},
-		}, 
-		
+		},
+
 		'unit-11': {
 			'page-1': {
 				firstPage: null,
@@ -662,66 +650,52 @@ export const getA1Pages = () => {
 					],
 				},
 			},
-		}, 
-		
+		},
+
 		'unit-12': {
 			'page-1': {
 				firstPage: null,
-				secondPage: null
+				secondPage: null,
 			},
 			'page-2': {
-				firstPage: null, 
+				firstPage: null,
 
 				secondPage: {
-					exercises: [
-						{ element: 'exercise-1', title: 'READING' },
-					],
+					exercises: [{ element: 'exercise-1', title: 'READING' }],
 				},
 			},
 			'page-3': {
 				firstPage: null,
-				secondPage: null 
+				secondPage: null,
 			},
-		
 
-		'page-4': {
-			firstPage: null,
-			secondPage: {
-				exercises: [
-					{ element: 'exercise-2', title: 'WORD POWER' },
-				 ],
-			},		
-		},
+			'page-4': {
+				firstPage: null,
+				secondPage: {
+					exercises: [{ element: 'exercise-2', title: 'WORD POWER' }],
+				},
+			},
 
-		'page-5': {
-			firstPage: {
-				exercises: [
-					{ element: 'exercise-3', title: 'WORD POWER' },
-				 ],
-			},		
-			secondPage: {
-				exercises: [
-					{ element: 'exercise-4', title: 'WORD POWER' },
-				 ],
-			},		
-		},
-		'page-6': {
-			firstPage: {
-				exercises: [
-					{ element: 'exercise-5', title: 'WORD POWER' },
-				 ],
-			},		
-			secondPage: null,
-		},
+			'page-5': {
+				firstPage: {
+					exercises: [{ element: 'exercise-3', title: 'WORD POWER' }],
+				},
+				secondPage: {
+					exercises: [{ element: 'exercise-4', title: 'WORD POWER' }],
+				},
+			},
+			'page-6': {
+				firstPage: {
+					exercises: [{ element: 'exercise-5', title: 'WORD POWER' }],
+				},
+				secondPage: null,
+			},
 
-		'page-7': {
-			firstPage: null,
-			secondPage: null,
+			'page-7': {
+				firstPage: null,
+				secondPage: null,
+			},
 		},
-		
-	},
-
-		
 	}
 	return pages
 }
