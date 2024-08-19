@@ -2,7 +2,6 @@ import { Box, Stack } from "@mui/material";
 import { useNavigate, useLocation } from "react-router-dom";
 import ArrowLeft from "../Icons/ArrowLeft";
 import ArrowRight from "../Icons/ArrowRight";
-import BookHeader from "../Components/BookHeader/BookHeader";
 import ModalActivitySound from "../Components/bookComponents/a1/ui/titles/ModalActivitySound";
 const maxPagesPerUnit = {
   unit1: 10,
@@ -57,7 +56,6 @@ export const PageLibro = ({ Page }) => {
         position: "relative",
       }}
     >
-      <BookHeader />
       {currentPage > 1 && (
         <Box
           sx={{

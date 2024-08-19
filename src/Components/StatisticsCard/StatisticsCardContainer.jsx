@@ -1,13 +1,13 @@
 import React, { useState } from 'react'
 import { useSelector } from 'react-redux'
-import { selectStatistics } from '@/Redux/Slices/tableStatisticsSlice'
+import { selectItems  } from '@/Redux/Slices/tableStatisticsSlice'
 import StatisticsCard from './StatisticsCard'
 import { Box, Pagination, useMediaQuery } from '@mui/material'
 import { useTheme } from '@emotion/react'
 import { StatisticsCardMobile } from '..'
 
 export default function StatisticsCardContainer() {
-	const activities = useSelector(selectStatistics)
+	const activities = useSelector(selectItems)
 	const [page, setPage] = useState(1)
 
 	const itemsPerPage = 2

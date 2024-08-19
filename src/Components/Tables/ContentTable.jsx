@@ -1,5 +1,5 @@
-import React from 'react'
-import { useSelector } from 'react-redux'
+import React, { useEffect } from 'react'
+import { useSelector, useDispatch } from 'react-redux'
 import {
 	Table,
 	TableBody,
@@ -13,17 +13,22 @@ import {
 	useMediaQuery,
 } from '@mui/material'
 import OpenInNewIcon from '@mui/icons-material/OpenInNew'
-import { selectItems } from '../../Redux/Slices/tableSlice'
+import { selectItems, fetchUnitsForBook } from '../../Redux/Slices/tableSlice'
 import { useTheme } from '@emotion/react'
 import { Link as RouterLink } from 'react-router-dom'
-import { selectBook } from '@/Redux/Slices/bookSlice'
+
+
 
 export default function ContentTable() {
 	const theme = useTheme()
 	const isDesktop = useMediaQuery(theme.breakpoints.up('md'))
-
 	const items = useSelector(selectItems)
-	const selectedBook = useSelector((state) => state.books.selectedBook)
+	const dispatch = useDispatch()
+
+	// Dispatch para generar las unidades basadas en el libro seleccionado
+	useEffect(() => {
+		dispatch(fetchUnitsForBook())
+	}, [dispatch])
 
 	return (
 		<TableContainer
@@ -91,7 +96,7 @@ export default function ContentTable() {
 					{items.map((item) => (
 						<TableRow key={item.id}>
 							<TableCell sx={{ textAlign: 'center' }}>
-								<Link href='#' color='inherit'>
+								<Link href={item.link} color='inherit'>
 									<OpenInNewIcon
 										sx={{ fontSize: isDesktop ? '16px' : '12px' }}
 									/>
@@ -139,7 +144,7 @@ export default function ContentTable() {
 							>
 								<Link
 									component={RouterLink}
-									to={`/homeStudent/content/activities/${selectedBook.id}`}
+									to={`/homeStudent/content/activities/${item.id}`}
 									color='inherit'
 									underline='hover'
 									sx={{

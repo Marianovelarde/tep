@@ -1,24 +1,36 @@
 import { createSlice } from '@reduxjs/toolkit'
+import { selectBook } from './bookSlice'
 
 const initialState = {
-	items: Array.from({ length: 5 }, (_, index) => ({
-		id: index + 1,
-		unit: `Unit ${index + 1}`,
-		vocabularyExercise: `Vocabulary Exercise ${index + 1}`,
-		taskProgress: 100, // Todos los porcentajes al 100%
-		status: 'Terminado', // Status configurado como "Terminado"
-		deadline: new Date(Date.now() + (index + 1) * 86400000).toLocaleDateString(),
-	})),
+	items: [], // Inicialmente vacío, se llenará dinámicamente
 }
 
-const tableStatisticsSlice = createSlice({
-	name: 'tableStatistics',
+const tableSlice = createSlice({
+	name: 'table',
 	initialState,
 	reducers: {
-		// Puedes agregar más reducers si los necesitas
+		setItems: (state, action) => {
+			state.items = action.payload
+		},
 	},
 })
 
-export const selectStatistics = (state) => state.tableStatistics.items
+export const { setItems } = tableSlice.actions
 
-export default tableStatisticsSlice.reducer
+export const fetchUnitsForBook = () => (dispatch, getState) => {
+	const selectedBook = selectBook(getState())
+	if (!selectedBook) return
+
+	const items = Array.from({ length: 12 }, (_, index) => ({
+		id: index + 1,
+		unit: `Unidad ${index + 1}`,
+		status: index % 2 === 0 ? 'En progreso' : 'Pendiente',
+		link: `book/${selectedBook.bookCode}/unit-${index + 1}/page-1`,
+	}))
+
+	dispatch(setItems(items))
+}
+
+export const selectItems = (state) => state.table.items
+
+export default tableSlice.reducer
