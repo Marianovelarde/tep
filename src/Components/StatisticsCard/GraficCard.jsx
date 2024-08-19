@@ -6,11 +6,11 @@ import {
 } from '@mui/material'
 import React from 'react'
 import { useSelector } from 'react-redux'
-import { selectStatistics } from '../../Redux/Slices/tableStatisticsSlice'
+import { selectItems } from '../../Redux/Slices/tableStatisticsSlice'
 
 export default function GraficCard() {
 	// Obtener las tareas desde Redux
-	const tasks = useSelector(selectStatistics)
+	const tasks = useSelector(selectItems)
 
 	// Calcular el porcentaje de progreso total
 	const totalProgress =
