@@ -144,7 +144,6 @@ export const getA1Pages = () => {
 							element: 'exercise-3',
 							title: '3.- Reading: Meals of the day',
 						},
-						
 					],
 				},
 				secondPage: {
@@ -534,51 +533,40 @@ export const getA1Pages = () => {
 
 		'unit-9': {
 			'page-1': {
-				firstPage: {
-					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines ' },
-						{ element: 'exercise-1', title: 'Answer question ' },
-					],
-				},
+				firstPage: null,
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines  ' },
+						{ element: 'exercise-1', title: '1.- Speak up!' },
 						{
-							element: 'exercise-1',
-							title: 'Answer question ',
+							element: 'exercise-2',
+							title: '2.- Word search',
 						},
 					],
 				},
 			},
 			'page-2': {
-				firstPage: {
-					exercises: [
-						{
-							element: 'exercise-1',
-							title: 'Match the routines page 2',
-						},
-						{ element: 'exercise-1', title: 'Answer question page 2' },
-					],
-				},
+				firstPage: null,
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 2' },
-						{ element: 'exercise-1', title: 'Answer question page 2' },
+						{ element: 'exercise-1', title: 'Activity 1: True or False' },
 					],
 				},
 			},
 			'page-3': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 3' },
-						{ element: 'exercise-1', title: 'Answer question page 3' },
+						{
+							element: 'exercise-1',
+							title: 'Use the vocabulary words to complete the sentences.',
+						},
+						{
+							element: 'exercise-5',
+							title: '5.- Listening Activity: Weather and Seasons Tour',
+						},
 					],
 				},
 				secondPage: {
-					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 3' },
-						{ element: 'exercise-1', title: 'Answer question page 3' },
-					],
+					exercises: [{ element: 'exercise-6', title: '6.- SPEAK UP!' }],
 				},
 			},
 		},
