@@ -146,24 +146,19 @@ export const getA1Pages = () => {
 						},
 					],
 				},
-				secondPage: {
+				secondPage: null,
+			},
+			'page-3': {
+				firstPage: {
 					exercises: [
 						{ element: 'exercise-4-a', title: '4.a. - Grammar Focus:' },
 						{ element: 'exercise-4-b', title: '4.b. - Grammar Focus:' },
 					],
 				},
-			},
-			'page-3': {
-				firstPage: {
-					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 3' },
-						{ element: 'exercise-1', title: 'Answer question page 3' },
-					],
-				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 3' },
-						{ element: 'exercise-1', title: 'Answer question page 3' },
+						{ element: 'exercise-5', title: '5. Writing Exercise' },
+						{ element: 'exercise-7', title: '7. Listening Exercise: Identify Food Items' },
 					],
 				},
 			},

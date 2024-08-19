@@ -55,7 +55,7 @@ export function Content() {
 		4: '',
 	}
 
-	const { answers, changeAnswers } = useInput({ answersList })
+	const [answers, changeAnswers] = useInput({ answersList })
 	
 	return (
 		<Stack

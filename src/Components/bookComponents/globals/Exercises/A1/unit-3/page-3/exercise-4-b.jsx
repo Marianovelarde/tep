@@ -11,8 +11,8 @@ import {
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import { useState } from 'react'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
-import img1 from '@/assets/modalMedia/A1/unit-3/page-2/modal_4_1.webp'
-import img2 from '@/assets/modalMedia/A1/unit-3/page-2/modal_4_2.webp'
+import img1 from '@/assets/modalMedia/A1/unit-3/page-3/modal_4_1.webp'
+import img2 from '@/assets/modalMedia/A1/unit-3/page-3/modal_4_2.webp'
 import useInput from '../../../useInput'
 
 export default function BasicModal({ exercise }) {
@@ -51,7 +51,7 @@ export function Content() {
 
 	const answersList = { 1: '', 2: '' }
 
-	const { answers, changeAnswers } = useInput({ answersList })
+	const [answers, changeAnswers] = useInput({ answersList })
 
 	return (
 		<Box

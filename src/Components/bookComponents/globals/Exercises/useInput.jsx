@@ -20,9 +20,10 @@ export default function useInput({ answersList }) {
 		}))
 	}
 
+	// control
 	useEffect(() => {
 		console.log(answers)
 	}, [answers])
 
-	return { answers, changeAnswers }
+	return [ answers, changeAnswers ]
 }
