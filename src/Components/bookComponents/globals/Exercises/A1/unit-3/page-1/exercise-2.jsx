@@ -29,7 +29,7 @@ export default function BasicModal({ exercise }) {
 				<ModalExercises
 					close={handleClose}
 					Content={Content}
-					exerciseTitle={'1.- Vocabulary exercise: match food with quantities'}
+					exerciseTitle={'2.- Speaking: What do you have for breakfast ?'}
 				/>
 			</Modal>
 		</>

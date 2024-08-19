@@ -34,7 +34,7 @@ export default function BasicModal({ exercise }) {
 				<ModalExercises
 					close={handleClose}
 					Content={Content}
-					exerciseTitle={'1.- Vocabulary exercise: match food with quantities'}
+					exerciseTitle={'3.- Reading: Meals of the day'}
 				/>
 			</Modal>
 		</>

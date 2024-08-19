@@ -8,8 +8,9 @@ import {
 	TextField,
 } from '@mui/material'
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
+import useInput from '../../../useInput'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -32,7 +33,7 @@ export default function BasicModal({ exercise }) {
 				<ModalExercises
 					close={handleClose}
 					Content={Content}
-					exerciseTitle={'1.- Vocabulary exercise: match food with quantities'}
+					exerciseTitle={'4.- Grammar Focus:'}
 				/>
 			</Modal>
 		</>
@@ -47,24 +48,15 @@ export function Content() {
 		4: "They.(like/don't like). studying at night",
 	}
 
-	const [answers, setAnswers] = useState({
+	const answersList = {
 		1: '',
 		2: '',
 		3: '',
 		4: '',
-	})
-
-	const changeAnswers = (questionNumber, value) => {
-		setAnswers((prevAnswers) => ({
-			...prevAnswers,
-			[questionNumber]: value,
-		}))
 	}
 
-	useEffect(() => {
-		console.log(answers)
-	}, [answers])
-
+	const { answers, changeAnswers } = useInput({ answersList })
+	
 	return (
 		<Stack
 			direction='column'
