@@ -66,19 +66,10 @@ export const getA1Pages = () => {
 
 		'unit-2': {
 			'page-1': {
-				firstPage: {
-					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines ' },
-						{ element: 'exercise-1', title: 'Answer question ' },
-					],
-				},
+				firstPage: null,
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines  ' },
-						{
-							element: 'exercise-1',
-							title: 'Answer question ',
-						},
+						{ element: 'exercise-1', title: 'Vocabulary Exercise' },
 					],
 				},
 			},
@@ -86,31 +77,45 @@ export const getA1Pages = () => {
 				firstPage: {
 					exercises: [
 						{
-							element: 'exercise-1',
-							title: 'Match the routines page 2',
+							element: 'exercise-2',
+							title: "Fill in the blanks with 'it's' or 'it's not'",
 						},
-						{ element: 'exercise-1', title: 'Answer question page 2' },
+						{ element: 'exercise-3', title: "Rewrite the sentences using 'it's not'" },
 					],
 				},
-				secondPage: {
-					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 2' },
-						{ element: 'exercise-1', title: 'Answer question page 2' },
-					],
-				},
+				secondPage: null,
 			},
 			'page-3': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 3' },
-						{ element: 'exercise-1', title: 'Answer question page 3' },
+						{ element: 'exercise-4', title: 'Replace the Nouns with the Correct Personal Pronouns' },
+						{ element: 'exercise-5', title: 'Choose the Correct Possessive Adjective' },
 					],
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 3' },
-						{ element: 'exercise-1', title: 'Answer question page 3' },
+						{ element: 'exercise-6', title: 'Possessions and Common Objects' }
 					],
+				},
+			},
+			'page-4': {
+				firstPage: {
+					exercises: [
+						{ element: 'exercise-7', title: 'Writing exercise' }					],
+				},
+				secondPage: null,
+			},
+			'page-5': {
+				firstPage: {
+					exercises: [
+						{ element: 'exercise-11', title: 'Listening Exercise: Numbers and Objects' }					],
+				},
+				secondPage: null,
+			},
+			'page-6': {
+				firstPage: {
+					exercises: [
+						{ element: 'exercise', title: 'Describing a photo: saying where things are' }					],
 				},
 			},
 		},
