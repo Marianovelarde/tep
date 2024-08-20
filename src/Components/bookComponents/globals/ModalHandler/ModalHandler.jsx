@@ -3,7 +3,6 @@ import Menu from '@mui/material/Menu'
 import { useState, useEffect, Suspense } from 'react'
 import { useParams } from 'react-router-dom'
 import { MenuBook } from '@mui/icons-material'
-
 import { Colors } from '@/utils/Colors'
 import { Typography } from '@mui/material'
 
@@ -64,20 +63,22 @@ const CustomMenuItem = ({ exercise, closeMenu }) => {
 	const newBook = book.toUpperCase()
 
 	useEffect(() => {
+		const modules = import.meta.glob('../Exercises/*/*/*/*.jsx')
+
 		const loadModalComponent = async () => {
-			try {
-				const { default: Component } = await import(
-					`../Exercises/${newBook}/${unit}/${page}/${exercise.element}`
-				)
+			const filePath = `../Exercises/${newBook}/${unit}/${page}/${exercise.element}.jsx`
+			const module = modules[filePath]
+			if (module) {
+				const { default: Component } = await module()
 				setModalComponent(() => Component)
-			} catch (err) {
-				console.error('Failed to load component:', err)
+			} else {
+				console.error('Failed to load component:', filePath)
 				setError(true)
 			}
 		}
 
 		loadModalComponent()
-	}, [book, unit, page, exercise.element])
+	}, [newBook, unit, page, exercise.element])
 
 	if (error) {
 		return <div>Exercise not found.</div>

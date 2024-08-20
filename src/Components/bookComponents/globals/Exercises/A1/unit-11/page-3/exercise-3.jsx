@@ -43,43 +43,28 @@ export function Content() {
 	}
 	return (
 		<Box sx={{display:'flex',flexDirection:'column',paddingLeft:'2rem',gap:'2rem',paddingTop:'1rem',paddingBottom:'2rem'}}>
-			<Box sx={{ display: 'flex', rowGap: '4rem', columnGap: '5rem' }}>
-				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem'}}>
-					<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+			<Box sx={{ display: 'flex', flexDirection:'column',rowGap: '4rem', alignItems:'center', columnGap: '5rem' }}>
+			<img alt='Lin'/>
+				<Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '7rem' }}>
+					<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem' }}>
 						<Typography sx={{ fontSize: '16px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
-							How many countrys did Lin visit in one year?
+							<b>How many countries did Lin visit in one year?</b>
 						</Typography>
+						<Box sx={{ display: 'flex', flexDirection:'column', alignItems:'flex-start',gap: '1rem' }}>
+							<p>A) 5</p>
+							<p>B) 10</p>
+							<p>C) 15</p>
+						</Box>
 					</Box>
-					<input style={{ maxWidth: '8.375rem', height: '1.8125rem', borderRadius: '1.25rem', display: 'flex', textAlign: 'center', border: '1px solid black' }} value={ answer[0] || ''} type="text" disabled />
-					<Box sx={{ display: 'flex', gap: '1rem'}}>
-						<Button variant='text' onClick={() => { changeAnswer(0,'5') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-							5
-						</Button>
-						<Button variant='text' onClick={() => { changeAnswer(0,'10')}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-							10
-						</Button>
-						<Button variant='text' onClick={() => { changeAnswer(0,'15')}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-							15
-						</Button>
-					</Box>
-				</Box>
-				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
-					<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+					<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem' }}>
 						<Typography sx={{ fontSize: '16px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
-						What did Lin learn from her experience?
+						<b>What did Lin learn from her experience?</b>
 						</Typography>
-					</Box>
-					<input style={{ maxWidth: '8.375rem', height: '1.8125rem', borderRadius: '1.25rem', display: 'flex', textAlign: 'center', border: '1px solid black' }} value={ answer[1] || ''} type="text" disabled />
-					<Box sx={{ display: 'flex', gap: '1rem' }}>
-						<Button variant='text' onClick={() => { changeAnswer(1,'Music') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-							Music
-						</Button>
-						<Button variant='text' onClick={() => { changeAnswer(1,'Cooking')}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-							Cooking
-						</Button>
-						<Button variant='text' onClick={() => { changeAnswer(1,'Independence and bravery')}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
-							Independence and bravery					
-						</Button>
+						<Box sx={{ display: 'flex', flexDirection:'column', alignItems:'flex-start',gap: '1rem' }}>
+							<p>A) Music</p>
+							<p>B) Cooking</p>
+							<p>C) Independence and bravery</p>					
+						</Box>
 					</Box>
 				</Box>
 			</Box>
