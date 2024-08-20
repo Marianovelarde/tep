@@ -461,50 +461,43 @@ export const getA1Pages = () => {
 				},
 			},
 			'page-2': {
-				firstPage: {
-					exercises: [
-						{
-							element: 'exercise-1',
-							title: 'Match the routines page 2',
-						},
-						{ element: 'exercise-1', title: 'Answer question page 2' },
-					],
-				},
+				firstPage: null,
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 2' },
-						{ element: 'exercise-1', title: 'Answer question page 2' },
+						{ element: 'exercise-4', title: 'Complete the sentences with the correct word in parenthesis.' },
+						{ element: 'exercise-5', title: 'Vocabulary Focus' },
 					],
 				},
 			},
 			'page-3': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 3' },
-						{ element: 'exercise-1', title: 'Answer question page 3' },
+						{ element: 'exercise-6', title: 'Label the vocabulary words related to shopping and fashion with the correct images.' }
 					],
 				},
-				secondPage: {
-					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 3' },
-						{ element: 'exercise-1', title: 'Answer question page 3' },
-					],
-				},
+				secondPage: null
 			},
 
 			'page-4': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 3' },
-						{ element: 'exercise-1', title: 'Answer question page 3' },
+						{ element: 'exercise-7', title: 'Grammar Plus' },
+						{ element: 'exercise-8', title: 'Listening' },
 					],
 				},
+				secondPage: null
+			},
+			'page-5': {
+				firstPage: null,
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 3' },
-						{ element: 'exercise-1', title: 'Answer question page 3' },
+						{ element: 'exercise-9', title: 'Reading' },
 					],
 				},
+			},
+			'page-6': {
+				firstPage: null,
+				secondPage: null
 			},
 		}, 
 		

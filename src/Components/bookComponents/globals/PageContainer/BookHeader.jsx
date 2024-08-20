@@ -11,7 +11,7 @@ export default function BookHeader() {
       }}
     >
       <Box sx={{ width: "90%", margin: "0 auto" }}>
-        <a href="/homeTeacher/unit1">
+        <a href="/homeStudent/content/1">
           <img
             src={imagen}
             alt=""
