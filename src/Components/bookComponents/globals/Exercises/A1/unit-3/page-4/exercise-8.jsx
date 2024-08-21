@@ -1,4 +1,3 @@
-import Box from '@mui/material/Box'
 import Modal from '@mui/material/Modal'
 import QuizIcon from '@mui/icons-material/Quiz'
 import {
@@ -7,8 +6,6 @@ import {
 	ListItemText,
 	Button,
 	Stack,
-	ToggleButtonGroup,
-	ToggleButton,
 	ButtonGroup,
 } from '@mui/material'
 
@@ -17,9 +14,7 @@ import { useEffect, useState } from 'react'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import { Colors } from '@/utils/Colors'
 import { ModalStyle } from '../../../unit3-ModalStyle'
-import useCheckbox from '../../../useCheckbox'
-import { BorderBottom } from '@mui/icons-material'
-import useButtonMultiOption from '../../../useButtonMultiOption'
+import useButtonOverwrite from '../../../useButtonOverwrite'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -91,13 +86,8 @@ export function Content() {
 		5: '',
 	}
 
-	const [answers, changeAnswers] = useButtonMultiOption(answersList)
-	/* const handleClick = (index, newValue) => {
-		setAnswers((prevAnswers) => ({
-			...prevAnswers,
-			[index]: newValue,
-		}))
-	} */
+	const [answers, changeAnswers] = useButtonOverwrite(answersList)
+
 
 	
 
