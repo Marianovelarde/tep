@@ -170,8 +170,7 @@ export const getA1Pages = () => {
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-9', title: 'Match the routines page 4' },
-						{ element: 'exercise-1', title: 'Answer question page 4' },
+						{ element: 'exercise-9', title: '9.- Common Adverbs of Frequency:' },					
 					],
 				},
 			},

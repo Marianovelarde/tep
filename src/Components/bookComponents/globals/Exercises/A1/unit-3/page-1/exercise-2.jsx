@@ -7,7 +7,7 @@ import { useState } from 'react'
 import modalImg2 from '@/assets/modalMedia/A1/unit-3/page-1/modal_2.jpg'
 import AudioPlayer from '@/Components/bookComponents/globals/AudioPlayer'
 import audioModal from '@/assets/modalMedia/A1/unit-3/audio/A1_Unit_3_Modal_2.mp3'
-import { ModalStyle } from '../../../unit3-ModalStyle'
+import { ModalStyle } from '../../../ModalStyle'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)

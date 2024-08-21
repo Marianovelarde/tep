@@ -14,7 +14,7 @@ import { useEffect, useState } from 'react'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import { Colors } from '@/utils/Colors'
 import modalImg1 from '@/assets/modalMedia/A1/unit-3/page-1/modal_1.jpg'
-import { ModalStyle } from '../../../unit3-ModalStyle'
+import {ModalStyle} from '../../../ModalStyle'
 import useCheckbox from '../../../useCheckbox'
 
 export default function BasicModal({ exercise }) {
@@ -74,7 +74,7 @@ export function Content() {
 			<Stack
 				direction='row'
 				sx={{
-					width: '75%',
+					width: '100%',
 					justifyContent: 'space-between',
 					alignSelf: 'center',
 				}}

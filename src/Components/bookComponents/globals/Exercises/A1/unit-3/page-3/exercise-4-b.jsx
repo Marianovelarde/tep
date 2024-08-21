@@ -14,7 +14,7 @@ import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import img1 from '@/assets/modalMedia/A1/unit-3/page-3/modal_4_1.webp'
 import img2 from '@/assets/modalMedia/A1/unit-3/page-3/modal_4_2.webp'
 import useInput from '../../../useInput'
-import { ModalStyle } from '../../../unit3-ModalStyle'
+import { ModalStyle } from '../../../ModalStyle'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
