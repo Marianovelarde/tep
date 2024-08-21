@@ -40,4 +40,9 @@ export const ModalStyle = {
 		borderRadius: '4px',
 		marginRight: '1rem',
 	},
+
+	textButton: {
+		backgroundColor: 'transparent',
+		border: 'none',
+	},
 }

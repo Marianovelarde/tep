@@ -157,21 +157,20 @@ export const getA1Pages = () => {
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-5', title: '5. Writing Exercise' },
-						{ element: 'exercise-7', title: '7. Listening Exercise: Identify Food Items' },
+						{ element: 'exercise-5', title: '5.- Writing Exercise' },
+						{ element: 'exercise-7', title: '7.- Listening Exercise: Identify Food Items' },
 					],
 				},
 			},
 			'page-4': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 4' },
-						{ element: 'exercise-1', title: 'Answer question page 4' },
+						{ element: 'exercise-8', title: '8.- Vocabul ary Exercise: foods and Frequency' },
 					],
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 4' },
+						{ element: 'exercise-9', title: 'Match the routines page 4' },
 						{ element: 'exercise-1', title: 'Answer question page 4' },
 					],
 				},

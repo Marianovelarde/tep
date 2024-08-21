@@ -2,7 +2,7 @@
 
 	Modo de uso:
 	const answersList = { 1: '', 2: '' }
-	const { answers, changeAnswers } = useInput({ answersList })
+	const [ answers, changeAnswers ] = useInput({ answersList })
 
 	<TextField onChange={(event) => changeAnswers(key, event.target.value)} />
 
