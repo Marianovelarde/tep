@@ -1,24 +1,24 @@
-import { Box } from "@mui/material";
-import imagen from "../../../../../public/bookheader.png";
+import { useEffect, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import styles from './BookHeader.module.css'
+import imagen from '/bookheader.png'
 
 export default function BookHeader() {
-  return (
-    <Box
-      sx={{
-        width: "100%",
-        borderBottom: "1px solid #CCC",
-        marginBottom: "30px",
-      }}
-    >
-      <Box sx={{ width: "90%", margin: "0 auto" }}>
-        <a href="/homeTeacher/unit1">
-          <img
-            src={imagen}
-            alt=""
-            style={{ width: "7.5rem", height: "6.25rem", objectFit: "cover" }}
-          />
-        </a>
-      </Box>
-    </Box>
-  );
+	const { unit } = useParams()
+	const [customUnit, setCustomUnit] = useState('')
+	useEffect(() => {
+		setCustomUnit(unit.split('-').join(''))
+	}, [unit])
+
+	return (
+		<header className={styles.container}>
+			<Link
+				to={`/homeTeacher/${customUnit}`}
+				className={styles.link}
+				aria-label='go to unit view'
+			>
+				<img src={imagen} alt='' className={styles.image} />
+			</Link>
+		</header>
+	)
 }
