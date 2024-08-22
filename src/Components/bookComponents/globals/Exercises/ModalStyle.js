@@ -22,7 +22,7 @@ export const ModalStyle = {
 			sm: '4rem',
 		},
 		paddingX: '1rem',
-		width: '80%',
+		width: '90%',
 		margin: 'auto',
 		maxHeight: '60vh',
 		overflowY: 'scroll',

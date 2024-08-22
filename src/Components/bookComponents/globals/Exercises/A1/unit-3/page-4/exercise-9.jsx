@@ -44,10 +44,10 @@ export default function BasicModal({ exercise }) {
 
 export function Content() {
 	const questions = {
-		1: 'I_(often) go to bed late.',
-		2: 'She_(never) skips breakfast.',
-		3: 'They_(sometimes) walk to school.',
-		4: 'We_(always) star t our meetings on time.',
+		1: 'I_ (often) go to bed late.',
+		2: 'She_ (never) skips breakfast.',
+		3: 'They_ (sometimes) walk to school.',
+		4: 'We_ (always) star t our meetings on time.',
 	}
 	const questions2 = {
 		1: "(Use 'rarely')",
@@ -65,7 +65,7 @@ export function Content() {
 
 	const [answers, changeAnswers] = useInput({ answersList })
 	const [answers2, changeAnswers2] = useInput({ answersList2 })
-
+	
 	return (
 		<Stack sx={ModalStyle.stackContainerScroll}>
 			<ParagraphModal>
@@ -74,8 +74,7 @@ export function Content() {
 
 			<Stack
 				sx={{
-					marginTop: '1rem',
-					marginLeft: '1rem',
+					margin: '0 0 2rem 2rem',
 					gap: '1rem',
 				}}
 			>
@@ -103,22 +102,22 @@ export function Content() {
 
 			<Stack
 				sx={{
-					marginTop: '1rem',
-					marginLeft: '1rem',
+					marginTop: '0',
+					marginLeft: '2rem',
 					gap: '1rem',
 				}}
 			>
 				{Object.keys(questions2).map((key) => (
 					<ParagraphModal key={key}>
 						<span style={ModalStyle.textBold}>{key}. </span>
-						{questions[key].split('_')[0]}
+						{questions2[key].split('_')[0]}
 
-						{questions[key].split('_')[1]}
+						{questions2[key].split('_')[1]}
 						<TextField
 							id={`standard-basic-${key}`}
 							variant='standard'
 							size='small'
-							sx={{ margin: '0 .5rem', width: '50%' }}
+							sx={{ margin: '0 .5rem', width:"50%" }}
 							onChange={(event) => changeAnswers2(key, event.target.value)}
 						/>
 					</ParagraphModal>
