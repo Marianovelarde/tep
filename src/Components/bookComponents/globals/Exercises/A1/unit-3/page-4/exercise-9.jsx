@@ -87,7 +87,7 @@ export function Content() {
 							id={`standard-basic-${key}`}
 							variant='standard'
 							size='small'
-							sx={{ margin: '0 1rem' }}
+							sx={{ margin: '0 1rem', width: '50%' }}
 							onChange={(event) => changeAnswers(key, event.target.value)}
 						/>
 
@@ -117,7 +117,9 @@ export function Content() {
 							id={`standard-basic-${key}`}
 							variant='standard'
 							size='small'
-							sx={{ margin: '0 .5rem', width:"50%" }}
+							sx={{ margin: '0 .5rem', width:{xs:"100%", 
+								sm:"50%"
+							} }}
 							onChange={(event) => changeAnswers2(key, event.target.value)}
 						/>
 					</ParagraphModal>

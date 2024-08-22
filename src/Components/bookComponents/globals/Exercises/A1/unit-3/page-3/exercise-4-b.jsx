@@ -55,9 +55,7 @@ export function Content() {
 	const [answers, changeAnswers] = useInput({ answersList })
 
 	return (
-		<Box
-			sx={ModalStyle.boxContainer}
-		>
+		<Box sx={ModalStyle.stackContainerScroll}>
 			<ParagraphModal>
 				Convert these sentences to negative or affirmative:
 			</ParagraphModal>
@@ -69,7 +67,16 @@ export function Content() {
 			>
 				{Object.keys(questions).map((key) => (
 					<Stack key={key} direction='row' sx={{ gap: '1rem' }}>
-						<img src={questions[key][1]} alt='image' width='231px' />
+						<Box
+							sx={{
+								minWidth: {
+									xs: '150px',
+									sm: '231px',
+								},
+							}}
+						>
+							<img src={questions[key][1]} alt='image' width='100%' />
+						</Box>
 						<Stack
 							direction='column'
 							sx={{

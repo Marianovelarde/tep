@@ -60,19 +60,25 @@ export function Content() {
 	}, [answersLike, answersDontLike])
  */
 	return (
-		<Box sx={ModalStyle.boxContainer}>
+		<Box sx={ModalStyle.stackContainerScroll}>
 			<ParagraphModal>
 				Write a list of items you LIKE and DON’ T LIKE then share it with your
 				classmates
 			</ParagraphModal>
 
 			<Stack
-				direction='row'
+				
 				sx={{
+					flexDirection: {
+						xs: 'column',
+						sm: 'row',
+					},
 					gap: '5rem',
 				}}
 			>
-				<Stack sx={ModalStyle.stackColumn}>
+				<Stack sx={ModalStyle.stackColumn
+					
+				}>
 					<img src={img1} alt='image' width='66px' />
 
 					{questions.map((key) => (

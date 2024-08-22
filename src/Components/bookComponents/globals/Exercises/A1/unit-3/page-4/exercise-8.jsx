@@ -7,6 +7,7 @@ import {
 	Button,
 	Stack,
 	ButtonGroup,
+	Box,
 } from '@mui/material'
 
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
@@ -14,8 +15,9 @@ import { useEffect, useState } from 'react'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import { ModalStyle } from '../../../ModalStyle'
 import useButtonOverwrite from '../../../useButtonOverwrite'
-import * as style from '../../../ModalStyle-pseudoclass.module.css'
 import img1 from '@/assets/modalMedia/A1/unit-3/page-4/modal_8.webp'
+import { Colors } from '@/utils/Colors'
+import ExerciseButton from './ExerciseButton'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -97,50 +99,52 @@ export function Content() {
 	return (
 		<Stack sx={ModalStyle.stackContainerScroll}>
 			<ParagraphModal>
-			Underline the adverb of frequency that best completes each sentence
+				Underline the adverb of frequency that best completes each sentence
 			</ParagraphModal>
 
-			<Stack sx={ModalStyle.stackColumn}> 
+			<Stack sx={ModalStyle.stackColumn}>
 
-			<img src={img1} alt='image' width='539px'  />
+				<Box sx={{
+					width: {
+						xs: '100%',
+						sm: '539px',
+					},
+					}
+				}>
+				<img src={img1} alt='image' width='100%' />
+				</Box>
 
-			{questions.map((question, index) => (
-				<>
-					<ParagraphModal margin='0.15rem'>
-						<span style={ModalStyle.textBold}>{question[0]} </span>
-						{question[1]}
+				{questions.map((question, index) => (
+					<>
+						<ParagraphModal margin='0.15rem'>
+							<span style={ModalStyle.textBold}>{question[0]} </span>
+							{question[1]}
 
-						<ButtonGroup variant='text' color='button' disableElevation>
-							<Button
-								className={style.buttonText}
-								onClick={() => changeAnswers(index + 1, question[2][0])}
-							>
-								<ParagraphModal margin='0.15rem' bold={true}>
-									{question[2][0]}
-								</ParagraphModal>
-							</Button>
-							<Button
-								className={style.buttonText}
-								onClick={() => changeAnswers(index + 1, question[2][1])}
-							>
-								<ParagraphModal margin='0.15rem' bold={true}>
-									{question[2][1]}
-								</ParagraphModal>
-							</Button>
-							<Button
-								className={style.buttonText}
-								onClick={() => changeAnswers(index + 1, question[2][2])}
-							>
-								<ParagraphModal margin='0.15rem' bold={true}>
-									{question[2][2]}
-								</ParagraphModal>
-							</Button>
-						</ButtonGroup>
+							<ButtonGroup variant='text' color='button' disableElevation>
+								<ExerciseButton
+									q={question[2][0]}
+									idx={index}
+									ans={answers}
+									fx={changeAnswers}
+								/>
+								<ExerciseButton
+									q={question[2][1]}
+									idx={index}
+									ans={answers}
+									fx={changeAnswers}
+								/>
+								<ExerciseButton
+									q={question[2][2]}
+									idx={index}
+									ans={answers}
+									fx={changeAnswers}
+								/>
+							</ButtonGroup>
 
-						{question[3]}
-					</ParagraphModal>
-				</>
-			))}
+							{question[3]}
+						</ParagraphModal>
+					</>
+				))}
 			</Stack>
 		</Stack>
 	)

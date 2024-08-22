@@ -61,14 +61,14 @@ export function Content() {
 	return (
 		<Stack
 			direction='column'
-			sx={ModalStyle.boxContainer}
+			sx={ModalStyle.stackContainerScroll}
 		>
 			<ParagraphModal>
 				Write sentences expressing likes or dislikes:
 			</ParagraphModal>
 			<Stack
 				sx={{
-					marginTop: '2rem',
+					marginTop: '1rem',
 					gap: '1rem',
 				}}
 			>

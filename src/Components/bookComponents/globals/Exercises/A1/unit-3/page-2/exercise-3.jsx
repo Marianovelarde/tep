@@ -116,6 +116,7 @@ export function Content() {
 						direction='row'
 						sx={{
 							justifyContent: 'space-between',
+							alignItems: 'center',
 						}}
 					>
 						<ParagraphModal>
