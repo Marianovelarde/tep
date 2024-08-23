@@ -95,32 +95,6 @@ export function Content() {
 					<ExerciseConversation nro={3} q={questions3} fx={changeAnswers3} />
 				</Stack>
 			</Box>
-			{/* 
-			<Stack
-				sx={{
-					marginTop: '1rem',
-					marginLeft: '1rem',
-					gap: '1rem',
-				}}
-			>
-				{Object.keys(questions).map((key) => (
-					<ParagraphModal key={key}>
-						<span style={ModalStyle.textBold}>{key}. </span>
-						{questions[key].split('_')[0]}
-
-						<TextField
-							id={`standard-basic-${key}`}
-							variant='standard'
-							size='small'
-							sx={{ margin: '0 1rem' }}
-							onChange={(event) => changeAnswers(key, event.target.value)}
-						/>
-
-						{questions[key].split('_')[1]}
-					</ParagraphModal>
-				))}
-			</Stack>
- */}
 		</Stack>
 	)
 }
