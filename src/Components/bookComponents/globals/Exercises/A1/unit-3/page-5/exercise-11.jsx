@@ -28,6 +28,7 @@ import img9 from '@/assets/modalMedia/A1/unit-3/page-5/modal_10_9.webp'
 import img10 from '@/assets/modalMedia/A1/unit-3/page-5/modal_10_10.webp'
 import { Colors } from '@/utils/Colors'
 import useButtonOverwrite from '../../../useButtonOverwrite'
+import ExerciseButtonSelect from './ExerciseButtonSelect'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -73,7 +74,7 @@ export function Content() {
 	}
 
 	const answersList = {
-		0: '',
+		0: null, // fix MUI, no render
 		1: '',
 		2: '',
 		3: '',
@@ -95,7 +96,6 @@ export function Content() {
 	}
  */
 	useEffect(() => {
-		
 		console.log(answers)
 	}, [answers])
 
@@ -105,39 +105,11 @@ export function Content() {
 				Match the Following Café Items with the Corresponding Picture:
 			</ParagraphModal>
 
-			{
-				Object.keys(answers).map(
-					(key, index) =>
-						key[index] == undefined && (
-							<FormControl key={key} required sx={{ width: '20%' }}>
-								<InputLabel id={`select-required-${key}`}>{key}</InputLabel>
-								<Select
-									labelId={`select-required-label-${key}`}
-									id={`select-required-${key}`}
-									value={key[index]}
-									label='click me!'
-									onChange={(event) => changeAnswers(key, event.target.value)}
-								>
-									<MenuItem value='' divider={true}>
-										<em>None</em>
-									</MenuItem>
-									{Object.keys(options).map((key) => (
-										<MenuItem key={key} value={options[key]}  divider={true}>
-											{options[key]}
-										</MenuItem>
-									))}
-								</Select>
-								<Stack direction='row' sx={{ justifyContent: 'space-between' }}>
-									<FormHelperText sx={{ color: Colors.blue.main }}>
-										Click me!
-									</FormHelperText>
-									<FormHelperText sx={{ color: 'tomato' }}>
-										* Required
-									</FormHelperText>
-								</Stack>
-							</FormControl>
-						),
-				)}
+			<ExerciseButtonSelect
+				answers={answers}
+				fx={changeAnswers}
+				options={options}
+			/>
 		</Stack>
 	)
 }
