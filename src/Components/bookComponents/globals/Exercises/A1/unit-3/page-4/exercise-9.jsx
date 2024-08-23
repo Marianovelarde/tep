@@ -65,7 +65,7 @@ export function Content() {
 
 	const [answers, changeAnswers] = useInput({ answersList })
 	const [answers2, changeAnswers2] = useInput({ answersList2 })
-	
+
 	return (
 		<Stack sx={ModalStyle.stackContainerScroll}>
 			<ParagraphModal>
@@ -117,9 +117,7 @@ export function Content() {
 							id={`standard-basic-${key}`}
 							variant='standard'
 							size='small'
-							sx={{ margin: '0 .5rem', width:{xs:"100%", 
-								sm:"50%"
-							} }}
+							sx={{ margin: '0 .5rem', width: { xs: '100%', sm: '50%' } }}
 							onChange={(event) => changeAnswers2(key, event.target.value)}
 						/>
 					</ParagraphModal>

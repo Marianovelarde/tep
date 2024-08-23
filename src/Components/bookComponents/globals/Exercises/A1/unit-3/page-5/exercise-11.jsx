@@ -86,6 +86,7 @@ export function Content() {
 	}
 
 	const [answers, changeAnswers] = useButtonOverwrite(answersList)
+	const [loading, setLoading] = useState(false)
 
 	//const [age, setAge] = useState('')
 
@@ -94,6 +95,9 @@ export function Content() {
 	}
  */
 	useEffect(() => {
+		if (answers !== answersList) {
+			setLoading(true)
+		}
 		console.log(answers)
 	}, [answers])
 
@@ -103,38 +107,39 @@ export function Content() {
 				Match the Following Café Items with the Corresponding Picture:
 			</ParagraphModal>
 
-			{Object.keys(answers).map(
-				(key, index) =>
-					key !== undefined && (
-						<FormControl key={key} required sx={{ width: '50%' }}>
-							<InputLabel id={`select-required-${key}`}>{key}</InputLabel>
-							<Select
-								labelId={`select-required-label-${key}`}
-								id={`select-required-${key}`}
-								value={key[index]}
-								label='click me!'
-								onChange={(event) => changeAnswers(key, event.target.value)}
-							>
-								<MenuItem value=''>
-									<em>None</em>
-								</MenuItem>
-								{Object.keys(options).map((key) => (
-									<MenuItem key={key} value={options[key]}>
-										{options[key]}
+			{loading &&
+				Object.keys(answers).map(
+					(key, index) =>
+						key !== undefined && (
+							<FormControl key={key} required sx={{ width: '50%' }}>
+								<InputLabel id={`select-required-${key}`}>{key}</InputLabel>
+								<Select
+									labelId={`select-required-label-${key}`}
+									id={`select-required-${key}`}
+									value={key[index]}
+									label='click me!'
+									onChange={(event) => changeAnswers(key, event.target.value)}
+								>
+									<MenuItem value=''>
+										<em>None</em>
 									</MenuItem>
-								))}
-							</Select>
-							<Stack direction='row' sx={{ justifyContent: 'space-between' }}>
-								<FormHelperText sx={{ color: Colors.blue.main }}>
-									Click me!
-								</FormHelperText>
-								<FormHelperText sx={{ color: 'tomato' }}>
-									* Required
-								</FormHelperText>
-							</Stack>
-						</FormControl>
-					),
-			)}
+									{Object.keys(options).map((key) => (
+										<MenuItem key={key} value={options[key]}>
+											{options[key]}
+										</MenuItem>
+									))}
+								</Select>
+								<Stack direction='row' sx={{ justifyContent: 'space-between' }}>
+									<FormHelperText sx={{ color: Colors.blue.main }}>
+										Click me!
+									</FormHelperText>
+									<FormHelperText sx={{ color: 'tomato' }}>
+										* Required
+									</FormHelperText>
+								</Stack>
+							</FormControl>
+						),
+				)}
 		</Stack>
 	)
 }
