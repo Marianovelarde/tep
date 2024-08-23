@@ -10,23 +10,14 @@ import {
 	InputLabel,
 	Select,
 	FormHelperText,
+	ListItem,
+	List,
 } from '@mui/material'
 
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import { useEffect, useState } from 'react'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import { ModalStyle } from '../../../ModalStyle'
-import img1 from '@/assets/modalMedia/A1/unit-3/page-5/modal_10_1.webp'
-import img2 from '@/assets/modalMedia/A1/unit-3/page-5/modal_10_2.webp'
-import img3 from '@/assets/modalMedia/A1/unit-3/page-5/modal_10_3.webp'
-import img4 from '@/assets/modalMedia/A1/unit-3/page-5/modal_10_4.webp'
-import img5 from '@/assets/modalMedia/A1/unit-3/page-5/modal_10_5.webp'
-import img6 from '@/assets/modalMedia/A1/unit-3/page-5/modal_10_6.webp'
-import img7 from '@/assets/modalMedia/A1/unit-3/page-5/modal_10_7.webp'
-import img8 from '@/assets/modalMedia/A1/unit-3/page-5/modal_10_8.webp'
-import img9 from '@/assets/modalMedia/A1/unit-3/page-5/modal_10_9.webp'
-import img10 from '@/assets/modalMedia/A1/unit-3/page-5/modal_10_10.webp'
-import { Colors } from '@/utils/Colors'
 import useButtonOverwrite from '../../../useButtonOverwrite'
 import ExerciseButtonSelect from './ExerciseButtonSelect'
 
@@ -60,7 +51,6 @@ export default function BasicModal({ exercise }) {
 
 export function Content() {
 	const options = {
-		// 0: '',
 		1: 'Latte',
 		2: 'Sandwich',
 		3: 'Cappuccino',
@@ -89,12 +79,6 @@ export function Content() {
 
 	const [answers, changeAnswers] = useButtonOverwrite(answersList)
 
-	//const [age, setAge] = useState('')
-
-	/* 	const handleChange = (event) => {
-		setAge(event.target.value)
-	}
- */
 	useEffect(() => {
 		console.log(answers)
 	}, [answers])
@@ -105,11 +89,44 @@ export function Content() {
 				Match the Following Café Items with the Corresponding Picture:
 			</ParagraphModal>
 
-			<ExerciseButtonSelect
-				answers={answers}
-				fx={changeAnswers}
-				options={options}
-			/>
+			<List
+				sx={{
+					display: 'flex',
+					flexWrap: 'wrap',
+					width: '100%',
+				}}
+			>
+				{Object.values(options).map((key) => (
+					<ListItem
+						key={key}
+						sx={{
+							width: {
+								xs: '30%',
+								sm: '20%',
+							},
+						}}
+					>
+						<ParagraphModal bold={true} margin='0'>
+							{key}
+						</ParagraphModal>
+					</ListItem>
+				))}
+			</List>
+
+			<Stack
+				sx={{
+					flexDirection: 'row',
+					gap: '4rem',
+					flexWrap: 'wrap',
+					justifyContent: 'space-evenly',
+				}}
+			>
+				<ExerciseButtonSelect
+					answers={answers}
+					fx={changeAnswers}
+					options={options}
+				/>
+			</Stack>
 		</Stack>
 	)
 }
