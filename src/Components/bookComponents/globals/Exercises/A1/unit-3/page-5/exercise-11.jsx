@@ -59,6 +59,7 @@ export default function BasicModal({ exercise }) {
 
 export function Content() {
 	const options = {
+		// 0: '',
 		1: 'Latte',
 		2: 'Sandwich',
 		3: 'Cappuccino',
@@ -86,7 +87,6 @@ export function Content() {
 	}
 
 	const [answers, changeAnswers] = useButtonOverwrite(answersList)
-	const [loading, setLoading] = useState(false)
 
 	//const [age, setAge] = useState('')
 
@@ -95,9 +95,7 @@ export function Content() {
 	}
  */
 	useEffect(() => {
-		if (answers !== answersList) {
-			setLoading(true)
-		}
+		
 		console.log(answers)
 	}, [answers])
 
@@ -107,11 +105,11 @@ export function Content() {
 				Match the Following Café Items with the Corresponding Picture:
 			</ParagraphModal>
 
-			{loading &&
+			{
 				Object.keys(answers).map(
 					(key, index) =>
-						key !== undefined && (
-							<FormControl key={key} required sx={{ width: '50%' }}>
+						key[index] == undefined && (
+							<FormControl key={key} required sx={{ width: '20%' }}>
 								<InputLabel id={`select-required-${key}`}>{key}</InputLabel>
 								<Select
 									labelId={`select-required-label-${key}`}
@@ -120,11 +118,11 @@ export function Content() {
 									label='click me!'
 									onChange={(event) => changeAnswers(key, event.target.value)}
 								>
-									<MenuItem value=''>
+									<MenuItem value='' divider={true}>
 										<em>None</em>
 									</MenuItem>
 									{Object.keys(options).map((key) => (
-										<MenuItem key={key} value={options[key]}>
+										<MenuItem key={key} value={options[key]}  divider={true}>
 											{options[key]}
 										</MenuItem>
 									))}
