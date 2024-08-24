@@ -1,11 +1,11 @@
-import A1Images from '@/assets/bookPages/book_A1-webp_fullHD/_bookA1'
-import A2Images from '@/assets/bookPages/book_A2-webp_fullHD/_bookA2'
+import A1Images from '@/assets/bookPages/_bookA1'
+import A2Images from '@/assets/bookPages/_bookA2'
 
 export default function getImages(exercises, book, unit, page) {
 	const currentPage = Number(page.split('-').pop())
 	const basePaths = {
-		A1: '/src/assets/bookPages/book_A1-webp_fullHD',
-		A2: '/src/assets/bookPages/book_A2-webp_fullHD',
+		A1: '/book_A1-webp_fullHD',
+		A2: '/book_A2-webp_fullHD',
 	}
 
 	let baseUrl = ''

@@ -39,6 +39,10 @@ const theme = createTheme({
 		badgeColor: {
 			main: '#FF0000',
 		},
+		button: {
+			main:Colors.bookA2Paragraph.main,
+			contrastText: Colors.bookA2Paragraph.contrast,
+		}
 	},
 	typography: {
 		p: {

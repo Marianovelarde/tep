@@ -53,6 +53,10 @@ export const Colors = {
 		main: '#D3D3D3',
 		contrast: '#000',
 	},
+	options: {
+		false: '#ff462d',
+		true: '#00c938',
+	},
 
 	// Libro A2
 	bookA2Paragraph: {
