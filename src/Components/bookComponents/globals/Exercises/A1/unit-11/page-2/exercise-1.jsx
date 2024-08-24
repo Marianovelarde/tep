@@ -48,83 +48,62 @@ export function Content() {
             pronoun based on the context provided. Choose from me, you, him,
             her, it, us, them.
 			</Typography>
-			<Box sx={{ display: 'flex', flexDirection: 'column', gap: '5rem' }}>
-				<Box sx={{ display: 'flex', flexDirection: 'row',  gap: '1rem' }}>
-					<Box sx={{ width: '250px' }}>
-						<Box sx={{ paddingBottom:'60px', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-							<Typography sx={{ fontSize: '16px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
-								<b>1.</b> John and I are working on a science project. Can you help with _______ this project?
-							</Typography>
-						</Box>
+			<Box sx={{ display:'flex', flexDirection:'row' }}>
+				<Box sx={{ display: 'flex', flexDirection: 'column', gap: '5rem' }}>
+					<Box sx={{ width:'580px'}}>
+						<Typography sx={{ fontSize: '16px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
+							<b>1.</b> John and I are working on a science project. Can you help with _______ this project?
+						</Typography>
 					</Box>
-					<Box sx={{ width: '250px' }}>
-						<Box sx={{ paddingBottom:'40px', display: 'flex', flexDirection: 'row', gap: '1rem' }}>
-							<Typography sx={{ fontSize: '16px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
-								<b>2.</b> My brother forgot his notebook at
-								home. I will send the package to _______ tomorrow.
-							</Typography>
-						</Box>
+					<Box sx={{ width:'580px'}}>
+						<Typography sx={{ fontSize: '16px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
+							<b>2.</b> My brother forgot his notebook at
+							home. I will send the package to _______ tomorrow.
+						</Typography>
 					</Box>
-					<Box sx={{ width: '250px' }}>
-						<Box sx={{ paddingBottom: '40px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
-							<Typography sx={{ fontSize: '15px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
-								<b>3.</b> There are three new students in class today. The teacher is talking to _______
-							</Typography>
-						</Box>
+					<Box sx={{ width:'580px'}}>
+						<Typography sx={{ fontSize: '15px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
+							<b>3.</b> There are three new students in class today. The teacher is talking to _______
+						</Typography>
 					</Box>
-					<Box sx={{ width:'250px' }}>
-						<Box sx={{ paddingBottom:'40px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
-							<Typography sx={{ fontSize: '15px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem'}}>
-								<b>4.</b> My little sister admires our grandmother a lot. She always listens to _______
-							</Typography>
-						</Box>
+					<Box sx={{ width:'580px'}}>
+						<Typography sx={{ fontSize: '15px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem'}}>
+							<b>4.</b> My little sister admires our grandmother a lot. She always listens to _______
+						</Typography>
 					</Box>
-				</Box>
-				<Box sx={{ display: 'flex', flexDirection: 'row',  gap: '1rem' }}>
-					<Box sx={{ width: '250px' }}>
-						<Box sx={{ paddingBottom:'37px',display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
-							<Typography sx={{ fontSize: '15px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
-								<b>5.</b> Lucy and Mark went jogging this morning. They saw _______ at the park
-							</Typography>
-						</Box>
+					<Box sx={{ width:'580px'}}>
+						<Typography sx={{ fontSize: '15px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
+							<b>5.</b> Lucy and Mark went jogging this morning. They saw _______ at the park
+						</Typography>
 					</Box>
-					<Box sx={{ width:'250px' }}>
-						<Box sx={{ paddingBottom:'40px',display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
-							<Typography sx={{ fontSize: '15px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem'}}>
-								<b>6.</b> Your friend Sarah has been misled about the meeting time. Please tell _______ the truth.
-							</Typography>
-						</Box>
+					<Box sx={{ width:'580px'}}>
+						<Typography sx={{ fontSize: '15px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem'}}>
+							<b>6.</b> Your friend Sarah has been misled about the meeting time. Please tell _______ the truth.
+						</Typography>
 					</Box>
-					<Box sx={{ width: '250px' }}>
-						<Box sx={{ paddingBottom:'20px',display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
-							<Typography sx={{ fontSize: '15px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
-								<b>7.</b> There's a little mouse in the living room. The cat is chasing _______
-							</Typography>
-						</Box>
+					<Box sx={{ width:'580px'}}>
+						<Typography sx={{ fontSize: '15px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
+							<b>7.</b> There's a little mouse in the living room. The cat is chasing _______
+						</Typography>
 					</Box>
-					<Box sx={{ width:'250px' }}>
-						<Box sx={{ paddingBottom:'39px',display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
-							<Typography sx={{ fontSize: '15px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem'}}>
-								<b>8.</b> My friends' family just moved into a new house. We gave _______ our old toys.
-							</Typography>
-						</Box>
+					<Box sx={{ width:'580px'}}>
+						<Typography sx={{ fontSize: '15px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem'}}>
+							<b>8.</b> My friends' family just moved into a new house. We gave _______ our old toys.
+						</Typography>
+					</Box>
+					<Box sx={{ width:'580px'}}>
+						<Typography sx={{ fontSize: '15px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
+							<b>9.</b> Jack is my best friend in class. I want to sit next to _______
+						</Typography>
+					</Box>
+					<Box sx={{ width:'580px'}}>
+						<Typography sx={{ fontSize: '15px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem'}}>
+							<b>10.</b> Our team played really well, but the crowd was distracted. They didn't notice _______
+						</Typography>
 					</Box>
 				</Box>
-				<Box sx={{ display: 'flex', flexDirection: 'row',  gap: '1rem' }}>
-				<Box sx={{ width: '250px' }}>
-						<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
-							<Typography sx={{ fontSize: '15px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
-								<b>9.</b> Jack is my best friend in class. I want to sit next to _______
-							</Typography>
-						</Box>
-					</Box>
-					<Box sx={{ width:'250px' }}>
-						<Box sx={{ paddingBottom:'20px',display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
-							<Typography sx={{ fontSize: '15px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem'}}>
-								<b>10.</b> Our team played really well, but the crowd was distracted. They didn't notice _______
-							</Typography>
-						</Box>
-					</Box>
+				<Box>
+					<img src='' alt=''/>
 				</Box>
 			</Box>
 		</Box>
