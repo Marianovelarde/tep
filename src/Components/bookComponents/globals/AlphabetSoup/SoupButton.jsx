@@ -1,5 +1,5 @@
 import { Colors } from '@/utils/Colors'
-import { IconButton, Typography } from '@mui/material'
+import { IconButton } from '@mui/material'
 import * as style from './soupStyle.module.css'
 
 export default function SoupButton({ fx, letter, active }) {

@@ -44,16 +44,14 @@ export function Content() {
 
 	return (
 		<Stack sx={ModalStyle.stackContainerScroll}>
-			
-				<ParagraphModal>
-					Look at the words:
-					<span style={{ ...ModalStyle.textBold, marginLeft: '.5rem' }}>
-						run, jump, play, read, write, climb, sing, dance, draw, cook
-					</span>
-				</ParagraphModal>
+			<ParagraphModal>
+				Look at the words:
+				<span style={{ ...ModalStyle.textBold, marginLeft: '.5rem' }}>
+					run, jump, play, read, write, climb, sing, dance, draw, cook
+				</span>
+			</ParagraphModal>
 
-				<ExerciseAlphabetSoup />
-			
+			<ExerciseAlphabetSoup />
 		</Stack>
 	)
 }
