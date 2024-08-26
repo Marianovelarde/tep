@@ -14,7 +14,7 @@ import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import img1 from '@/assets/modalMedia/A1/unit-3/page-3/modal_4_1.webp'
 import img2 from '@/assets/modalMedia/A1/unit-3/page-3/modal_4_2.webp'
 import useInput from '../../../useInput'
-import { ModalStyle } from '../../../unit3-ModalStyle'
+import { ModalStyle } from '../../../ModalStyle'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -55,9 +55,7 @@ export function Content() {
 	const [answers, changeAnswers] = useInput({ answersList })
 
 	return (
-		<Box
-			sx={ModalStyle.boxContainer}
-		>
+		<Box sx={ModalStyle.stackContainerScroll}>
 			<ParagraphModal>
 				Convert these sentences to negative or affirmative:
 			</ParagraphModal>
@@ -69,7 +67,16 @@ export function Content() {
 			>
 				{Object.keys(questions).map((key) => (
 					<Stack key={key} direction='row' sx={{ gap: '1rem' }}>
-						<img src={questions[key][1]} alt='image' width='231px' />
+						<Box
+							sx={{
+								minWidth: {
+									xs: '150px',
+									sm: '231px',
+								},
+							}}
+						>
+							<img src={questions[key][1]} alt='image' width='100%' />
+						</Box>
 						<Stack
 							direction='column'
 							sx={{

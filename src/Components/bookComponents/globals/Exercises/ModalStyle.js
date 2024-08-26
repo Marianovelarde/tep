@@ -10,7 +10,7 @@ export const ModalStyle = {
 			xs: 0,
 			sm: '2rem',
 		},
-		width: '75%',
+		width: '80%',
 		margin: 'auto',
 	},
 
@@ -22,7 +22,7 @@ export const ModalStyle = {
 			sm: '4rem',
 		},
 		paddingX: '1rem',
-		width: '80%',
+		width: '90%',
 		margin: 'auto',
 		maxHeight: '60vh',
 		overflowY: 'scroll',
@@ -46,3 +46,4 @@ export const ModalStyle = {
 		border: 'none',
 	},
 }
+export default ModalStyle

@@ -14,7 +14,7 @@ import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import img1 from '@/assets/modalMedia/A1/unit-3/page-3/modal_5_1.png'
 import img2 from '@/assets/modalMedia/A1/unit-3/page-3/modal_5_2.png'
 import useInput from '../../../useInput'
-import { ModalStyle } from '../../../unit3-ModalStyle'
+import { ModalStyle } from '../../../ModalStyle'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -60,19 +60,25 @@ export function Content() {
 	}, [answersLike, answersDontLike])
  */
 	return (
-		<Box sx={ModalStyle.boxContainer}>
+		<Box sx={ModalStyle.stackContainerScroll}>
 			<ParagraphModal>
 				Write a list of items you LIKE and DON’ T LIKE then share it with your
 				classmates
 			</ParagraphModal>
 
 			<Stack
-				direction='row'
+				
 				sx={{
+					flexDirection: {
+						xs: 'column',
+						sm: 'row',
+					},
 					gap: '5rem',
 				}}
 			>
-				<Stack sx={ModalStyle.stackColumn}>
+				<Stack sx={ModalStyle.stackColumn
+					
+				}>
 					<img src={img1} alt='image' width='66px' />
 
 					{questions.map((key) => (

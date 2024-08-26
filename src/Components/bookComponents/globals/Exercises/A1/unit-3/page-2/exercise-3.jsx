@@ -12,7 +12,7 @@ import { useState } from 'react'
 import modalImg3 from '@/assets/modalMedia/A1/unit-3/page-2/modal_3.webp'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import { Colors } from '@/utils/Colors'
-import { ModalStyle } from '../../../unit3-ModalStyle'
+import { ModalStyle } from '../../../ModalStyle'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -116,6 +116,7 @@ export function Content() {
 						direction='row'
 						sx={{
 							justifyContent: 'space-between',
+							alignItems: 'center',
 						}}
 					>
 						<ParagraphModal>

@@ -14,7 +14,7 @@ import { useEffect, useState } from 'react'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import { Colors } from '@/utils/Colors'
 import modalImg1 from '@/assets/modalMedia/A1/unit-3/page-1/modal_1.jpg'
-import { ModalStyle } from '../../../unit3-ModalStyle'
+import { ModalStyle } from '../../../ModalStyle'
 import useCheckbox from '../../../useCheckbox'
 
 export default function BasicModal({ exercise }) {
@@ -65,20 +65,35 @@ export function Content() {
 	}, [answers]) */
 
 	return (
-		<Box sx={ModalStyle.boxContainer}>
+		<Box sx={ModalStyle.stackContainerScroll}>
 			<ParagraphModal>
 				Look at the following picture. What do you see in the fridge? Check the
 				correct answers:
 			</ParagraphModal>
 
 			<Stack
-				direction='row'
 				sx={{
-					width: '75%',
+					flexDirection: {
+						xs: 'column',
+						sm: 'row',
+					},
+
+					width: '100%',
 					justifyContent: 'space-between',
 					alignSelf: 'center',
 				}}
 			>
+				<Box
+					sx={{
+						width: {
+							xs: '90%',
+							sm: '379px',
+						},
+						margin: 'auto',
+					}}
+				>
+					<img src={modalImg1} alt='modal' width='100%' />
+				</Box>
 				<Stack direction='column'>
 					{
 						// Buttons
@@ -106,8 +121,6 @@ export function Content() {
 						))
 					}
 				</Stack>
-
-				<img src={modalImg1} alt='modal' width='379px' />
 			</Stack>
 		</Box>
 	)

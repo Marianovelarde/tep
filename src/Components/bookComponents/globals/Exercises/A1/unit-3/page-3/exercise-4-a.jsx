@@ -11,7 +11,7 @@ import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import { useState } from 'react'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import useInput from '../../../useInput'
-import { ModalStyle } from '../../../unit3-ModalStyle'
+import { ModalStyle } from '../../../ModalStyle'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -61,14 +61,14 @@ export function Content() {
 	return (
 		<Stack
 			direction='column'
-			sx={ModalStyle.boxContainer}
+			sx={ModalStyle.stackContainerScroll}
 		>
 			<ParagraphModal>
 				Write sentences expressing likes or dislikes:
 			</ParagraphModal>
 			<Stack
 				sx={{
-					marginTop: '2rem',
+					marginTop: '1rem',
 					gap: '1rem',
 				}}
 			>

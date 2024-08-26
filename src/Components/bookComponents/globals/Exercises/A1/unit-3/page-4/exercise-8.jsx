@@ -7,14 +7,17 @@ import {
 	Button,
 	Stack,
 	ButtonGroup,
+	Box,
 } from '@mui/material'
 
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import { useEffect, useState } from 'react'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
-import { Colors } from '@/utils/Colors'
-import { ModalStyle } from '../../../unit3-ModalStyle'
+import { ModalStyle } from '../../../ModalStyle'
 import useButtonOverwrite from '../../../useButtonOverwrite'
+import img1 from '@/assets/modalMedia/A1/unit-3/page-4/modal_8.webp'
+import { Colors } from '@/utils/Colors'
+import ExerciseButton from './ExerciseButton'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -37,7 +40,7 @@ export default function BasicModal({ exercise }) {
 				<ModalExercises
 					close={handleClose}
 					Content={Content}
-					exerciseTitle={'7. Listening Exercise: Identify Food Items'}
+					exerciseTitle={'8.- Vocabulary Exercise: foods and Frequency'}
 				/>
 			</Modal>
 		</>
@@ -88,76 +91,61 @@ export function Content() {
 
 	const [answers, changeAnswers] = useButtonOverwrite(answersList)
 
-
-	
-
-	
-	
-
 	// control
 	useEffect(() => {
-		console.log("useEffect", answers)
+		console.log('useEffect', answers)
 	}, [answers])
 
 	return (
 		<Stack sx={ModalStyle.stackContainerScroll}>
 			<ParagraphModal>
-				Listen to an audio description of someone's fridge and list the food
-				items mentioned.
+				Underline the adverb of frequency that best completes each sentence
 			</ParagraphModal>
 
-			{questions.map((question, index) => (
-				<>
-					<ParagraphModal>
-						<span style={ModalStyle.textBold}>{question[0]} </span>
-						{question[1]}
+			<Stack sx={ModalStyle.stackColumn}>
 
-						<ButtonGroup variant='text' color='button' disableElevation>
-							<Button
-								onClick={() => changeAnswers(index + 1, question[2][0])}
-								sx={{
-									backgroundColor:
-										answers[index] == question[2][0]
-											? 'transparent'
-											: Colors.bookA2Square.cyan,
-								}}
-							>
-								<ParagraphModal margin='0.15rem' bold={true}>
-									{question[2][0]}
-								</ParagraphModal>
-							</Button>
-							<Button
-								onClick={() => changeAnswers(index + 1, question[2][1])}
-								sx={{
-									backgroundColor:
-										answers[index] == question[2][1]
-											? 'transparent'
-											: Colors.bookA2Square.cyan,
-								}}
-							>
-								<ParagraphModal margin='0.15rem' bold={true}>
-									{question[2][1]}
-								</ParagraphModal>
-							</Button>
-							<Button
-								onClick={() => changeAnswers(index + 1, question[2][2])}
-								sx={{
-									backgroundColor:
-										answers[index] == question[2][2]
-											? 'transparent'
-											: Colors.bookA2Square.cyan,
-								}}
-							>
-								<ParagraphModal margin='0.15rem' bold={true}>
-									{question[2][2]}
-								</ParagraphModal>
-							</Button>
-						</ButtonGroup>
+				<Box sx={{
+					width: {
+						xs: '100%',
+						sm: '539px',
+					},
+					}
+				}>
+				<img src={img1} alt='image' width='100%' />
+				</Box>
 
-						{question[3]}
-					</ParagraphModal>
-				</>
-			))}
+				{questions.map((question, index) => (
+					<>
+						<ParagraphModal margin='0.15rem'>
+							<span style={ModalStyle.textBold}>{question[0]} </span>
+							{question[1]}
+
+							<ButtonGroup variant='text' color='button' disableElevation>
+								<ExerciseButton
+									q={question[2][0]}
+									idx={index}
+									ans={answers}
+									fx={changeAnswers}
+								/>
+								<ExerciseButton
+									q={question[2][1]}
+									idx={index}
+									ans={answers}
+									fx={changeAnswers}
+								/>
+								<ExerciseButton
+									q={question[2][2]}
+									idx={index}
+									ans={answers}
+									fx={changeAnswers}
+								/>
+							</ButtonGroup>
+
+							{question[3]}
+						</ParagraphModal>
+					</>
+				))}
+			</Stack>
 		</Stack>
 	)
 }
