@@ -35,7 +35,7 @@ import Unit7 from '../Pages/teacher/Unit7'
 import Unit8 from '../Pages/teacher/Unit8'
 import Unit9 from '../Pages/teacher/Unit9'
 
-import BookRouteHandler from './BookRouteHanlder'
+import BookRouteHandler from './BookRouteHandler'
 
 export const router = createBrowserRouter([
 	{
@@ -143,7 +143,7 @@ export const router = createBrowserRouter([
 						element: <PageContent />,
 					},
 					{
-						path: 'activities/:bookId', 
+						path: 'activities/:bookId',
 						element: <PageActivities />,
 					},
 				],
