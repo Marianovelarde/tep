@@ -3,7 +3,7 @@ import SendIcon from '@mui/icons-material/Send'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle'
 import ErrorIcon from '@mui/icons-material/Error'
 import CircularProgress from '@mui/material/CircularProgress'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import styles from './SendButton.module.css'
 import { useDispatch } from 'react-redux'
 import { addExercise } from '@/Redux/Slices/completedExercisesSlice'
@@ -17,7 +17,6 @@ export default function SendButton() {
 
 	const handleClick = async () => {
 		// agrega el exercise a la lista de completos
-		// dispatch(addExercise({ book: 'A1', unit: 'unit-5', exerciseNumber: 1 }))
 		setLoading(true)
 		setError(null)
 		setDone(false)
@@ -52,6 +51,13 @@ export default function SendButton() {
 			setLoading(false)
 		}
 	}
+	useEffect(() => {
+		return () => {
+			if (done) {
+				dispatch(addExercise({ book: 'A1', unit: 'unit-5', exerciseNumber: 1 }))
+			}
+		}
+	}, [dispatch, done])
 
 	const getIcon = () => {
 		if (loading) return <CircularProgress size={20} />
