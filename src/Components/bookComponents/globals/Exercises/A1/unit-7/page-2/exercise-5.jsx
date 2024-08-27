@@ -2,11 +2,12 @@ import Box from '@mui/material/Box'
 import Modal from '@mui/material/Modal'
 import * as React from 'react'
 import QuizIcon from '@mui/icons-material/Quiz'
-import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
+import { MenuItem, ListItemIcon, ListItemText, Typography, Button, TextField } from '@mui/material'
 // import img1 from '../../../../../../../assets/modalImages/unit1_exercise2_1.png'
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import { useState } from 'react'
-import SpeakUp from '@/assets/modalMedia/A1/unit-7/page-2/SpeakUp.svg'
+import SpeakUp from '@/assets/modalMedia/A1/unit-7/page-2/VocabularyFocus.svg'
+import ItemList from '@/Components/bookComponents/a2/ui/IndexComponents/ListIndex/ItemList'
 
 
 const style = {
@@ -40,7 +41,7 @@ export default function BasicModal({ exercise }) {
 				aria-labelledby='modal-modal-title'
 				aria-describedby='modal-modal-description'
 			>
-				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'2. Vocabulary Exercise:'} />
+				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'5. Vocabulary Focus:'} />
 			</Modal>
 		</>
 	)
@@ -48,22 +49,42 @@ export default function BasicModal({ exercise }) {
 
 export function Content() {
 
-	const [answer, setAnswer] = useState([])
+	const [answers, setAnswers] = useState({
+		'1': '',
+		'2': '',
+		'3': '',
+		'4': '',
+	});
 
-	const changeAnswer = (index, ans) => {
-		const arrayAnswers = [...answer]
-		arrayAnswers[index] = ans
-		setAnswer(arrayAnswers)
-	}
+	const handleChange = (e) => {
+		setAnswers({
+			...answers,
+			[e.target.name]: e.target.value,
+		});
+	};
 	return (
-		<Box sx={{ display: 'flex', flexDirection: 'column', paddingLeft: '2rem', gap: '2rem', paddingTop: '1rem', paddingBottom: '2rem' }}>
-			<Box sx={{ display: 'flex', flexWrap: 'wrap', width: '38.5rem', height:'18rem'}} component="img" src={SpeakUp} alt="">
-				
-
+		<Box sx={{ display: 'flex', flexDirection: 'column', padding: '2rem', gap: '2rem' }}>
+			<Typography sx={{ fontSize: ".75rem", marginBottom: '1.1rem' }}>
+				Work in pairs and tell your partner:
+			</Typography>
+			<Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+				<Box
+					component="img"
+					src={SpeakUp}
+					alt=""
+					sx={{ width: '40%', maxWidth: '383px', maxHeight: '462px' }}
+				/>
+				<Box sx={{ width: '50%', marginLeft: '0rem' }}>
+					<Typography sx={{ fontSize: '.75rem' }}>What do you see in the picture?</Typography>
+					<TextField variant='standard' fullWidth sx={{ marginBottom: '1rem' }} name='1' value={answers['1']} onChange={handleChange} required />
+					<Typography sx={{ fontSize: '.75rem' }} >Where are the people?</Typography>
+					<TextField variant='standard' fullWidth sx={{ marginBottom: '1rem' }}  name='2' value={answers['2']} onChange={handleChange} required />
+					<Typography sx={{ fontSize: '.75rem' }}>What are the people wearing?</Typography>
+					<TextField variant='standard' fullWidth sx={{ marginBottom: '1rem' }}  name='3' value={answers['3']} onChange={handleChange} required />
+					<Typography sx={{ fontSize: '.75rem' }}>What are the people doing?</Typography>
+					<TextField variant='standard' fullWidth sx={{ marginBottom: '1rem' }}  name='4' value={answers['4']} onChange={handleChange} required />
+				</Box>
 			</Box>
 		</Box>
-
-
-
 	)
 }

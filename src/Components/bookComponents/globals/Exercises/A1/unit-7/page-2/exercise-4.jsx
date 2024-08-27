@@ -6,13 +6,18 @@ import { MenuItem, ListItemIcon, ListItemText, Typography, Grid, TextField } fro
 // import img1 from '../../../../../../../assets/modalImages/unit1_exercise2_1.png'
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import { useState } from 'react'
+import { useParams } from 'react-router-dom'
 
 
 export default function BasicModal({ exercise }) {
 	// ESTO ES UN EJEMPLO
+	const {unit, book} = useParams()
 	const [open, setOpen] = React.useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
+
+	console.log(unit,book)
+
 	return (
 		<>
 			<MenuItem onClick={handleClick}>
@@ -36,16 +41,16 @@ export default function BasicModal({ exercise }) {
 export function Content() {
 
 	const [answers, setAnswers] = useState({
-		answer1: '',
-		answer2: '',
-		answer3: '',
-		answer4: '',
-		answer5: '',
-		answer6: '',
-		answer7: '',
-		answer8: '',
-		answer9: '',
-		answer10: '',
+		1: '',
+		2: '',
+		3: '',
+		4: '',
+		5: '',
+		6: '',
+		7: '',
+		8: '',
+		9: '',
+		10: '',
 	});
 
 	const handleChange = (e) => {
@@ -69,16 +74,16 @@ export function Content() {
 				<Box sx={{ padding: '20px' }}>
 					<Grid container spacing={2}>
 						{[
-							{ id: 1, text: 'Can I try on ', placeholder: '(This / That)', text2: 'pair of jeans?', name: 'answer1' },
-							{ id: 2, text: ' ', placeholder: '(This / That)', text2: ' scarf looks beautiful. How much does it cost?', name: 'answer2' },
-							{ id: 3, text: 'Do you like ', placeholder: '(Our / We)', text2: ' friends are kind.', name: 'answer3' },
-							{ id: 4, text: 'I would like to buy ', placeholder: '(This / That)', text2: ' shoes in the window.', name: 'answer4' },
-							{ id: 5, text: ' ', placeholder: '(This / That)', text2: ' jacket is too expensive for me.', name: 'answer5' },
-							{ id: 6, text: 'Are ', placeholder: '(This / That)', text2: ' socks on sale?', name: 'answer6' },
-							{ id: 7, text: ' ', placeholder: '(This / That)', text2: ' dress is perfect for the party.', name: 'answer7' },
-							{ id: 8, text: 'Can you show me ', text2: '(this / those) hat in another color?', name: 'answer8' },
-							{ id: 9, text: 'I prefer ', placeholder: '(This / That)', text2: ' gloves to keep warm in winter.', name: 'answer9' },
-							{ id: 10, text: ' ', placeholder: '(This / That)', text2: 'tie matches your suit perfectly.', name: 'answer10' },
+							{ id: 1, text: 'Can I try on ', placeholder: '(This / That)', text2: 'pair of jeans?', name: '1' },
+							{ id: 2, text: ' ', placeholder: '(This / That)', text2: ' scarf looks beautiful. How much does it cost?', name: '2' },
+							{ id: 3, text: 'Do you like ', placeholder: '(Our / We)', text2: ' friends are kind.', name: '3' },
+							{ id: 4, text: 'I would like to buy ', placeholder: '(This / That)', text2: ' shoes in the window.', name: '4' },
+							{ id: 5, text: ' ', placeholder: '(This / That)', text2: ' jacket is too expensive for me.', name: '5' },
+							{ id: 6, text: 'Are ', placeholder: '(This / That)', text2: ' socks on sale?', name: '6' },
+							{ id: 7, text: ' ', placeholder: '(This / That)', text2: ' dress is perfect for the party.', name: '7' },
+							{ id: 8, text: 'Can you show me ', text2: '(this / those) hat in another color?', name: '8' },
+							{ id: 9, text: 'I prefer ', placeholder: '(This / That)', text2: ' gloves to keep warm in winter.', name: '9' },
+							{ id: 10, text: ' ', placeholder: '(This / That)', text2: 'tie matches your suit perfectly.', name: '10' },
 						].map(({ id, text, text2, placeholder, name }) => (
 							<Grid
 								item

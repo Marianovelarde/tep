@@ -1,29 +1,28 @@
-import Box from '@mui/material/Box'
 import Modal from '@mui/material/Modal'
-import * as React from 'react'
 import QuizIcon from '@mui/icons-material/Quiz'
-import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
-// import img1 from '../../../../../../../assets/modalImages/unit1_exercise2_1.png'
+import {
+	MenuItem,
+	ListItemIcon,
+	ListItemText,
+	Stack,
+	Box,
+	FormControl,
+	InputLabel,
+	Select,
+	FormHelperText,
+	ListItem,
+	List,
+} from '@mui/material'
+
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
-import { useState } from 'react'
-import SpeakUp from '@/assets/modalMedia/A1/unit-7/page-2/SpeakUp.svg'
-
-
-const style = {
-	position: 'absolute',
-	top: '50%',
-	left: '50%',
-	transform: 'translate(-50%, -50%)',
-	width: 100,
-	height: 100,
-	bgcolor: '#164773',
-	boxShadow: 24,
-	padding: '20px',
-}
+import { useEffect, useState } from 'react'
+import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
+import { ModalStyle } from '../../../ModalStyle'
+import useButtonOverwrite from '../../../useButtonOverwrite'
+import ExerciseButtonSelect from './ExerciseButtonSelect'
 
 export default function BasicModal({ exercise }) {
-	// ESTO ES UN EJEMPLO
-	const [open, setOpen] = React.useState(false)
+	const [open, setOpen] = useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
 	return (
@@ -40,30 +39,94 @@ export default function BasicModal({ exercise }) {
 				aria-labelledby='modal-modal-title'
 				aria-describedby='modal-modal-description'
 			>
-				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'2. Vocabulary Exercise:'} />
+				<ModalExercises
+					close={handleClose}
+					Content={Content}
+					exerciseTitle={'1.- At the Café'}
+				/>
 			</Modal>
 		</>
 	)
 }
 
 export function Content() {
-
-	const [answer, setAnswer] = useState([])
-
-	const changeAnswer = (index, ans) => {
-		const arrayAnswers = [...answer]
-		arrayAnswers[index] = ans
-		setAnswer(arrayAnswers)
+	const options = {
+		1: 'Latte',
+		2: 'Sandwich',
+		3: 'Cappuccino',
+		4: 'Muffin',
+		5: 'Espresso',
+		6: 'Salad',
+		7: 'Smoothie',
+		8: 'Scone',
+		9: 'Iced Tea',
+		10: 'Bagel',
 	}
+
+	const answersList = {
+		0: null, // fix MUI, no render
+		1: '',
+		2: '',
+		3: '',
+		4: '',
+		5: '',
+		6: '',
+		7: '',
+		8: '',
+		9: '',
+		10: '',
+	}
+
+	const [answers, changeAnswers] = useButtonOverwrite(answersList)
+
+	useEffect(() => {
+		console.log(answers)
+	}, [answers])
+
 	return (
-		<Box sx={{ display: 'flex', flexDirection: 'column', paddingLeft: '2rem', gap: '2rem', paddingTop: '1rem', paddingBottom: '2rem' }}>
-			<Box sx={{ display: 'flex', flexWrap: 'wrap', width: '38.5rem', height:'18rem'}} component="img" src={SpeakUp} alt="">
-				
+		<Stack sx={ModalStyle.stackContainerScroll}>
+			<ParagraphModal>
+				Match the Following Café Items with the Corresponding Picture:
+			</ParagraphModal>
 
-			</Box>
-		</Box>
+			<List
+				sx={{
+					display: 'flex',
+					flexWrap: 'wrap',
+					width: '100%',
+				}}
+			>
+				{Object.values(options).map((key) => (
+					<ListItem
+						key={key}
+						sx={{
+							width: {
+								xs: '30%',
+								sm: '20%',
+							},
+						}}
+					>
+						<ParagraphModal bold={true} margin='0'>
+							{key}
+						</ParagraphModal>
+					</ListItem>
+				))}
+			</List>
 
-
-
+			<Stack
+				sx={{
+					flexDirection: 'row',
+					gap: '4rem',
+					flexWrap: 'wrap',
+					justifyContent: 'space-evenly',
+				}}
+			>
+				<ExerciseButtonSelect
+					answers={answers}
+					fx={changeAnswers}
+					options={options}
+				/>
+			</Stack>
+		</Stack>
 	)
 }
