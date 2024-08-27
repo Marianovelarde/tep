@@ -7,6 +7,7 @@ import { MenuItem, ListItemIcon, ListItemText, Typography, Grid, TextField } fro
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
+import SendExcerciseService from '../../../utils/SendExerciseService'
 
 
 export default function BasicModal({ exercise }) {
@@ -59,6 +60,10 @@ export function Content() {
 			[e.target.name]: e.target.value,
 		});
 	};
+
+	function sendResponses (book,unit) {
+		SendExcerciseService(book,unit, 4, answers)
+	}
 
 	return (
 		<Box sx={{ display: 'flex', flexDirection: 'column', gap: '2rem', paddingTop: '1rem', paddingBottom: '2rem', justifyContent: 'center', alignItems: 'center' }}>
