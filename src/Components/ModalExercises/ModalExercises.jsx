@@ -4,7 +4,6 @@ import SendIcon from '@mui/icons-material/Send'
 import { Button, IconButton } from '@mui/material'
 import { useRef } from 'react'
 import styles from './ModalExercises.module.css'
-
 const ModalExercises = ({ close, Content, exerciseTitle }) => {
 	const containerRef = useRef()
 	// temporal hasta que este el estado global
@@ -51,6 +50,8 @@ const ModalExercises = ({ close, Content, exerciseTitle }) => {
 					variant='contained'
 					endIcon={<SendIcon />}
 					className={styles.button}
+					type='submit'
+					form='form'
 				>
 					Send
 				</Button>

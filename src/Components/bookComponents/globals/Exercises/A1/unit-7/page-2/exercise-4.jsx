@@ -10,14 +10,15 @@ import { useParams } from 'react-router-dom'
 import SendExcerciseService from '../../../utils/SendExerciseService'
 
 
+
 export default function BasicModal({ exercise }) {
 	// ESTO ES UN EJEMPLO
-	const {unit, book} = useParams()
+	const { unit, book } = useParams()
 	const [open, setOpen] = React.useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
 
-	console.log(unit,book)
+	console.log(unit, book)
 
 	return (
 		<>
@@ -61,12 +62,15 @@ export function Content() {
 		});
 	};
 
-	function sendResponses (book,unit) {
-		SendExcerciseService(book,unit, 4, answers)
+	function sendResponses(e, book, unit) {
+		e.preventDefault()
+		console.log('Se dispara')
+		SendExcerciseService(book, unit, 4, answers)
+		console.log(answers)
 	}
 
 	return (
-		<Box sx={{ display: 'flex', flexDirection: 'column', gap: '2rem', paddingTop: '1rem', paddingBottom: '2rem', justifyContent: 'center', alignItems: 'center' }}>
+		<Box component='form' onSubmit={sendResponses} id='form' sx={{ display: 'flex', flexDirection: 'column', gap: '2rem', paddingTop: '1rem', paddingBottom: '2rem', justifyContent: 'center', alignItems: 'center' }}>
 			<Box
 				sx={{
 					justifyContent: 'center',
@@ -113,8 +117,8 @@ export function Content() {
 										width: '200px',
 									}}
 								/>
-									<Typography sx={{ fontWeight: 'bold'}}>{placeholder}</Typography>
-									<Typography  >{text2}</Typography>
+								<Typography sx={{ fontWeight: 'bold' }}>{placeholder}</Typography>
+								<Typography  >{text2}</Typography>
 							</Grid>
 						))}
 					</Grid>
