@@ -2,11 +2,13 @@ import Box from '@mui/material/Box'
 import Modal from '@mui/material/Modal'
 import * as React from 'react'
 import QuizIcon from '@mui/icons-material/Quiz'
-import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
+import { MenuItem, ListItemIcon, ListItemText, Typography, Button, Stack } from '@mui/material'
 // import img1 from '../../../../../../../assets/modalImages/unit1_exercise2_1.png'
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import { useState } from 'react'
 import SpeakUp from '@/assets/modalMedia/A1/unit-7/page-2/SpeakUp.svg'
+import AudioPlayer from '@/Components/bookComponents/globals/AudioPlayer'
+import audio from '@/assets/modalMedia/A1/unit-7/audio/Unit_7_Track_14.mp3'
 
 
 const style = {
@@ -56,10 +58,12 @@ export function Content() {
 		setAnswer(arrayAnswers)
 	}
 	return (
-		<Box sx={{ display: 'flex', flexDirection: 'column', paddingLeft: '2rem', gap: '2rem', paddingTop: '1rem', paddingBottom: '2rem' }}>
-			<Box sx={{ display: 'flex', flexWrap: 'wrap', width: '38.5rem', height:'18rem'}} component="img" src={SpeakUp} alt="">
-				
-
+		<Box sx={{ display: 'flex', flexDirection: 'column', gap: '2rem', paddingTop: '1rem', paddingBottom: '2rem', justifyContent: 'center', alignItems: 'center' }}>
+			<Box sx={{ justifyContent: 'center', alignItems: 'center', width: '100%' }}>
+				<Box sx={{display: 'flex'}}>
+					<Box sx={{ width: '100%', height: '18rem' }} component="img" src={SpeakUp} alt="" />
+				</Box>
+				<AudioPlayer archive={audio} />
 			</Box>
 		</Box>
 
