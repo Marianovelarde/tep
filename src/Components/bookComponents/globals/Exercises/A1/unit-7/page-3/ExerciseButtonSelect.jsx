@@ -9,18 +9,18 @@ import {
 	Select,
 	Stack,
 } from '@mui/material'
-import img1 from '@/assets/modalMedia/A1/unit-3/page-5/modal_10_1.webp'
-import img2 from '@/assets/modalMedia/A1/unit-3/page-5/modal_10_2.webp'
-import img3 from '@/assets/modalMedia/A1/unit-3/page-5/modal_10_3.webp'
-import img4 from '@/assets/modalMedia/A1/unit-3/page-5/modal_10_4.webp'
-import img5 from '@/assets/modalMedia/A1/unit-3/page-5/modal_10_5.webp'
-import img6 from '@/assets/modalMedia/A1/unit-3/page-5/modal_10_6.webp'
-import img7 from '@/assets/modalMedia/A1/unit-3/page-5/modal_10_7.webp'
-import img8 from '@/assets/modalMedia/A1/unit-3/page-5/modal_10_8.webp'
-import img9 from '@/assets/modalMedia/A1/unit-3/page-5/modal_10_9.webp'
-import img10 from '@/assets/modalMedia/A1/unit-3/page-5/modal_10_10.webp'
+import img1 from '@/assets/modalMedia/A1/unit-7/page-3/image1.svg'
+import img2 from '@/assets/modalMedia/A1/unit-7/page-3/image2.svg'
+import img3 from '@/assets/modalMedia/A1/unit-7/page-3/image3.svg'
+import img4 from '@/assets/modalMedia/A1/unit-7/page-3/image4.svg'
+import img5 from '@/assets/modalMedia/A1/unit-7/page-3/image5.svg'
+import img6 from '@/assets/modalMedia/A1/unit-7/page-3/image6.svg'
+import img7 from '@/assets/modalMedia/A1/unit-7/page-3/image7.svg'
+import img8 from '@/assets/modalMedia/A1/unit-7/page-3/image8.svg'
+import img9 from '@/assets/modalMedia/A1/unit-7/page-3/image9.svg'
 
-const images = [img1, img2, img3, img4, img5, img6, img7, img8, img9, img10]
+
+const images = [img1, img2, img3, img4, img5, img6, img7, img8, img9]
 
 export default function ExerciseButtonSelect({ answers, fx, options }) {
 	return (
@@ -45,7 +45,7 @@ export default function ExerciseButtonSelect({ answers, fx, options }) {
 									height: '80px',
 									background: Colors.lightGray.main,
 									filter: 'drop-shadow(0 3px 5px rgba(50,50,50,0.25))',
-									borderRadius: '10px',
+									borderRadius: '50%',
 								}}
 							/>
 

@@ -51,16 +51,16 @@ export default function BasicModal({ exercise }) {
 
 export function Content() {
 	const options = {
-		1: 'Latte',
-		2: 'Sandwich',
-		3: 'Cappuccino',
-		4: 'Muffin',
-		5: 'Espresso',
-		6: 'Salad',
-		7: 'Smoothie',
-		8: 'Scone',
-		9: 'Iced Tea',
-		10: 'Bagel',
+		1: 'A dress',
+		2: 'A part of shoes',
+		3: 'A shopping bag',
+		4: 'A shirt',
+		5: 'A pair of trousers',
+		6: 'A coat',
+		7: 'A hat',
+		8: 'A skirt',
+		9: 'A blouse',
+		10: 'A jacket',
 	}
 
 	const answersList = {
@@ -74,7 +74,6 @@ export function Content() {
 		7: '',
 		8: '',
 		9: '',
-		10: '',
 	}
 
 	const [answers, changeAnswers] = useButtonOverwrite(answersList)
