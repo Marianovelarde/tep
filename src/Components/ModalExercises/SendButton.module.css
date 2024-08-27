@@ -1,0 +1,27 @@
+.button {
+	transition: all 0.3s ease;
+	font-weight: bold;
+}
+
+.loading:disabled {
+	color: #fff;
+	background-color: #f0ad4e;
+}
+
+.done:disabled {
+	color: #fff;
+	background-color: #5cb85c;
+}
+
+.error {
+	background-color: #d9534f;
+}
+
+@media screen and (max-width: 800px) {
+	.button {
+		font-size: 12px;
+	}
+	.button svg {
+		height: 15px;
+	}
+}

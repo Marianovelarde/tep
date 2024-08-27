@@ -1,11 +1,9 @@
 import CloseIcon from '@mui/icons-material/Close'
 import RefreshIcon from '@mui/icons-material/Refresh'
-import SendIcon from '@mui/icons-material/Send'
 import { Button, IconButton } from '@mui/material'
 import { useRef } from 'react'
 import styles from './ModalExercises.module.css'
-import { useDispatch } from 'react-redux'
-import { addExercise } from '@/Redux/Slices/completedExercisesSlice'
+import SendButton from './SendButton'
 
 const ModalExercises = ({ close, Content, exerciseTitle }) => {
 	const containerRef = useRef()
@@ -19,11 +17,7 @@ const ModalExercises = ({ close, Content, exerciseTitle }) => {
 			input.value = ''
 		})
 	}
-	const dispatch = useDispatch()
-	const handleSend = () => {
-		// de prueba
-		dispatch(addExercise({ book: 'A1', unit: 'unit-5', exerciseNumber: 1 }))
-	}
+
 	return (
 		<div className={styles.container}>
 			<div className={styles.header}>
@@ -54,14 +48,7 @@ const ModalExercises = ({ close, Content, exerciseTitle }) => {
 						Show answers
 					</Button>
 				)}
-				<Button
-					variant='contained'
-					endIcon={<SendIcon />}
-					className={styles.button}
-					onClick={handleSend}
-				>
-					Send
-				</Button>
+				<SendButton />
 			</div>
 		</div>
 	)
