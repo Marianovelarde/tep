@@ -49,6 +49,8 @@
 	font-weight: bold;
 	padding: 9px;
 	padding-left: 1.5rem;
+	text-transform: uppercase; /* Cambia el texto a mayúsculas */
+	font-variant: small-caps;  /* Aplica versalitas */
 }
 
 @media screen and (max-width: 800px) {

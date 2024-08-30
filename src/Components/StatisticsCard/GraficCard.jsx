@@ -4,7 +4,6 @@ import {
 	LinearProgress,
 	Typography,
 } from '@mui/material'
-import React from 'react'
 import { useSelector } from 'react-redux'
 import { selectItems } from '../../Redux/Slices/tableStatisticsSlice'
 
@@ -20,6 +19,7 @@ export default function GraficCard() {
 	const completedTasks = tasks.filter(
 		(task) => task.status === 'Terminado',
 	).length
+	// eslint-disable-next-line no-unused-vars
 	const pendingTasks = tasks.length - completedTasks
 	const completionPercentage = (completedTasks / tasks.length) * 100
 	const pendingPercentage = 100 - completionPercentage
@@ -28,7 +28,7 @@ export default function GraficCard() {
 		<Box
 			sx={{
 				width: '381.78px',
-				height: '700px',
+				height: '854px',
 				backgroundColor: '#FFFFFF',
 				borderRadius: '8px',
 				alignItems: 'center',
@@ -45,6 +45,7 @@ export default function GraficCard() {
 						lineHeight: '48px',
 						color: '#1F2633',
 						mb: '20px',
+						mt: '46px',
 					}}
 				>
 					Estadística general
@@ -58,6 +59,7 @@ export default function GraficCard() {
 					alignItems: 'center',
 					justifyContent: 'center',
 					mb: '40px',
+					mt: '20px',
 				}}
 			>
 				{/* Gráfico redondo */}
@@ -65,7 +67,7 @@ export default function GraficCard() {
 					variant='determinate'
 					value={totalProgress}
 					size={300}
-					thickness={5}
+					thickness={3}
 					sx={{
 						color: '#46BD84',
 					}}
@@ -125,7 +127,7 @@ export default function GraficCard() {
 							},
 						}}
 					/>
-					<Typography sx={{ textAlign: 'right' }}>
+					<Typography sx={{ textAlign: 'right', mr: '28px' }}>
 						{completionPercentage.toFixed(0)}%
 					</Typography>
 				</Box>
@@ -153,7 +155,7 @@ export default function GraficCard() {
 							},
 						}}
 					/>
-					<Typography sx={{ textAlign: 'right' }}>
+					<Typography sx={{ textAlign: 'right', mr: '28px' }}>
 						{pendingPercentage.toFixed(0)}%
 					</Typography>
 				</Box>
