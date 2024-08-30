@@ -2,8 +2,9 @@ import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import QuizIcon from '@mui/icons-material/Quiz'
 import { ListItemIcon, ListItemText, MenuItem } from '@mui/material'
 import Modal from '@mui/material/Modal'
-import { useState } from 'react'
+import { useContext, useState } from 'react'
 import styles from './exercise.module.css'
+import { FormContext } from '../../../utils/FormContext'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -21,14 +22,37 @@ export default function BasicModal({ exercise }) {
 			<Modal open={open} onClose={handleClose}>
 				<ModalExercises
 					close={handleClose}
-					Content={content}
+					Content={Content}
 					exerciseTitle={'1.- VOCABULARY'}
+					formId='a1-u5-p1-e1'
 				/>
 			</Modal>
 		</>
 	)
 }
-const content = () => {
+const Content = () => {
+	const { sendExercise, getResponses, setCustomFuctions } =
+		useContext(FormContext)
+
+	const handleSubmit = async (event) => {
+		event.preventDefault()
+		// sendExercises(exerciseNumber,answers)
+		const answers = []
+		const response = await sendExercise(1, answers)
+		console.log(response)
+	}
+
+	const handleRestart = () => {}
+
+	const handleShowAnswers = () => {
+		// getResponses(exerciseNumber)
+		const responses = getResponses(1)
+		console.log(responses)
+	}
+	setCustomFuctions({
+		showAnswers: handleShowAnswers,
+		startAgain: handleRestart,
+	})
 	return (
 		<div className={styles.container}>
 			<p className={styles.instructions}>
@@ -37,7 +61,11 @@ const content = () => {
 				each object.
 			</p>
 			<p className={styles.title}>Places:</p>
-			<form className={styles.itemsContainer}>
+			<form
+				id='a1-u5-p1-e1'
+				className={styles.itemsContainer}
+				onSubmit={handleSubmit}
+			>
 				{items.map((item, index) => (
 					<Item {...item} key={index} />
 				))}
