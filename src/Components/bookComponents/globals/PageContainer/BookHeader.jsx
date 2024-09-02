@@ -7,13 +7,13 @@ export default function BookHeader() {
 	const { unit } = useParams()
 	const [customUnit, setCustomUnit] = useState('')
 	useEffect(() => {
-		setCustomUnit(unit.split('-').join(''))
+		setCustomUnit(unit.split('unit-').join(''))
 	}, [unit])
 
 	return (
 		<header className={styles.container}>
 			<Link
-				to={`/homeTeacher/${customUnit}`}
+				to={`/homeStudent`}
 				className={styles.link}
 				aria-label='go to unit view'
 			>
