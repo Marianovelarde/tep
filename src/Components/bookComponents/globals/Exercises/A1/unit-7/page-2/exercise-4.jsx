@@ -7,18 +7,19 @@ import { MenuItem, ListItemIcon, ListItemText, Typography, Grid, TextField } fro
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
-import SendExcerciseService from '../../../utils/SendExerciseService'
+import { SendExercisesHandler } from '../../../utils/SendExercisesHandler'
+
+
 
 
 
 export default function BasicModal({ exercise }) {
 	// ESTO ES UN EJEMPLO
-	const { unit, book } = useParams()
+
 	const [open, setOpen] = React.useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
 
-	console.log(unit, book)
 
 	return (
 		<>
@@ -41,7 +42,8 @@ export default function BasicModal({ exercise }) {
 }
 
 export function Content() {
-
+	const { unit, book } = useParams()
+	const numExcercise = 4
 	const [answers, setAnswers] = useState({
 		1: '',
 		2: '',
@@ -62,15 +64,10 @@ export function Content() {
 		});
 	};
 
-	function sendResponses(e, book, unit) {
-		e.preventDefault()
-		console.log('Se dispara')
-		SendExcerciseService(book, unit, 4, answers)
-		console.log(answers)
-	}
+
 
 	return (
-		<Box component='form' onSubmit={sendResponses} id='form' sx={{ display: 'flex', flexDirection: 'column', gap: '2rem', paddingTop: '1rem', paddingBottom: '2rem', justifyContent: 'center', alignItems: 'center' }}>
+		<Box component='form' onSubmit={(e)=> SendExercisesHandler(e, book, unit, numExcercise, answers)} id='form' sx={{ display: 'flex', flexDirection: 'column', gap: '2rem', paddingTop: '1rem', paddingBottom: '2rem', justifyContent: 'center', alignItems: 'center' }}>
 			<Box
 				sx={{
 					justifyContent: 'center',

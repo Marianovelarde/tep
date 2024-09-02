@@ -20,8 +20,11 @@ import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import { ModalStyle } from '../../../ModalStyle'
 import useButtonOverwrite from '../../../useButtonOverwrite'
 import ExerciseButtonSelect from './ExerciseButtonSelect'
+import SendExerciseService from '../../../utils/SendExerciseService'
+import { useParams } from 'react-router-dom'
 
 export default function BasicModal({ exercise }) {
+
 	const [open, setOpen] = useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
@@ -50,6 +53,8 @@ export default function BasicModal({ exercise }) {
 }
 
 export function Content() {
+	const { unit, book } = useParams()
+	const numExcercise = 6
 	const options = {
 		1: 'A dress',
 		2: 'A part of shoes',
@@ -63,6 +68,12 @@ export function Content() {
 		10: 'A jacket',
 	}
 
+	function sendResponses(e, book, unit, numExcercise, answers) {
+		e.preventDefault()
+		console.log('Se dispara')
+		SendExerciseService(book, unit, numExcercise, answers)
+		console.log(answers)
+	}
 	const answersList = {
 		0: null, // fix MUI, no render
 		1: '',
@@ -76,56 +87,61 @@ export function Content() {
 		9: '',
 	}
 
+	console.log(answersList)
+
 	const [answers, changeAnswers] = useButtonOverwrite(answersList)
 
 	useEffect(() => {
 		console.log(answers)
 	}, [answers])
 
+
 	return (
-		<Stack sx={ModalStyle.stackContainerScroll}>
-			<ParagraphModal>
-				Match the Following Café Items with the Corresponding Picture:
-			</ParagraphModal>
+		<Box component='form' id='form' onSubmit={sendResponses}>
+			<Stack sx={ModalStyle.stackContainerScroll}>
+				<ParagraphModal>
+					Match the Following Café Items with the Corresponding Picture:
+				</ParagraphModal>
 
-			<List
-				sx={{
-					display: 'flex',
-					flexWrap: 'wrap',
-					width: '100%',
-				}}
-			>
-				{Object.values(options).map((key) => (
-					<ListItem
-						key={key}
-						sx={{
-							width: {
-								xs: '30%',
-								sm: '20%',
-							},
-						}}
-					>
-						<ParagraphModal bold={true} margin='0'>
-							{key}
-						</ParagraphModal>
-					</ListItem>
-				))}
-			</List>
+				<List
+					sx={{
+						display: 'flex',
+						flexWrap: 'wrap',
+						width: '100%',
+					}}
+				>
+					{Object.values(options).map((key) => (
+						<ListItem
+							key={key}
+							sx={{
+								width: {
+									xs: '30%',
+									sm: '20%',
+								},
+							}}
+						>
+							<ParagraphModal bold={true} margin='0'>
+								{key}
+							</ParagraphModal>
+						</ListItem>
+					))}
+				</List>
 
-			<Stack
-				sx={{
-					flexDirection: 'row',
-					gap: '4rem',
-					flexWrap: 'wrap',
-					justifyContent: 'space-evenly',
-				}}
-			>
-				<ExerciseButtonSelect
-					answers={answers}
-					fx={changeAnswers}
-					options={options}
-				/>
+				<Stack
+					sx={{
+						flexDirection: 'row',
+						gap: '4rem',
+						flexWrap: 'wrap',
+						justifyContent: 'space-evenly',
+					}}
+				>
+					<ExerciseButtonSelect
+						answers={answers}
+						fx={changeAnswers}
+						options={options}
+					/>
+				</Stack>
 			</Stack>
-		</Stack>
+		</Box>
 	)
 }
