@@ -1,0 +1,7 @@
+.buttonText:hover {
+    background-color: #cfebff;
+}
+
+.buttonText:focus {
+    background-color: #7ecbff;
+}

@@ -23,7 +23,7 @@ export const fetchUnitsForBook = () => (dispatch, getState) => {
 
     const items = Array.from({ length: 12 }, (_, index) => ({
         id: index + 1,
-        unit: `Unidad ${index + 1}`,
+        unit: `Unit ${index + 1}`,
         status: index % 2 === 0 ? 'En progreso' : 'Pendiente',
         link: `/book/${selectedBook.bookCode}/unit-${index + 1}/page-1`,
     }))

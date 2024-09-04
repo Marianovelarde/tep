@@ -10,10 +10,12 @@ import {
 } from '@mui/material'
 
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import { Colors } from '@/utils/Colors'
 import modalImg1 from '@/assets/modalMedia/A1/unit-3/page-1/modal_1.jpg'
+import { ModalStyle } from '../../../ModalStyle'
+import useCheckbox from '../../../useCheckbox'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -44,7 +46,7 @@ export default function BasicModal({ exercise }) {
 }
 
 export function Content() {
-	const [answer, setAnswer] = useState({
+	const answersList = {
 		'1. Cheese': false,
 		'2. Milk': false,
 		'3. Apples': false,
@@ -53,50 +55,49 @@ export function Content() {
 		'6. Onion': false,
 		'7. Pizza': false,
 		'8. Hamburger': false,
-	})
-
-	const changeAnswer = (item) => {
-		setAnswer((prevAnswer) => ({
-			...prevAnswer,
-			[item]: !prevAnswer[item],
-		}))
 	}
 
-	
-/* 	// control
+	const [answers, changeAnswer] = useCheckbox({ answersList })
+
+	/* // control
 	useEffect(() => {
-		console.log(answer)
-	}, [answer])
- */
+		console.log(answers)
+	}, [answers]) */
 
 	return (
-		<Box
-			sx={{
-				display: 'flex',
-				flexDirection: 'column',
-				paddingLeft: '2rem',
-				gap: '2rem',
-				paddingTop: '1rem',
-				paddingBottom: '2rem',
-			}}
-		>
+		<Box sx={ModalStyle.stackContainerScroll}>
 			<ParagraphModal>
 				Look at the following picture. What do you see in the fridge? Check the
 				correct answers:
 			</ParagraphModal>
 
 			<Stack
-				direction='row'
 				sx={{
-					width: '75%',
+					flexDirection: {
+						xs: 'column',
+						sm: 'row',
+					},
+
+					width: '100%',
 					justifyContent: 'space-between',
-					alignSelf: 'center',	
+					alignSelf: 'center',
 				}}
 			>
+				<Box
+					sx={{
+						width: {
+							xs: '90%',
+							sm: '379px',
+						},
+						margin: 'auto',
+					}}
+				>
+					<img src={modalImg1} alt='modal' width='100%' />
+				</Box>
 				<Stack direction='column'>
 					{
 						// Buttons
-						Object.keys(answer).map((item) => (
+						Object.keys(answers).map((item) => (
 							<Button
 								variant='text'
 								key={item}
@@ -105,29 +106,21 @@ export function Content() {
 							>
 								<Box
 									sx={{
-										width: '32px',
-										height: '32px',
-										border: `1px solid ${Colors.lightGray.main}`,
-										borderRadius: '4px',
-										backgroundColor: answer[item]
+										...ModalStyle.checkboxImg,
+										backgroundColor: answers[item]
 											? Colors.bookA2Square.blue
 											: 'transaprent',
-										marginRight: '1rem',
 									}}
 								></Box>
 
 								<ParagraphModal>
-									<span style={{ fontWeight: 'bold' }}>
-										{item.split('.')[0]}.
-									</span>
+									<span style={ModalStyle.textBold}>{item.split('.')[0]}.</span>
 									{item.split('.')[1]}
 								</ParagraphModal>
 							</Button>
 						))
 					}
 				</Stack>
-
-				<img src={modalImg1} alt='modal' width="379px" />
 			</Stack>
 		</Box>
 	)

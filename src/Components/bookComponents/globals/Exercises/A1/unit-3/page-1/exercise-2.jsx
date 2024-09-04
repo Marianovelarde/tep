@@ -7,6 +7,7 @@ import { useState } from 'react'
 import modalImg2 from '@/assets/modalMedia/A1/unit-3/page-1/modal_2.jpg'
 import AudioPlayer from '@/Components/bookComponents/globals/AudioPlayer'
 import audioModal from '@/assets/modalMedia/A1/unit-3/audio/A1_Unit_3_Modal_2.mp3'
+import { ModalStyle } from '../../../ModalStyle'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -29,7 +30,7 @@ export default function BasicModal({ exercise }) {
 				<ModalExercises
 					close={handleClose}
 					Content={Content}
-					exerciseTitle={'1.- Vocabulary exercise: match food with quantities'}
+					exerciseTitle={'2.- Speaking: What do you have for breakfast ?'}
 				/>
 			</Modal>
 		</>
@@ -39,18 +40,7 @@ export default function BasicModal({ exercise }) {
 export function Content() {
 	return (
 		<Box
-			sx={{
-				display: 'flex',
-				flexDirection: 'column',
-				gap: '2rem',
-				paddingTop: '2rem',
-				paddingBottom: {
-					xs: 0,
-					sm:"2rem"
-				},
-				width: '75%',
-				margin: 'auto',
-			}}
+			sx={ModalStyle.boxContainer}
 		>
 			<img src={modalImg2} alt='modalImg2' />
 			<AudioPlayer archive={audioModal} />

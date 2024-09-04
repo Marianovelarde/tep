@@ -1,7 +1,7 @@
 import { GraficCard, StatisticsCardContainer, TableExams } from '@/Components'
 import { useTheme } from '@emotion/react'
 import { Box, Stack, Tab, Tabs, Typography, useMediaQuery } from '@mui/material'
-import React, { useState } from 'react'
+import { useState } from 'react'
 
 export default function PageStatistics() {
 	const theme = useTheme()
@@ -13,17 +13,23 @@ export default function PageStatistics() {
 	}
 
 	return (
-		<Box sx={{ backgroundColor: '#EDEDED' }}>
+		<Box
+			sx={{
+				backgroundColor: '#EDEDED',
+				minHeight: '1023px',
+				width: '100%', // Asegura que ocupe el 100% del ancho disponible
+				height: '100%',
+				minWidth: '1618px',
+			}}
+		>
 			<Stack
 				sx={{
-					mt: '100px',
+					mt: '80px',
 					ml: isDesktop ? '88px' : '30px',
 					mr: isDesktop ? '88px' : '30px',
-					// Ajusta el tamaño del Stack para asegurar que no haya desbordamiento
-					width: '100%',
 				}}
 			>
-				<Box sx={{ display: 'flex', flexDirection: 'row', width: '100%' }}>
+				<Box sx={{ display: 'flex', flexDirection: 'row' }}>
 					<Box sx={{ flex: 1 }}>
 						<Typography
 							sx={{
@@ -87,7 +93,6 @@ export default function PageStatistics() {
 					<Box
 						sx={{
 							ml: '60px',
-							width: isDesktop ? 'auto' : '100%', // Ajusta el ancho en función del tamaño de la pantalla
 						}}
 					>
 						{/* Ocultamos el grafico en exámenes o.. ¿Mostramos el gráfico cuando esta activo tareas terminadas? */}
