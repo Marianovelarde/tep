@@ -3,7 +3,8 @@ import Modal from '@mui/material/Modal'
 import * as React from 'react'
 import QuizIcon from '@mui/icons-material/Quiz'
 import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
-import img from '../../../../../../../assets/modalImages/unit1/exercise4/1.png'
+import img from '../../../../../../../assets/modalMedia/A1/unit-1/exercise4/1.png'
+import track from '../../../../../../../assets/modalMedia/A1/unit-1/exercise4/track.mp3'
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 
 const style = {
@@ -46,14 +47,14 @@ export default function BasicModal({ exercise }) {
 export function Content() {
 
 	return (
-		<Box sx={{display:'flex',flexDirection:'column',paddingLeft:'2rem',gap:'2rem',paddingTop:'1rem',paddingBottom:'2rem'}}>
-			<Typography sx={{ fontSize: '16px', fontWeight: 400 }}>
+		<Box sx={{display:'flex',flexDirection:'column',gap:'2rem',paddingY:'2rem'}}>
+			<Typography sx={{ fontSize: '1rem', fontWeight: 400, paddingLeft: '2rem',lineHeight:'1.25rem' }}>
 				- Dialogue
 			</Typography>
 			
 			<Box sx={{display:'flex',flexDirection:"column",alignItems:'center',gap:'1.5rem'}}>
                 <img style={{width:'17.125rem',height:'10.875rem'}} src={img} alt="" />
-                <audio style={{width:'35.75rem'}} controls src='https://drive.google.com/file/d/1qXRrig7oSlRsWDaIo7gQHCsLgNWgYeVY/view'></audio>
+                <audio style={{width:'35.75rem'}} controls src={track}></audio>
             </Box>
 		</Box>
 	)

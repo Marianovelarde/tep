@@ -37,7 +37,7 @@ export default function BasicModal({ exercise }) {
 				aria-labelledby='modal-modal-title'
 				aria-describedby='modal-modal-description'
 			>
-				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'3. Grammar Exercise:'} />
+				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'1. Vocabulary Exercise:'} />
 			</Modal>
 		</>
 	)
@@ -45,76 +45,58 @@ export default function BasicModal({ exercise }) {
 
 export function Content() {
 
-	const [answer, setAnswer] = useState([])
-
+	const actualAnswer = {
+		1: null,
+		2: null,
+		3: null,
+		4: null,
+		5: null,
+		6: null,
+		7: null,
+	}
 	const changeAnswer = (index, ans) => {
-		const arrayAnswers = [...answer]
-		arrayAnswers[index] = ans
-		setAnswer(arrayAnswers)
+		if (ans.length == 0) {
+			actualAnswer[index] = null
+		} else {
+			actualAnswer[index] = ans
+		}		
+		
 	}
 	return (
-		<Box sx={{ display: 'flex', flexDirection: 'column', paddingLeft: '2rem', gap: '2rem',paddingTop:'1rem',paddingBottom:'2rem' }}>
-			<Typography sx={{ fontSize: '16px', fontWeight: 400 }}>
-				Formal vs. Informal Address
+		<Box sx={{ display: 'flex', flexDirection: 'column', gap: '2rem', paddingTop: '1rem', paddingBottom: '2rem' }}>
+			<Typography sx={{ fontSize: '1rem', fontWeight: 400, paddingLeft: '2rem',lineHeight:'1.25rem' }}>
+				Unscramble the letters to form common adjectives.
 			</Typography>
-			<Box sx={{ display: 'flex',flexDirection:'column',height:'12.5rem',justifyContent:'space-between' }}>
-				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'1rem' }}>
-					<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}><b>1.</b> "Hi there! How are you doing?"</Typography>
-					<Box sx={{ display: 'flex', alignItems: 'center' }}>
-						<Typography>(</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(0, 'Informal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[0]=='Informal' ? 'blue': 'black' }}>
-							Informal
-						</Button>
-						<Typography>/</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(0, 'Formal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[0]=='Formal' ? 'blue' : 'black' }}>
-							Formal
-						</Button>
-						<Typography>)</Typography>
-					</Box>
+			<Box sx={{height:'10rem',width:'100%',display:'flex',flexDirection:'column',paddingLeft:'3rem',gap:'1.5rem',flexWrap:'wrap'}}>
+				<Box sx={{display:'flex',gap:'2rem',alignItems:'end'}}>
+					<Typography sx={{fontWeight:400,lineHeight:'1rem',width:'7rem'}}><b>1.</b> YHAPP</Typography>
+					<input  maxLength='5' onChange={e=>changeAnswer(1,e.target.value)} type="text" style={{border:0,borderBottom:'1px solid black',width:'8.625rem',outline:'none',textTransform:'uppercase',textAlign:'center'}} />
 				</Box>
-				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'1rem' }}>
-					<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}><b>2.</b> "Good evening, Professor Smith. May I enter?"</Typography>
-					<Box sx={{ display: 'flex', alignItems: 'center' }}>
-						<Typography>(</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(1, 'Informal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[1]=='Informal' ? 'blue': 'black', height: '1.25rem' }}>
-							Informal
-						</Button>
-						<Typography>/</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(1, 'Formal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[1]=='Formal' ? 'blue': 'black', height: '1.25rem' }}>
-							Formal
-						</Button>
-						<Typography>)</Typography>
-					</Box>
+				<Box sx={{display:'flex',gap:'2rem',alignItems:'end'}}>
+					<Typography sx={{fontWeight:400,lineHeight:'1rem',width:'7rem'}}><b>2.</b> LASML</Typography>
+					<input maxLength='5' onChange={e=>changeAnswer(2,e.target.value)} type="text" style={{border:0,borderBottom:'1px solid black',width:'8.625rem',outline:'none',textTransform:'uppercase',textAlign:'center'}} />
 				</Box>
-				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'1rem' }}>
-					<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}><b>3.</b>  "Sup? Anything fun happening tonight?"</Typography>
-					<Box sx={{ display: 'flex', alignItems: 'center' }}>
-						<Typography>(</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(2, 'Informal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[2]=='Informal' ? 'blue': 'black', height: '1.25rem' }}>
-							Informal
-						</Button>
-						<Typography>/</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(2, 'Formal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[2]=='Formal' ? 'blue': 'black', height: '1.25rem' }}>
-							Formal
-						</Button>
-						<Typography>)</Typography>
-					</Box>
+				<Box sx={{display:'flex',gap:'2rem',alignItems:'end'}}>
+					<Typography sx={{fontWeight:400,lineHeight:'1rem',width:'7rem'}}><b>3.</b> FIDFCLUT</Typography>
+					<input maxLength='8' onChange={e=>changeAnswer(3,e.target.value)} type="text" style={{border:0,borderBottom:'1px solid black',width:'8.625rem',outline:'none',textTransform:'uppercase',textAlign:'center'}} />
 				</Box>
-				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'1rem' }}>
-					<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}><b>4.</b> "Hey, buddy! Long time no see!"</Typography>
-					<Box sx={{ display: 'flex', alignItems: 'center' }}>
-						<Typography>(</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(3, 'Informal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[3]=='Informal' ? 'blue': 'black', height: '1.25rem' }}>
-							Informal
-						</Button>
-						<Typography>/</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(3, 'Formal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[3]=='Formal' ? 'blue': 'black', height: '1.25rem' }}>
-							Formal
-						</Button>
-						<Typography>)</Typography>
-					</Box>
+				<Box sx={{display:'flex',gap:'2rem',alignItems:'end'}}>
+					<Typography sx={{fontWeight:400,lineHeight:'1rem',width:'7rem'}}><b>4.</b> LOD</Typography>
+					<input maxLength='3' onChange={e=>changeAnswer(4,e.target.value)} type="text" style={{border:0,borderBottom:'1px solid black',width:'8.625rem',outline:'none',textTransform:'uppercase',textAlign:'center'}} />
 				</Box>
-			</Box>                      
+				<Box sx={{display:'flex',gap:'2rem',alignItems:'end'}}>
+					<Typography sx={{fontWeight:400,lineHeight:'1rem',width:'7rem'}}><b>5.</b> DAS</Typography>
+					<input maxLength='3' onChange={e=>changeAnswer(5,e.target.value)} type="text" style={{border:0,borderBottom:'1px solid black',width:'8.625rem',outline:'none',textTransform:'uppercase',textAlign:'center'}} />
+				</Box>
+				<Box sx={{display:'flex',gap:'2rem',alignItems:'end'}}>
+					<Typography sx={{fontWeight:400,lineHeight:'1rem',width:'7rem'}}><b>6.</b> WEN</Typography>
+					<input maxLength='3' onChange={e=>changeAnswer(6,e.target.value)} type="text" style={{border:0,borderBottom:'1px solid black',width:'8.625rem',outline:'none',textTransform:'uppercase',textAlign:'center'}} />
+				</Box>
+				<Box sx={{display:'flex',gap:'2rem',alignItems:'end'}}>
+					<Typography sx={{fontWeight:400,lineHeight:'1rem',width:'7rem'}}><b>7.</b> GIB</Typography>
+					<input maxLength='3' onChange={e=>changeAnswer(7,e.target.value)} type="text" style={{border:0,borderBottom:'1px solid black',width:'8.625rem',outline:'none',textTransform:'uppercase',textAlign:'center'}} />
+				</Box>
+			</Box>
 
 
 		</Box>

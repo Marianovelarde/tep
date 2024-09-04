@@ -3,11 +3,11 @@ import Modal from '@mui/material/Modal'
 import * as React from 'react'
 import QuizIcon from '@mui/icons-material/Quiz'
 import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
-import img1 from '../../../../../../../assets/modalImages/unit1/exercise2/1.png'
-import img2 from '../../../../../../../assets/modalImages/unit1/exercise2/2.png'
-import img3 from '../../../../../../../assets/modalImages/unit1/exercise2/3.png'
-import img4 from '../../../../../../../assets/modalImages/unit1/exercise2/4.png'
-import img5 from '../../../../../../../assets/modalImages/unit1/exercise2/5.png'
+import img1 from '../../../../../../../assets/modalMedia/A1/unit-1/exercise2/1.png'
+import img2 from '../../../../../../../assets/modalMedia/A1/unit-1/exercise2/2.png'
+import img3 from '../../../../../../../assets/modalMedia/A1/unit-1/exercise2/3.png'
+import img4 from '../../../../../../../assets/modalMedia/A1/unit-1/exercise2/4.png'
+import img5 from '../../../../../../../assets/modalMedia/A1/unit-1/exercise2/5.png'
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import { useState } from 'react'
 const style = {
@@ -57,11 +57,11 @@ export function Content() {
 		setAnswer(arrayAnswers)
 	}
 	return (
-		<Box sx={{display:'flex',flexDirection:'column',paddingLeft:'2rem',gap:'2rem',paddingTop:'1rem',paddingBottom:'2rem'}}>
-			<Typography sx={{ fontSize: '16px', fontWeight: 400 }}>
+		<Box sx={{display:'flex',flexDirection:'column',gap:'2rem',paddingY:'2rem'}}>
+			<Typography sx={{ fontSize: '1rem', fontWeight: 400, paddingLeft: '2rem',lineHeight:'1.25rem' }}>
 				Match Greetings with intention
 			</Typography>
-			<Box sx={{ display: 'flex', flexWrap: 'wrap', rowGap: '4rem', columnGap: '5rem' }}>
+			<Box sx={{ display: 'flex', flexWrap: 'wrap', rowGap: '4rem', columnGap: '5rem',width:'100%',justifyContent:'center' }}>
 				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
 					<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
 						<img style={{ width: '8.75rem', height: '5.625rem' }} src={img1} alt="" />
@@ -71,10 +71,10 @@ export function Content() {
 					</Box>
 					<input style={{ maxWidth: '8.375rem', height: '1.8125rem', borderRadius: '1.25rem', display: 'flex', textAlign: 'center', border: '1px solid black' }} value={ answer[0] || ''} type="text" disabled />
 					<Box sx={{ display: 'flex', gap: '1rem' }}>
-						<Button variant='text' onClick={() => { changeAnswer(0,'Morning') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
+						<Button variant='text' onClick={() => { changeAnswer(0,'Morning') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[0]=='Morning' ? 'blue': 'black', height: '1.25rem' }}>
 							Morning
 						</Button>
-						<Button variant='text' onClick={() => { changeAnswer(0,'Evening')}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
+						<Button variant='text' onClick={() => { changeAnswer(0,'Evening')}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[0]=='Evening' ? 'blue': 'black', height: '1.25rem' }}>
 							Evening
 						</Button>
 					</Box>
@@ -88,10 +88,10 @@ export function Content() {
 					</Box>
 					<input style={{ maxWidth: '8.375rem', height: '1.8125rem', borderRadius: '1.25rem', display: 'flex', textAlign: 'center', border: '1px solid black' }} value={ answer[1] || ''} type="text" disabled />
 					<Box sx={{ display: 'flex', gap: '1rem' }}>
-						<Button variant='text' onClick={() => { changeAnswer(1,'Anytime') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
+						<Button variant='text' onClick={() => { changeAnswer(1,'Anytime') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none',color: answer[1]=='Anytime' ? 'blue': 'black', height: '1.25rem' }}>
 							Anytime
 						</Button>
-						<Button variant='text' onClick={() => { changeAnswer(1,'Night')}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
+						<Button variant='text' onClick={() => { changeAnswer(1,'Night')}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[1]=='Night' ? 'blue': 'black', height: '1.25rem' }}>
 							Night
 						</Button>
 					</Box>
@@ -105,10 +105,10 @@ export function Content() {
 					</Box>
 					<input style={{ maxWidth: '8.375rem', height: '1.8125rem', borderRadius: '1.25rem', display: 'flex', textAlign: 'center', border: '1px solid black' }} value={ answer[2] || ''} type="text" disabled />
 					<Box sx={{ display: 'flex', gap: '1rem' }}>
-						<Button variant='text' onClick={() => { changeAnswer(2,'Afternoon') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
+						<Button variant='text' onClick={() => { changeAnswer(2,'Afternoon') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[2]=='Afternoon' ? 'blue': 'black', height: '1.25rem' }}>
 							Afternoon
 						</Button>
-						<Button variant='text' onClick={() => { changeAnswer(2,'Anytime')}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
+						<Button variant='text' onClick={() => { changeAnswer(2,'Anytime')}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[2]=='Anytime' ? 'blue': 'black', height: '1.25rem' }}>
 							Anytime
 						</Button>
 					</Box>
@@ -122,10 +122,10 @@ export function Content() {
 					</Box>
 					<input style={{ maxWidth: '8.375rem', height: '1.8125rem', borderRadius: '1.25rem', display: 'flex', textAlign: 'center', border: '1px solid black' }} value={ answer[3] || ''} type="text" disabled />
 					<Box sx={{ display: 'flex', gap: '1rem' }}>
-						<Button variant='text' onClick={() => { changeAnswer(3,'Night') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
+						<Button variant='text' onClick={() => { changeAnswer(3,'Night') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[3]=='Night' ? 'blue': 'black', height: '1.25rem' }}>
 							Night
 						</Button>
-						<Button variant='text' onClick={() => { changeAnswer(3,'Evening')}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
+						<Button variant='text' onClick={() => { changeAnswer(3,'Evening')}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[3]=='Evening' ? 'blue': 'black', height: '1.25rem' }}>
 							Evening
 						</Button>
 					</Box>
@@ -139,10 +139,10 @@ export function Content() {
 					</Box>
 					<input style={{ maxWidth: '8.375rem', height: '1.8125rem', borderRadius: '1.25rem', display: 'flex', textAlign: 'center', border: '1px solid black' }} value={ answer[4] || ''} type="text" disabled />
 					<Box sx={{ display: 'flex', gap: '1rem' }}>
-						<Button variant='text' onClick={() => { changeAnswer(4,'Night') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
+						<Button variant='text' onClick={() => { changeAnswer(4,'Night') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[4]=='Night' ? 'blue': 'black', height: '1.25rem' }}>
 							Night
 						</Button>
-						<Button variant='text' onClick={() => { changeAnswer(4,'Evening')}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: 'black', height: '1.25rem' }}>
+						<Button variant='text' onClick={() => { changeAnswer(4,'Evening')}} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[4]=='Evening' ? 'blue': 'black', height: '1.25rem' }}>
 							Evening
 						</Button>
 					</Box>

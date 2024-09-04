@@ -76,6 +76,7 @@ export const getA1Pages = () => {
 				secondPage: {
 					exercises: [
 						{ element: 'exercise-1', title: 'Vocabulary Exercise' },
+						{ element: 'exercise-2', title: 'Speaking: conversation' }
 					],
 				},
 			},
@@ -83,10 +84,10 @@ export const getA1Pages = () => {
 				firstPage: {
 					exercises: [
 						{
-							element: 'exercise-2',
-							title: "Fill in the blanks with 'it's' or 'it's not'",
+							element: 'exercise-3a',
+							title: "Grammar Focus: it’s/it’s not",
 						},
-						{ element: 'exercise-3', title: "Rewrite the sentences using 'it's not'" },
+						{ element: 'exercise-3b', title: "Grammar Focus: it’s/it’s not" },
 					],
 				},
 				secondPage: null,
@@ -114,7 +115,7 @@ export const getA1Pages = () => {
 			'page-5': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-11', title: 'Listening Exercise: Numbers and Objects' }					],
+						{ element: 'exercise-9', title: 'Listening Exercise: Numbers and Objects' }					],
 				},
 				secondPage: null,
 			},
