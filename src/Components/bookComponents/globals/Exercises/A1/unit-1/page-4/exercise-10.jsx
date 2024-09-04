@@ -3,7 +3,7 @@ import Modal from '@mui/material/Modal'
 import * as React from 'react'
 import QuizIcon from '@mui/icons-material/Quiz'
 import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
-
+import track from '../../../../../../../assets/modalMedia/A1/unit-1/exercise10/track.mp3'
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import { useState } from 'react'
 const style = {
@@ -45,15 +45,32 @@ export default function BasicModal({ exercise }) {
 
 export function Content() {
 
-	const [answer, setAnswer] = useState([])
+	const actualAnswer={
+		1:null,
+		2:null,
+		3:null,
+		4:null
+	}
 
 	const changeAnswer = (index, ans) => {
-		const arrayAnswers = [...answer]
-		console.log(answer);
-		arrayAnswers[index] = ans
-		setAnswer(arrayAnswers)
+		if (ans.length == 0) {
+			actualAnswer[index] = null
+		} else {
+			actualAnswer[index] = ans
+		}						
 	}
 	return (
+<<<<<<< HEAD
+		<Box sx={{ display: 'flex', flexDirection: 'column', gap: '2rem', paddingY:'2rem'}}>
+			<Typography sx={{ fontSize: '1rem', fontWeight: 400, paddingLeft: '2rem',lineHeight:'1.25rem' }}>
+				Listen to audio clips of people introducing themselves. Write down their nationalities.
+			</Typography>
+			
+			<Box sx={{display:'flex',flexDirection:'column',gap:'5rem',alignItems:'center'}}>
+				<Box sx={{display:'flex',gap:'9rem'}}>
+					<Box sx={{display:'flex',flexDirection:'column',gap:'3rem',width:'19.25rem'}}>
+						<audio controls style={{width:'100%',height:'3.25rem'}} src={track}></audio>
+=======
 		<Box sx={{ display: 'flex', flexDirection: 'column', gap: '2rem', paddingTop: '1rem', paddingBottom: '2rem' }}>
 			<Typography sx={{ fontSize: '16px', fontWeight: 400, paddingLeft: '2rem', width: '100%' }}>
 				Listen to audio clips of people introducing themselves. Write down their nationalities.
@@ -63,19 +80,37 @@ export function Content() {
 				<Box sx={{display:'flex',gap:'8rem'}}>
 					<Box sx={{display:'flex',flexDirection:'column',gap:'3rem',width:'19.25rem'}}>
 						<audio controls style={{width:'100%',height:'3.25rem'}} src=""></audio>
+>>>>>>> 9838cbd6d54e44f168e7a076cedd0993049add3d
 						<Box sx={{display:'flex',justifyContent:'space-between',alignItems:'end'}}>
 							<Typography sx={{fontWeight:700,fontSize:'15px',height:'1.125rem'}}>
 								1. Nationality:
 							</Typography>
+<<<<<<< HEAD
+							<input maxLength='15' onChange={e=>changeAnswer(1,e.target.value)} type="text" style={{width:'10.625rem',border:0,borderBottom:'1px solid #000000',outline:'none'}} />
+						</Box>
+					</Box>
+					<Box sx={{display:'flex',flexDirection:'column',gap:'3rem',width:'19.25rem'}}>
+						<audio controls style={{width:'100%',height:'3.25rem'}} src={track}></audio>
+=======
 							<input type="text" style={{width:'10.625rem',border:0,borderBottom:'1px solid #000000',outline:'none'}} />
 						</Box>
 					</Box>
 					<Box sx={{display:'flex',flexDirection:'column',gap:'3rem',width:'19.25rem'}}>
 						<audio controls style={{width:'100%',height:'3.25rem'}} src=""></audio>
+>>>>>>> 9838cbd6d54e44f168e7a076cedd0993049add3d
 						<Box sx={{display:'flex',justifyContent:'space-between',alignItems:'end'}}>
 							<Typography sx={{fontWeight:700,fontSize:'15px',height:'1.125rem'}}>
 								2. Nationality:
 							</Typography>
+<<<<<<< HEAD
+							<input maxLength='15' onChange={e=>changeAnswer(2,e.target.value)} type="text" style={{width:'10.625rem',border:0,borderBottom:'1px solid #000000',outline:'none'}} />
+						</Box>
+					</Box>
+				</Box>
+				<Box sx={{display:'flex',gap:'9rem'}}>
+					<Box sx={{display:'flex',flexDirection:'column',gap:'3rem',width:'19.25rem'}}>
+						<audio controls style={{width:'100%',height:'3.25rem'}} src={track}></audio>
+=======
 							<input type="text" style={{width:'10.625rem',border:0,borderBottom:'1px solid #000000',outline:'none'}} />
 						</Box>
 					</Box>
@@ -83,20 +118,33 @@ export function Content() {
 				<Box sx={{display:'flex',gap:'8rem'}}>
 					<Box sx={{display:'flex',flexDirection:'column',gap:'3rem',width:'19.25rem'}}>
 						<audio controls style={{width:'100%',height:'3.25rem'}} src=""></audio>
+>>>>>>> 9838cbd6d54e44f168e7a076cedd0993049add3d
 						<Box sx={{display:'flex',justifyContent:'space-between',alignItems:'end'}}>
 							<Typography sx={{fontWeight:700,fontSize:'15px',height:'1.125rem'}}>
 								3. Nationality:
 							</Typography>
+<<<<<<< HEAD
+							<input maxLength='15' onChange={e=>changeAnswer(3,e.target.value)} type="text" style={{width:'10.625rem',border:0,borderBottom:'1px solid #000000',outline:'none'}} />
+						</Box>
+					</Box>
+					<Box sx={{display:'flex',flexDirection:'column',gap:'3rem',width:'19.25rem'}}>
+						<audio controls style={{width:'100%',height:'3.25rem'}} src={track}></audio>
+=======
 							<input type="text" style={{width:'10.625rem',border:0,borderBottom:'1px solid #000000',outline:'none'}} />
 						</Box>
 					</Box>
 					<Box sx={{display:'flex',flexDirection:'column',gap:'3rem',width:'19.25rem'}}>
 						<audio controls style={{width:'100%',height:'3.25rem'}} src=""></audio>
+>>>>>>> 9838cbd6d54e44f168e7a076cedd0993049add3d
 						<Box sx={{display:'flex',justifyContent:'space-between',alignItems:'end'}}>
 							<Typography sx={{fontWeight:700,fontSize:'15px',height:'1.125rem'}}>
 								4. Nationality:
 							</Typography>
+<<<<<<< HEAD
+							<input maxLength='15' onChange={e=>changeAnswer(4,e.target.value)} type="text" style={{width:'10.625rem',border:0,borderBottom:'1px solid #000000',outline:'none'}} />
+=======
 							<input type="text" style={{width:'10.625rem',border:0,borderBottom:'1px solid #000000',outline:'none'}} />
+>>>>>>> 9838cbd6d54e44f168e7a076cedd0993049add3d
 						</Box>
 					</Box>
 				</Box>

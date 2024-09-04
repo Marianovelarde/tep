@@ -45,6 +45,68 @@ export default function BasicModal({ exercise }) {
 
 export function Content() {
 
+<<<<<<< HEAD
+	const actualAnswer = {
+		1: null,
+		2: null,
+		3: null,
+		4: null,
+		5: null,
+		6: null,
+		7: null,
+	}
+	const changeAnswer = (index, ans) => {
+		if (ans.length == 0) {
+			actualAnswer[index] = null
+		} else {
+			actualAnswer[index] = ans
+		}				
+	}
+
+	return (
+		<Box sx={{ display: 'flex', flexDirection: 'column', gap: '2rem', paddingY: '2rem' }}>
+			<Typography sx={{ fontSize: '1rem', fontWeight: 400, paddingLeft: '2rem', lineHeight: '1.25rem' }}>
+				Fill in the Blanks with 'am', 'is', or 'are'
+			</Typography>
+			<Box style={{ display: 'flex', flexDirection: 'column', gap: '1rem', paddingLeft: '3rem' }}>
+				<Box style={{ display: 'flex', alignItems: 'end', gap: '0.25rem' }}>
+					<Typography sx={{ fontWeight: 400, lineHeight: '1.25rem' }}>I</Typography>
+					<input onChange={(e) => { changeAnswer(1, e.target.value) }} maxLength='3' style={{ border: '0', borderBottom: '1px solid black', outline: 'none', fontSize: '1rem', width: '8rem', textAlign: 'center' }} type="text" />
+					<Typography sx={{ fontWeight: 400, lineHeight: '1.25rem' }}>from Italy.</Typography>
+				</Box>
+				<Box style={{ display: 'flex', alignItems: 'end', gap: '0.25rem' }}>
+					<Typography sx={{ fontWeight: 400, lineHeight: '1.25rem' }}>He</Typography>
+					<input onChange={(e) => { changeAnswer(2, e.target.value) }} maxLength='3' style={{ border: '0', borderBottom: '1px solid black', outline: 'none', fontSize: '1rem', width: '8rem', textAlign: 'center' }} type="text" />
+					<Typography sx={{ fontWeight: 400, lineHeight: '1.25rem' }}>from China.</Typography>
+				</Box>
+				<Box style={{ display: 'flex', alignItems: 'end', gap: '0.25rem' }}>
+					<Typography sx={{ fontWeight: 400, lineHeight: '1.25rem' }}>They</Typography>
+					<input onChange={(e) => { changeAnswer(3, e.target.value) }} maxLength='3' style={{ border: '0', borderBottom: '1px solid black', outline: 'none', fontSize: '1rem', width: '8rem', textAlign: 'center' }} type="text" />
+					<Typography sx={{ fontWeight: 400, lineHeight: '1.25rem' }}>from Germany.</Typography>
+				</Box>
+				<Box style={{ display: 'flex', alignItems: 'end', gap: '0.25rem' }}>
+					<Typography sx={{ fontWeight: 400, lineHeight: '1.25rem' }}>We</Typography>
+					<input onChange={(e) => { changeAnswer(4, e.target.value) }} maxLength='3' style={{ border: '0', borderBottom: '1px solid black', outline: 'none', fontSize: '1rem', width: '8rem', textAlign: 'center' }} type="text" />
+					<Typography sx={{ fontWeight: 400, lineHeight: '1.25rem' }}>students at the university.</Typography>
+				</Box>
+				<Box style={{ display: 'flex', alignItems: 'end', gap: '0.25rem' }}>
+					<Typography sx={{ fontWeight: 400, lineHeight: '1.25rem' }}>She</Typography>
+					<input onChange={(e) => { changeAnswer(5, e.target.value) }} maxLength='3' style={{ border: '0', borderBottom: '1px solid black', outline: 'none', fontSize: '1rem', width: '8rem', textAlign: 'center' }} type="text" />
+					<Typography sx={{ fontWeight: 400, lineHeight: '1.25rem' }}>a teacher.</Typography>
+				</Box>
+				<Box style={{ display: 'flex', alignItems: 'end', gap: '0.25rem' }}>
+					<Typography sx={{ fontWeight: 400, lineHeight: '1.25rem' }}>The books</Typography>
+					<input onChange={(e) => { changeAnswer(6, e.target.value) }} maxLength='3' style={{ border: '0', borderBottom: '1px solid black', outline: 'none', fontSize: '1rem', width: '8rem', textAlign: 'center' }} type="text" />
+					<Typography sx={{ fontWeight: 400, lineHeight: '1.25rem' }}>on the table.</Typography>
+				</Box>
+				<Box style={{ display: 'flex', alignItems: 'end', gap: '0.25rem' }}>
+					<Typography sx={{ fontWeight: 400, lineHeight: '1.25rem' }}>You</Typography>
+					<input onChange={(e) => { changeAnswer(7, e.target.value) }} maxLength='3' style={{ border: '0', borderBottom: '1px solid black', outline: 'none', fontSize: '1rem', width: '8rem', textAlign: 'center' }} type="text" />
+					<Typography sx={{ fontWeight: 400, lineHeight: '1.25rem' }}>Mexican.</Typography>
+				</Box>
+			</Box>
+
+=======
 	return (
 		<Box sx={{ display: 'flex', flexDirection: 'column', paddingLeft: '2rem', gap: '2rem', paddingTop: '1rem', paddingBottom: '2rem' }}>
 			<Typography sx={{ fontSize: '1rem', fontWeight: 400 }}>
@@ -88,6 +150,7 @@ export function Content() {
 				</li>
 			</ul>
 	
+>>>>>>> 9838cbd6d54e44f168e7a076cedd0993049add3d
 		</Box>
 	)
 }

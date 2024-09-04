@@ -47,8 +47,13 @@ export function Content() {
 
 
 	return (
+<<<<<<< HEAD
+		<Box sx={{ display: 'flex', flexDirection: 'column', gap: '2rem',alignItems:'center', paddingY:'2rem' }}>
+			<Typography sx={{ fontSize: '1rem', fontWeight: 400, paddingLeft: '4rem',lineHeight:'1.25rem',width:'100%' }}>
+=======
 		<Box sx={{ display: 'flex', flexDirection: 'column', gap: '2rem',alignItems:'center', paddingTop: '1rem', paddingBottom: '2rem' }}>
 			<Typography sx={{ fontSize: '16px', fontWeight: 400, paddingLeft: '2rem', width: '100%' }}>
+>>>>>>> 9838cbd6d54e44f168e7a076cedd0993049add3d
 			• Listen and repeat these greetings with the correct intonation: <b>"Good morning!", "How are <br/> you?"</b>
 			</Typography>
 

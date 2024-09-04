@@ -3,6 +3,18 @@ import Modal from '@mui/material/Modal'
 import * as React from 'react'
 import QuizIcon from '@mui/icons-material/Quiz'
 import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
+<<<<<<< HEAD
+import img1 from '../../../../../../../assets/modalMedia/A1/unit-1/exercise6/1.png'
+import img2 from '../../../../../../../assets/modalMedia/A1/unit-1/exercise6/2.png'
+import img3 from '../../../../../../../assets/modalMedia/A1/unit-1/exercise6/3.png'
+import img4 from '../../../../../../../assets/modalMedia/A1/unit-1/exercise6/4.png'
+import img5 from '../../../../../../../assets/modalMedia/A1/unit-1/exercise6/5.png'
+import img6 from '../../../../../../../assets/modalMedia/A1/unit-1/exercise6/6.png'
+import img7 from '../../../../../../../assets/modalMedia/A1/unit-1/exercise6/7.png'
+import img8 from '../../../../../../../assets/modalMedia/A1/unit-1/exercise6/8.png'
+import img9 from '../../../../../../../assets/modalMedia/A1/unit-1/exercise6/9.png'
+import img10 from '../../../../../../../assets/modalMedia/A1/unit-1/exercise6/10.png'
+=======
 import img1 from '@/assets/modalMedia/A1/unit-1/exercise6/1.png'
 import img2 from '@/assets/modalMedia/A1/unit-1/exercise6/2.png'
 import img3 from '@/assets/modalMedia/A1/unit-1/exercise6/3.png'
@@ -13,6 +25,7 @@ import img7 from '@/assets/modalMedia/A1/unit-1/exercise6/7.png'
 import img8 from '@/assets/modalMedia/A1/unit-1/exercise6/8.png'
 import img9 from '@/assets/modalMedia/A1/unit-1/exercise6/9.png'
 import img10 from '@/assets/modalMedia/A1/unit-1/exercise6/10.png'
+>>>>>>> 9838cbd6d54e44f168e7a076cedd0993049add3d
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import { useState } from 'react'
 const style = {
@@ -62,11 +75,19 @@ export function Content() {
 		setAnswer(arrayAnswers)
 	}
 	return (
+<<<<<<< HEAD
+		<Box sx={{ display: 'flex', flexDirection: 'column',  gap: '2rem', paddingY:'2rem'}}>
+			<Typography sx={{ fontSize: '1rem', fontWeight: 400, paddingLeft: '2rem',lineHeight:'1.25rem' }}>
+				Vocabulary Exercise: underline the correct adjective according to the country given
+			</Typography>
+			<Box sx={{ display: 'flex', justifyContent: 'center', width: '100%',gap:'2rem' }}>
+=======
 		<Box sx={{ display: 'flex', flexDirection: 'column', paddingLeft: '2rem', gap: '2rem', paddingTop: '1rem', paddingBottom: '2rem' }}>
 			<Typography sx={{ fontSize: '16px', fontWeight: 400 }}>
 				Vocabulary Exercise: underline the correct adjective according to the country given
 			</Typography>
 			<Box sx={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}>
+>>>>>>> 9838cbd6d54e44f168e7a076cedd0993049add3d
 				<Box sx={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
 					<Box sx={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
 						<img style={{ width: '3.5rem', height: '2.25rem' }} src={img1} alt="" />
