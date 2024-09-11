@@ -189,7 +189,7 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
           <Stack
             sx={{
               position: "absolute",
-              width: "100%",
+             
               bottom: 7,
               left: 0,
               width: "93%",

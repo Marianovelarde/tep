@@ -3,19 +3,11 @@ import Modal from '@mui/material/Modal'
 import * as React from 'react'
 import QuizIcon from '@mui/icons-material/Quiz'
 import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
-<<<<<<< HEAD
-import img1 from '../../../../../../../assets/modalMedia/A1/unit-1/exercise2/1.png'
-import img2 from '../../../../../../../assets/modalMedia/A1/unit-1/exercise2/2.png'
-import img3 from '../../../../../../../assets/modalMedia/A1/unit-1/exercise2/3.png'
-import img4 from '../../../../../../../assets/modalMedia/A1/unit-1/exercise2/4.png'
-import img5 from '../../../../../../../assets/modalMedia/A1/unit-1/exercise2/5.png'
-=======
 import img1 from '@/assets/modalMedia/A1/unit-1/exercise2/1.png'
 import img2 from '@/assets/modalMedia/A1/unit-1/exercise2/2.png'
 import img3 from '@/assets/modalMedia/A1/unit-1/exercise2/3.png'
 import img4 from '@/assets/modalMedia/A1/unit-1/exercise2/4.png'
 import img5 from '@/assets/modalMedia/A1/unit-1/exercise2/5.png'
->>>>>>> 9838cbd6d54e44f168e7a076cedd0993049add3d
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import { useState } from 'react'
 const style = {

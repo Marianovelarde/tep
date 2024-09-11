@@ -210,7 +210,7 @@ const PageAcademicoInicio = () => {
 						margin: lg ? '40px' : '15px',
 						maxWidth: '1600px',
 						alignItems: 'center',
-						margin: '0px auto',
+						// margin: '0px auto',
 					}}
 				>
 					{activeTab === 'Próximas clases' && (

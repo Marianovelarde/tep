@@ -486,7 +486,7 @@ const DetailActivityPage = () => {
                       textAlign: 'center',
                       textDecoration: 'underline',
                       fontWeight: '700',
-                      fontWeight:xs?'12px':'16px'
+                      fontSize:xs?'12px':'16px'
                       }}
                   >
                     Revisar

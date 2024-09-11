@@ -193,7 +193,6 @@ export default function Chat({ chatMessages, currentChat, setChatMessages }) {
               width: "100%",
               bottom: 7,
               left: 0,
-              width: "93%",
               display: "flex",
               padding: "20px",
               borderTop: "1px solid #e0e0e0",
