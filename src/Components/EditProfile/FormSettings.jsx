@@ -511,7 +511,6 @@ export default function FormSettings({ countries }) {
 								height: isDesktop ? '50px' : '33px',
 								width: isDesktop ? '220px' : '138px',
 								fontSize: isDesktop ? '20px' : '11px',
-								lineHeight: '13.41px',
 								fontWeight: '600',
 								mt: isDesktop ? '43px' : '30px',
 							}}
