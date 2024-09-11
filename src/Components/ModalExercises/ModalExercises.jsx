@@ -4,9 +4,7 @@ import SendIcon from '@mui/icons-material/Send'
 import { Button, IconButton } from '@mui/material'
 import { useRef } from 'react'
 import styles from './ModalExercises.module.css'
-import SendExcerciseService from '../bookComponents/globals/Exercises/utils/SendExerciseService'
-
-const ModalExercises = ({ close, Content, exerciseTitle, book, unit, exercise, answers }) => {
+const ModalExercises = ({ close, Content, exerciseTitle }) => {
 	const containerRef = useRef()
 	// temporal hasta que este el estado global
 	const student = true
@@ -53,9 +51,8 @@ const ModalExercises = ({ close, Content, exerciseTitle, book, unit, exercise, a
 					variant='contained'
 					endIcon={<SendIcon />}
 					className={styles.button}
-
-					//! » Se agrega el envio de la respuesta
-					onClick={() => SendExcerciseService(book, unit, exercise, answers)}
+					type='submit'
+					form='form'
 				>
 					Send
 				</Button>

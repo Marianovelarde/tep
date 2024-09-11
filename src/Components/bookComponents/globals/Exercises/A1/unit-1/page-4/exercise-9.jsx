@@ -3,7 +3,11 @@ import Modal from '@mui/material/Modal'
 import * as React from 'react'
 import QuizIcon from '@mui/icons-material/Quiz'
 import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
-
+<<<<<<< HEAD
+import img1 from '../../../../../../../assets/modalMedia/A1/unit-1/exercise9/1.png'
+=======
+import img1 from '@/assets/modalMedia/A1/unit-1/exercise9/1.png'
+>>>>>>> 9838cbd6d54e44f168e7a076cedd0993049add3d
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import { useState } from 'react'
 const style = {
@@ -37,7 +41,7 @@ export default function BasicModal({ exercise }) {
 				aria-labelledby='modal-modal-title'
 				aria-describedby='modal-modal-description'
 			>
-				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'3. Grammar Exercise:'} />
+				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'9.- Reading Activity: Comprehension Questions'} />
 			</Modal>
 		</>
 	)
@@ -45,78 +49,79 @@ export default function BasicModal({ exercise }) {
 
 export function Content() {
 
-	const [answer, setAnswer] = useState([])
+<<<<<<< HEAD
+	const actualAnswer={
+		'What is the capital of Ecuador?':null,
+		'What is a popular Ecuadorian dish mentioned in the paragraph?':null,
+		'What is the name of a famous monument in Quito?':null,
+		'What do people in Ecuador often eat for breakfast?':null
+	}
 
 	const changeAnswer = (index, ans) => {
-		const arrayAnswers = [...answer]
-		console.log(answer);
-		arrayAnswers[index] = ans
-		setAnswer(arrayAnswers)
+		if (ans.length == 0) {
+			actualAnswer[index] = null
+		} else {
+			actualAnswer[index] = ans
+		}				
 	}
 	return (
-		<Box sx={{ display: 'flex', flexDirection: 'column', paddingLeft: '2rem', gap: '2rem',paddingTop:'1rem',paddingBottom:'2rem' }}>
-			<Typography sx={{ fontSize: '16px', fontWeight: 400 }}>
-				Formal vs. Informal Address
+		<Box sx={{ display: 'flex', flexDirection: 'column',alignItems:'center', gap: '2rem',paddingY:'2rem',overflowY:'scroll',overflowX:'hidden',maxHeight:'60vh'}}>
+			<Typography sx={{ fontSize: '1rem', fontWeight: 400, paddingLeft: '3rem',lineHeight:'1.25rem',width:'100%' }}>
+=======
+	return (
+		<Box sx={{ display: 'flex', flexDirection: 'column',alignItems:'center', gap: '2rem',paddingTop:'1rem',paddingBottom:'2rem' }}>
+			<Typography sx={{ fontSize: '16px', fontWeight: 400, paddingLeft: '2rem',width:'100%' }}>
+>>>>>>> 9838cbd6d54e44f168e7a076cedd0993049add3d
+			Read a paragraph about Ecuador. Answer the questions below
 			</Typography>
-			<Box sx={{ display: 'flex',flexDirection:'column',height:'12.5rem',justifyContent:'space-between' }}>
-				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'1rem' }}>
-					<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}><b>1.</b> "Hi there! How are you doing?"</Typography>
-					<Box sx={{ display: 'flex', alignItems: 'center' }}>
-						<Typography>(</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(0, 'Informal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[0]=='Informal' ? 'blue': 'black' }}>
-							Informal
-						</Button>
-						<Typography>/</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(0, 'Formal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[0]=='Formal' ? 'blue' : 'black' }}>
-							Formal
-						</Button>
-						<Typography>)</Typography>
-					</Box>
+			<Box sx={{display:'flex',flexDirection:'column',alignItems:'center',gap:'1rem',width:'33.75rem'}}>
+				<img src={img1} alt="" />                  
+				<Typography sx={{textAlign:'justify',fontSize:'15px',fontWeight:400,lineHeight:'1.125rem'}}>
+				Ecuador is a beautiful country in South America. It is known for its rich culture and diverse landscapes. The capital of Ecuador is Quito. Quito is home to the Middle of the World Monument, marking the equator's line. In Ecuador, people often eat empanadas, a type of stuffed pastry, for breakfast. They are also fond of seafood and plantains. A popular Ecuadorian dish is ceviche, a seafood dish marinated in citrus juices.
+				</Typography>
+			</Box>
+			<Box sx={{display:'flex',flexDirection:'column',gap:'2rem',width:'33.75rem'}}>
+				<Box sx={{display:'flex',justifyContent:'space-between',alignItems:'end'}}>
+					<Typography sx={{fontWeight:400,fontSize:'15px',lineHeight:'1rem',width:'16rem'}}>
+						What is the capital of Ecuador?
+					</Typography>
+<<<<<<< HEAD
+					 <input onChange={(e)=>changeAnswer('What is the capital of Ecuador?',e.target.value)} type='text' style={{width:'15.125rem',height:'1.25rem',border:0,borderBottom:'1px solid #000000',outline:'none'}}/>
+=======
+					 <input type='text' style={{width:'15.125rem',height:'1.25rem',border:0,borderBottom:'1px solid #000000',outline:'none'}}/>
+>>>>>>> 9838cbd6d54e44f168e7a076cedd0993049add3d
 				</Box>
-				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'1rem' }}>
-					<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}><b>2.</b> "Good evening, Professor Smith. May I enter?"</Typography>
-					<Box sx={{ display: 'flex', alignItems: 'center' }}>
-						<Typography>(</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(1, 'Informal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[1]=='Informal' ? 'blue': 'black', height: '1.25rem' }}>
-							Informal
-						</Button>
-						<Typography>/</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(1, 'Formal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[1]=='Formal' ? 'blue': 'black', height: '1.25rem' }}>
-							Formal
-						</Button>
-						<Typography>)</Typography>
-					</Box>
+				<Box sx={{display:'flex',justifyContent:'space-between',alignItems:'end'}}>
+					<Typography sx={{fontWeight:400,fontSize:'15px',lineHeight:'1rem',width:'16rem'}}>
+					What is a popular Ecuadorian dish mentioned in the paragraph? 
+					</Typography>
+<<<<<<< HEAD
+					 <input onChange={(e)=>changeAnswer('What is a popular Ecuadorian dish mentioned in the paragraph?',e.target.value)} type='text' style={{width:'15.125rem',height:'1.25rem',border:0,borderBottom:'1px solid #000000',outline:'none'}}/>
+=======
+					 <input type='text' style={{width:'15.125rem',height:'1.25rem',border:0,borderBottom:'1px solid #000000',outline:'none'}}/>
+>>>>>>> 9838cbd6d54e44f168e7a076cedd0993049add3d
 				</Box>
-				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'1rem' }}>
-					<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}><b>3.</b>  "Sup? Anything fun happening tonight?"</Typography>
-					<Box sx={{ display: 'flex', alignItems: 'center' }}>
-						<Typography>(</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(2, 'Informal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[2]=='Informal' ? 'blue': 'black', height: '1.25rem' }}>
-							Informal
-						</Button>
-						<Typography>/</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(2, 'Formal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[2]=='Formal' ? 'blue': 'black', height: '1.25rem' }}>
-							Formal
-						</Button>
-						<Typography>)</Typography>
-					</Box>
+				<Box sx={{display:'flex',justifyContent:'space-between',alignItems:'end'}}>
+					<Typography sx={{fontWeight:400,fontSize:'15px',lineHeight:'1rem',width:'16rem'}}>
+					What is the name of a famous monument in Quito? 
+					</Typography>
+<<<<<<< HEAD
+					 <input onChange={(e)=>changeAnswer('What is the name of a famous monument in Quito?',e.target.value)} type='text' style={{width:'15.125rem',height:'1.25rem',border:0,borderBottom:'1px solid #000000',outline:'none'}}/>
+=======
+					 <input type='text' style={{width:'15.125rem',height:'1.25rem',border:0,borderBottom:'1px solid #000000',outline:'none'}}/>
+>>>>>>> 9838cbd6d54e44f168e7a076cedd0993049add3d
 				</Box>
-				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'1rem' }}>
-					<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}><b>4.</b> "Hey, buddy! Long time no see!"</Typography>
-					<Box sx={{ display: 'flex', alignItems: 'center' }}>
-						<Typography>(</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(3, 'Informal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[3]=='Informal' ? 'blue': 'black', height: '1.25rem' }}>
-							Informal
-						</Button>
-						<Typography>/</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(3, 'Formal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[3]=='Formal' ? 'blue': 'black', height: '1.25rem' }}>
-							Formal
-						</Button>
-						<Typography>)</Typography>
-					</Box>
+				<Box sx={{display:'flex',justifyContent:'space-between',alignItems:'end'}}>
+					<Typography sx={{fontWeight:400,fontSize:'15px',lineHeight:'1rem',width:'16rem'}}>
+					What do people in Ecuador often eat for breakfast? 
+					</Typography>
+<<<<<<< HEAD
+					 <input onChange={(e)=>changeAnswer('What do people in Ecuador often eat for breakfast?',e.target.value)} type='text' style={{width:'15.125rem',height:'1.25rem',border:0,borderBottom:'1px solid #000000',outline:'none'}}/>
+=======
+					 <input type='text' style={{width:'15.125rem',height:'1.25rem',border:0,borderBottom:'1px solid #000000',outline:'none'}}/>
+>>>>>>> 9838cbd6d54e44f168e7a076cedd0993049add3d
 				</Box>
-			</Box>                      
-
+			</Box>
 
 		</Box>
 	)
