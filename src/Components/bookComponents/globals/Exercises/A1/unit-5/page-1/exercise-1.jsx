@@ -2,9 +2,10 @@ import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import QuizIcon from '@mui/icons-material/Quiz'
 import { ListItemIcon, ListItemText, MenuItem } from '@mui/material'
 import Modal from '@mui/material/Modal'
-import { useContext, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import styles from './exercise.module.css'
-import { FormContext } from '../../../utils/FormContext'
+import { FrontBackContext } from '@/utils/FrontBackContext'
+import usePostAnswers from '../../../usePostAnswers'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -31,28 +32,57 @@ export default function BasicModal({ exercise }) {
 	)
 }
 const Content = () => {
-	const { sendExercise, getResponses, setCustomFuctions } =
-		useContext(FormContext)
+	// const { book, unit } = useContext(FrontBackContext)
+	const { handleSubmit } = usePostAnswers({
+		exerciseNum: "1",
+		objectAnswers: {
+		
+			
+				1: 'abc',
+				2: 'def',
+				3: 'ghi',
+				4: 'jkl',
+			
+		},
+	})
+	/* const { postAnswers, getResponses, setCustomFuctions, getCorrectAnswers } =
+		useContext(FrontBackContext)
 
 	const handleSubmit = async (event) => {
 		event.preventDefault()
-		// sendExercises(exerciseNumber,answers)
-		const answers = []
-		const response = await sendExercise(1, answers)
+		const answers = {
+			book: 'a1',
+			chapter: '5',
+			exerciseNum: '1',
+			studentAnswers: {
+				1: 'abc',
+				2: 'def',
+				3: 'ghi',
+				4: 'jkl',
+			},
+		}
+		console.log(answers)
+
+		const response = await postAnswers(answers)
 		console.log(response)
 	}
 
+	useEffect(() => {
+		//const dataNow = getCorrectAnswers(1)
+		//console.log(dataNow);
+	}, [])
+ */
 	const handleRestart = () => {}
 
-	const handleShowAnswers = () => {
+	/* const handleShowAnswers = () => {
 		// getResponses(exerciseNumber)
-		const responses = getResponses(1)
+		const responses = getCorrectAnswers(1)
 		console.log(responses)
 	}
 	setCustomFuctions({
 		showAnswers: handleShowAnswers,
 		startAgain: handleRestart,
-	})
+	}) */
 	return (
 		<div className={styles.container}>
 			<p className={styles.instructions}>
@@ -96,7 +126,7 @@ const Item = ({ urlImage, letter, title, name }) => {
 				{title}
 			</p>
 			<div className={styles.inputContainer}>
-				<input name={name} className={styles.input} required />
+				<input name={name} className={styles.input} /* required */ />
 			</div>
 		</div>
 	)

@@ -1,4 +1,4 @@
-import { FormContext } from '@/Components/bookComponents/globals/Exercises/utils/FormContext'
+import { FrontBackContext } from '@/utils/FrontBackContext'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle'
 import ErrorIcon from '@mui/icons-material/Error'
 import SendIcon from '@mui/icons-material/Send'
@@ -8,7 +8,7 @@ import { useContext } from 'react'
 import styles from './ModalExercisesButtons.module.css'
 
 export default function SendButton({ formId }) {
-	const { status } = useContext(FormContext)
+	const { status } = useContext(FrontBackContext)
 
 	const getIcon = () => {
 		if (status.loading) return <CircularProgress size={20} />

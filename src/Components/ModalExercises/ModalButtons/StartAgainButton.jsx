@@ -2,10 +2,10 @@ import { Button } from '@mui/material'
 import styles from './ModalExercisesButtons.module.css'
 import RefreshIcon from '@mui/icons-material/Refresh'
 import { useContext } from 'react'
-import { FormContext } from '@/Components/bookComponents/globals/Exercises/utils/FormContext'
+import { FrontBackContext } from '@/utils/FrontBackContext'
 
 export default function StartAgainButton() {
-	const { customFunctions } = useContext(FormContext)
+	const { customFunctions } = useContext(FrontBackContext)
 	const handleClick = () => {
 		customFunctions.startAgain()
 	}

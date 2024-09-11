@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { FormProvider } from '../Exercises/utils/FormContext'
+import { FrontBackProvider } from '@/utils/FrontBackContext'
 
 export default function CustomMenuItem({ exercise }) {
 	const { book, unit, page } = useParams()
@@ -30,10 +30,10 @@ export default function CustomMenuItem({ exercise }) {
 	}
 
 	return (
-		<FormProvider>
+		<FrontBackProvider>
 			<Suspense fallback={<div>Loading...</div>}>
 				{ModalComponent && <ModalComponent exercise={exercise} />}
 			</Suspense>
-		</FormProvider>
+		</FrontBackProvider>
 	)
 }

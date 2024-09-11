@@ -3,10 +3,10 @@ import styles from './ModalExercisesButtons.module.css'
 import { useContext } from 'react'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle'
 import ErrorIcon from '@mui/icons-material/Error'
-import { FormContext } from '@/Components/bookComponents/globals/Exercises/utils/FormContext'
+import { FrontBackContext } from '@/utils/FrontBackContext'
 
 export default function ShowAnswersButton() {
-	const { status, customFunctions } = useContext(FormContext)
+	const { status, customFunctions } = useContext(FrontBackContext)
 	const getIcon = () => {
 		if (status.loading) return <CircularProgress size={20} />
 		if (status.done) return <CheckCircleIcon />
