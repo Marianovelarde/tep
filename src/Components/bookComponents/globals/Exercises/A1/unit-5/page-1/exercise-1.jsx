@@ -32,9 +32,8 @@ export default function BasicModal({ exercise }) {
 	)
 }
 const Content = () => {
-	// const { book, unit } = useContext(FrontBackContext)
 	const { handleSubmit } = usePostAnswers({
-		exerciseNum: "1",
+		exercise: 1,
 		objectAnswers: {
 		
 			
@@ -45,44 +44,7 @@ const Content = () => {
 			
 		},
 	})
-	/* const { postAnswers, getResponses, setCustomFuctions, getCorrectAnswers } =
-		useContext(FrontBackContext)
-
-	const handleSubmit = async (event) => {
-		event.preventDefault()
-		const answers = {
-			book: 'a1',
-			chapter: '5',
-			exerciseNum: '1',
-			studentAnswers: {
-				1: 'abc',
-				2: 'def',
-				3: 'ghi',
-				4: 'jkl',
-			},
-		}
-		console.log(answers)
-
-		const response = await postAnswers(answers)
-		console.log(response)
-	}
-
-	useEffect(() => {
-		//const dataNow = getCorrectAnswers(1)
-		//console.log(dataNow);
-	}, [])
- */
-	const handleRestart = () => {}
-
-	/* const handleShowAnswers = () => {
-		// getResponses(exerciseNumber)
-		const responses = getCorrectAnswers(1)
-		console.log(responses)
-	}
-	setCustomFuctions({
-		showAnswers: handleShowAnswers,
-		startAgain: handleRestart,
-	}) */
+	
 	return (
 		<div className={styles.container}>
 			<p className={styles.instructions}>

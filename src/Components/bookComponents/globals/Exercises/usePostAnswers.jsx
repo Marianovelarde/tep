@@ -12,7 +12,6 @@
 */
 import { FrontBackContext } from '@/utils/FrontBackContext'
 import { useContext } from 'react'
-import { useParams } from 'react-router-dom'
 
 export default function usePostAnswers({  exercise, objectAnswers }) {
 
