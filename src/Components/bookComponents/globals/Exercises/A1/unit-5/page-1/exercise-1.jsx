@@ -7,6 +7,7 @@ import styles from './exercise.module.css'
 import FormsExercise from '../../../FormsExercise'
 import useGetCorrectAnswers from '../../../useGetCorrectAnswers'
 import { FrontBackContext } from '@/utils/FrontBackContext'
+import usePostAnswers from '../../../usePostAnswers'
 
 const formId = 'a1-u5-p1-e1'
 
@@ -37,32 +38,12 @@ export default function BasicModal({ exercise }) {
 const Content = () => {
 //	const {data} = useGetCorrectAnswers({ exercise: 1 })
 // console.log('data exercise',data) 
-
-	const { book, unit, postAnswers } = useContext(FrontBackContext)
-
-	const objectAnswers = {
-		1: 'prueba1',
-		2: 'prueba2',
-		3: 'prueba3',
-		
-	}
-
-	const handleSubmit = async (event) => {
-		event.preventDefault()
-		
-		const answers = {
-			book: book,
-			chapter: unit,
-			exerciseNum: 1,
-			studentAnswers: objectAnswers
-		}
-		console.log(answers)
-
-		const response = await postAnswers(answers)
-		console.log(response)
-	}
-
- 
+const answers = {
+	1: 't100',
+	2: 'q200',
+	3: 'w300',
+	
+}
 
 	/* const options = {
 		1: 'Latte',
@@ -77,7 +58,7 @@ const Content = () => {
 		10: 'Bagel',
 	}
  */
-	const answers = {
+	/* const answers = {
 		0: null, // fix MUI, no render
 		1: '',
 		2: '',
@@ -89,7 +70,7 @@ const Content = () => {
 		8: '',
 		9: '',
 		10: '',
-	}
+	} */
 
 	return (
 		<div className={styles.container}>
@@ -100,23 +81,13 @@ const Content = () => {
 			</p>
 			<p className={styles.title}>Places:</p>
 
-			{/* <FormsExercise formId={formId} objectAnswers={answers}>
+			{<FormsExercise formId={formId} objectAnswers={answers} exercise={1}>
 				<div className={styles.itemsContainer}>
 					{items.map((item, index) => (
 						<Item {...item} key={index} />
 					))}
 				</div>
-			</FormsExercise> */}
-				<form id={formId} 
-				onSubmit={handleSubmit}
-				>
-					<Button type='submit' onClick={handleSubmit}>Submit</Button>
-				<div className={styles.itemsContainer}>
-					{items.map((item, index) => (
-						<Item {...item} key={index} />
-					))}
-				</div>
-		</form>
+			</FormsExercise>}
 
 			<p className={styles.objectTitle}>
 				<strong>Objects:</strong>

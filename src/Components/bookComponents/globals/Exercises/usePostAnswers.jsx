@@ -20,6 +20,7 @@ export default function usePostAnswers({  exercise, objectAnswers }) {
 
 	const { book, unit, postAnswers } = useContext(FrontBackContext)
 
+
 	const handleSubmit = async (event) => {
 		event.preventDefault()
 		
@@ -29,17 +30,11 @@ export default function usePostAnswers({  exercise, objectAnswers }) {
 			exerciseNum: exercise,
 			studentAnswers: objectAnswers
 		}
-		console.log("respuestas del usuario",answers)
+
+		console.log("alumno", answers)
 
 		const response = await postAnswers(answers)
-		console.log("NET", response)
-
-		try {
-            const response = await postAnswers(answers)
-            console.log("NET", response)
-        } catch (error) {
-            console.error('Error posting answers:', error)
-        }
+		console.log("respuesta del servidor", response)
 	}
 
     return { handleSubmit }
