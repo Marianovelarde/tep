@@ -2,11 +2,14 @@ import { AppBar, Stack, Typography, useMediaQuery } from '@mui/material'
 import CompInputSearch from '../Inputs/CompInputSearch'
 import iconComment from '../../assets/icons/iconComment.svg'
 import iconNotification from '../../assets/icons/iconNotification.svg'
+import iconSearch from '../../assets/icons/iconSearch.svg'
 import CompTooltipNavBar from '../tooltip/CompTooltipNavBar'
 import CompTooltipAvatar from '../tooltip/CompTooltipAvatar'
 import { useTheme } from '@emotion/react'
 import menu from '../../assets/icons/menu.svg'
+import Logo from '@/assets/imgLogin/LOGO.png'
 import { useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import CompMenuTeacher from '../LateralMenu/CompMenuTeacher'
 import CompAcordeonMenu from '../LateralMenu/CompAcordeonMenu'
 
@@ -18,11 +21,26 @@ const CompNavbar = () => {
 
 	const [openMenuLateral, setOpenMenuLateral] = useState(false)
 
+	const navigate = useNavigate()
+	const location = useLocation()
+	const isContenidoRoute =
+		location.pathname === '/homeTeacher/contenido' ||
+		location.pathname === '/homeTeacher/estudiantes' ||
+		location.pathname === '/homeTeacher/chat' ||
+		location.pathname === '/homeTeacher/editProfile' ||
+		location.pathname === '/homeTeacher/detalleActividad'
+	const isUnitRoute = /^\/homeTeacher\/unit(1[0-3]|[1-9])$/.test(
+		location.pathname,
+	)
+
 	return (
 		<>
 			<AppBar
 				sx={{
-					width: md ? 'calc(100% - 300px)' : '100%',
+					width:
+						(isContenidoRoute || isUnitRoute) && md
+							? 'calc(100% - 300px)'
+							: '100%',
 					display: 'flex',
 					height: '64px',
 					maxHeight: '100%',
@@ -43,9 +61,9 @@ const CompNavbar = () => {
 						height: '100%',
 						display: 'flex',
 						flexDirection: 'row',
-						justifyContent: md ? 'left' : 'space-between',
+						justifyContent: 'left',
 						alignItems: 'center',
-						gap: '100px',
+						gap: { xs: '40px', md: '100px' },
 						zIndex: 4,
 					}}
 				>
@@ -56,22 +74,29 @@ const CompNavbar = () => {
 							onClick={() => setOpenMenuLateral(!openMenuLateral)}
 						/>
 					)}
+					{!isContenidoRoute && !isUnitRoute && md && (
+						<img
+							src={Logo}
+							style={{ width: '90px', marginInline: '30px', cursor: 'pointer' }}
+							onClick={() => navigate('/homeTeacher')}
+						/>
+					)}
 					<Typography
 						variant='h5'
 						color='#F2F2F2'
 						fontSize={!md && '14px'}
 						fontWeight={!md && 600}
 						textAlign='center'
-						sx={{ margin: '0px auto' }}
+						sx={{ margin: '0px auto', opacity: '50%' }}
 					>
 						Hello,Teacher!
 					</Typography>
 					{md && (
 						<>
 							<CompInputSearch width={'338px'} placeholder={'Buscar'} />
-							<CompAcordeonMenu />
 						</>
 					)}
+					{md && <CompAcordeonMenu />}
 				</Stack>
 
 				<Stack
@@ -84,7 +109,8 @@ const CompNavbar = () => {
 						gap: md ? '30px' : '20px',
 					}}
 				>
-					<CompTooltipNavBar icon={iconComment} text='Comentarios' />
+					{!md && <CompTooltipNavBar icon={iconSearch} text='Buscar' />}
+					{md && <CompTooltipNavBar icon={iconComment} text='Comentarios' />}
 					<CompTooltipNavBar icon={iconNotification} text='Notificaciones' />
 					<CompTooltipAvatar zIndex={4} />
 				</Stack>

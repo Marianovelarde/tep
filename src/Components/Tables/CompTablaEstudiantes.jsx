@@ -79,7 +79,7 @@ const DataTable = () => {
 				maxWidth: { md: '1620px' },
 				border: '1px solid Lightgray',
 				borderRadius: '12px',
-			//	overflowX: 'none',
+				// overflowX: 'none',
 			}}
 		>
 			<Stack sx={{ width: '100%', padding: '20px' }}>
