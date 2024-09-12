@@ -1,13 +1,12 @@
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import QuizIcon from '@mui/icons-material/Quiz'
-import { Button, ListItemIcon, ListItemText, MenuItem } from '@mui/material'
+import { ListItemIcon, ListItemText, MenuItem } from '@mui/material'
 import Modal from '@mui/material/Modal'
-import { useContext, useEffect, useState } from 'react'
+import { useState } from 'react'
 import styles from './exercise.module.css'
-import FormsExercise from '../../../FormsExercise'
-import useGetCorrectAnswers from '../../../useGetCorrectAnswers'
-import { FrontBackContext } from '@/utils/FrontBackContext'
-import usePostAnswers from '../../../usePostAnswers'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+import useGetCorrectAnswers from '@/Components/bookComponents/globals/ModalHandler/useGetCorrectAnswers'
+
 
 const formId = 'a1-u5-p1-e1'
 
@@ -36,12 +35,14 @@ export default function BasicModal({ exercise }) {
 	)
 }
 const Content = () => {
-//	const {data} = useGetCorrectAnswers({ exercise: 1 })
-// console.log('data exercise',data) 
+
+
+ const {handleGetCorrectAnswers} = useGetCorrectAnswers({exercise: 1})
+
 const answers = {
-	1: 't100',
-	2: 'q200',
-	3: 'w300',
+	1: 'z7',
+	2: 'x8',
+	3: 'y9',
 	
 }
 
@@ -80,14 +81,15 @@ const answers = {
 				each object.
 			</p>
 			<p className={styles.title}>Places:</p>
+			<button className={styles.button} onClick={handleGetCorrectAnswers} >Traer correctas</button>
 
-			{<FormsExercise formId={formId} objectAnswers={answers} exercise={1}>
+			{<FormPostToDB formId={formId} objectAnswers={answers} exercise={1}>
 				<div className={styles.itemsContainer}>
 					{items.map((item, index) => (
 						<Item {...item} key={index} />
 					))}
 				</div>
-			</FormsExercise>}
+			</FormPostToDB>}
 
 			<p className={styles.objectTitle}>
 				<strong>Objects:</strong>

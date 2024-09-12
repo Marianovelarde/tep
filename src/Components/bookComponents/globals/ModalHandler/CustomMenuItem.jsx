@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { FrontBackProvider } from '@/utils/FrontBackContext'
+import { FrontBackProvider } from '@/Context/FrontBackContext'
 
 export default function CustomMenuItem({ exercise }) {
 	const { book, unit, page } = useParams()

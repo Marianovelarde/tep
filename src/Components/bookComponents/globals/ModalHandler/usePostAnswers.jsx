@@ -13,29 +13,27 @@
 				"4": 'jkl',
             }
 */
-import { FrontBackContext } from '@/utils/FrontBackContext'
+import { FrontBackContext } from '@/Context/FrontBackContext'
 import { useContext } from 'react'
 
-export default function usePostAnswers({  exercise, objectAnswers }) {
-
+export default function usePostAnswers({ exercise, objectAnswers }) {
 	const { book, unit, postAnswers } = useContext(FrontBackContext)
 
-
-	const handleSubmit = async (event) => {
+	const handlePostAnswers = async (event) => {
 		event.preventDefault()
-		
+
 		const answers = {
 			book: book,
 			chapter: unit,
 			exerciseNum: exercise,
-			studentAnswers: objectAnswers
+			studentAnswers: objectAnswers,
 		}
 
-		console.log("alumno", answers)
+		console.log('alumno', answers)
 
 		const response = await postAnswers(answers)
-		console.log("respuesta del servidor", response)
+		console.log('respuesta del servidor', response)
 	}
 
-    return { handleSubmit }
+	return { handlePostAnswers }
 }

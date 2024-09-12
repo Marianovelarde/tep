@@ -3,7 +3,7 @@ import styles from './ModalExercisesButtons.module.css'
 import { useContext } from 'react'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle'
 import ErrorIcon from '@mui/icons-material/Error'
-import { FrontBackContext } from '@/utils/FrontBackContext'
+import { FrontBackContext } from '@/Context/FrontBackContext'
 
 export default function ShowAnswersButton() {
 	const { status, customFunctions } = useContext(FrontBackContext)

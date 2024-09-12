@@ -21,47 +21,44 @@ export const FrontBackProvider = ({ children }) => {
 
 	const url = 'https://tep-back.onrender.com/api'
 
-	const axiosBase = (axiosFx) => {
-		setStatus({ loading: true, error: null, done: false })
+	const axiosBase = (send, axiosFx) => {
+		if (send) {setStatus({ loading: true, error: null, done: false })}
 
 		try {
 			const response = axiosFx
-			if (response.status === 200) {
-				throw new Error('Error en la solicitud')
-			}
-			setStatus({ loading: false, error: null, done: true })
+			if (send) {setStatus({ loading: false, error: null, done: true })}
 			console.log('Response:', response.data);
 			
 			return response.data
 		} catch (error) {
-			setStatus({ loading: false, error: 'Failed to send', done: false })
+			if (send) {setStatus({ loading: false, error: 'Failed to send', done: false })}
 			console.error('Error:', error.response ? error.response.data : error.message);
 		} 			finally {
-			setStatus((prevStatus) => ({ ...prevStatus, loading: false }))
+			if (send) {setStatus((prevStatus) => ({ ...prevStatus, loading: false }))}
 		}
 	}
 
-	const postAnswers = async (answers) => axiosBase(await axios.post(`${url}/studentAnswers`, 
+	const postAnswers = async (answers) => axiosBase(true, await axios.post(`${url}/studentAnswers`, 
 		answers,
 	))
 
 	// /api/studentAnswers/:book/:chapter/:exerciseNum
 	// Start again
-	const deleteAnswers = async (exerciseNumber) => axiosBase(await axios.delete(`${url}/studentAnswers/${book}/${unit}/${exerciseNumber}`))
+	const deleteAnswers = async (exerciseNumber) => axiosBase(false, await axios.delete(`${url}/studentAnswers/${book}/${unit}/${exerciseNumber}`))
 
 	// /api/studentAnswers/:id
 	// Es para la corrección del docente de las respuestas del estudiante que son para desarrollar
 	// Ej: PATCH actualizar el campo 'isCorrect' --> http://localhost:3000/api/studentAnswers/66ccb673add5f2c103de98dc
-	const patchStudentAnswer = async (studentId) => axiosBase(await axios.patch(`${url}/studentAnswers/${studentId}`))
+	const patchStudentAnswer = async (studentId) => axiosBase(true, await axios.patch(`${url}/studentAnswers/${studentId}`))
 	
 	// /api/bookAnswers/:book/:chapter/:exerciseNum
-	const getCorrectAnswers = async (exerciseNumber) => axiosBase(await axios.get(`${url}/bookAnswers/${book}/${unit}/${exerciseNumber}`))
+	const getCorrectAnswers = async (exerciseNumber) => axiosBase(false, await axios.get(`${url}/bookAnswers/${book}/${unit}/${exerciseNumber}`))
 
 	// /api/bookAnswers/:book/:chapter/:exerciseNum/:answerNum
-	const getThisCorrectAnswer = async (exerciseNumber, answerNumber) => axiosBase(await axios.get(`${url}/bookAnswers/${book}/${unit}/${exerciseNumber}/${answerNumber}`))
+	const getThisCorrectAnswer = async (exerciseNumber, answerNumber) => axiosBase(false, await axios.get(`${url}/bookAnswers/${book}/${unit}/${exerciseNumber}/${answerNumber}`))
 
 	// /api/studentAnswers/:student_id
-	const getStudentAnswers = async (studentId) => axiosBase(studentId, await axios.get(`${url}/studentAnswers/${studentId}`))
+	const getStudentAnswers = async (studentId) => axiosBase(false, await axios.get(`${url}/studentAnswers/${studentId}`))
 	
 	const handleRestart = useCallback(() => {}, [])
 	const handleShowAnswers = useCallback(() => {}, [])
