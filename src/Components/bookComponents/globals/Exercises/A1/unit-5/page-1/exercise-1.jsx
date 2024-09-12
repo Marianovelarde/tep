@@ -1,11 +1,14 @@
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import QuizIcon from '@mui/icons-material/Quiz'
-import { ListItemIcon, ListItemText, MenuItem } from '@mui/material'
+import { Button, ListItemIcon, ListItemText, MenuItem } from '@mui/material'
 import Modal from '@mui/material/Modal'
 import { useContext, useEffect, useState } from 'react'
 import styles from './exercise.module.css'
+import FormsExercise from '../../../FormsExercise'
+import useGetCorrectAnswers from '../../../useGetCorrectAnswers'
 import { FrontBackContext } from '@/utils/FrontBackContext'
-import usePostAnswers from '../../../usePostAnswers'
+
+const formId = 'a1-u5-p1-e1'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -25,26 +28,75 @@ export default function BasicModal({ exercise }) {
 					close={handleClose}
 					Content={Content}
 					exerciseTitle={'1.- VOCABULARY'}
-					formId='a1-u5-p1-e1'
+					formId={formId}
 				/>
 			</Modal>
 		</>
 	)
 }
 const Content = () => {
-	const { handleSubmit } = usePostAnswers({
-		exercise: 1,
-		objectAnswers: {
+	const {data} = useGetCorrectAnswers({ exercise: 1 })
+console.log('data exercise',data) 
+
+	const { book, unit, postAnswers } = useContext(FrontBackContext)
+
+	const objectAnswers = {
+		1: 'Latte',
+		2: 'Sandwich',
+		3: 'Cappuccino',
+		4: 'Muffin',
+		5: 'Espresso',
+		6: 'Salad',
+		7: 'Smoothie',
+		8: 'Scone',
+		9: 'Iced Tea',
+		10: 'Bagel',
+	}
+
+	const handleSubmit = async (event) => {
+		event.preventDefault()
 		
-			
-				1: 'abc',
-				2: 'def',
-				3: 'ghi',
-				4: 'jkl',
-			
-		},
-	})
-	
+		const answers = {
+			book: book,
+			chapter: unit,
+			exerciseNum: 1,
+			studentAnswers: objectAnswers
+		}
+		console.log(answers)
+
+		const response = await postAnswers(answers)
+		console.log(response)
+	}
+
+ 
+
+	/* const options = {
+		1: 'Latte',
+		2: 'Sandwich',
+		3: 'Cappuccino',
+		4: 'Muffin',
+		5: 'Espresso',
+		6: 'Salad',
+		7: 'Smoothie',
+		8: 'Scone',
+		9: 'Iced Tea',
+		10: 'Bagel',
+	}
+ */
+	const answers = {
+		0: null, // fix MUI, no render
+		1: '',
+		2: '',
+		3: '',
+		4: '',
+		5: '',
+		6: '',
+		7: '',
+		8: '',
+		9: '',
+		10: '',
+	}
+
 	return (
 		<div className={styles.container}>
 			<p className={styles.instructions}>
@@ -53,15 +105,25 @@ const Content = () => {
 				each object.
 			</p>
 			<p className={styles.title}>Places:</p>
-			<form
-				id='a1-u5-p1-e1'
-				className={styles.itemsContainer}
-				onSubmit={handleSubmit}
-			>
-				{items.map((item, index) => (
-					<Item {...item} key={index} />
-				))}
-			</form>
+
+			{/* <FormsExercise formId={formId} objectAnswers={answers}>
+				<div className={styles.itemsContainer}>
+					{items.map((item, index) => (
+						<Item {...item} key={index} />
+					))}
+				</div>
+			</FormsExercise> */}
+				<form id={formId} 
+				// onSubmit={()=> handleSubmit()}
+				>
+					<Button type='submit' onClick={handleSubmit}>Submit</Button>
+				<div className={styles.itemsContainer}>
+					{items.map((item, index) => (
+						<Item {...item} key={index} />
+					))}
+				</div>
+		</form>
+
 			<p className={styles.objectTitle}>
 				<strong>Objects:</strong>
 			</p>
@@ -88,7 +150,7 @@ const Item = ({ urlImage, letter, title, name }) => {
 				{title}
 			</p>
 			<div className={styles.inputContainer}>
-				<input name={name} className={styles.input} /* required */ />
+				<input name={name} className={styles.input} required />
 			</div>
 		</div>
 	)

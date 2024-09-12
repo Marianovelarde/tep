@@ -5,7 +5,7 @@ import styles from './ModalExercises.module.css'
 import StartAgainButton from './ModalButtons/StartAgainButton'
 import ShowAnswersButton from './ModalButtons/ShowAnswersButton'
 import SendButton from './ModalButtons/SendButton'
-import { FrontBackContext } from '../../utils/FrontBackContext'
+import { FrontBackContext } from '@/utils/FrontBackContext'
 
 const ModalExercises = ({ close, Content, exerciseTitle, formId }) => {
 	const { reset } = useContext(FrontBackContext)
@@ -30,6 +30,7 @@ const ModalExercises = ({ close, Content, exerciseTitle, formId }) => {
 			<div className={styles.main}>
 				<h1 className={styles.exerciseTitle}>{exerciseTitle}</h1>
 				<Content />
+				
 			</div>
 			<div className={styles.footer}>
 				{student ? <StartAgainButton /> : <ShowAnswersButton />}

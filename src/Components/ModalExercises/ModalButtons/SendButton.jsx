@@ -6,9 +6,19 @@ import { Button } from '@mui/material'
 import CircularProgress from '@mui/material/CircularProgress'
 import { useContext } from 'react'
 import styles from './ModalExercisesButtons.module.css'
+import usePostAnswers from '@/Components/bookComponents/globals/Exercises/usePostAnswers'
 
-export default function SendButton({ formId }) {
+export default function SendButton({ exercise, objectAnswers /* formId */ }) {
+
 	const { status } = useContext(FrontBackContext)
+	console.log('status', status);
+	
+		
+	const { handleSubmit } = usePostAnswers({
+		exercise: exercise,
+		objectAnswers: objectAnswers,
+	})
+	
 
 	const getIcon = () => {
 		if (status.loading) return <CircularProgress size={20} />
@@ -37,7 +47,8 @@ export default function SendButton({ formId }) {
 			disabled={status.loading || status.done}
 			className={getButtonClass()}
 			type='submit'
-			form={formId}
+			// form={formId}
+			onClick={()=> handleSubmit()}
 		>
 			{getLabel()}
 		</Button>

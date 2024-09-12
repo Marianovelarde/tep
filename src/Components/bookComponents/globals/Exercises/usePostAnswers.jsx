@@ -7,7 +7,10 @@
             "chapter": "1",
             "exerciseNum": "3",
             "studentAnswers": {
-                "1": ...
+                "1": 'abc',
+				"2": 'def',
+				"3": 'ghi',
+				"4": 'jkl',
             }
 */
 import { FrontBackContext } from '@/utils/FrontBackContext'
@@ -26,10 +29,17 @@ export default function usePostAnswers({  exercise, objectAnswers }) {
 			exerciseNum: exercise,
 			studentAnswers: objectAnswers
 		}
-		console.log(answers)
+		console.log("respuestas del usuario",answers)
 
 		const response = await postAnswers(answers)
-		console.log(response)
+		console.log("NET", response)
+
+		try {
+            const response = await postAnswers(answers)
+            console.log("NET", response)
+        } catch (error) {
+            console.error('Error posting answers:', error)
+        }
 	}
 
     return { handleSubmit }

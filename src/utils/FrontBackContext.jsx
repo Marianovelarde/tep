@@ -26,9 +26,9 @@ export const FrontBackProvider = ({ children }) => {
 
 		try {
 			const response = axiosFx
-			/* if (response.status !== 200) {
+			if (response.status === 200) {
 				throw new Error('Error en la solicitud')
-			} */
+			}
 			setStatus({ loading: false, error: null, done: true })
 			console.log('Response:', response.data);
 			
@@ -41,16 +41,6 @@ export const FrontBackProvider = ({ children }) => {
 		}
 	}
 
-	// /api/studentAnswers
-	// send - ejemplo como enviar
-	/* {
-		"book": "a1",
-		"chapter": "1",
-		"exerciseNum": "3",
-		"studentAnswers": {
-			"1": ...
-		  }
-	  } */
 	const postAnswers = async (answers) => axiosBase(await axios.post(`${url}/studentAnswers`, 
 		answers,
 	))
