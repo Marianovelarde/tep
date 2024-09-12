@@ -35,22 +35,16 @@ export default function BasicModal({ exercise }) {
 	)
 }
 const Content = () => {
-	const {data} = useGetCorrectAnswers({ exercise: 1 })
-console.log('data exercise',data) 
+//	const {data} = useGetCorrectAnswers({ exercise: 1 })
+// console.log('data exercise',data) 
 
 	const { book, unit, postAnswers } = useContext(FrontBackContext)
 
 	const objectAnswers = {
-		1: 'Latte',
-		2: 'Sandwich',
-		3: 'Cappuccino',
-		4: 'Muffin',
-		5: 'Espresso',
-		6: 'Salad',
-		7: 'Smoothie',
-		8: 'Scone',
-		9: 'Iced Tea',
-		10: 'Bagel',
+		1: 'prueba1',
+		2: 'prueba2',
+		3: 'prueba3',
+		
 	}
 
 	const handleSubmit = async (event) => {
@@ -114,7 +108,7 @@ console.log('data exercise',data)
 				</div>
 			</FormsExercise> */}
 				<form id={formId} 
-				// onSubmit={()=> handleSubmit()}
+				onSubmit={handleSubmit}
 				>
 					<Button type='submit' onClick={handleSubmit}>Submit</Button>
 				<div className={styles.itemsContainer}>
@@ -150,7 +144,7 @@ const Item = ({ urlImage, letter, title, name }) => {
 				{title}
 			</p>
 			<div className={styles.inputContainer}>
-				<input name={name} className={styles.input} required />
+				<input name={name} className={styles.input} /* required */ />
 			</div>
 		</div>
 	)
