@@ -67,21 +67,49 @@ export function Content() {
                 overflowY: 'auto', // Permite el scroll si el contenido es mayor al tamaño del modal
             }}
         >
-            <Box sx={{ width: '60%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                <Typography sx={{
-                    fontSize: '15px', fontWeight: 'bold', paddingBottom: '1rem'
-                }}>
-                    The Story of a Young Artist
-
-                </Typography>
-                <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
-                    Maria was born in a small coastal town in Spain. The colorful streets, lively markets, and sunny beaches were part of her everyday life. She loved painting and often spent her afternoons by the sea, capturing the beauty of her surroundings on canvas. Her friends and family admired her talent.
-
-                    When Maria was ten, she won a local art competition, which encouraged her to pursue her passion further. At school, her art teacher noticed her skills and provided extra lessons. She experimented with different styles and materials, always eager to learn more.
-
-                    As a teenager, Maria had her first exhibition at a local gallery. It was a success, and she sold several paintings. She decided to study fine arts in Madrid to develop her skills. Now, Maria works as a professional artist and occasionally teaches art classes to children, inspiring the next generation.
-                </Typography>
-            </Box>
+             <Box sx={{ width: '60%', textAlign: 'center' }}>
+    <Typography
+      sx={{
+        fontSize: '15px',
+        fontWeight: 'bold',
+        paddingBottom: '1rem',
+      }}
+    >
+      The Story of a Young Artist
+    </Typography>
+    <Typography
+      sx={{
+        fontSize: '14px',
+        fontWeight: '400',
+        lineHeight: '1.5',
+        textAlign: 'justify', // Ajuste de texto justificado para mayor orden
+        paddingBottom: '1rem',
+      }}
+    >
+      Maria was born in a small coastal town in Spain. The colorful streets, lively markets, and sunny beaches were part of her everyday life. She loved painting and often spent her afternoons by the sea, capturing the beauty of her surroundings on canvas. Her friends and family admired her talent.
+    </Typography>
+    <Typography
+      sx={{
+        fontSize: '14px',
+        fontWeight: '400',
+        lineHeight: '1.5',
+        textAlign: 'justify',
+        paddingBottom: '1rem',
+      }}
+    >
+      When Maria was ten, she won a local art competition, which encouraged her to pursue her passion further. At school, her art teacher noticed her skills and provided extra lessons. She experimented with different styles and materials, always eager to learn more.
+    </Typography>
+    <Typography
+      sx={{
+        fontSize: '14px',
+        fontWeight: '400',
+        lineHeight: '1.5',
+        textAlign: 'justify',
+      }}
+    >
+      As a teenager, Maria had her first exhibition at a local gallery. It was a success, and she sold several paintings. She decided to study fine arts in Madrid to develop her skills. Now, Maria works as a professional artist and occasionally teaches art classes to children, inspiring the next generation.
+    </Typography>
+  </Box>
             <Box sx={{display: 'flex', width:'80%'}}>
                 <Typography sx={{ fontSize: '14px', fontWeight: '400',  }}>
                     Read the article. Check True or False.

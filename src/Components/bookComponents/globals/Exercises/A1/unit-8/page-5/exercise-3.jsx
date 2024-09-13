@@ -74,8 +74,8 @@ export function Content() {
             <Typography sx={{ mb: 1, fontSize: "13px", display: 'flex', justifyContent: 'center' }}>
                 Instructions: Fill in the blanks with the simple past tense form of the two verbs in brackets for each sentence.
             </Typography>
-            <Box sx={{ display: 'flex', justifyContent: 'flex-start' }}>
-                <Box sx={{ width: '45%', textAlign: 'left', justifyContent: 'center', display: 'flex', flexDirection: 'column' }}>
+            <Box sx={{ display: 'flex', justifyContent: 'space-around' }}>
+                <Box sx={{ width: '55%', textAlign: 'left', display: 'flex', flexDirection: 'column' }}>
                     {/* Oración 1 */}
                     <Typography sx={{ fontSize: '14px', fontWeight: 400 }}>
                         <br /><b>1.</b> It was 7:30 am, and I{' '}
