@@ -7,11 +7,8 @@ import CircularProgress from '@mui/material/CircularProgress'
 import { useContext } from 'react'
 import styles from './ModalExercisesButtons.module.css'
 
-export default function SendButton({ formId  }) {
-
+export default function SendButton({ formId }) {
 	const { status } = useContext(FrontBackContext)
-	// console.log('status', status);
-	
 
 	const getIcon = () => {
 		if (status.loading) return <CircularProgress size={20} />

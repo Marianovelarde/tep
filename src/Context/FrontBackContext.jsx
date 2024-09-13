@@ -1,5 +1,5 @@
 import axios from 'axios'
-import { createContext, useCallback, useState } from 'react'
+import { createContext, useState } from 'react'
 import { useParams } from 'react-router-dom'
 
 export const FrontBackContext = createContext()
@@ -60,13 +60,6 @@ export const FrontBackProvider = ({ children }) => {
 	// /api/studentAnswers/:student_id
 	const getStudentAnswers = async (studentId) => axiosBase(false, await axios.get(`${url}/studentAnswers/${studentId}`))
 	
-	const handleRestart = useCallback(() => {}, [])
-	const handleShowAnswers = useCallback(() => {}, [])
-
-	const customFunctions = {
-		showAnswers: handleShowAnswers,
-		startAgain: handleRestart,
-	}
 
 	return (
 		<FrontBackContext.Provider
@@ -81,10 +74,6 @@ export const FrontBackProvider = ({ children }) => {
 				getCorrectAnswers,
 				getThisCorrectAnswer,
 				getStudentAnswers,
-				customFunctions,
-				setCustomFuctions: (newFunctions) => {
-					Object.assign(customFunctions, newFunctions)
-				},
 			}}
 		>
 			{children}

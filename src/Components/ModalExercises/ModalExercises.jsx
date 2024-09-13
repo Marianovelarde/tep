@@ -1,5 +1,5 @@
 import CloseIcon from '@mui/icons-material/Close'
-import { IconButton } from '@mui/material'
+import { IconButton, Stack } from '@mui/material'
 import { useContext, useEffect } from 'react'
 import styles from './ModalExercises.module.css'
 import StartAgainButton from './ModalButtons/StartAgainButton'
@@ -7,14 +7,15 @@ import ShowAnswersButton from './ModalButtons/ShowAnswersButton'
 import SendButton from './ModalButtons/SendButton'
 import { FrontBackContext } from '@/Context/FrontBackContext'
 
-const ModalExercises = ({ close, Content, exerciseTitle, formId }) => {
-	const { reset } = useContext(FrontBackContext)
+const ModalExercises = ({ close, Content, exerciseTitle, formId, exerciseNum }) => {
+	/* const { reset } = useContext(FrontBackContext)
 
 	useEffect(() => {
 		return () => reset()
 	}, [])
-
+ */
 	// temporal hasta que este el estado global
+
 	const student = true
 	return (
 		<div className={styles.container}>
@@ -33,7 +34,7 @@ const ModalExercises = ({ close, Content, exerciseTitle, formId }) => {
 				
 			</div>
 			<div className={styles.footer}>
-				{student ? <StartAgainButton /> : <ShowAnswersButton />}
+				{student ? <StartAgainButton exerciseNum={exerciseNum}/> : <Stack direction="row"><ShowAnswersButton exerciseNum={exerciseNum} /> <ShowAnswersButton exerciseNum={exerciseNum} thisAnswer={true}/></Stack> }
 				{student && <SendButton formId={formId} />}
 			</div>
 		</div>

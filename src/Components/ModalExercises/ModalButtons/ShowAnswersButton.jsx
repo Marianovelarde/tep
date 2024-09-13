@@ -4,9 +4,10 @@ import { useContext } from 'react'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle'
 import ErrorIcon from '@mui/icons-material/Error'
 import { FrontBackContext } from '@/Context/FrontBackContext'
+import useGetCorrectAnswers from '@/Components/bookComponents/globals/ModalHandler/useGetCorrectAnswers'
 
-export default function ShowAnswersButton() {
-	const { status, customFunctions } = useContext(FrontBackContext)
+export default function ShowAnswersButton({exerciseNum, thisAnswer = false}) {
+	const { status } = useContext(FrontBackContext)
 	const getIcon = () => {
 		if (status.loading) return <CircularProgress size={20} />
 		if (status.done) return <CheckCircleIcon />
@@ -27,15 +28,21 @@ export default function ShowAnswersButton() {
 		if (status.error) return `${styles.button} ${styles.error}`
 		return `${styles.button} ${styles.default}`
 	}
+
+
+	const {handleGetCorrectAnswers} = useGetCorrectAnswers({exerciseNum: exerciseNum})
+	const {handleGetThisCorrectAnswers} = useGetCorrectAnswers({exerciseNum: exerciseNum})
+
 	return (
 		<Button
 			endIcon={getIcon()}
 			disabled={status.loading || status.done}
 			className={getButtonClass()}
-			onClick={customFunctions.showAnswers}
+			onClick={thisAnswer ? handleGetThisCorrectAnswers : handleGetCorrectAnswers}
 			variant='outlined'
 		>
 			{getLabel()}
 		</Button>
 	)
 }
+

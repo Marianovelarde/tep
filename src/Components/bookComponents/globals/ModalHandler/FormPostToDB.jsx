@@ -4,10 +4,10 @@ export default function FormPostToDB({
 	children,
 	formId,
 	objectAnswers,
-	exercise,
+	exerciseNum,
 }) {
 	const { handlePostAnswers } = usePostAnswers({
-		exercise: exercise,
+		exerciseNum: exerciseNum,
 		objectAnswers: objectAnswers,
 	})
 

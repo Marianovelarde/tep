@@ -5,10 +5,9 @@ import Modal from '@mui/material/Modal'
 import { useState } from 'react'
 import styles from './exercise.module.css'
 import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
-import useGetCorrectAnswers from '@/Components/bookComponents/globals/ModalHandler/useGetCorrectAnswers'
-
 
 const formId = 'a1-u5-p1-e1'
+const exerciseNum = 1
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -29,20 +28,21 @@ export default function BasicModal({ exercise }) {
 					Content={Content}
 					exerciseTitle={'1.- VOCABULARY'}
 					formId={formId}
+					exerciseNum={exerciseNum}
 				/>
 			</Modal>
 		</>
 	)
 }
 const Content = () => {
+/* 
 
-
- const {handleGetCorrectAnswers} = useGetCorrectAnswers({exercise: 1})
-
+ const {handleGetCorrectAnswers} = useGetCorrectAnswers({exercise: exerciseNum})
+ */
 const answers = {
-	1: 'z7',
-	2: 'x8',
-	3: 'y9',
+	1: 'all',
+	2: 'new',
+	3: 'response',
 	
 }
 
@@ -81,9 +81,8 @@ const answers = {
 				each object.
 			</p>
 			<p className={styles.title}>Places:</p>
-			<button className={styles.button} onClick={handleGetCorrectAnswers} >Traer correctas</button>
 
-			{<FormPostToDB formId={formId} objectAnswers={answers} exercise={1}>
+			{<FormPostToDB formId={formId} objectAnswers={answers} exerciseNum={exerciseNum}>
 				<div className={styles.itemsContainer}>
 					{items.map((item, index) => (
 						<Item {...item} key={index} />

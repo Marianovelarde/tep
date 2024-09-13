@@ -1,6 +1,12 @@
-.button {
+.button, .button_start_again {
 	transition: all 0.3s ease;
 	font-weight: bold;
+}
+
+.button_start_again:hover {
+	background-color: #d9534f;
+	color: #fff;
+	border-color:#d9534f
 }
 
 .loading:disabled {
