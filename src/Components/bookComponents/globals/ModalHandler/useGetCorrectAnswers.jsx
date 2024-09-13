@@ -1,8 +1,9 @@
 import { FrontBackContext } from '@/Context/FrontBackContext'
-import { useContext } from 'react'
+import { useContext, useState } from 'react'
 
 export default function useGetCorrectAnswers({ exerciseNum }) {
-	const { getCorrectAnswers } = useContext(FrontBackContext)
+	const { getCorrectAnswers, getThisCorrectAnswer } = useContext(FrontBackContext)
+	const [answerNum, setAnswerNum] = useState(1)
 
 	const handleGetCorrectAnswers = async (event) => {
 		event.preventDefault()
@@ -17,19 +18,17 @@ export default function useGetCorrectAnswers({ exerciseNum }) {
 	const handleGetThisCorrectAnswers = async (event) => {
 		event.preventDefault()
 
-		const answer = () => {
-			let num = 0
-			return num++
-		}
-		const answerNum =  answer()
+		setAnswerNum(()=> answerNum + 1)
+		
 		console.log('Answer number:', answerNum);
 		
-
-		const response = await handleGetThisCorrectAnswers(exerciseNum, answerNum)
-		console.log('This Correct answers:', response);
-		
-		return response
-
+		try {
+			const response = await getThisCorrectAnswer(exerciseNum, answerNum)
+			console.log('This Correct answers:', response);
+			return response
+		} catch (error) {
+			console.log('Error:');
+		}
 	}
 
 	return { handleGetCorrectAnswers, handleGetThisCorrectAnswers }

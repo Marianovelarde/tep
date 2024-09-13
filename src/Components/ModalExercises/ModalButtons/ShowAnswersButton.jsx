@@ -19,7 +19,8 @@ export default function ShowAnswersButton({exerciseNum, thisAnswer = false}) {
 		if (status.loading) return 'Loading answers'
 		if (status.done) return 'Answers ready'
 		if (status.error) return 'Error'
-		return 'Show answers'
+		const label = thisAnswer ? 'Show next answer' : 'Show all answers'
+		return label
 	}
 
 	const getButtonClass = () => {

@@ -35,16 +35,15 @@ export default function BasicModal({ exercise }) {
 	)
 }
 const Content = () => {
-/* 
+	/* 
 
  const {handleGetCorrectAnswers} = useGetCorrectAnswers({exercise: exerciseNum})
  */
-const answers = {
-	1: 'all',
-	2: 'new',
-	3: 'response',
-	
-}
+	const answers = {
+		1: 'all',
+		2: 'new',
+		3: 'response',
+	}
 
 	/* const options = {
 		1: 'Latte',
@@ -82,13 +81,19 @@ const answers = {
 			</p>
 			<p className={styles.title}>Places:</p>
 
-			{<FormPostToDB formId={formId} objectAnswers={answers} exerciseNum={exerciseNum}>
-				<div className={styles.itemsContainer}>
-					{items.map((item, index) => (
-						<Item {...item} key={index} />
-					))}
-				</div>
-			</FormPostToDB>}
+			{
+				<FormPostToDB
+					formId={formId}
+					objectAnswers={answers}
+					exerciseNum={exerciseNum}
+				>
+					<div className={styles.itemsContainer}>
+						{items.map((item, index) => (
+							<Item {...item} key={index} />
+						))}
+					</div>
+				</FormPostToDB>
+			}
 
 			<p className={styles.objectTitle}>
 				<strong>Objects:</strong>

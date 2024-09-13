@@ -17,7 +17,7 @@
  */
 
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 export default function useButtonOverwrite(answerList) {
 	const [answers, setAnswers] = useState(answerList)

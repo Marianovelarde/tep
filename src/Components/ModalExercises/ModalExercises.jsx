@@ -16,7 +16,8 @@ const ModalExercises = ({ close, Content, exerciseTitle, formId, exerciseNum }) 
  */
 	// temporal hasta que este el estado global
 
-	const student = true
+	// const student = true
+	const student = false
 	return (
 		<div className={styles.container}>
 			<div className={styles.header}>

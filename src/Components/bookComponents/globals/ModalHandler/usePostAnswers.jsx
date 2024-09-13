@@ -17,13 +17,14 @@ import { FrontBackContext } from '@/Context/FrontBackContext'
 import { useContext } from 'react'
 
 export default function usePostAnswers({ exerciseNum, objectAnswers }) {
-	const { book, unit, deleteAnswers, postAnswers } = useContext(FrontBackContext)
+	const { book, unit, deleteAnswers, postAnswers } =
+		useContext(FrontBackContext)
 
 	const handlePostAnswers = async (event) => {
 		event.preventDefault()
-		
+
 		await deleteAnswers(exerciseNum)
-		
+
 		const answers = {
 			book: book,
 			chapter: unit,
