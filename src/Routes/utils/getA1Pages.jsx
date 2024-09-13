@@ -592,6 +592,11 @@ export const getA1Pages = () => {
 
 		'unit-10': {
 
+			'page-1': {
+				firstPage: null,
+				secondPage: null,
+			},
+
 			'page-2': {
 				firstPage: {
 					exercises: [
@@ -619,6 +624,11 @@ export const getA1Pages = () => {
 					],
 				},
 			},
+			'page-4': {
+				firstPage: null,
+				secondPage: null,
+			},
+		
 
 		},
 
