@@ -27,7 +27,7 @@ export const FrontBackProvider = ({ children }) => {
 		try {
 			const response = axiosFx
 			if (send) {setStatus({ loading: false, error: null, done: true })}
-			console.log('Response:', response.data);
+			// console.log('Response:', response.data);
 			
 			return response.data
 		} catch (error) {
@@ -52,7 +52,7 @@ export const FrontBackProvider = ({ children }) => {
 	const patchStudentAnswer = async (studentId) => axiosBase(true, await axios.patch(`${url}/studentAnswers/${studentId}`))
 	
 	// /api/bookAnswers/:book/:chapter/:exerciseNum
-	const getCorrectAnswers = async (exerciseNumber) => axiosBase(false, await axios.get(`${url}/bookAnswers/${book}/${unit}/${exerciseNumber}`))
+	const getCorrectAnswers = async (exerciseNumber) => axiosBase(true, await axios.get(`${url}/bookAnswers/${book}/${unit}/${exerciseNumber}`))
 
 	// /api/bookAnswers/:book/:chapter/:exerciseNum/:answerNum
 	const getThisCorrectAnswer = async (exerciseNumber, answerNumber) => axiosBase(false, await axios.get(`${url}/bookAnswers/${book}/${unit}/${exerciseNumber}/${answerNumber}`))

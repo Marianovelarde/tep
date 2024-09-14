@@ -9,6 +9,22 @@
 	border-color:#d9534f
 }
 
+.loading_animation {
+	animation: fadeOut 1.75s ease infinite;
+}
+
+@keyframes fadeOut {
+	0% {
+		opacity: 1;
+	}
+	50% {
+		opacity: .3;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+
 .loading:disabled {
 	color: #fff;
 	background-color: #f5a57f;
