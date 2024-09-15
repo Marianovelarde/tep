@@ -1,11 +1,10 @@
-import { Button, CircularProgress, Divider, Stack } from '@mui/material'
+import { Box, Button, CircularProgress, Stack } from '@mui/material'
 import styles from './ModalExercisesButtons.module.css'
-import { useContext, useEffect, useState } from 'react'
-import CheckCircleIcon from '@mui/icons-material/CheckCircle'
-import ErrorIcon from '@mui/icons-material/Error'
-import { FrontBackContext } from '@/Context/FrontBackContext'
+import { useEffect, useState } from 'react'
+
 import useGetCorrectAnswers from '@/Components/bookComponents/globals/ModalHandler/useGetCorrectAnswers'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
+import { modalToastAllAnswers, modalToastNextAnswers } from './modalToast'
 
 export default function ShowAnswersButton({ exerciseNum }) {
 	const { handleGetCorrectAnswers } = useGetCorrectAnswers({
@@ -13,6 +12,8 @@ export default function ShowAnswersButton({ exerciseNum }) {
 	})
 	const [correctAns, setCorrectAns] = useState(null)
 	const [showButtons, setShowButtons] = useState(false)
+
+	const [answerAcc, setAnswerAcc] = useState(0)
 
 	useEffect(() => {
 		const getCorrectAnswers = async () => {
@@ -24,10 +25,28 @@ export default function ShowAnswersButton({ exerciseNum }) {
 
 	useEffect(() => {
 		if (correctAns !== null) {
-			console.log('Correct answers:', correctAns.data[1].answer)
+			// console.log('Correct answers:', correctAns.data[1].answer)
 			setShowButtons(true)
 		}
 	}, [correctAns])
+
+	const handleToastAllAnswers = () => {
+		modalToastAllAnswers(correctAns)
+	}
+
+	const handleToastNextAnswers = () => {
+		if (answerAcc <= correctAns.data.length - 1) {
+			modalToastNextAnswers(correctAns, answerAcc)
+			setAnswerAcc(answerAcc + 1)	
+			console.log('Answer acc:', answerAcc);
+		}
+		if (answerAcc === correctAns.data.length -1) {
+			setAnswerAcc(0)
+		}
+		
+		console.log('Answer acc:', answerAcc);
+		
+	}
 
 	return (
 		<Stack
@@ -35,24 +54,49 @@ export default function ShowAnswersButton({ exerciseNum }) {
 			sx={{
 				gap: '1rem',
 				margin: '1rem auto',
-				width: '80%',
+				width: '100%',
 				alignItems: 'center',
 			}}
 		>
 			{showButtons ? (
-				<Stack
-					direction='row'
-					sx={{
-						gap: '5rem',
-					}}
-				>
-					<Button className={[styles.button, styles.default]}>
-						Show all answers
-					</Button>
-					<Button className={[styles.button, styles.default]}>
-						Show next answer
-					</Button>
-				</Stack>
+				<Box>
+					<Stack
+						direction='row'
+						sx={{
+							gap: '5rem',
+						}}
+					>
+						<Button
+							className={[styles.button]}
+							onClick={() => {
+								handleToastAllAnswers()
+							}}
+						>
+							Show all answers
+						</Button>
+						<Button
+							className={[styles.button, styles.default]}
+							onClick={() => {
+								handleToastNextAnswers()
+							}}
+						>
+							Show next answer
+						</Button>
+					</Stack>
+
+					<Stack
+						direction='column'
+						sx={{
+							width: '100%',
+							background: '#fff',
+							padding: '1rem',
+							boxShadow: '1px 1px 7px #555',
+							borderRadius: '1rem',
+							flexWrap: 'wrap',
+							gap: '1rem',
+						}}
+					></Stack>
+				</Box>
 			) : (
 				<ParagraphModal bold={true} italic={true} accent={true}>
 					<span className={styles.loading_animation}>
@@ -61,14 +105,6 @@ export default function ShowAnswersButton({ exerciseNum }) {
 					</span>
 				</ParagraphModal>
 			)}
-
-			<Stack
-				direction='row'
-				sx={{ width: '100%', justifyContent: 'center', background: 'aqua' }}
-			>
-				{' '}
-				dfd{' '}
-			</Stack>
 		</Stack>
 	)
 }

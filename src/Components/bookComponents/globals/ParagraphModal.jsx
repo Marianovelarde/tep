@@ -15,7 +15,8 @@
             white = false,
             accent = false,
             margin = '0.5rem',
-            align = 'left'
+            align = 'left',
+            fontSize,
         }) {
             let color = Colors.bookA2Paragraph.main
             if (white) {
@@ -28,7 +29,7 @@
             return (
                 <Typography
                     sx={{
-                        fontSize: '1rem',
+                        fontSize: fontSize || { xs: '12px', sm: '1rem' },
                         color: color,
                         fontWeight: bold && 600,
                         margin: margin,

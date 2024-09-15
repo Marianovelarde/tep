@@ -1,4 +1,5 @@
-.button, .button_start_again {
+.button,
+.button_start_again {
 	transition: all 0.3s ease;
 	font-weight: bold;
 }
@@ -6,7 +7,7 @@
 .button_start_again:hover {
 	background-color: #d9534f;
 	color: #fff;
-	border-color:#d9534f
+	border-color: #d9534f;
 }
 
 .loading_animation {
@@ -18,7 +19,7 @@
 		opacity: 1;
 	}
 	50% {
-		opacity: .3;
+		opacity: 0.3;
 	}
 	100% {
 		opacity: 1;
@@ -42,6 +43,16 @@
 .loadingAnswers:disabled {
 	color: #fff;
 	background-color: #f0ad4e;
+}
+
+.buttonClose:hover {
+	color: #fff ;
+	background-color:#12517e;
+}
+
+.buttonClose:focus {
+	color: #fff;
+	background-color:#12517e;
 }
 
 @media screen and (max-width: 800px) {

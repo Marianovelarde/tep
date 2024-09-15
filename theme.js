@@ -42,7 +42,7 @@ const theme = createTheme({
 		button: {
 			main:Colors.bookA2Paragraph.main,
 			contrastText: Colors.bookA2Paragraph.contrast,
-		}
+		},
 	},
 	typography: {
 		p: {

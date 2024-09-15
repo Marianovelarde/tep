@@ -5,13 +5,13 @@ import StartAgainButton from './ModalButtons/StartAgainButton'
 import ShowAnswersButton from './ModalButtons/ShowAnswersButton'
 import SendButton from './ModalButtons/SendButton'
 
-const ModalExercises = ({
+export default function ModalExercises({
 	close,
 	Content,
 	exerciseTitle,
 	formId,
 	exerciseNum,
-}) => {
+}) {
 	/* const { reset } = useContext(FrontBackContext)
 
 	useEffect(() => {
@@ -51,4 +51,4 @@ const ModalExercises = ({
 	)
 }
 
-export default ModalExercises
+// export default ModalExercises
