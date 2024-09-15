@@ -1,5 +1,5 @@
 import CloseIcon from '@mui/icons-material/Close'
-import { IconButton, Stack } from '@mui/material'
+import { IconButton } from '@mui/material'
 import styles from './ModalExercises.module.css'
 import StartAgainButton from './ModalButtons/StartAgainButton'
 import ShowAnswersButton from './ModalButtons/ShowAnswersButton'
@@ -12,17 +12,11 @@ export default function ModalExercises({
 	formId,
 	exerciseNum,
 }) {
-	/* const { reset } = useContext(FrontBackContext)
-
-	useEffect(() => {
-		return () => reset()
-	}, [])
- */
 	// temporal hasta que este el estado global
 
 	// const student = true
 
-	const student = false
+	const student = true
 
 	return (
 		<div className={styles.container}>
@@ -50,5 +44,3 @@ export default function ModalExercises({
 		</div>
 	)
 }
-
-// export default ModalExercises
