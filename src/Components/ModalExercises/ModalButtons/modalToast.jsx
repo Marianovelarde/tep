@@ -30,9 +30,9 @@ export const modalToastAllAnswers = (correctAns) => {
 		(t) => (
 			<div style={{ display: 'flex', gap: '.1rem', flexDirection: 'column' }}>
 				{correctAns?.data.map((elem, idx) => (
-					<>
+					<div key={idx}>
 						<ParagraphModal
-							key={idx}
+							
 							margin='.5rem 1rem'
 							fontSize={paragraphSize}
 							bold={true}
@@ -40,7 +40,7 @@ export const modalToastAllAnswers = (correctAns) => {
 							{idx + 1} - {elem.answer}
 						</ParagraphModal>
 						<Divider />
-					</>
+					</div>
 				))}
 				{buttonClose(t)}
 			</div>

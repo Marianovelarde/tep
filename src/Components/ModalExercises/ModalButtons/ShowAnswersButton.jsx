@@ -1,4 +1,4 @@
-import { Box, Button, CircularProgress, Stack } from '@mui/material'
+import { Button, CircularProgress, Stack } from '@mui/material'
 import styles from './ModalExercisesButtons.module.css'
 import { useEffect, useState } from 'react'
 
@@ -25,7 +25,6 @@ export default function ShowAnswersButton({ exerciseNum }) {
 
 	useEffect(() => {
 		if (correctAns !== null) {
-			// console.log('Correct answers:', correctAns.data[1].answer)
 			setShowButtons(true)
 		}
 	}, [correctAns])
@@ -38,14 +37,10 @@ export default function ShowAnswersButton({ exerciseNum }) {
 		if (answerAcc <= correctAns.data.length - 1) {
 			modalToastNextAnswers(correctAns, answerAcc)
 			setAnswerAcc(answerAcc + 1)	
-			console.log('Answer acc:', answerAcc);
 		}
 		if (answerAcc === correctAns.data.length -1) {
 			setAnswerAcc(0)
-		}
-		
-		console.log('Answer acc:', answerAcc);
-		
+		}	
 	}
 
 	return (
@@ -59,7 +54,7 @@ export default function ShowAnswersButton({ exerciseNum }) {
 			}}
 		>
 			{showButtons ? (
-				<Box>
+				<>
 					<Stack
 						direction='row'
 						sx={{
@@ -75,7 +70,7 @@ export default function ShowAnswersButton({ exerciseNum }) {
 							Show all answers
 						</Button>
 						<Button
-							className={[styles.button, styles.default]}
+							className={[styles.button]}
 							onClick={() => {
 								handleToastNextAnswers()
 							}}
@@ -83,20 +78,7 @@ export default function ShowAnswersButton({ exerciseNum }) {
 							Show next answer
 						</Button>
 					</Stack>
-
-					<Stack
-						direction='column'
-						sx={{
-							width: '100%',
-							background: '#fff',
-							padding: '1rem',
-							boxShadow: '1px 1px 7px #555',
-							borderRadius: '1rem',
-							flexWrap: 'wrap',
-							gap: '1rem',
-						}}
-					></Stack>
-				</Box>
+				</>
 			) : (
 				<ParagraphModal bold={true} italic={true} accent={true}>
 					<span className={styles.loading_animation}>
