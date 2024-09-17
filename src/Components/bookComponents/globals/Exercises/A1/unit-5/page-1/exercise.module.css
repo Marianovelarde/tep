@@ -14,8 +14,9 @@
 	margin-bottom: 30px;
 }
 .itemsContainer {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
 	column-gap: 25px;
 	row-gap: 50px;
 }
@@ -25,7 +26,7 @@
 	justify-content: space-between;
 	align-items: center;
 	gap: 20px;
-	width: 100%;
+	width: 30%;
 }
 .titleItem {
 	width: 100%;
