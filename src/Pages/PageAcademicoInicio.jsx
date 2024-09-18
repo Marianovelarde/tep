@@ -114,7 +114,13 @@ const PageAcademicoInicio = () => {
 
 	return (
 		<Box
-			sx={{ display: 'flex', flexDirection: 'column', width: '100%', mt: '5%' }}
+			sx={{
+				display: 'flex',
+				flexDirection: 'column',
+				width: '100%',
+				mt: '5%',
+				mb: '50px',
+			}}
 		>
 			<Stack sx={{ width: '90%', mx: 'auto' }}>
 				<CompCardGray />
@@ -149,7 +155,7 @@ const PageAcademicoInicio = () => {
 							width: lg ? '90%' : '300px',
 							height: '50px',
 							border: 'none',
-							margin: lg ? '40px ' : '40px 0px 40px 80px ',
+							margin: lg ? '5px ' : '40px 0px 40px 80px ',
 						}}
 						startAdornment={
 							<InputAdornment position='start'>
@@ -207,10 +213,9 @@ const PageAcademicoInicio = () => {
 				</Stack>
 				<Box
 					sx={{
-						margin: lg ? '40px' : '15px',
+						margin: lg ? '5px' : '15px',
 						maxWidth: '1600px',
 						alignItems: 'center',
-						margin: '0px auto',
 					}}
 				>
 					{activeTab === 'Próximas clases' && (

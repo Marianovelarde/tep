@@ -31,7 +31,7 @@ export default function InputMessage  ({message,handleKeyPress,handleSendMessage
                   />
                   <Button
                     sx={{
-                      padding: "10px",
+                    //  padding: "10px",
                       borderRadius: "40px",
                       backgroundColor: "#2ea4fe",
                       padding:{ xs: '3px 10px 1px 19px' ,md: "9px 19px 9px 19px"},

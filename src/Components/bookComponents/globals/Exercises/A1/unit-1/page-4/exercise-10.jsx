@@ -3,7 +3,7 @@ import Modal from '@mui/material/Modal'
 import * as React from 'react'
 import QuizIcon from '@mui/icons-material/Quiz'
 import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
-
+import track from '../../../../../../../assets/modalMedia/A1/unit-1/exercise10/track.mp3'
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import { useState } from 'react'
 const style = {
@@ -45,13 +45,19 @@ export default function BasicModal({ exercise }) {
 
 export function Content() {
 
-	const [answer, setAnswer] = useState([])
+	const actualAnswer={
+		1:null,
+		2:null,
+		3:null,
+		4:null
+	}
 
 	const changeAnswer = (index, ans) => {
-		const arrayAnswers = [...answer]
-		console.log(answer);
-		arrayAnswers[index] = ans
-		setAnswer(arrayAnswers)
+		if (ans.length == 0) {
+			actualAnswer[index] = null
+		} else {
+			actualAnswer[index] = ans
+		}						
 	}
 	return (
 		<Box sx={{ display: 'flex', flexDirection: 'column', gap: '2rem', paddingTop: '1rem', paddingBottom: '2rem' }}>

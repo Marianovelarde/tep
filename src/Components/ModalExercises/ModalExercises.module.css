@@ -31,7 +31,7 @@
 }
 .footer {
 	background-color: #fff;
-	padding: 10px;
+	padding: 5px;
 	display: flex;
 	justify-content: space-between;
 }
@@ -53,6 +53,12 @@
 	font-variant: small-caps;  /* Aplica versalitas */
 }
 
+.button {
+	transition: background-color 0.3s ease;
+	
+}
+
+
 @media screen and (max-width: 800px) {
 	.header {
 		height: 30px;
@@ -71,7 +77,6 @@
 	.exerciseTitle {
 		font-size: 1rem;
 		border-radius: 10px;
-		/* padding: 10px; */
 		padding-left: 0.7rem;
 	}
 	.button {

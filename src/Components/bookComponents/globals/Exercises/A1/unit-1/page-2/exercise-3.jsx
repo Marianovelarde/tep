@@ -53,12 +53,12 @@ export function Content() {
 		setAnswer(arrayAnswers)
 	}
 	return (
-		<Box sx={{ display: 'flex', flexDirection: 'column', paddingLeft: '2rem', gap: '2rem',paddingTop:'1rem',paddingBottom:'2rem' }}>
-			<Typography sx={{ fontSize: '16px', fontWeight: 400 }}>
+		<Box sx={{ display: 'flex', flexDirection: 'column', gap: '2rem',paddingY:'2rem'}}>
+			<Typography sx={{ fontSize: '1rem', fontWeight: 400, paddingLeft: '2rem',lineHeight:'1.25rem' }}>
 				Formal vs. Informal Address
 			</Typography>
-			<Box sx={{ display: 'flex',flexDirection:'column',height:'12.5rem',justifyContent:'space-between' }}>
-				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'1rem' }}>
+			<Box sx={{ display: 'flex',flexDirection:'column',height:'12.5rem',justifyContent:'space-between',paddingLeft:'2rem',alignItems:'start' }}>
+				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'2rem' }}>
 					<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}><b>1.</b> "Hi there! How are you doing?"</Typography>
 					<Box sx={{ display: 'flex', alignItems: 'center' }}>
 						<Typography>(</Typography>
@@ -72,7 +72,7 @@ export function Content() {
 						<Typography>)</Typography>
 					</Box>
 				</Box>
-				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'1rem' }}>
+				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'2rem' }}>
 					<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}><b>2.</b> "Good evening, Professor Smith. May I enter?"</Typography>
 					<Box sx={{ display: 'flex', alignItems: 'center' }}>
 						<Typography>(</Typography>
@@ -86,7 +86,7 @@ export function Content() {
 						<Typography>)</Typography>
 					</Box>
 				</Box>
-				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'1rem' }}>
+				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'2rem' }}>
 					<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}><b>3.</b>  "Sup? Anything fun happening tonight?"</Typography>
 					<Box sx={{ display: 'flex', alignItems: 'center' }}>
 						<Typography>(</Typography>
@@ -100,7 +100,7 @@ export function Content() {
 						<Typography>)</Typography>
 					</Box>
 				</Box>
-				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'1rem' }}>
+				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'2rem' }}>
 					<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}><b>4.</b> "Hey, buddy! Long time no see!"</Typography>
 					<Box sx={{ display: 'flex', alignItems: 'center' }}>
 						<Typography>(</Typography>

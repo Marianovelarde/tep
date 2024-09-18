@@ -1,21 +1,23 @@
 import CloseIcon from '@mui/icons-material/Close'
-import RefreshIcon from '@mui/icons-material/Refresh'
-import SendIcon from '@mui/icons-material/Send'
-import { Button, IconButton } from '@mui/material'
-import { useRef } from 'react'
+import { IconButton } from '@mui/material'
 import styles from './ModalExercises.module.css'
-const ModalExercises = ({ close, Content, exerciseTitle }) => {
-	const containerRef = useRef()
+import StartAgainButton from './ModalButtons/StartAgainButton'
+import ShowAnswersButton from './ModalButtons/ShowAnswersButton'
+import SendButton from './ModalButtons/SendButton'
+
+export default function ModalExercises({
+	close,
+	Content,
+	exerciseTitle,
+	formId,
+	exerciseNum,
+}) {
 	// temporal hasta que este el estado global
+
+	// const student = true
+
 	const student = true
-	// temporal solo funciona con inputs
-	const startAgain = () => {
-		const form = containerRef.current.querySelector('form')
-		const inputs = form.querySelectorAll('input')
-		inputs.forEach((input) => {
-			input.value = ''
-		})
-	}
+
 	return (
 		<div className={styles.container}>
 			<div className={styles.header}>
@@ -27,37 +29,18 @@ const ModalExercises = ({ close, Content, exerciseTitle }) => {
 					<CloseIcon sx={{ color: '#fff' }} />
 				</IconButton>
 			</div>
-			<div className={styles.main} ref={containerRef}>
+			<div className={styles.main}>
 				<h1 className={styles.exerciseTitle}>{exerciseTitle}</h1>
 				<Content />
 			</div>
 			<div className={styles.footer}>
 				{student ? (
-					<Button
-						variant='outlined'
-						startIcon={<RefreshIcon />}
-						onClick={startAgain}
-						className={styles.button}
-					>
-						Start again
-					</Button>
+					<StartAgainButton exerciseNum={exerciseNum} />
 				) : (
-					<Button variant='outlined' className={styles.button}>
-						Show answers
-					</Button>
+					<ShowAnswersButton exerciseNum={exerciseNum} />
 				)}
-				<Button
-					variant='contained'
-					endIcon={<SendIcon />}
-					className={styles.button}
-					type='submit'
-					form='form'
-				>
-					Send
-				</Button>
+				{student && <SendButton formId={formId} />}
 			</div>
 		</div>
 	)
 }
-
-export default ModalExercises

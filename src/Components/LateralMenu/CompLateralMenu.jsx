@@ -194,7 +194,7 @@ const CompLateralMenu = ({ open, setOpen }) => {
 					justifyContent: xs ? 'left' : 'center',
 					alignItems: xs ? 'left' : 'center',
 					width: '80%',
-					marginTop: '40px',
+					// marginTop: '40px',
 					borderBottom: '1px solid lightgray',
 					marginLeft: '30px',
 					padding: '10px',

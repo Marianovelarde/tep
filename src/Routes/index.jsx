@@ -24,8 +24,6 @@ import PageHomeTeacher from '../Pages/teacher/PageHome'
 // ?------------------------------------ Unidades para la sidebar de profesores
 
 import Unit1 from '../Pages/teacher/Unit1'
-import Unit10 from '../Pages/teacher/Unit10'
-import Unit11 from '../Pages/teacher/Unit11'
 import Unit2 from '../Pages/teacher/Unit2'
 import Unit3 from '../Pages/teacher/Unit3'
 import Unit4 from '../Pages/teacher/Unit4'
@@ -34,8 +32,10 @@ import Unit6 from '../Pages/teacher/Unit6'
 import Unit7 from '../Pages/teacher/Unit7'
 import Unit8 from '../Pages/teacher/Unit8'
 import Unit9 from '../Pages/teacher/Unit9'
+import Unit10 from '../Pages/teacher/Unit10'
+import Unit11 from '../Pages/teacher/Unit11'
 
-import BookRouteHandler from './BookRouteHanlder'
+import BookRouteHandler from './BookRouteHandler'
 
 export const router = createBrowserRouter([
 	{
@@ -143,7 +143,7 @@ export const router = createBrowserRouter([
 						element: <PageContent />,
 					},
 					{
-						path: 'activities/:bookId', 
+						path: 'activities/:bookId',
 						element: <PageActivities />,
 					},
 				],

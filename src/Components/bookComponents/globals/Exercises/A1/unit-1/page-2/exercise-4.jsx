@@ -47,8 +47,8 @@ export default function BasicModal({ exercise }) {
 export function Content() {
 
 	return (
-		<Box sx={{display:'flex',flexDirection:'column',paddingLeft:'2rem',gap:'2rem',paddingTop:'1rem',paddingBottom:'2rem'}}>
-			<Typography sx={{ fontSize: '16px', fontWeight: 400 }}>
+		<Box sx={{display:'flex',flexDirection:'column',gap:'2rem',paddingY:'2rem'}}>
+			<Typography sx={{ fontSize: '1rem', fontWeight: 400, paddingLeft: '2rem',lineHeight:'1.25rem' }}>
 				- Dialogue
 			</Typography>
 			
