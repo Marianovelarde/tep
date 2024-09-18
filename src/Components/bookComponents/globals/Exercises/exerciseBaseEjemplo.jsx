@@ -1,0 +1,147 @@
+/* 
+
+--- COPIA DEL WHATSAPP ---
+
+*Equipo libros*
+
+Para la lógica se puede hacer como les sea mejor mientras que el resultado final sea el objeto answers y se implemente el FromPostDB y lo requerido en este archivo
+'src/Components/bookComponents/globals/Exercises/exerciseBaseEjemplo.jsx'
+En la unidad 3 tengo varios ejercicios con custom hooks que pueden reutilizarse
+
+
+Para estilos se puede usar Material-UI o css, el que le sea más cómodo
+En este archivos hay algunos estilos que se pueden reutilizar para los sx de Material-UI
+'src/Components/bookComponents/globals/Exercises/ModalStyle.js'
+
+
+*Tareas:*
+
+
+_Maquetación + Lógica de los ejercicios_
+
+- Unidad 4 - ver modales en figma. El exercise-1 solo le falta la lógica
+
+
+_Logica del ejercicio_
+
+- Unidad 1
+- Unidad 2
+- Unidad 3
+- Unidad 5 (excepto el exercise-1 que ya esta hecho)
+- Unidad 6
+- Unidad 7
+- Unidad 8
+- Unidad 9
+- Unidad 10
+- Unidad 11
+- Unidad 12
+ 
+*/
+
+
+/* 
+Para ver el ejercicio en el deploy
+
+estructura: http://localhost:5173/book/{libro}/{unidad}/{pagina}
+ejemplo: http://localhost:5173/book/A1/unit-3/page-1
+
+también se puede acceder desde el rol de alumno en el login
+click en ver contenido del libro
+
+ */
+
+import { useState } from 'react'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+
+// Requerido
+// id para el formulario, 
+// estructura libro-unidad-pagina-ejercicio
+const formId = 'a1-u5-p1-e1'
+
+// Requerido
+// numero de ejercicio y titulo
+const exerciseNum = 1
+const exerciseTitle = '1.- Vocabulary'
+
+/* 
+También revisar que los datos esten bien en en src/Routes/utils/getA1Pages.jsx
+Ejemplo:
+
+'unit-n': {
+			'page-1': {
+				firstPage: 	exercises: [ // pagina de la izquierda
+						{
+							element: 'exercise-1',  // número del ejercicio
+							title: 'nuevo titulo', // titulo del ejercicio
+						},
+						...
+					],
+				secondPage: { // pagina de la derecha
+					...
+				},
+			},
+            ...
+        }
+
+Sí esta así, cambiar el número y titulo al correspondiente al ejercicio
+	{ element: 'exercise-1', title: 'Answer question page 2' },
+
+ */
+
+// Requerido - no es factorizable
+export default function BasicModal({ exercise }) {
+	const [open, setOpen] = useState(false)
+	const handleClose = () => setOpen(false)
+	const handleClick = () => setOpen(true)
+
+	return (
+		<ModalContainer
+			open={open}
+			handleClick={handleClick}
+			handleClose={handleClose}
+			exerciseTitle={exerciseTitle}
+			exercise={exercise}
+			Content={Content}
+			formId={formId}
+			exerciseNum={exerciseNum}
+		/>
+	)
+}
+
+// Requerido
+const Content = () => {
+	
+    //	variables para ejercicio
+
+    // Requerido
+	// Objeto con respuestas del estudiante a entregar al back
+	const answers = {
+		1: '',
+		2: '',
+		3: '',
+		4: '',
+		5: '',
+		6: '',
+		7: '',
+		8: '',
+		9: '',
+		10: '',
+		//       misma estructura para más ejercicio, solo cambiar número
+	}
+
+	return (
+		//	contenido del ejercicio
+
+        // Requerido
+		// formulario para envio de respuestas al back
+		<FormPostToDB
+			formId={formId}
+			objectAnswers={answers}
+			exerciseNum={exerciseNum}
+		></FormPostToDB>
+
+		//	más contenido del ejercicio
+	)
+}
+
