@@ -8,6 +8,12 @@ import modalImg2 from '@/assets/modalMedia/A1/unit-3/page-1/modal_2.jpg'
 import AudioPlayer from '@/Components/bookComponents/globals/AudioPlayer'
 import audioModal from '@/assets/modalMedia/A1/unit-3/audio/A1_Unit_3_Modal_2.mp3'
 import { ModalStyle } from '../../../ModalStyle'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+
+const formId = 'a1-u3-p1-e2'
+const exerciseNum = 2
+const exerciseTitle = '2.- Speaking: What do you have for breakfast ?'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -27,10 +33,20 @@ export default function BasicModal({ exercise }) {
 				aria-labelledby='modal-modal-title'
 				aria-describedby='modal-modal-description'
 			>
-				<ModalExercises
+				{/* <ModalExercises
 					close={handleClose}
 					Content={Content}
 					exerciseTitle={'2.- Speaking: What do you have for breakfast ?'}
+				/> */}
+				<ModalContainer
+				open={open}
+				handleClick={handleClick}
+				handleClose={handleClose}
+				exercise={exercise}
+				exerciseTitle={exerciseTitle}
+				Content={Content}
+				formId={formId}
+				exerciseNum={exerciseNum}
 				/>
 			</Modal>
 		</>
@@ -42,6 +58,10 @@ export function Content() {
 		<Box
 			sx={ModalStyle.boxContainer}
 		>
+			<FormPostToDB
+			formId={formId}
+			exerciseNum={exerciseNum}
+			/>
 			<img src={modalImg2} alt='modalImg2' />
 			<AudioPlayer archive={audioModal} />
 		</Box>
