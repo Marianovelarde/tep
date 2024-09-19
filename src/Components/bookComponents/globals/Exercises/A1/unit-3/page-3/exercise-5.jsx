@@ -15,7 +15,12 @@ import img1 from '@/assets/modalMedia/A1/unit-3/page-3/modal_5_1.png'
 import img2 from '@/assets/modalMedia/A1/unit-3/page-3/modal_5_2.png'
 import useInput from '../../../useInput'
 import { ModalStyle } from '../../../ModalStyle'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 
+const formId = 'a1-u3-p3-e5'
+const exerciseNum = '5'
+const exerciseTitle = '5.- Writing Exercise'
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
 	const handleClose = () => setOpen(false)
@@ -34,10 +39,20 @@ export default function BasicModal({ exercise }) {
 				aria-labelledby='modal-modal-title'
 				aria-describedby='modal-modal-description'
 			>
-				<ModalExercises
+				{/* <ModalExercises
 					close={handleClose}
 					Content={Content}
 					exerciseTitle={'5. Writing Exercise'}
+				/> */}
+				<ModalContainer
+				open={open}
+				handleClick={handleClick}
+				handleClose={handleClose}
+				exercise={exercise}
+				exerciseTitle={exerciseTitle}
+				Content={Content}
+				formId={formId}
+				exerciseNum={exerciseNum}
 				/>
 			</Modal>
 		</>
@@ -66,8 +81,12 @@ export function Content() {
 				classmates
 			</ParagraphModal>
 
+			<FormPostToDB
+			formId={formId}
+			objectAnswers={{answersLike,answersDontLike}}
+			exerciseNum={exerciseNum}
+			/>
 			<Stack
-				
 				sx={{
 					flexDirection: {
 						xs: 'column',
