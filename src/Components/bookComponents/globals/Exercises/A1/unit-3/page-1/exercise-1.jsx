@@ -28,6 +28,9 @@ export default function BasicModal({ exercise }) {
 	const handleClick = () => setOpen(true)
 	return (
 		<>
+			{/* 
+			--- No es necesario ya esta incluido en ModalContainer ---
+
 			<MenuItem onClick={handleClick}>
 				<ListItemIcon>
 					<QuizIcon fontSize='small' />
@@ -40,11 +43,13 @@ export default function BasicModal({ exercise }) {
 				aria-labelledby='modal-modal-title'
 				aria-describedby='modal-modal-description'
 			>
-				{/* <ModalExercises
+				<ModalExercises
 					open={open}
 					handleClick={handleClick}
 					close={handleClose}
-				/> */}
+				/>  
+				</Modal> 
+				*/}
 				<ModalContainer
 				open={open}
 				handleClick={handleClick}
@@ -55,7 +60,7 @@ export default function BasicModal({ exercise }) {
 				formId={formId}
 				exerciseNum={exerciseNum}
 				/>
-			</Modal>
+			
 		</>
 	)
 }
@@ -86,6 +91,10 @@ export function Content() {
 				correct answers:
 			</ParagraphModal>
 
+
+			{/*
+			 --- Dentro del FormPostDB va el contenido interactivo del ejercico ---
+			 */}
 			<FormPostToDB
 			formId={formId}
 			objectAnswers={answers}
@@ -144,5 +153,17 @@ export function Content() {
 				</Stack>
 			</Stack>
 		</Box>
+
+	/* 	Esto seria el código correcto
+		<FormPostToDB
+			formId={formId}
+			objectAnswers={answers}
+			exerciseNum={exerciseNum}
+			>
+
+			... contenido interactivo del ejercico,
+				lo que esta dentro del Stack en este ejercicio ...
+				
+		</FormPostToDB> */
 	)
 }

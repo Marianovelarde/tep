@@ -26,6 +26,7 @@ export default function BasicModal({ exercise }) {
 	const handleClick = () => setOpen(true)
 	return (
 		<>
+		{/* igual que el anterior */}
 			<MenuItem onClick={handleClick}>
 				<ListItemIcon>
 					<QuizIcon fontSize='small' />
@@ -101,7 +102,8 @@ export function Content() {
 				Read the paragraph about meals of the day and then decide if the
 				following statements are true or false:
 			</ParagraphModal>
-
+	
+		{/* igual que el anterior */}
 			<FormPostToDB
 				formId={formId}
 				objectAnswers={answer}

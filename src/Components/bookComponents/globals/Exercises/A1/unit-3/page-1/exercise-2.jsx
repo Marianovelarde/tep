@@ -21,6 +21,7 @@ export default function BasicModal({ exercise }) {
 	const handleClick = () => setOpen(true)
 	return (
 		<>
+		{/* Mismo que el anterior */}
 			<MenuItem onClick={handleClick}>
 				<ListItemIcon>
 					<QuizIcon fontSize='small' />
@@ -58,6 +59,8 @@ export function Content() {
 		<Box
 			sx={ModalStyle.boxContainer}
 		>
+
+			{/* Aca no es necesario, no se envia ninguna respuesta */}
 			<FormPostToDB
 			formId={formId}
 			exerciseNum={exerciseNum}
