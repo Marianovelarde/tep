@@ -13,6 +13,12 @@ import modalImg3 from '@/assets/modalMedia/A1/unit-3/page-2/modal_3.webp'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import { Colors } from '@/utils/Colors'
 import { ModalStyle } from '../../../ModalStyle'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+
+const formId = 'a1-u3-p2-e3'
+const exerciseNum = 3
+const exerciseTitle = '3.- Reading: Meals of the day'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -32,10 +38,20 @@ export default function BasicModal({ exercise }) {
 				aria-labelledby='modal-modal-title'
 				aria-describedby='modal-modal-description'
 			>
-				<ModalExercises
+				{/* <ModalExercises
 					close={handleClose}
 					Content={Content}
 					exerciseTitle={'3.- Reading: Meals of the day'}
+				/> */}
+				<ModalContainer
+					open={open}
+					handleClick={handleClick}
+					handleClose={handleClose}
+					exercise={exercise}
+					exerciseTitle={exerciseTitle}
+					Content={Content}
+					formId={formId}
+					exerciseNum={exerciseNum}
 				/>
 			</Modal>
 		</>
@@ -78,7 +94,7 @@ export function Content() {
 	return (
 		<Stack
 			direction='column'
-			sx={ModalStyle.stackContainerScroll		
+			sx={ModalStyle.stackContainerScroll
 			}
 		>
 			<ParagraphModal>
@@ -86,6 +102,11 @@ export function Content() {
 				following statements are true or false:
 			</ParagraphModal>
 
+			<FormPostToDB
+				formId={formId}
+				objectAnswers={answer}
+				exerciseNum={exerciseNum}
+			/>
 			<img
 				src={modalImg3}
 				alt='modalImg2'
