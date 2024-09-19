@@ -16,7 +16,12 @@ import { Colors } from '@/utils/Colors'
 import modalImg1 from '@/assets/modalMedia/A1/unit-3/page-1/modal_1.jpg'
 import { ModalStyle } from '../../../ModalStyle'
 import useCheckbox from '../../../useCheckbox'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 
+const formId = 'a1-u3-p1-e1'
+const exerciseNum = 1
+const exerciseTitle = '1.- Vocabulary exercise: match food with quantities'
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
 	const handleClose = () => setOpen(false)
@@ -35,10 +40,20 @@ export default function BasicModal({ exercise }) {
 				aria-labelledby='modal-modal-title'
 				aria-describedby='modal-modal-description'
 			>
-				<ModalExercises
+				{/* <ModalExercises
+					open={open}
+					handleClick={handleClick}
 					close={handleClose}
-					Content={Content}
-					exerciseTitle={'1.- Vocabulary exercise: match food with quantities'}
+				/> */}
+				<ModalContainer
+				open={open}
+				handleClick={handleClick}
+				handleClose={handleClose}
+				exercise={exercise}
+				exerciseTitle={exerciseTitle}
+				Content={Content}
+				formId={formId}
+				exerciseNum={exerciseNum}
 				/>
 			</Modal>
 		</>
@@ -70,6 +85,12 @@ export function Content() {
 				Look at the following picture. What do you see in the fridge? Check the
 				correct answers:
 			</ParagraphModal>
+
+			<FormPostToDB
+			formId={formId}
+			objectAnswers={answers}
+			exerciseNum={exerciseNum}
+			/>
 
 			<Stack
 				sx={{
