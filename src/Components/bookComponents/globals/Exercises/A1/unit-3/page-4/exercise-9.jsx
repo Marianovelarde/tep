@@ -13,6 +13,12 @@ import { useState } from 'react'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import { ModalStyle } from '../../../ModalStyle'
 import useInput from '../../../useInput'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+
+const formId = 'a1-u3-p4-e9'
+const exerciseNum = 9
+const exerciseTitle = '9.- Common Adverbs of Frequency:'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -32,10 +38,20 @@ export default function BasicModal({ exercise }) {
 				aria-labelledby='modal-modal-title'
 				aria-describedby='modal-modal-description'
 			>
-				<ModalExercises
+				{/* <ModalExercises
 					close={handleClose}
 					Content={Content}
 					exerciseTitle={'9.- Common Adverbs of Frequency:'}
+				/> */}
+				<ModalContainer
+				open={open}
+				handleClick={handleClick}
+				handleClose={handleClose}
+				exercise={exercise}
+				exerciseTitle={exerciseTitle}
+				Content={Content}
+				formId={formId}
+				exerciseNum={exerciseNum}
 				/>
 			</Modal>
 		</>
@@ -71,6 +87,11 @@ export function Content() {
 			<ParagraphModal>
 				Practice Exercises: Fill in the blanks with an adverb of frequency:
 			</ParagraphModal>
+			<FormPostToDB
+			formId={formId}
+			objectAnswers={{answers,answers2}}
+			exerciseNum={exerciseNum}
+			/>
 
 			<Stack
 				sx={{
