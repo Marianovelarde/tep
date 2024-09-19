@@ -22,7 +22,7 @@ import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 
 const formId = 'a1-u3-p3-e7'
-const exerciseNum = '7'
+const exerciseNum = 7
 const exerciseTitle = '7.- Listening Exercise: Identify Food Items'
 
 export default function BasicModal({ exercise }) {

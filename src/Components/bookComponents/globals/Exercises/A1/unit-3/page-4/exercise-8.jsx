@@ -22,7 +22,7 @@ import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 
 const formId = 'a1-u3-p4-e8'
-const exerciseNum = '8'
+const exerciseNum = 8
 const exerciseTitle = '8.- Vocabul ary Exercise: foods and Frequency'
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
