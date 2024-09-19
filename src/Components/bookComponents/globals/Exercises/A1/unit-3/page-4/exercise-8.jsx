@@ -18,7 +18,12 @@ import useButtonOverwrite from '../../../useButtonOverwrite'
 import img1 from '@/assets/modalMedia/A1/unit-3/page-4/modal_8.webp'
 import { Colors } from '@/utils/Colors'
 import ExerciseButton from './ExerciseButton'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 
+const formId = 'a1-u3-p4-e8'
+const exerciseNum = '8'
+const exerciseTitle = '8.- Vocabul ary Exercise: foods and Frequency'
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
 	const handleClose = () => setOpen(false)
@@ -37,10 +42,20 @@ export default function BasicModal({ exercise }) {
 				aria-labelledby='modal-modal-title'
 				aria-describedby='modal-modal-description'
 			>
-				<ModalExercises
+				{/* <ModalExercises
 					close={handleClose}
 					Content={Content}
 					exerciseTitle={'8.- Vocabulary Exercise: foods and Frequency'}
+				/> */}
+				<ModalContainer
+				open={open}
+				handleClick={handleClick}
+				handleClose={handleClose}
+				exercise={exercise}
+				exerciseTitle={exerciseTitle}
+				Content={Content}
+				formId={formId}
+				exerciseNum={exerciseNum}
 				/>
 			</Modal>
 		</>
@@ -101,6 +116,12 @@ export function Content() {
 			<ParagraphModal>
 				Underline the adverb of frequency that best completes each sentence
 			</ParagraphModal>
+
+			<FormPostToDB
+			formId={formId}
+			objectAnswers={answers}
+			exerciseNum={exerciseNum}
+			/>
 
 			<Stack sx={ModalStyle.stackColumn}>
 

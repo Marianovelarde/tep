@@ -18,6 +18,12 @@ import { ModalStyle } from '../../../ModalStyle'
 import useCheckbox from '../../../useCheckbox'
 import AudioPlayer from '@/Components/bookComponents/globals/AudioPlayer'
 import audio1 from '@/assets/modalMedia/A1/unit-3/audio/A1_Unit_3_Modal_7.mp3'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+
+const formId = 'a1-u3-p3-e7'
+const exerciseNum = '7'
+const exerciseTitle = '7.- Listening Exercise: Identify Food Items'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -37,10 +43,20 @@ export default function BasicModal({ exercise }) {
 				aria-labelledby='modal-modal-title'
 				aria-describedby='modal-modal-description'
 			>
-				<ModalExercises
+				{/* <ModalExercises
 					close={handleClose}
 					Content={Content}
 					exerciseTitle={'7.- Listening Exercise: Identify Food Items'}
+				/> */}
+				<ModalContainer
+					open={open}
+					handleClick={handleClick}
+					handleClose={handleClose}
+					exercise={exercise}
+					exerciseTitle={exerciseTitle}
+					Content={Content}
+					formId={formId}
+					exerciseNum={exerciseNum}
 				/>
 			</Modal>
 		</>
@@ -82,6 +98,11 @@ export function Content() {
 				items mentioned.
 			</ParagraphModal>
 
+			<FormPostToDB
+				formId={formId}
+				objectAnswers={answers}
+				exerciseNum={exerciseNum}
+			/>
 			<Stack
 				direction='column'
 				sx={{
