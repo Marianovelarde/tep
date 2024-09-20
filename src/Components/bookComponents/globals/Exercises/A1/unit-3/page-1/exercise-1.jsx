@@ -46,11 +46,6 @@ export function Content() {
 
 	const [answers, changeAnswer] = useCheckbox({ answersList })
 
-	/* // control
-	useEffect(() => {
-		console.log(answers)
-	}, [answers]) */
-
 	return (
 		<Box sx={ModalStyle.stackContainerScroll}>
 			<ParagraphModal>

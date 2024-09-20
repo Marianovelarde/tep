@@ -30,7 +30,6 @@ export default function BasicModal({ exercise }) {
 		</>
 	)
 }
-
 export function Content() {
 	const questions = {
 		1: 'People eat breakfast in the evening.',
