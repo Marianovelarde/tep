@@ -14,7 +14,7 @@ En este archivos hay algunos estilos que se pueden reutilizar para los sx de Mat
 'src/Components/bookComponents/globals/Exercises/ModalStyle.js'
 
 
-*Tareas:*
+*Tareas pendientes:*
 
 
 _Maquetación + Lógica de los ejercicios_
