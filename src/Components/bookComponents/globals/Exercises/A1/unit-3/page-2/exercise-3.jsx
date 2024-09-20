@@ -1,13 +1,4 @@
-import Modal from '@mui/material/Modal'
-import QuizIcon from '@mui/icons-material/Quiz'
-import {
-	MenuItem,
-	ListItemIcon,
-	ListItemText,
-	Stack,
-	Button,
-} from '@mui/material'
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
+import {Stack,Button,} from '@mui/material'
 import { useState } from 'react'
 import modalImg3 from '@/assets/modalMedia/A1/unit-3/page-2/modal_3.webp'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
