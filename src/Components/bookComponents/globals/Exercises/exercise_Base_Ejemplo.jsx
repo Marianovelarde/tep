@@ -40,7 +40,7 @@ _Logica del ejercicio_
 - *Unidad 11  Prioridad alta*
 - *Unidad 12  Prioridad alta*
 
-Nota: algunas unidades solo hay que modificar la estructura básica
+Nota: algunas unidades solo hay que modificar la estructura básica y adaptar el envio de respuestas para que use el objeto answers
 */
 
 /* 
