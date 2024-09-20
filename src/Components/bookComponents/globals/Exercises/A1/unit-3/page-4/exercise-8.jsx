@@ -1,22 +1,10 @@
-import Modal from '@mui/material/Modal'
-import QuizIcon from '@mui/icons-material/Quiz'
-import {
-	MenuItem,
-	ListItemIcon,
-	ListItemText,
-	Button,
-	Stack,
-	ButtonGroup,
-	Box,
-} from '@mui/material'
 
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
+import { Stack, ButtonGroup, Box } from '@mui/material'
 import { useEffect, useState } from 'react'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import { ModalStyle } from '../../../ModalStyle'
 import useButtonOverwrite from '../../../useButtonOverwrite'
 import img1 from '@/assets/modalMedia/A1/unit-3/page-4/modal_8.webp'
-import { Colors } from '@/utils/Colors'
 import ExerciseButton from './ExerciseButton'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
@@ -30,24 +18,7 @@ export default function BasicModal({ exercise }) {
 	const handleClick = () => setOpen(true)
 	return (
 		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
-				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				{/* <ModalExercises
-					close={handleClose}
-					Content={Content}
-					exerciseTitle={'8.- Vocabulary Exercise: foods and Frequency'}
-				/> */}
-				<ModalContainer
+			<ModalContainer
 				open={open}
 				handleClick={handleClick}
 				handleClose={handleClose}
@@ -56,8 +27,7 @@ export default function BasicModal({ exercise }) {
 				Content={Content}
 				formId={formId}
 				exerciseNum={exerciseNum}
-				/>
-			</Modal>
+			/>
 		</>
 	)
 }
@@ -118,55 +88,55 @@ export function Content() {
 			</ParagraphModal>
 
 			<FormPostToDB
-			formId={formId}
-			objectAnswers={answers}
-			exerciseNum={exerciseNum}
-			/>
+				formId={formId}
+				objectAnswers={answers}
+				exerciseNum={exerciseNum}
+			>
+				<Stack sx={ModalStyle.stackColumn}>
 
-			<Stack sx={ModalStyle.stackColumn}>
-
-				<Box sx={{
-					width: {
-						xs: '100%',
-						sm: '539px',
-					},
+					<Box sx={{
+						width: {
+							xs: '100%',
+							sm: '539px',
+						},
 					}
-				}>
-				<img src={img1} alt='image' width='100%' />
-				</Box>
+					}>
+						<img src={img1} alt='image' width='100%' />
+					</Box>
 
-				{questions.map((question, index) => (
-					<>
-						<ParagraphModal margin='0.15rem'>
-							<span style={ModalStyle.textBold}>{question[0]} </span>
-							{question[1]}
+					{questions.map((question, index) => (
+						<>
+							<ParagraphModal margin='0.15rem'>
+								<span style={ModalStyle.textBold}>{question[0]} </span>
+								{question[1]}
 
-							<ButtonGroup variant='text' color='button' disableElevation>
-								<ExerciseButton
-									q={question[2][0]}
-									idx={index}
-									ans={answers}
-									fx={changeAnswers}
-								/>
-								<ExerciseButton
-									q={question[2][1]}
-									idx={index}
-									ans={answers}
-									fx={changeAnswers}
-								/>
-								<ExerciseButton
-									q={question[2][2]}
-									idx={index}
-									ans={answers}
-									fx={changeAnswers}
-								/>
-							</ButtonGroup>
+								<ButtonGroup variant='text' color='button' disableElevation>
+									<ExerciseButton
+										q={question[2][0]}
+										idx={index}
+										ans={answers}
+										fx={changeAnswers}
+									/>
+									<ExerciseButton
+										q={question[2][1]}
+										idx={index}
+										ans={answers}
+										fx={changeAnswers}
+									/>
+									<ExerciseButton
+										q={question[2][2]}
+										idx={index}
+										ans={answers}
+										fx={changeAnswers}
+									/>
+								</ButtonGroup>
 
-							{question[3]}
-						</ParagraphModal>
-					</>
-				))}
-			</Stack>
+								{question[3]}
+							</ParagraphModal>
+						</>
+					))}
+				</Stack>
+			</FormPostToDB>
 		</Stack>
 	)
 }
