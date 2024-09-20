@@ -17,12 +17,13 @@ En este archivos hay algunos estilos que se pueden reutilizar para los sx de Mat
 *Tareas pendientes:*
 
 _Referencias:_
-- _Lógica_ es el manejo de los datos del ejercicio, como se envían al back y como se reciben, osea sí hay una línea para llenar debe haber un input que haga cambios en el objeto answers, del resto se encarga el componente formPostDB
+- _Lógica_ es el manejo de los datos del ejercicio, como se envían al back y como se reciben, o sea sí hay una línea para llenar debe haber un input que use el setAnswer para hacer cambios en el objeto answers, del resto se encarga el componente formPostDB
 - _Maquetación_ es el diseño del ejercicio, como se ve, los estilos, las imágenes, etc, o sea todo lo visual
 
 _Maquetación + Lógica de los ejercicios_ *Prioridad alta*
 
-- Unidad 4 - ver modales en figma. El exercise-1 solo le falta la lógica
+- Unidad 4 - ver modales en figma. 
+excepto el exercise-1 que ya esta hecho con lógica incluida
 
 
 _Logica del ejercicio_
@@ -57,7 +58,6 @@ import { useState } from 'react'
 import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 
-
 /* 
 También revisar que los datos esten bien en en src/Routes/utils/getA1Pages.jsx
 Ejemplo:
@@ -91,7 +91,6 @@ const formId = 'a1-u5-p1-e1'
 const exerciseNum = 1 //
 const exerciseTitle = '1.- Vocabulary'
 
-
 // Requerido - no es factorizable
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -119,7 +118,7 @@ const Content = () => {
 	// Requerido
 	// Objeto con respuestas del estudiante a entregar al back
 
-	const [answers,setAnswers] = useState({
+	const [answers, setAnswers] = useState({
 		1: '',
 		2: '',
 		3: '',
@@ -131,11 +130,9 @@ const Content = () => {
 		9: '',
 		10: '',
 		//       misma estructura para más ejercicio, solo cambiar número
-	}) 
-	
+	})
 
 	return (
-	
 		// Requerido
 		// formulario para envio de respuestas al back
 		// Reemplaza el contenedor principal del ejercicio, ya tiene un estilo de Stack con scroll incluido
@@ -145,13 +142,12 @@ const Content = () => {
 			objectAnswers={answers}
 			exerciseNum={exerciseNum}
 		>
-
-		{/* contenido del ejercicio */}
-
+			{/*
+				contenido del ejercicio
+			*/}
 
 		</FormPostToDB>
-		// al clickear el boton Send en el modal envia las respuesta, pero la base de datos es algo lenta, aveces responde rápido, otras hay que esperar bastante
-
-
+		// al clickear el boton Send en el modal envia las respuesta, pero la base de datos es algo lenta,
+		// a veces responde rápido, otras hay que esperar bastante, la respuesta la ven en la consola del navegador
 	)
 }
