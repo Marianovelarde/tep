@@ -1,4 +1,7 @@
 import usePostAnswers from '@/Components/bookComponents/globals/ModalHandler/usePostAnswers'
+import { Stack } from '@mui/material'
+import ModalStyle from '../Exercises/ModalStyle'
+import { useEffect } from 'react'
 
 export default function FormPostToDB({
 	children,
@@ -11,9 +14,15 @@ export default function FormPostToDB({
 		objectAnswers: objectAnswers,
 	})
 
+	useEffect(() => {
+		console.log('Student Answers = ', objectAnswers)
+	}, [objectAnswers])
+		
 	return (
-		<form id={formId} onSubmit={handlePostAnswers}>
-			{children}
-		</form>
+		<Stack sx={ModalStyle.stackContainerScroll}>
+			<form id={formId} onSubmit={handlePostAnswers}>
+				{children}
+			</form>
+		</Stack>
 	)
 }

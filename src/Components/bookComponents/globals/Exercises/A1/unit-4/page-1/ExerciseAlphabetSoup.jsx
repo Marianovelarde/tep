@@ -1,10 +1,10 @@
 import SoupButton from '@/Components/bookComponents/globals/AlphabetSoup/SoupButton'
 import SoupContainer from '@/Components/bookComponents/globals/AlphabetSoup/SoupContainer'
 import SoupRowContainer from '@/Components/bookComponents/globals/AlphabetSoup/SoupRowContainer'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
-export default function ExerciseAlphabetSoup() {
-	const [answers, setAnswers] = useState({
+export default function ExerciseAlphabetSoup({setAnswers}) {
+	const [answersSoup, setAnswersSoup] = useState({
 		run: false,
 		jump: false,
 		play: false,
@@ -19,10 +19,27 @@ export default function ExerciseAlphabetSoup() {
 
 	// change only if the answer is not already selected
 	const changeAnswer = (key) => {
-		if (!answers[key]) {
-			setAnswers({ ...answers, [key]: !answers[key] })
+		if (!answersSoup[key]) {
+			setAnswersSoup({ ...answersSoup, [key]: !answersSoup[key] })
 		}
 	}
+
+	useEffect(() => {	
+
+		setAnswers({ 
+			1: answersSoup['run'],
+			2: answersSoup['jump'],
+			3: answersSoup['play'],
+			4: answersSoup['read'],
+			5: answersSoup['write'],
+			6: answersSoup['climb'],
+			7: answersSoup['sing'],
+			8: answersSoup['dance'],
+			9: answersSoup['draw'],
+			10: answersSoup['cook'],
+		})
+		console.log("answers Soup = ", answersSoup);
+	}, [answersSoup])
 
 	return (
 		<SoupContainer>
@@ -30,22 +47,22 @@ export default function ExerciseAlphabetSoup() {
 			<SoupRowContainer>
 				<SoupButton
 					letter='P'
-					active={answers['play']}
+					active={answersSoup['play']}
 					fx={() => changeAnswer('play')}
 				/>
 				<SoupButton
 					letter='L'
-					active={answers['play']}
+					active={answersSoup['play']}
 					fx={() => changeAnswer('play')}
 				/>
 				<SoupButton
 					letter='A'
-					active={answers['play']}
+					active={answersSoup['play']}
 					fx={() => changeAnswer('play')}
 				/>
 				<SoupButton
 					letter='Y'
-					active={answers['play']}
+					active={answersSoup['play']}
 					fx={() => changeAnswer('play')}
 				/>
 				<SoupButton letter='E' />
@@ -60,33 +77,33 @@ export default function ExerciseAlphabetSoup() {
 			<SoupRowContainer>
 				<SoupButton
 					letter='D'
-					active={answers['draw']}
+					active={answersSoup['draw']}
 					fx={() => changeAnswer('draw')}
 				/>
 				<SoupButton letter='W' />
 				<SoupButton
 					letter='W'
-					active={answers['write']}
+					active={answersSoup['write']}
 					fx={() => changeAnswer('write')}
 				/>
 				<SoupButton
 					letter='R'
-					active={answers['write']}
+					active={answersSoup['write']}
 					fx={() => changeAnswer('write')}
 				/>
 				<SoupButton
 					letter='I'
-					active={answers['write']}
+					active={answersSoup['write']}
 					fx={() => changeAnswer('write')}
 				/>
 				<SoupButton
 					letter='T'
-					active={answers['write']}
+					active={answersSoup['write']}
 					fx={() => changeAnswer('write')}
 				/>
 				<SoupButton
 					letter='E'
-					active={answers['write']}
+					active={answersSoup['write']}
 					fx={() => changeAnswer('write')}
 				/>
 				<SoupButton letter='Q' />
@@ -97,7 +114,7 @@ export default function ExerciseAlphabetSoup() {
 			<SoupRowContainer>
 				<SoupButton
 					letter='R'
-					active={answers['draw']}
+					active={answersSoup['draw']}
 					fx={() => changeAnswer('draw')}
 				/>
 				<SoupButton letter='L' />
@@ -106,27 +123,27 @@ export default function ExerciseAlphabetSoup() {
 				<SoupButton letter='F' />
 				<SoupButton
 					letter='C'
-					active={answers['climb']}
+					active={answersSoup['climb']}
 					fx={() => changeAnswer('climb')}
 				/>
 				<SoupButton
 					letter='L'
-					active={answers['climb']}
+					active={answersSoup['climb']}
 					fx={() => changeAnswer('climb')}
 				/>
 				<SoupButton
 					letter='I'
-					active={answers['climb']}
+					active={answersSoup['climb']}
 					fx={() => changeAnswer('climb')}
 				/>
 				<SoupButton
 					letter='M'
-					active={answers['climb']}
+					active={answersSoup['climb']}
 					fx={() => changeAnswer('climb')}
 				/>
 				<SoupButton
 					letter='B'
-					active={answers['climb']}
+					active={answersSoup['climb']}
 					fx={() => changeAnswer('climb')}
 				/>
 			</SoupRowContainer>
@@ -135,28 +152,28 @@ export default function ExerciseAlphabetSoup() {
 			<SoupRowContainer>
 				<SoupButton
 					letter='A'
-					active={answers['draw']}
+					active={answersSoup['draw']}
 					fx={() => changeAnswer('draw')}
 				/>
 				<SoupButton letter='D' />
 				<SoupButton
 					letter='R'
-					active={answers['read']}
+					active={answersSoup['read']}
 					fx={() => changeAnswer('read')}
 				/>
 				<SoupButton
 					letter='E'
-					active={answers['read']}
+					active={answersSoup['read']}
 					fx={() => changeAnswer('read')}
 				/>
 				<SoupButton
 					letter='A'
-					active={answers['read']}
+					active={answersSoup['read']}
 					fx={() => changeAnswer('read')}
 				/>
 				<SoupButton
 					letter='D'
-					active={answers['read']}
+					active={answersSoup['read']}
 					fx={() => changeAnswer('read')}
 				/>
 				<SoupButton letter='J' />
@@ -169,48 +186,48 @@ export default function ExerciseAlphabetSoup() {
 			<SoupRowContainer>
 				<SoupButton
 					letter='W'
-					active={answers['draw']}
+					active={answersSoup['draw']}
 					fx={() => changeAnswer('draw')}
 				/>
 				<SoupButton letter='X' />
 				<SoupButton
 					letter='S'
-					active={answers['sing']}
+					active={answersSoup['sing']}
 					fx={() => changeAnswer('sing')}
 				/>
 				<SoupButton
 					letter='I'
-					active={answers['sing']}
+					active={answersSoup['sing']}
 					fx={() => changeAnswer('sing')}
 				/>
 				<SoupButton
 					letter='N'
-					active={answers['sing']}
+					active={answersSoup['sing']}
 					fx={() => changeAnswer('sing')}
 				/>
 				<SoupButton
 					letter='G'
-					active={answers['sing']}
+					active={answersSoup['sing']}
 					fx={() => changeAnswer('sing')}
 				/>
 				<SoupButton
 					letter='D'
-					active={answers['dance']}
+					active={answersSoup['dance']}
 					fx={() => changeAnswer('dance')}
 				/>
 				<SoupButton
 					letter='R'
-					active={answers['run']}
+					active={answersSoup['run']}
 					fx={() => changeAnswer('run')}
 				/>
 				<SoupButton
 					letter='U'
-					active={answers['run']}
+					active={answersSoup['run']}
 					fx={() => changeAnswer('run')}
 				/>
 				<SoupButton
 					letter='N'
-					active={answers['run']}
+					active={answersSoup['run']}
 					fx={() => changeAnswer('run')}
 				/>
 			</SoupRowContainer>
@@ -225,13 +242,13 @@ export default function ExerciseAlphabetSoup() {
 				<SoupButton letter='U' />
 				<SoupButton
 					letter='A'
-					active={answers['dance']}
+					active={answersSoup['dance']}
 					fx={() => changeAnswer('dance')}
 				/>
 				<SoupButton letter='W' />
 				<SoupButton
 					letter='J'
-					active={answers['jump']}
+					active={answersSoup['jump']}
 					fx={() => changeAnswer('jump')}
 				/>
 				<SoupButton letter='C' />
@@ -244,20 +261,20 @@ export default function ExerciseAlphabetSoup() {
 				<SoupButton letter='H' />
 				<SoupButton
 					letter='C'
-					active={answers['cook']}
+					active={answersSoup['cook']}
 					fx={() => changeAnswer('cook')}
 				/>
 				<SoupButton letter='E' />
 				<SoupButton letter='X' />
 				<SoupButton
 					letter='N'
-					active={answers['dance']}
+					active={answersSoup['dance']}
 					fx={() => changeAnswer('dance')}
 				/>
 				<SoupButton letter='V' />
 				<SoupButton
 					letter='U'
-					active={answers['jump']}
+					active={answersSoup['jump']}
 					fx={() => changeAnswer('jump')}
 				/>
 				<SoupButton letter='C' />
@@ -270,20 +287,20 @@ export default function ExerciseAlphabetSoup() {
 				<SoupButton letter='P' />
 				<SoupButton
 					letter='O'
-					active={answers['cook']}
+					active={answersSoup['cook']}
 					fx={() => changeAnswer('cook')}
 				/>
 				<SoupButton letter='W' />
 				<SoupButton letter='P' />
 				<SoupButton
 					letter='C'
-					active={answers['dance']}
+					active={answersSoup['dance']}
 					fx={() => changeAnswer('dance')}
 				/>
 				<SoupButton letter='H' />
 				<SoupButton
 					letter='M'
-					active={answers['jump']}
+					active={answersSoup['jump']}
 					fx={() => changeAnswer('jump')}
 				/>
 				<SoupButton letter='U' />
@@ -296,20 +313,20 @@ export default function ExerciseAlphabetSoup() {
 				<SoupButton letter='V' />
 				<SoupButton
 					letter='O'
-					active={answers['cook']}
+					active={answersSoup['cook']}
 					fx={() => changeAnswer('cook')}
 				/>
 				<SoupButton letter='S' />
 				<SoupButton letter='H' />
 				<SoupButton
 					letter='E'
-					active={answers['dance']}
+					active={answersSoup['dance']}
 					fx={() => changeAnswer('dance')}
 				/>
 				<SoupButton letter='U' />
 				<SoupButton
 					letter='P'
-					active={answers['jump']}
+					active={answersSoup['jump']}
 					fx={() => changeAnswer('jump')}
 				/>
 				<SoupButton letter='Y' />
@@ -322,7 +339,7 @@ export default function ExerciseAlphabetSoup() {
 				<SoupButton letter='H' />
 				<SoupButton
 					letter='K'
-					active={answers['cook']}
+					active={answersSoup['cook']}
 					fx={() => changeAnswer('cook')}
 				/>
 				<SoupButton letter='W' />

@@ -5,7 +5,7 @@
 *Equipo libros*
 
 Para la lógica se puede hacer como les sea mejor mientras que el resultado final sea el objeto answers y se implemente el FromPostDB y lo requerido en este archivo
-'src/Components/bookComponents/globals/Exercises/exerciseBaseEjemplo.jsx'
+'src/Components/bookComponents/globals/Exercises/exercise_Base_Ejemplo.jsx'
 En la unidad 3 tengo varios ejercicios con custom hooks que pueden reutilizarse
 
 
@@ -16,8 +16,11 @@ En este archivos hay algunos estilos que se pueden reutilizar para los sx de Mat
 
 *Tareas pendientes:*
 
+_Referencias:_
+- _Lógica_ es el manejo de los datos del ejercicio, como se envían al back y como se reciben, osea sí hay una línea para llenar debe haber un input que haga cambios en el objeto answers, del resto se encarga el componente formPostDB
+- _Maquetación_ es el diseño del ejercicio, como se ve, los estilos, las imágenes, etc, o sea todo lo visual
 
-_Maquetación + Lógica de los ejercicios_
+_Maquetación + Lógica de los ejercicios_ *Prioridad alta*
 
 - Unidad 4 - ver modales en figma. El exercise-1 solo le falta la lógica
 
@@ -33,11 +36,11 @@ _Logica del ejercicio_
 - Unidad 8
 - Unidad 9
 - Unidad 10
-- Unidad 11
-- Unidad 12
- 
-*/
+- *Unidad 11  Prioridad alta*
+- *Unidad 12  Prioridad alta*
 
+Nota: algunas unidades solo hay que modificar la estructura básica
+*/
 
 /* 
 Para ver el ejercicio en el deploy
@@ -54,20 +57,10 @@ import { useState } from 'react'
 import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 
-// Requerido
-// id para el formulario, 
-// estructura libro-unidad-pagina-ejercicio
-const formId = 'a1-u5-p1-e1'
-
-// Requerido
-// numero de ejercicio y titulo
-const exerciseNum = 1
-const exerciseTitle = '1.- Vocabulary'
 
 /* 
 También revisar que los datos esten bien en en src/Routes/utils/getA1Pages.jsx
 Ejemplo:
-
 'unit-n': {
 			'page-1': {
 				firstPage: 	exercises: [ // pagina de la izquierda
@@ -78,7 +71,6 @@ Ejemplo:
 						...
 					],
 				secondPage: { // pagina de la derecha
-					...
 				},
 			},
             ...
@@ -88,6 +80,17 @@ Sí esta así, cambiar el número y titulo al correspondiente al ejercicio
 	{ element: 'exercise-1', title: 'Answer question page 2' },
 
  */
+
+// Requerido
+// id para el formulario,
+// estructura libro-unidad-pagina-ejercicio
+const formId = 'a1-u5-p1-e1'
+
+// Requerido
+// numero de ejercicio y titulo
+const exerciseNum = 1 //
+const exerciseTitle = '1.- Vocabulary'
+
 
 // Requerido - no es factorizable
 export default function BasicModal({ exercise }) {
@@ -111,12 +114,12 @@ export default function BasicModal({ exercise }) {
 
 // Requerido
 const Content = () => {
-	
-    //	variables para ejercicio
+	//	variables para ejercicio
 
-    // Requerido
+	// Requerido
 	// Objeto con respuestas del estudiante a entregar al back
-	const answers = {
+
+	const [answers,setAnswers] = useState({
 		1: '',
 		2: '',
 		3: '',
@@ -128,20 +131,27 @@ const Content = () => {
 		9: '',
 		10: '',
 		//       misma estructura para más ejercicio, solo cambiar número
-	}
+	}) 
+	
 
 	return (
-		//	contenido del ejercicio
-
-        // Requerido
+	
+		// Requerido
 		// formulario para envio de respuestas al back
+		// Reemplaza el contenedor principal del ejercicio, ya tiene un estilo de Stack con scroll incluido
+		// También tiene un control con console.log de las respuestas del estudiante
 		<FormPostToDB
 			formId={formId}
 			objectAnswers={answers}
 			exerciseNum={exerciseNum}
-		></FormPostToDB>
+		>
 
-		//	más contenido del ejercicio
+		{/* contenido del ejercicio */}
+
+
+		</FormPostToDB>
+		// al clickear el boton Send en el modal envia las respuesta, pero la base de datos es algo lenta, aveces responde rápido, otras hay que esperar bastante
+
+
 	)
 }
-

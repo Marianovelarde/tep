@@ -21,6 +21,7 @@ export default function SendButton({ formId }) {
 		if (status.loading) return 'Loading...'
 		if (status.done) return 'Done'
 		if (status.error) return 'Error'
+		if (status.delete) return 'Connecting...'
 		return 'Send'
 	}
 
@@ -28,8 +29,10 @@ export default function SendButton({ formId }) {
 		if (status.loading) return `${styles.button} ${styles.loading}`
 		if (status.done) return `${styles.button} ${styles.done}`
 		if (status.error) return `${styles.button} ${styles.error}`
-		return `${styles.button} ${styles.default}`
+		if (status.delete) return `${styles.button} ${styles.delete}`
+		return `${styles.button}`
 	}
+
 	return (
 		<Button
 			variant='contained'
