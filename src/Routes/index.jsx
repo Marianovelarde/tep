@@ -20,6 +20,7 @@ import PageStatistics from '../Pages/student/PageStatistics'
 import PageAcademicManagement from '../Pages/teacher/PageAcademicManagement'
 import PageEditProfileTeacher from '../Pages/teacher/PageEditProfileTeacher'
 import PageHomeTeacher from '../Pages/teacher/PageHome'
+import Admin from '@/Pages/PageAdmin'
 
 // ?------------------------------------ Unidades para la sidebar de profesores
 
@@ -41,6 +42,10 @@ export const router = createBrowserRouter([
 	{
 		path: '/',
 		element: <PageRedirect />,
+	},
+	{
+		path: '/admin',
+		element: <Admin />,
 	},
 	{
 		path: '/login',
