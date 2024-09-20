@@ -1,16 +1,6 @@
 import Box from '@mui/material/Box'
-import Modal from '@mui/material/Modal'
-import QuizIcon from '@mui/icons-material/Quiz'
-import {
-	MenuItem,
-	ListItemIcon,
-	ListItemText,
-	Button,
-	Stack,
-} from '@mui/material'
-
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
-import { useEffect, useState } from 'react'
+import { Button, Stack } from '@mui/material'
+import { useState } from 'react'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import { Colors } from '@/utils/Colors'
 import modalImg1 from '@/assets/modalMedia/A1/unit-3/page-3/modal_7.png'
@@ -31,34 +21,16 @@ export default function BasicModal({ exercise }) {
 	const handleClick = () => setOpen(true)
 	return (
 		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
+			<ModalContainer
 				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				{/* <ModalExercises
-					close={handleClose}
-					Content={Content}
-					exerciseTitle={'7.- Listening Exercise: Identify Food Items'}
-				/> */}
-				<ModalContainer
-					open={open}
-					handleClick={handleClick}
-					handleClose={handleClose}
-					exercise={exercise}
-					exerciseTitle={exerciseTitle}
-					Content={Content}
-					formId={formId}
-					exerciseNum={exerciseNum}
-				/>
-			</Modal>
+				handleClick={handleClick}
+				handleClose={handleClose}
+				exercise={exercise}
+				exerciseTitle={exerciseTitle}
+				Content={Content}
+				formId={formId}
+				exerciseNum={exerciseNum}
+			/>
 		</>
 	)
 }
@@ -85,12 +57,6 @@ export function Content() {
 	}
 
 	const [answers, changeAnswer] = useCheckbox({ answersList })
-
-	/* // control
-	useEffect(() => {
-		console.log(answers)
-	}, [answers]) */
-
 	return (
 		<Stack sx={ModalStyle.stackContainerScroll}>
 			<ParagraphModal>
@@ -102,50 +68,51 @@ export function Content() {
 				formId={formId}
 				objectAnswers={answers}
 				exerciseNum={exerciseNum}
-			/>
-			<Stack
-				direction='column'
-				sx={{
-					width: '80%',
-					alignItems: 'center',
-					alignSelf: 'center',
-					gap: '2rem',
-				}}
 			>
-				<AudioPlayer archive={audio1} />
-
-				<img src={modalImg1} alt='modal' width='227px' />
 				<Stack
-					direction='row'
+					direction='column'
 					sx={{
-						flexWrap: 'wrap',
-						justifyContent: 'space-between',
+						width: '80%',
+						alignItems: 'center',
+						alignSelf: 'center',
+						gap: '2rem',
 					}}
 				>
-					{
-						// Buttons
-						Object.keys(answers).map((item) => (
-							<Button
-								variant='text'
-								key={item}
-								onClick={() => changeAnswer(item)}
-								sx={{ justifyContent: 'flex-start', width: '50%' }}
-							>
-								<Box
-									sx={{
-										...ModalStyle.checkboxImg,
-										backgroundColor: answers[item]
-											? Colors.bookA2Square.blue
-											: 'transaprent',
-									}}
-								></Box>
+					<AudioPlayer archive={audio1} />
 
-								<ParagraphModal>{item}</ParagraphModal>
-							</Button>
-						))
-					}
+					<img src={modalImg1} alt='modal' width='227px' />
+					<Stack
+						direction='row'
+						sx={{
+							flexWrap: 'wrap',
+							justifyContent: 'space-between',
+						}}
+					>
+						{
+							// Buttons
+							Object.keys(answers).map((item) => (
+								<Button
+									variant='text'
+									key={item}
+									onClick={() => changeAnswer(item)}
+									sx={{ justifyContent: 'flex-start', width: '50%' }}
+								>
+									<Box
+										sx={{
+											...ModalStyle.checkboxImg,
+											backgroundColor: answers[item]
+												? Colors.bookA2Square.blue
+												: 'transaprent',
+										}}
+									></Box>
+
+									<ParagraphModal>{item}</ParagraphModal>
+								</Button>
+							))
+						}
+					</Stack>
 				</Stack>
-			</Stack>
+			</FormPostToDB>
 		</Stack>
 	)
 }
