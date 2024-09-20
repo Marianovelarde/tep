@@ -26,23 +26,6 @@ export default function BasicModal({ exercise }) {
 	const handleClick = () => setOpen(true)
 	return (
 		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
-				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				{/* <ModalExercises
-					close={handleClose}
-					Content={Content}
-					exerciseTitle={'3.- Reading: Meals of the day'}
-				/> */}
 				<ModalContainer
 					open={open}
 					handleClick={handleClick}
@@ -53,7 +36,6 @@ export default function BasicModal({ exercise }) {
 					formId={formId}
 					exerciseNum={exerciseNum}
 				/>
-			</Modal>
 		</>
 	)
 }
@@ -102,11 +84,6 @@ export function Content() {
 				following statements are true or false:
 			</ParagraphModal>
 
-			<FormPostToDB
-				formId={formId}
-				objectAnswers={answer}
-				exerciseNum={exerciseNum}
-			/>
 			<img
 				src={modalImg3}
 				alt='modalImg2'
@@ -124,6 +101,10 @@ export function Content() {
 				people eat dinner. Dinner is a big meal. For dinner, people eat chicken,
 				vegetables, or pasta. Meals are impor tant for energy
 			</ParagraphModal>
+			<FormPostToDB
+				formId={formId}
+				objectAnswers={answer}
+				exerciseNum={exerciseNum}>
 
 			<Stack
 				sx={{
@@ -185,6 +166,7 @@ export function Content() {
 					</Stack>
 				))}
 			</Stack>
+			</FormPostToDB>
 		</Stack>
 	)
 }
