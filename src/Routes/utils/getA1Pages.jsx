@@ -271,7 +271,6 @@ export const getA1Pages = () => {
 				firstPage: {
 					exercises: [
 						{ element: 'exercise-10', title: '10.- Fill in the blanks with the corresponding family members' },
-						{ element: 'exercise-1', title: 'Answer question page 5' },
 					],
 				},
 				secondPage: {
