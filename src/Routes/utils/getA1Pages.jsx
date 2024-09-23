@@ -284,7 +284,7 @@ export const getA1Pages = () => {
 			'page-6': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 6' },
+						{ element: 'exercise-13', title: '13.- Complete with the corresponding adjective' },
 						{ element: 'exercise-1', title: 'Answer question page 6' },
 					],
 				},

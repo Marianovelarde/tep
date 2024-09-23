@@ -1,19 +1,18 @@
 /* eslint-disable react/no-unescaped-entities */
-import Box from '@mui/material/Box'
-import { Stack, Typography } from '@mui/material'
 import { useState } from 'react'
 import modalImg10 from '@/assets/modalMedia/A1/unit-4/page-5/modal-10.png'
-
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+import ModalExercises from '@/Components/ModalExercises/ModalExercises'
+import Box from '@mui/material/Box'
+import { Stack, Typography } from '@mui/material'
 import Modal from '@mui/material/Modal'
 import QuizIcon from '@mui/icons-material/Quiz'
 import { MenuItem, ListItemIcon, ListItemText } from '@mui/material'
-import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 
-const formId = 'a1-u4-p5-e10' // ID único para el formulario.
-const exerciseNum = 10 // Número del ejercicio.
+const formId = 'a1-u4-p5-e10'
+const exerciseNum = 10
 const exerciseTitle =
-	'10.- Fill in the blank with the corresponding family member' // Título del ejercicio.
+	'10.- Fill in the blank with the corresponding family member'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -65,7 +64,7 @@ export function Content() {
 	return (
 		<Box sx={{ overflow: 'hidden', padding: '1rem' }}>
 			<FormPostToDB
-			sx={{ overflow: 'hidden'}}
+				sx={{ overflow: 'hidden' }}
 				formId={formId}
 				objectAnswers={answers}
 				exerciseNum={exerciseNum}
@@ -83,7 +82,14 @@ export function Content() {
 						overflow: 'hidden',
 					}}
 				>
-					<Box sx={{ width: '100%', paddingRight: '1rem', marginLeft: '0', marginTop: '1rem' }}>
+					<Box
+						sx={{
+							width: '100%',
+							paddingRight: '1rem',
+							marginLeft: '0',
+							marginTop: '1rem',
+						}}
+					>
 						<ol style={{ paddingLeft: '1rem' }}>
 							{[
 								{ id: 1, text: 'The daughter of my aunt is my' },
