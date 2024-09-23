@@ -223,27 +223,16 @@ export const getA1Pages = () => {
 				},
 			},
 			'page-2': {
-				firstPage: {
-					exercises: [
-						{
-							element: 'exercise-1',
-							title: 'Match the routines page 2',
-						},
-						{ element: 'exercise-1', title: 'Answer question page 2' },
-					],
-				},
-				secondPage: {
-					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 2' },
-						{ element: 'exercise-1', title: 'Answer question page 2' },
-					],
-				},
+				firstPage:
+					null,
+				secondPage:
+					null
 			},
 			'page-3': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 3' },
-						{ element: 'exercise-1', title: 'Answer question page 3' },
+						{ element: 'exercise-3-a', title: '3.a. - Grammar exercise: Present simple tense' },
+						{ element: 'exercise-3-b', title: '3.b. - Grammar exercise: Present simple tense' },
 					],
 				},
 				secondPage: {
@@ -600,13 +589,13 @@ export const getA1Pages = () => {
 			'page-2': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-1',title: 'CONVERSATION',},
+						{ element: 'exercise-1', title: 'CONVERSATION', },
 						{ element: 'exercise-2', title: 'FILL IN THE BALCKS ACTIVITY' },
 					],
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-3', title: 'SPEAK UP!' },,
+						{ element: 'exercise-3', title: 'SPEAK UP!' }, ,
 					],
 				},
 			},
@@ -614,7 +603,7 @@ export const getA1Pages = () => {
 				firstPage: {
 					exercises: [
 						{ element: 'exercise-4', title: 'GRAMMAR FOCUS' },
-						
+
 					],
 				},
 				secondPage: {
@@ -628,7 +617,7 @@ export const getA1Pages = () => {
 				firstPage: null,
 				secondPage: null,
 			},
-		
+
 
 		},
 
