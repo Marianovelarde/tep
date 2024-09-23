@@ -276,8 +276,7 @@ export const getA1Pages = () => {
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 5' },
-						{ element: 'exercise-1', title: 'Answer question page 5' },
+						{ element: 'exercise-12', title: '12.- Reading Activity: family descriptions' },						
 					],
 				},
 			},

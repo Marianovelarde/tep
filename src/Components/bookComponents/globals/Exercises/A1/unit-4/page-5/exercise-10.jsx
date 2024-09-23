@@ -1,6 +1,6 @@
 /* eslint-disable react/no-unescaped-entities */
 import { useState } from 'react'
-import modalImg10 from '@/assets/modalMedia/A1/unit-4/page-5/modal-10.png'
+import modalImg10 from '@/assets/modalMedia/A1/unit-4/page-5/exercise-10/modal-10.webp'
 import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import Box from '@mui/material/Box'
