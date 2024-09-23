@@ -214,7 +214,7 @@ export const getA1Pages = () => {
 				firstPage: null,
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: '1.- Vocabul ary: Action verbs' },
+						{ element: 'exercise-1', title: '1.- Vocabulary: Action verbs' },
 						/* {
 							element: 'exercise-2',
 							title: '2.- Speaking: Tell me about your family ',
@@ -270,7 +270,7 @@ export const getA1Pages = () => {
 			'page-5': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 5' },
+						{ element: 'exercise-10', title: '10.- Fill in the blanks with the corresponding family members' },
 						{ element: 'exercise-1', title: 'Answer question page 5' },
 					],
 				},
@@ -605,6 +605,7 @@ export const getA1Pages = () => {
 					],
 				},
 				secondPage: {
+					// eslint-disable-next-line no-sparse-arrays
 					exercises: [
 						{ element: 'exercise-3', title: 'SPEAK UP!' },,
 					],

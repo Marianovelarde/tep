@@ -25,7 +25,7 @@ export const ModalStyle = {
 		width: '90%',
 		margin: 'auto',
 		maxHeight: '60vh',
-		overflowY: 'scroll',
+		overflowY: 'auto',
 		scrollbarWidth: 'thin',
 	},
 
