@@ -125,13 +125,19 @@ const Content = () => {
 	]
 
 	const [answers, changeAnswers] = useButtonOverwrite(answersList)
-	/* 
+	
+	// Control de respuestas del alumno
 	useEffect(() => {
 		console.log(answers)
 	}, [answers])
- */
+ 
 	return (
-		<div className={styles.container}>
+		<FormPostToDB
+		formId={formId}
+		objectAnswers={answers}
+		exerciseNum={exerciseNum}
+	>
+		
 			<p className={styles.instructions}>
 				Instructions: Match each object to the place in the city where you are
 				most likely to find it. Write the letter of the correct place next to
@@ -139,11 +145,7 @@ const Content = () => {
 			</p>
 			<p className={styles.title}>Places:</p>
 
-			<FormPostToDB
-				formId={formId}
-				objectAnswers={answers}
-				exerciseNum={exerciseNum}
-			>
+
 				<div className={styles.itemsContainer}>
 					<ExerciseButtonSelect
 						answers={answers}
@@ -152,7 +154,6 @@ const Content = () => {
 						item={items}
 					/>
 				</div>
-			</FormPostToDB>
 
 			<p className={styles.objectTitle}>
 				<strong>Objects:</strong>
@@ -165,6 +166,7 @@ const Content = () => {
 					</p>
 				))}
 			</div>
-		</div>
+		</FormPostToDB>
+
 	)
 }

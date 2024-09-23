@@ -1,18 +1,14 @@
-import Modal from '@mui/material/Modal'
-import QuizIcon from '@mui/icons-material/Quiz'
-import {
-	MenuItem,
-	ListItemIcon,
-	ListItemText,
-	Stack,
-	TextField,
-} from '@mui/material'
-
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
+import { Stack, TextField } from '@mui/material'
 import { useState } from 'react'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import { ModalStyle } from '../../../ModalStyle'
 import useInput from '../../../useInput'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+
+const formId = 'a1-u3-p4-e9'
+const exerciseNum = 9
+const exerciseTitle = '9.- Common Adverbs of Frequency:'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -20,24 +16,16 @@ export default function BasicModal({ exercise }) {
 	const handleClick = () => setOpen(true)
 	return (
 		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
+			<ModalContainer
 				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises
-					close={handleClose}
-					Content={Content}
-					exerciseTitle={'9.- Common Adverbs of Frequency:'}
-				/>
-			</Modal>
+				handleClick={handleClick}
+				handleClose={handleClose}
+				exercise={exercise}
+				exerciseTitle={exerciseTitle}
+				Content={Content}
+				formId={formId}
+				exerciseNum={exerciseNum}
+			/>
 		</>
 	)
 }
@@ -71,58 +59,64 @@ export function Content() {
 			<ParagraphModal>
 				Practice Exercises: Fill in the blanks with an adverb of frequency:
 			</ParagraphModal>
-
-			<Stack
-				sx={{
-					margin: '0 0 2rem 2rem',
-					gap: '1rem',
-				}}
+			<FormPostToDB
+				formId={formId}
+				objectAnswers={{ answers, answers2 }}
+				exerciseNum={exerciseNum}
 			>
-				{Object.keys(questions).map((key) => (
-					<ParagraphModal key={key}>
-						<span style={ModalStyle.textBold}>{key}. </span>
-						{questions[key].split('_')[0]}
 
-						<TextField
-							id={`standard-basic-${key}`}
-							variant='standard'
-							size='small'
-							sx={{ margin: '0 1rem', width: '50%' }}
-							onChange={(event) => changeAnswers(key, event.target.value)}
-						/>
+				<Stack
+					sx={{
+						margin: '0 0 2rem 2rem',
+						gap: '1rem',
+					}}
+				>
+					{Object.keys(questions).map((key) => (
+						<ParagraphModal key={key}>
+							<span style={ModalStyle.textBold}>{key}. </span>
+							{questions[key].split('_')[0]}
 
-						{questions[key].split('_')[1]}
-					</ParagraphModal>
-				))}
-			</Stack>
+							<TextField
+								id={`standard-basic-${key}`}
+								variant='standard'
+								size='small'
+								sx={{ margin: '0 1rem', width: '50%' }}
+								onChange={(event) => changeAnswers(key, event.target.value)}
+							/>
 
-			<ParagraphModal>
-				Create sentences using adverbs of frequency
-			</ParagraphModal>
+							{questions[key].split('_')[1]}
+						</ParagraphModal>
+					))}
+				</Stack>
 
-			<Stack
-				sx={{
-					marginTop: '0',
-					marginLeft: '2rem',
-					gap: '1rem',
-				}}
-			>
-				{Object.keys(questions2).map((key) => (
-					<ParagraphModal key={key}>
-						<span style={ModalStyle.textBold}>{key}. </span>
-						{questions2[key].split('_')[0]}
+				<ParagraphModal>
+					Create sentences using adverbs of frequency
+				</ParagraphModal>
 
-						{questions2[key].split('_')[1]}
-						<TextField
-							id={`standard-basic-${key}`}
-							variant='standard'
-							size='small'
-							sx={{ margin: '0 .5rem', width: { xs: '100%', sm: '50%' } }}
-							onChange={(event) => changeAnswers2(key, event.target.value)}
-						/>
-					</ParagraphModal>
-				))}
-			</Stack>
+				<Stack
+					sx={{
+						marginTop: '0',
+						marginLeft: '2rem',
+						gap: '1rem',
+					}}
+				>
+					{Object.keys(questions2).map((key) => (
+						<ParagraphModal key={key}>
+							<span style={ModalStyle.textBold}>{key}. </span>
+							{questions2[key].split('_')[0]}
+
+							{questions2[key].split('_')[1]}
+							<TextField
+								id={`standard-basic-${key}`}
+								variant='standard'
+								size='small'
+								sx={{ margin: '0 .5rem', width: { xs: '100%', sm: '50%' } }}
+								onChange={(event) => changeAnswers2(key, event.target.value)}
+							/>
+						</ParagraphModal>
+					))}
+				</Stack>
+			</FormPostToDB>
 		</Stack>
 	)
 }
