@@ -237,7 +237,7 @@ export const getA1Pages = () => {
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 3' },
+						{ element: 'exercise-3-c', title: '3.c. - Grammar exercise: Present simple tense' },
 						{ element: 'exercise-1', title: 'Answer question page 3' },
 					],
 				},
