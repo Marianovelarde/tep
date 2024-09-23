@@ -215,10 +215,10 @@ export const getA1Pages = () => {
 				secondPage: {
 					exercises: [
 						{ element: 'exercise-1', title: '1.- Vocabul ary: Action verbs' },
-						/* {
+						{
 							element: 'exercise-2',
-							title: '2.- Speaking: Tell me about your family ',
-						}, */
+							title: '2.- Speaking: Tell me about your family',
+						},
 					],
 				},
 			},
