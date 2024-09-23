@@ -1,17 +1,15 @@
-import Modal from '@mui/material/Modal'
-import QuizIcon from '@mui/icons-material/Quiz'
-import {
-	MenuItem,
-	ListItemIcon,
-	ListItemText,
-	Stack,
-	TextField,
-} from '@mui/material'
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
+
+import { Stack, TextField } from '@mui/material'
 import { useState } from 'react'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import useInput from '../../../useInput'
 import { ModalStyle } from '../../../ModalStyle'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+
+const formId = 'a1-u3-p3-e4'
+const exerciseNum = '4-a'
+const exerciseTitle = '4.a. - Grammar Focus:'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -19,24 +17,16 @@ export default function BasicModal({ exercise }) {
 	const handleClick = () => setOpen(true)
 	return (
 		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
+			<ModalContainer
 				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises
-					close={handleClose}
-					Content={Content}
-					exerciseTitle={'4.- Grammar Focus:'}
-				/>
-			</Modal>
+				handleClick={handleClick}
+				handleClose={handleClose}
+				exercise={exercise}
+				exerciseTitle={exerciseTitle}
+				Content={Content}
+				formId={formId}
+				exerciseNum={exerciseNum}
+			/>
 		</>
 	)
 }
@@ -57,7 +47,7 @@ export function Content() {
 	}
 
 	const [answers, changeAnswers] = useInput({ answersList })
-	
+
 	return (
 		<Stack
 			direction='column'
@@ -66,32 +56,40 @@ export function Content() {
 			<ParagraphModal>
 				Write sentences expressing likes or dislikes:
 			</ParagraphModal>
-			<Stack
-				sx={{
-					marginTop: '1rem',
-					gap: '1rem',
-				}}
+
+			<FormPostToDB
+				formId={formId}
+				objectAnswers={answers}
+				exerciseNum={exerciseNum}
 			>
-				{Object.keys(questions).map((key) => (
-					<ParagraphModal key={key}>
-						<span style={ModalStyle.textBold}>{key}. </span>
-						{questions[key].split('.')[0]}
 
-						<TextField
-							id={`standard-basic-${key}`}
-							variant='standard'
-							size='small'
-							sx={{ margin: '0 .5rem' }}
-							onChange={(event) => changeAnswers(key, event.target.value)}
-						/>
+				<Stack
+					sx={{
+						marginTop: '1rem',
+						gap: '1rem',
+					}}
+				>
+					{Object.keys(questions).map((key) => (
+						<ParagraphModal key={key}>
+							<span style={ModalStyle.textBold}>{key}. </span>
+							{questions[key].split('.')[0]}
 
-						<span style={ModalStyle.textBold}>
-							{questions[key].split('.')[1]}
-						</span>
-						{questions[key].split('.')[2]}
-					</ParagraphModal>
-				))}
-			</Stack>
+							<TextField
+								id={`standard-basic-${key}`}
+								variant='standard'
+								size='small'
+								sx={{ margin: '0 .5rem' }}
+								onChange={(event) => changeAnswers(key, event.target.value)}
+							/>
+
+							<span style={ModalStyle.textBold}>
+								{questions[key].split('.')[1]}
+							</span>
+							{questions[key].split('.')[2]}
+						</ParagraphModal>
+					))}
+				</Stack>
+			</FormPostToDB>
 		</Stack>
 	)
 }

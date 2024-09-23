@@ -56,7 +56,7 @@ function CompAcordeonMenu() {
       id: 4,
       icon: <TuneIcon sx={{ fontSize: "20px" }} />,
       text: "Informes",
-      // to: "informes",
+      to: "academicManagement",
     },
   ];
 
@@ -71,7 +71,6 @@ function CompAcordeonMenu() {
           height: '100%',
           alignItems: 'center',
           justifyContent: 'center',
-          marginLeft: '35px',
           position: lg ? 'absolute' : '',
           zIndex: md ? 0 : 1000,
           marginTop: lg ? '-30px' : '-10px',

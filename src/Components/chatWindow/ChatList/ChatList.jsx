@@ -89,7 +89,7 @@ export default function ChatList({ handleChatSelect, handleGroupSelect }) {
               <Typography
                 variant="subtitle1"
                 sx={{
-                  margin: "15px 10px 10px 10px",
+              //    margin: "15px 10px 10px 10px",
               color: "grey",
               margin: "10px",
               fontSize: "20px",

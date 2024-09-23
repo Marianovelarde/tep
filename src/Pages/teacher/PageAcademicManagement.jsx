@@ -25,7 +25,7 @@ const PageAcademicManagement = () => {
 
 
   return (
-    <Stack sx={{ mt:'5%',width:'95%',ml:'3%' }}>
+    <Stack sx={{ mt:'5%',width:'95%',ml:'3%', paddingBottom: '25px' }}>
 
       <Stack >
         <CompCardGray />

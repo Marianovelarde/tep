@@ -1,0 +1,70 @@
+.button,
+.button_start_again {
+	transition: all 0.3s ease;
+	font-weight: bold;
+}
+
+.button_start_again:hover {
+	background-color: #d9534f;
+	color: #fff;
+	border-color: #d9534f;
+}
+
+.loading_animation {
+	animation: fadeOut 1.75s ease infinite;
+}
+
+@keyframes fadeOut {
+	0% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.3;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+
+.loading:disabled {
+	color: #fff;
+	background-color: #f5a57f;
+}
+
+.delete {
+	color: #fff;
+	background-color:cornflowerblue;
+}
+
+.done:disabled {
+	color: #fff;
+	background-color: #5cb85c;
+}
+
+.error {
+	background-color: #d9534f;
+}
+
+.loadingAnswers:disabled {
+	color: #fff;
+	background-color: #f0ad4e;
+}
+
+.buttonClose:hover {
+	color: #fff ;
+	background-color:#12517e;
+}
+
+.buttonClose:focus {
+	color: #fff;
+	background-color:#12517e;
+}
+
+@media screen and (max-width: 800px) {
+	.button {
+		font-size: 12px;
+	}
+	.button svg {
+		height: 15px;
+	}
+}

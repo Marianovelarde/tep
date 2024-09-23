@@ -1,46 +1,33 @@
 import Box from '@mui/material/Box'
-import Modal from '@mui/material/Modal'
-import QuizIcon from '@mui/icons-material/Quiz'
-import {
-	MenuItem,
-	ListItemIcon,
-	ListItemText,
-	Button,
-	Stack,
-} from '@mui/material'
-
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
-import { useEffect, useState } from 'react'
+import { Button, Stack, } from '@mui/material'
+import { useState } from 'react'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import { Colors } from '@/utils/Colors'
 import modalImg1 from '@/assets/modalMedia/A1/unit-3/page-1/modal_1.jpg'
 import { ModalStyle } from '../../../ModalStyle'
 import useCheckbox from '../../../useCheckbox'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 
+const formId = 'a1-u3-p1-e1'
+const exerciseNum = 1
+const exerciseTitle = '1.- Vocabulary exercise: match food with quantities'
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
 	return (
 		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
+			<ModalContainer
 				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises
-					close={handleClose}
-					Content={Content}
-					exerciseTitle={'1.- Vocabulary exercise: match food with quantities'}
-				/>
-			</Modal>
+				handleClick={handleClick}
+				handleClose={handleClose}
+				exercise={exercise}
+				exerciseTitle={exerciseTitle}
+				Content={Content}
+				formId={formId}
+				exerciseNum={exerciseNum}
+			/>
 		</>
 	)
 }
@@ -69,11 +56,6 @@ export function Content() {
 
 	const [answers, changeAnswer] = useCheckbox({ answersList })
 
-	/* // control
-	useEffect(() => {
-		console.log(answers)
-	}, [answers]) */
-
 	return (
 		<Box sx={ModalStyle.stackContainerScroll}>
 			<ParagraphModal>
@@ -81,57 +63,62 @@ export function Content() {
 				correct answers:
 			</ParagraphModal>
 
-			<Stack
-				sx={{
-					flexDirection: {
-						xs: 'column',
-						sm: 'row',
-					},
-
-					width: '100%',
-					justifyContent: 'space-between',
-					alignSelf: 'center',
-				}}
-			>
-				<Box
+			<FormPostToDB
+				formId={formId}
+				objectAnswers={answers}
+				exerciseNum={exerciseNum}>
+				<Stack
 					sx={{
-						width: {
-							xs: '90%',
-							sm: '379px',
+						flexDirection: {
+							xs: 'column',
+							sm: 'row',
 						},
-						margin: 'auto',
+
+						width: '100%',
+						justifyContent: 'space-between',
+						alignSelf: 'center',
 					}}
 				>
-					<img src={modalImg1} alt='modal' width='100%' />
-				</Box>
-				<Stack direction='column'>
-					{
-						// Buttons
-						Object.keys(answers).map((item) => (
-							<Button
-								variant='text'
-								key={item}
-								onClick={() => changeAnswer(item)}
-								sx={{ justifyContent: 'flex-start' }}
-							>
-								<Box
-									sx={{
-										...ModalStyle.checkboxImg,
-										backgroundColor: answers[item]
-											? Colors.bookA2Square.blue
-											: 'transaprent',
-									}}
-								></Box>
+					<Box
+						sx={{
+							width: {
+								xs: '90%',
+								sm: '379px',
+							},
+							margin: 'auto',
+						}}
+					>
+						<img src={modalImg1} alt='modal' width='100%' />
+					</Box>
+					<Stack direction='column'>
+						{
+							// Buttons
+							Object.keys(answers).map((item) => (
+								<Button
+									variant='text'
+									key={item}
+									onClick={() => changeAnswer(item)}
+									sx={{ justifyContent: 'flex-start' }}
+								>
+									<Box
+										sx={{
+											...ModalStyle.checkboxImg,
+											backgroundColor: answers[item]
+												? Colors.bookA2Square.blue
+												: 'transaprent',
+										}}
+									></Box>
 
-								<ParagraphModal>
-									<span style={ModalStyle.textBold}>{item.split('.')[0]}.</span>
-									{item.split('.')[1]}
-								</ParagraphModal>
-							</Button>
-						))
-					}
+									<ParagraphModal>
+										<span style={ModalStyle.textBold}>{item.split('.')[0]}.</span>
+										{item.split('.')[1]}
+									</ParagraphModal>
+								</Button>
+							))
+						}
+					</Stack>
 				</Stack>
-			</Stack>
+			</FormPostToDB>
 		</Box>
 	)
 }
