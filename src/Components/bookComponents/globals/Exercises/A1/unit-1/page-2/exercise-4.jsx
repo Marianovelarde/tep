@@ -3,13 +3,8 @@ import Modal from '@mui/material/Modal'
 import * as React from 'react'
 import QuizIcon from '@mui/icons-material/Quiz'
 import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
-<<<<<<< HEAD
-import img from '../../../../../../../assets/modalMedia/A1/unit-1/exercise4/1.png'
-import track from '../../../../../../../assets/modalMedia/A1/unit-1/exercise4/track.mp3'
-=======
 import img from '@/assets/modalMedia/A1/unit-1/exercise4/1.png'
 import audio from '@/assets/modalMedia/A1/unit-1/exercise4/exercise4.mp3'
->>>>>>> 9838cbd6d54e44f168e7a076cedd0993049add3d
 import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 
 const style = {
@@ -59,11 +54,7 @@ export function Content() {
 			
 			<Box sx={{display:'flex',flexDirection:"column",alignItems:'center',gap:'1.5rem'}}>
                 <img style={{width:'17.125rem',height:'10.875rem'}} src={img} alt="" />
-<<<<<<< HEAD
-                <audio style={{width:'35.75rem'}} controls src={track}></audio>
-=======
                 <audio style={{width:'35.75rem'}} controls src={audio}></audio>
->>>>>>> 9838cbd6d54e44f168e7a076cedd0993049add3d
             </Box>
 		</Box>
 	)

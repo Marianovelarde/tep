@@ -56,6 +56,16 @@ export function Content() {
 		'7. Pizza': false,
 		'8. Hamburger': false,
 	}
+/* 
+	const mod = {
+		0: null
+1: respuesta,
+2: respuesta,
+3: respuesta,
+
+	} */
+
+
 
 	const [answers, changeAnswer] = useCheckbox({ answersList })
 
