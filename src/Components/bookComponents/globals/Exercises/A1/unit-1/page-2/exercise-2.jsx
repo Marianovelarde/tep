@@ -463,7 +463,7 @@ export function Content() {
 					<Box sx={{ display: 'flex', gap: '1rem' }}>
 						<Button
 							variant='text'
-							onClick={() => { git config pull.rebase false 
+							onClick={() => {
 								changeAnswer(4, 'Night')
 							}}
 							sx={{
