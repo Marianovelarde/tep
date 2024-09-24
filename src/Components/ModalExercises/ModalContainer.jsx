@@ -2,6 +2,7 @@ import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import QuizIcon from '@mui/icons-material/Quiz'
 import { ListItemIcon, ListItemText, MenuItem } from '@mui/material'
 import Modal from '@mui/material/Modal'
+import ParagraphModal from '../bookComponents/globals/ParagraphModal'
 
 export default function ModalContainer({
 	open,
@@ -19,7 +20,9 @@ export default function ModalContainer({
 				<ListItemIcon>
 					<QuizIcon fontSize='small' />
 				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
+				<ListItemText>
+					<ParagraphModal bold={true}>{exercise.title}</ParagraphModal>
+					</ListItemText>
 			</MenuItem>
 			<Modal open={open} onClose={handleClose}>
 				<ModalExercises
