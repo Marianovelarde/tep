@@ -33,7 +33,7 @@ export default function ModalExercises({
 				<h1 className={styles.exerciseTitle}>{exerciseTitle}</h1>
 				<Content />
 			</div>
-			<div className={styles.footer}>
+			<div className={styles.footer} >
 				{student ? (
 					<StartAgainButton exerciseNum={exerciseNum} />
 				) : (
