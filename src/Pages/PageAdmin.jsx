@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react'
+import { useSelector } from 'react-redux'
 
 const Admin = () => {
 	const enrollmentDate = '19-09-2024'
 	const [day, month, year] = enrollmentDate.split('-')
 	const formattedDate = `${year}-${month}-${day}`
+	const token = useSelector((state) => state.user.token)
 
 	const [formData, setFormData] = useState({
 		firstName: '',
@@ -15,16 +17,13 @@ const Admin = () => {
 		specialization: '',
 		enrollmentDate: formattedDate,
 	})
-	const [token, setToken] = useState('')
 	const [roleIds, setRoleIds] = useState({})
 	const [users, setUsers] = useState([])
 
 	useEffect(() => {
-		const storedToken = localStorage.getItem('token')
-		if (storedToken) {
-			setToken(storedToken)
-		} else {
+		if (!token) {
 			window.location.href = '/login'
+			return
 		}
 
 		const fetchRoles = async () => {
@@ -66,15 +65,18 @@ const Admin = () => {
 		console.log('roleIds:', roleIds)
 		console.log('formData.roleId:', formData.roleId)
 
-		const selectedRoleId = roleIds[formData.roleId]
-		console.log('selectedRoleId:', selectedRoleId)
+		const currentDate = new Date()
+		const formattedEnrollmentDate = `${currentDate.getFullYear()}/${(
+			currentDate.getMonth() + 1
+		)
+			.toString()
+			.padStart(2, '0')}/${currentDate.getDate().toString().padStart(2, '0')}`
 
+		const selectedRoleId = roleIds[formData.roleId]
 		const url =
 			formData.roleId === 'teacher'
 				? 'https://tep-back.onrender.com/api/teachers'
 				: 'https://tep-back.onrender.com/api/students'
-
-		const formattedEnrollmentDate = '19-09-2024'
 
 		const dataToSend = {
 			firstName: formData.firstName,
@@ -149,6 +151,8 @@ const Admin = () => {
 					)
 				}
 				return
+			} else {
+				setUsers(response.data)
 			}
 
 			const data = await response.json()
@@ -172,6 +176,8 @@ const Admin = () => {
 			if (!response.ok) {
 				console.error('Error al obtener profesores:', await response.text())
 				return
+			} else {
+				setUsers(response.data)
 			}
 			const data = await response.json()
 			setUsers(data)
@@ -180,6 +186,7 @@ const Admin = () => {
 			console.error('Error al obtener profesores:', error)
 		}
 	}
+	console.log(users)
 
 	return (
 		<div>
@@ -260,18 +267,7 @@ const Admin = () => {
 						/>
 					</div>
 				)}
-				{formData.roleId === 'student' && (
-					<div>
-						<label>Fecha de Inscripción:</label>
-						<input
-							type='date'
-							name='enrollmentDate'
-							value={formData.enrollmentDate}
-							onChange={handleChange}
-							required
-						/>
-					</div>
-				)}
+
 				<button type='submit'>Crear usuario</button>
 			</form>
 			<div>
