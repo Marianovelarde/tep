@@ -44,26 +44,26 @@ export function Content() {
 	return (
 		<Box sx={{display:'flex',flexDirection:'column',paddingLeft:'2rem',gap:'2rem',paddingTop:'1rem',paddingBottom:'2rem'}}>
 			<Box sx={{ display: 'flex', flexDirection:'column',rowGap: '4rem', alignItems:'center', columnGap: '5rem' }}>
-			<img alt='Maria'/>
+			<img alt='Lin'/>
 				<Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '7rem' }}>
 					<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem' }}>
 						<Typography sx={{ fontSize: '16px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
-							<b>Where did Maria go when she was 18?</b>
+							<b>How many countries did Lin visit in one year?</b>
 						</Typography>
 						<Box sx={{ display: 'flex', flexDirection:'column', alignItems:'flex-start',gap: '1rem' }}>
-							<p>A) Thailand</p>
-							<p>B) Barcelona</p>
-							<p>C) A small village</p>
+							<p>A) 5</p>
+							<p>B) 10</p>
+							<p>C) 15</p>
 						</Box>
 					</Box>
 					<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem' }}>
 						<Typography sx={{ fontSize: '16px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
-						<b>What did Maria do in 2012?</b>
+						<b>What did Lin learn from her experience?</b>
 						</Typography>
 						<Box sx={{ display: 'flex', flexDirection:'column', alignItems:'flex-start',gap: '1rem' }}>
-							<p>A) Started working as a teacher</p>
-							<p>B) Graduated from the University</p>
-							<p>C) Traveled to Thailand</p>					
+							<p>A) Music</p>
+							<p>B) Cooking</p>
+							<p>C) Independence and bravery</p>					
 						</Box>
 					</Box>
 				</Box>

@@ -1,73 +1,91 @@
 import Box from '@mui/material/Box'
-import Modal from '@mui/material/Modal'
-import * as React from 'react'
-import QuizIcon from '@mui/icons-material/Quiz'
-import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
+import { Typography, Button, Stack } from '@mui/material'
+import exercise2 from '@/assets/modalMedia/A1/unit-11/page-3/ejercicio2.webp'
 
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import { useState } from 'react'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 
+const formId = 'a1-u11-p3-e1'
+const exerciseNum = 2
+const exerciseTitle = '3.- Practice exercises'
 export default function BasicModal({ exercise }) {
-	// ESTO ES UN EJEMPLO
-	const [open, setOpen] = React.useState(false)
-	const handleClose = () => setOpen(false)
-	const handleClick = () => setOpen(true)
-	return (
-		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
-				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'4. Reading'} />
-			</Modal>
-		</>
-	)
+    const [open, setOpen] = useState(false)
+    const handleClose = () => setOpen(false)
+    const handleClick = () => setOpen(true)
+    return (
+        <>
+            <ModalContainer
+                open={open}
+                handleClick={handleClick}
+                handleClose={handleClose}
+                exercise={exercise}
+                exerciseTitle={exerciseTitle}
+                Content={Content}
+                formId={formId}
+                exerciseNum={exerciseNum}
+            />
+        </>
+    )
 }
-
 export function Content() {
-
 	const [answer, setAnswer] = useState([])
 
-	const changeAnswer = (index,ans) =>{
-		const arrayAnswers=[...answer]
-		arrayAnswers[index]=ans
+	const changeAnswer = (index, ans) => {
+		const arrayAnswers = [...answer]
+		arrayAnswers[index] = ans
 		setAnswer(arrayAnswers)
 	}
 	return (
-		<Box sx={{display:'flex',flexDirection:'column',paddingLeft:'2rem',gap:'2rem',paddingTop:'1rem',paddingBottom:'2rem'}}>
-			<Box sx={{ display: 'flex', flexDirection:'column',rowGap: '4rem', alignItems:'center', columnGap: '5rem' }}>
-			<img alt='Alex'/>
+		<Stack>
+			<FormPostToDB
+				formId={formId}
+				objectAnswers={answer}
+				exerciseNum={exerciseNum}
+			>
+		<Box sx={{ display: 'flex', flexDirection: 'column' }}>
+			<Box sx={{ display: 'flex', flexDirection: 'column', rowGap: '2rem', alignItems: 'center' }}>
+				<img width={'400rem'} src={exercise2} alt="Maria" />
 				<Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '7rem' }}>
+					
 					<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem' }}>
-						<Typography sx={{ fontSize: '16px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
-							<b>What did Alex's band win in 2008?</b>
+						<Typography>
+							<b>What did Maria do in 2012?</b>
 						</Typography>
-						<Box sx={{ display: 'flex', flexDirection:'column', alignItems:'flex-start',gap: '1rem' }}>
-							<p>A) A trip to Thailand</p>
-							<p>B) A music competition</p>
-							<p>C) A chance to record an album</p>
+						<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem' }}>
+
+							<Button variant='text' onClick={() => { changeAnswer(1, 'Started working as a teacher') }} sx={{ fontSize:'small', fontWeight: 400, bgcolor: 'white', boxShadow: 'none', color: answer[1] == 'Started working as a teacher' ? 'blue' : 'black' }}>
+								(A)	Started working as a teacher
+							</Button>
+							<Button variant='text' onClick={() => { changeAnswer(1, 'Graduated from the University') }} sx={{ fontSize:'small', fontWeight: 400, bgcolor: 'white', boxShadow: 'none', color: answer[1] == 'Graduated from the University' ? 'blue' : 'black' }}>
+								(B)	Graduated from the University
+							</Button>
+							<Button variant='text' onClick={() => { changeAnswer(1, 'Traveled to Thailand') }} sx={{ fontSize:'small', fontWeight: 400, bgcolor: 'white', boxShadow: 'none', color: answer[1] == 'Traveled to Thailand' ? 'blue' : 'black' }}>
+								(C)	Traveled to Thailand
+							</Button>
 						</Box>
 					</Box>
 					<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem' }}>
-						<Typography sx={{ fontSize: '16px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
-						<b>When did Alex achieve his dream?</b>
+						<Typography fontSize={'16px'} fontWeight={400}>
+							<b>Where did Maria go
+								<br /> when she was 18?</b>
 						</Typography>
-						<Box sx={{ display: 'flex', flexDirection:'column', alignItems:'flex-start',gap: '1rem' }}>
-							<p>A) In 2008</p>
-							<p>B) In 2015</p>
-							<p>C) When he was 15</p>					
+						<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem' }}>
+							<Button variant='text' onClick={() => { changeAnswer(0, 'Thailand') }} sx={{ fontSize:'small', fontWeight: 400, bgcolor: 'white', boxShadow: 'none', color: answer[0] == 'Thailand' ? 'blue' : 'black' }}>
+								(A)	Thailand
+							</Button>
+							<Button variant='text' onClick={() => { changeAnswer(0, 'Barcelona') }} sx={{ fontSize:'small', fontWeight: 400, bgcolor: 'white', boxShadow: 'none', color: answer[0] == 'Barcelona' ? 'blue' : 'black' }}>
+								(B)	Barcelona
+							</Button>
+							<Button variant='text' onClick={() => { changeAnswer(0, 'A small village') }} sx={{ fontSize:'small', fontWeight: 400, bgcolor: 'white', boxShadow: 'none', color: answer[0] == 'A small village' ? 'blue' : 'black' }}>
+								(C)	A small village
+							</Button>
 						</Box>
 					</Box>
 				</Box>
 			</Box>
 		</Box>
+		</FormPostToDB>
+		</Stack>
 	)
 }
