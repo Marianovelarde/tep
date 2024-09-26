@@ -639,6 +639,16 @@ export const getA1Pages = () => {
 					],
 				},
 			},
+			'page-4': {
+				firstPage: {
+					exercises: [
+						{ element: 'exercise-5', title: '5.- Practice exercises' },
+						{ element: 'exercise-6', title: '5.- Grammar focus' },
+					],
+				},
+				secondPage:
+				null,
+			},
 		},
 
 		'unit-12': {
