@@ -8,14 +8,13 @@ import {
     TableRow,
     Paper,
     Checkbox,
+    useMediaQuery,
+    Typography,
+    Box
 } from '@mui/material';
-
-
-import { ModalStyle } from '../../../ModalStyle'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
-import { Stack, Typography } from '@mui/material'
+import { Stack } from '@mui/material'
 import AudioPlayer from "@/Components/bookComponents/globals/AudioPlayer";
-
 import audioModal from '@/assets/modalMedia/A1/unit-4/audios/A1_Unit_4_Modal_5.mp3'
 import FormPostToDB from "@/Components/bookComponents/globals/ModalHandler/FormPostToDB";
 import ParagraphModal from "@/Components/bookComponents/globals/ParagraphModal";
@@ -58,8 +57,9 @@ export function Content() {
     ];
 
     const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-
+    const daysMobile = days.map(day => day.slice(0, 3));
     const [answer, setAnswer] = useState({});
+    const isMobile = useMediaQuery((theme) => theme.breakpoints.down('sm'));
 
     const handleCheck = (activity, day) => {
         const key = `${activity}-${day}`;
@@ -89,7 +89,27 @@ export function Content() {
                     }}
                 >
                     <AudioPlayer archive={audioModal} />
-                    </Stack>
+                </Stack>
+                {isMobile ?
+                <Box>
+                    {activities.map((activity) => (
+                        <Paper key={activity} sx={{ mb: 2, p: 2, backgroundColor: '#d9e8ff' }}>
+                            <Typography variant="subtitle1" sx={{ fontWeight: 'bold', mb: 1 }}>{activity}</Typography>
+                            <Box display="flex" justifyContent="space-between">
+                                {daysMobile.map((day) => (
+                                    <Box key={day} display="flex" flexDirection="column" alignItems="center">
+                                        <Typography variant="caption">{day}</Typography>
+                                        <Checkbox
+                                            checked={answer[`${activity}-${day}`] || false}
+                                            onChange={() => handleCheck(activity, day)}
+                                            inputProps={{ 'aria-label': `${activity} on ${day}` }}
+                                        />
+                                    </Box>
+                                ))}
+                            </Box>
+                        </Paper>
+                    ))}
+                </Box> :
                     <TableContainer component={Paper} sx={{ maxWidth: '100%', overflowX: 'auto', backgroundColor: '#d9e8ff', borderColor: '#164773' }}>
                         <Table aria-label="activity">
                             <TableHead>
@@ -103,7 +123,7 @@ export function Content() {
                                 </TableRow>
                             </TableHead>
                             <TableBody>
-                                {activities.map((activity, index) => (
+                                {activities.map((activity) => (
                                     <TableRow key={activity} sx={{ '&:nth-of-type(odd)': { backgroundColor: '#d9e8ff', borderColor: '#164773' } }}>
                                         <TableCell component="th" scope="row" sx={{ borderColor: '#164773' }}>
                                             {activity}
@@ -121,7 +141,7 @@ export function Content() {
                                 ))}
                             </TableBody>
                         </Table>
-                    </TableContainer>
+                    </TableContainer>}
             </FormPostToDB>
         </Stack>
     );
