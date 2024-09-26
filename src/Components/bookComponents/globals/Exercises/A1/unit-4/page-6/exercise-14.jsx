@@ -64,15 +64,15 @@ export function Content() {
 			>
 				<img
 					style={{
-						width: isSmallScreen ? '100%' : '21.541rem', // Ajustar el ancho para pantallas pequeñas
-						height: isSmallScreen ? 'auto' : '10.362rem', // Ajustar la altura automáticamente para mantener la proporción
+						width: isSmallScreen ? '100%' : '21.541rem', 
+						height: isSmallScreen ? 'auto' : '10.362rem', 
 					}}
 					src={img}
 					alt='introducing family'
 				/>
 				<audio
 					style={{
-						width: isSmallScreen ? '100%' : '35.75rem', // Ajustar el ancho para pantallas pequeñas
+						width: isSmallScreen ? '100%' : '35.75rem', 
 						marginTop: '1rem',
 					}}
 					controls
