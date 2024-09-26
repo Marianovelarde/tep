@@ -45,39 +45,37 @@ export function Content() {
 				<Box sx={{ display: 'flex', flexDirection: 'column' }}>
 					<Box sx={{ display: 'flex', flexDirection: 'column', rowGap: '2rem', alignItems: 'center' }}>
 						<img width={'400rem'} src={exercise2} alt="Maria" />
+						<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+							<Typography fontSize={'16px'} fontWeight={400}>
+								<b>Where did Maria go when she was 18?</b>
+							</Typography>
+							<Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', gap: '1rem' }}>
+								<Button variant='text' onClick={() => { changeAnswer(0, 'Thailand') }} sx={{ fontSize: 'small', fontWeight: 400, bgcolor: 'white', boxShadow: 'none', color: answer[0] == 'Thailand' ? 'blue' : 'black' }}>
+									(A)	Thailand
+								</Button>
+								<Button variant='text' onClick={() => { changeAnswer(0, 'Barcelona') }} sx={{ fontSize: 'small', fontWeight: 400, bgcolor: 'white', boxShadow: 'none', color: answer[0] == 'Barcelona' ? 'blue' : 'black' }}>
+									(B)	Barcelona
+								</Button>
+								<Button variant='text' onClick={() => { changeAnswer(0, 'A small village') }} sx={{ fontSize: 'small', fontWeight: 400, bgcolor: 'white', boxShadow: 'none', color: answer[0] == 'A small village' ? 'blue' : 'black' }}>
+									(C)	A small village
+								</Button>
+							</Box>
+						</Box>
 						<Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '7rem' }}>
-
-							<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem' }}>
+							<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
 								<Typography>
 									<b>What did Maria do in 2012?</b>
 								</Typography>
-								<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem' }}>
+								<Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', gap: '1rem' }}>
 
-									<Button variant='text' onClick={() => { changeAnswer(0, 'Started working as a teacher') }} sx={{ fontSize: 'small', fontWeight: 400, bgcolor: 'white', boxShadow: 'none', color: answer[0] == 'Started working as a teacher' ? 'blue' : 'black' }}>
+									<Button variant='text' onClick={() => { changeAnswer(1, 'Started working as a teacher') }} sx={{ fontSize: 'small', fontWeight: 400, bgcolor: 'white', boxShadow: 'none', color: answer[1] == 'Started working as a teacher' ? 'blue' : 'black' }}>
 										(A)	Started working as a teacher
 									</Button>
-									<Button variant='text' onClick={() => { changeAnswer(0, 'Graduated from the University') }} sx={{ fontSize: 'small', fontWeight: 400, bgcolor: 'white', boxShadow: 'none', color: answer[0] == 'Graduated from the University' ? 'blue' : 'black' }}>
+									<Button variant='text' onClick={() => { changeAnswer(1, 'Graduated from the University') }} sx={{ fontSize: 'small', fontWeight: 400, bgcolor: 'white', boxShadow: 'none', color: answer[1] == 'Graduated from the University' ? 'blue' : 'black' }}>
 										(B)	Graduated from the University
 									</Button>
-									<Button variant='text' onClick={() => { changeAnswer(0, 'Traveled to Thailand') }} sx={{ fontSize: 'small', fontWeight: 400, bgcolor: 'white', boxShadow: 'none', color: answer[0] == 'Traveled to Thailand' ? 'blue' : 'black' }}>
+									<Button variant='text' onClick={() => { changeAnswer(1, 'Traveled to Thailand') }} sx={{ fontSize: 'small', fontWeight: 400, bgcolor: 'white', boxShadow: 'none', color: answer[1] == 'Traveled to Thailand' ? 'blue' : 'black' }}>
 										(C)	Traveled to Thailand
-									</Button>
-								</Box>
-							</Box>
-							<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem' }}>
-								<Typography fontSize={'16px'} fontWeight={400}>
-									<b>Where did Maria go
-										<br /> when she was 18?</b>
-								</Typography>
-								<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem' }}>
-									<Button variant='text' onClick={() => { changeAnswer(1, 'Thailand') }} sx={{ fontSize: 'small', fontWeight: 400, bgcolor: 'white', boxShadow: 'none', color: answer[1] == 'Thailand' ? 'blue' : 'black' }}>
-										(A)	Thailand
-									</Button>
-									<Button variant='text' onClick={() => { changeAnswer(1, 'Barcelona') }} sx={{ fontSize: 'small', fontWeight: 400, bgcolor: 'white', boxShadow: 'none', color: answer[1] == 'Barcelona' ? 'blue' : 'black' }}>
-										(B)	Barcelona
-									</Button>
-									<Button variant='text' onClick={() => { changeAnswer(1, 'A small village') }} sx={{ fontSize: 'small', fontWeight: 400, bgcolor: 'white', boxShadow: 'none', color: answer[1] == 'A small village' ? 'blue' : 'black' }}>
-										(C)	A small village
 									</Button>
 								</Box>
 							</Box>
