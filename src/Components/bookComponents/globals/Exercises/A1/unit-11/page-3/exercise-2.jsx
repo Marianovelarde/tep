@@ -7,7 +7,7 @@ import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormP
 
 const formId = 'a1-u11-p3-e2'
 const exerciseNum = 2
-const exerciseTitle = '3.- Practice exercises'
+const exerciseTitle = '4.- Reading'
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
 	const handleClose = () => setOpen(false)
