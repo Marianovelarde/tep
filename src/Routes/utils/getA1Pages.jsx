@@ -643,7 +643,7 @@ export const getA1Pages = () => {
 				firstPage: {
 					exercises: [
 						{ element: 'exercise-5', title: '5.- Practice exercises' },
-						{ element: 'exercise-6', title: '5.- Grammar focus' },
+						{ element: 'exercise-6', title: '6.- Grammar focus' },
 					],
 				},
 				secondPage:

@@ -1,5 +1,4 @@
-import Box from '@mui/material/Box'
-import { Stack, TextField, Typography } from '@mui/material'
+import { Stack, TextField } from '@mui/material'
 import { useState } from 'react'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
