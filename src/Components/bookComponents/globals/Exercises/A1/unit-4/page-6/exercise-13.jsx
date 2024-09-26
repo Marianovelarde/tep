@@ -1,14 +1,11 @@
-/* eslint-disable react/no-unescaped-entities */
 import { useState } from 'react'
+import { useMediaQuery } from '@mui/material'
 import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 import { ModalStyle } from '../../../ModalStyle'
 import Box from '@mui/material/Box'
-import QuizIcon from '@mui/icons-material/Quiz'
 import { Stack, Typography } from '@mui/material'
-import Modal from '@mui/material/Modal'
-import { MenuItem, ListItemIcon, ListItemText } from '@mui/material'
 
 const formId = 'a1-u4-p4-e1'
 const exerciseNum = 13
@@ -21,25 +18,16 @@ export default function BasicModal({ exercise }) {
 
 	return (
 		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
-				sx={{ overflow: 'hidden', maxWidth: '90vw', margin: 'auto' }}
+			<ModalContainer
 				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises
-					close={handleClose}
-					Content={Content}
-					exerciseTitle={exerciseTitle}
-				/>
-			</Modal>
+				handleClick={handleClick}
+				handleClose={handleClose}
+				exercise={exercise}
+				exerciseTitle={exerciseTitle}
+				Content={Content}
+				formId={formId}
+				exerciseNum={exerciseNum}
+			/>
 		</>
 	)
 }
@@ -52,6 +40,7 @@ export function Content() {
 		4: '',
 		5: '',
 	})
+	const isSmallScreen = useMediaQuery((theme) => theme.breakpoints.down('sm'))
 
 	const handleChange = (e, index) => {
 		const value = e.target.value
@@ -63,7 +52,11 @@ export function Content() {
 
 	return (
 		<Box
-			sx={{ paddingLeft: '2rem', paddingTop: '1rem', paddingBottom: '2rem' }}
+			sx={{
+				paddingLeft: isSmallScreen ? '1rem' : '2rem',
+				paddingTop: '1rem',
+				paddingBottom: '2rem',
+			}}
 		>
 			<FormPostToDB
 				sx={{ overflow: 'hidden' }}
@@ -75,8 +68,9 @@ export function Content() {
 					<span
 						style={{
 							...ModalStyle.textBold,
-							marginLeft: '.5rem',
+							marginLeft: isSmallScreen ? '0.5rem' : '1rem',
 							marginTop: '0',
+							fontSize: isSmallScreen ? '12px' : '14px',
 						}}
 					>
 						kind, tall, young, cheerful, polite
@@ -116,28 +110,55 @@ export function Content() {
 								key={item.id}
 								style={{
 									display: 'flex',
-									alignItems: 'end',
+									alignItems: 'center',
 									gap: '0.25rem',
-									marginBottom: '2rem',
-									marginTop: '2rem',
+									marginBottom: '1rem',
+									marginTop: '1rem',
 								}}
 							>
-								<Typography sx={{ fontWeight: 600 }}>{item.id}.</Typography>
-								<Typography sx={{ fontWeight: 400 }}>{item.text}</Typography>
+								<Typography
+									sx={{
+										fontWeight: 600,
+										fontSize: isSmallScreen ? '11px' : '16px',
+									}}
+								>
+									{item.id}.
+								</Typography>
+								<Typography
+									sx={{
+										fontWeight: 400,
+										fontSize: isSmallScreen ? '11px' : '14px',
+										whiteSpace: 'nowrap',
+									}}
+								>
+									{item.text}
+								</Typography>
 								<input
 									style={{
 										border: '0',
 										borderBottom: '1px solid black',
 										outline: 'none',
-										fontSize: '12px',
-										width: '8rem',
+										fontSize: isSmallScreen ? '12px' : '12px',
+										width: isSmallScreen ? '0.5rem' : '8rem',
 										textAlign: 'center',
+										minWidth: isSmallScreen ? '2.5rem' : '5rem',
 									}}
 									type='text'
 									value={answers[item.id]}
 									onChange={(e) => handleChange(e, item.id)}
 								/>
-								<Typography sx={{ fontWeight: 400 }}>{item.rest}</Typography>
+
+								<div
+									style={{
+										overflow: 'hidden',
+										whiteSpace: isSmallScreen ? 'normal' : 'nowrap',
+										marginLeft: '0.10rem',
+										fontWeight: 400,
+										fontSize: isSmallScreen ? '11px' : '14px',
+									}}
+								>
+									{item.rest}
+								</div>
 							</li>
 						))}
 					</ol>
