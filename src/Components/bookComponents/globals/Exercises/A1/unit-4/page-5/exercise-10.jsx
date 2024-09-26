@@ -2,12 +2,10 @@
 import { useState } from 'react'
 import modalImg10 from '@/assets/modalMedia/A1/unit-4/page-5/exercise-10/modal-10.webp'
 import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 import Box from '@mui/material/Box'
 import { Stack, Typography } from '@mui/material'
-import Modal from '@mui/material/Modal'
-import QuizIcon from '@mui/icons-material/Quiz'
-import { MenuItem, ListItemIcon, ListItemText } from '@mui/material'
+
 
 const formId = 'a1-u4-p5-e10'
 const exerciseNum = 10
@@ -20,26 +18,18 @@ export default function BasicModal({ exercise }) {
 	const handleClick = () => setOpen(true)
 
 	return (
-		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
-				sx={{ overflow: 'hidden', maxWidth: '90vw', margin: 'auto' }}
-				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises
-					close={handleClose}
-					Content={Content}
-					exerciseTitle={exerciseTitle}
-				/> 
-			</Modal>
+		<>		 
+            <ModalContainer
+                open={open}
+                handleClick={handleClick}
+                handleClose={handleClose}
+                exercise={exercise}
+                exerciseTitle={exerciseTitle}
+                Content={Content}
+                formId={formId}
+                exerciseNum={exerciseNum}
+            />
+        
 		</>
 	)
 }

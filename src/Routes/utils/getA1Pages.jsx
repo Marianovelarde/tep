@@ -271,7 +271,7 @@ export const getA1Pages = () => {
 				secondPage: {
 					exercises: [
 						{ element: 'exercise-13', title: '13.- Complete with the corresponding adjective' },
-						{ element: 'exercise-1', title: 'Answer question page 6' },
+						{ element: 'exercise-14', title: '14.- Speaking activity: introducing family' },
 					],
 				},
 			},
@@ -279,8 +279,7 @@ export const getA1Pages = () => {
 			'page-7': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 7' },
-						{ element: 'exercise-1', title: 'Answer question page 7' },
+						{ element: 'exercise-15', title: '15.- Ask and talk about photos'}
 					],
 				},
 				secondPage: {
