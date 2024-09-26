@@ -38,7 +38,7 @@ export default function BasicModal({ exercise }) {
 					close={handleClose}
 					Content={Content}
 					exerciseTitle={exerciseTitle}
-				/>
+				/> 
 			</Modal>
 		</>
 	)
