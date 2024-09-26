@@ -649,6 +649,15 @@ export const getA1Pages = () => {
 				secondPage:
 				null,
 			},
+			'page-5': {
+				firstPage: {
+					exercises: [
+						{ element: 'exercise-7', title: '7.- Listening' },
+					],
+				},
+				secondPage:
+				null,
+			},
 		},
 
 		'unit-12': {
