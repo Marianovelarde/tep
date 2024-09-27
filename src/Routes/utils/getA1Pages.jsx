@@ -621,24 +621,41 @@ export const getA1Pages = () => {
 				firstPage: null,
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 2' },
-						{ element: 'exercise-1', title: 'Answer question page 2' },
+						{ element: 'exercise-1', title: '3.- Practice exercises' }
 					],
 				},
 			},
 			'page-3': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 3' },
-						{ element: 'exercise-1', title: 'Answer question page 3' },
+						{ element: 'exercise-2', title: '4.- Reading' },
+						{ element: 'exercise-3', title: '4.- Reading' },
 					],
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 3' },
-						{ element: 'exercise-1', title: 'Answer question page 3' },
+						{ element: 'exercise-4', title: '4.- Reading' },
 					],
 				},
+			},
+			'page-4': {
+				firstPage: {
+					exercises: [
+						{ element: 'exercise-5', title: '5.- Practice exercises' },
+						{ element: 'exercise-6', title: '6.- Grammar focus' },
+					],
+				},
+				secondPage:
+				null,
+			},
+			'page-5': {
+				firstPage: {
+					exercises: [
+						{ element: 'exercise-7', title: '7.- Listening' },
+					],
+				},
+				secondPage:
+				null,
 			},
 		},
 
