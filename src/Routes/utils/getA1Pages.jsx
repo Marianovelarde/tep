@@ -282,34 +282,14 @@ export const getA1Pages = () => {
 						{ element: 'exercise-15', title: '15.- Ask and talk about photos'}
 					],
 				},
-				secondPage: {
-					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 7' },
-						{ element: 'exercise-1', title: 'Answer question page 7' },
-					],
-				},
+				secondPage: null,
 			},
 			'page-8': {
-				firstPage: {
-					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 8' },
-						{ element: 'exercise-1', title: 'Answer question page 8' },
-					],
-				},
-				secondPage: {
-					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 8' },
-						{ element: 'exercise-1', title: 'Answer question page 8' },
-					],
-				},
+				firstPage:null,
+				secondPage: null,
 			},
 			'page-9': {
-				firstPage: {
-					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 9' },
-						{ element: 'exercise-1', title: 'Answer question page 9' },
-					],
-				},
+				firstPage: null,
 				secondPage: null,
 			},
 
@@ -466,8 +446,8 @@ export const getA1Pages = () => {
 			'page-4': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-7', title: 'Grammar Plus' },
-						{ element: 'exercise-8', title: 'Listening' },
+						{ element: 'exercise-7', title: '7. Grammar Plus' },
+						{ element: 'exercise-8', title: '8. Listening' },
 					],
 				},
 				secondPage: null
@@ -476,7 +456,7 @@ export const getA1Pages = () => {
 				firstPage: null,
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-9', title: 'Reading' },
+						{ element: 'exercise-9', title: '9. Reading' },
 					],
 				},
 			},

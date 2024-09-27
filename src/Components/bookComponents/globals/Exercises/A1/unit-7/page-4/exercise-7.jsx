@@ -1,69 +1,228 @@
-import Box from '@mui/material/Box'
-import Modal from '@mui/material/Modal'
-import * as React from 'react'
-import QuizIcon from '@mui/icons-material/Quiz'
-import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
-// import img1 from '../../../../../../../assets/modalImages/unit1_exercise2_1.png'
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import { useState } from 'react'
-import SpeakUp from '@/assets/modalMedia/A1/unit-7/page-2/SpeakUp.svg'
+import { useMediaQuery } from '@mui/material'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import Box from '@mui/material/Box'
+import { Stack } from '@mui/material'
+import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 
-
-const style = {
-	position: 'absolute',
-	top: '50%',
-	left: '50%',
-	transform: 'translate(-50%, -50%)',
-	width: 100,
-	height: 100,
-	bgcolor: '#164773',
-	boxShadow: 24,
-	padding: '20px',
-}
+const formId = 'a1-u7-p4-e7'
+const exerciseNum = 7
+const exerciseTitle = '7. - Grammar plus'
 
 export default function BasicModal({ exercise }) {
-	// ESTO ES UN EJEMPLO
-	const [open, setOpen] = React.useState(false)
+	const [open, setOpen] = useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
+
 	return (
 		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
+			<ModalContainer
 				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'2. Vocabulary Exercise:'} />
-			</Modal>
+				handleClick={handleClick}
+				handleClose={handleClose}
+				exercise={exercise}
+				exerciseTitle={exerciseTitle}
+				Content={Content}
+				formId={formId}
+				exerciseNum={exerciseNum}
+			/>
 		</>
 	)
 }
 
 export function Content() {
+	const [answers, setAnswers] = useState({
+		1: [''], 
+		2: ['', ''], 
+		3: [''], 
+		4: ['', '', ''], 
+	})
+	const isSmallScreen = useMediaQuery((theme) => theme.breakpoints.down('sm'))
 
-	const [answer, setAnswer] = useState([])
-
-	const changeAnswer = (index, ans) => {
-		const arrayAnswers = [...answer]
-		arrayAnswers[index] = ans
-		setAnswer(arrayAnswers)
+	const handleChange = (e, questionIndex, answerIndex) => {
+		const value = e.target.value
+		setAnswers((prevAnswers) => {
+			const newAnswers = [...prevAnswers[questionIndex]]
+			newAnswers[answerIndex] = value 
+			return {
+				...prevAnswers,
+				[questionIndex]: newAnswers, 
+			}
+		})
 	}
+
 	return (
-		<Box sx={{ display: 'flex', flexDirection: 'column', paddingLeft: '2rem', gap: '2rem', paddingTop: '1rem', paddingBottom: '2rem' }}>
-			<Box sx={{ display: 'flex', flexWrap: 'wrap', width: '38.5rem', height:'18rem'}} component="img" src={SpeakUp} alt="">
-				
-
-			</Box>
+		<Box>
+			<FormPostToDB
+				formId={formId}
+				objectAnswers={answers} 
+				exerciseNum={exerciseNum}
+			>
+				<Stack spacing={4}>
+					<ol>
+						{[
+							{
+								id: 1,
+								text: (
+									<>
+										A: Where is{' '}
+										<input
+											style={{
+												border: '0',
+												borderBottom: '1px solid black',
+												outline: 'none',
+												fontSize: isSmallScreen ? '12px' : '12px',
+												width: isSmallScreen ? '2rem' : '3rem',
+												textAlign: 'center',
+												minWidth: isSmallScreen ? '2rem' : '3rem',
+											}}
+											type='text'
+											value={answers[1][0] || ''} 
+											onChange={(e) => handleChange(e, 1, 0)}
+										/>{' '}
+										<strong>(your / yours)</strong> book? <br />
+										B: I think it’s on the table.
+										<br />
+									</>
+								),
+							},
+							{
+								id: 2,
+								text: (
+									<>
+										A: Do you have{' '}
+										<input
+											style={{
+												border: '0',
+												borderBottom: '1px solid black',
+												outline: 'none',
+												fontSize: isSmallScreen ? '12px' : '12px',
+												width: isSmallScreen ? '2rem' : '3rem',
+												textAlign: 'center',
+												minWidth: isSmallScreen ? '2rem' : '3rem',
+											}}
+											type='text'
+											value={answers[2][0] || ''} 
+											onChange={(e) => handleChange(e, 2, 0)} 
+										/>{' '}
+										<strong>(his / him)</strong> pen? <br />
+										B: No, I have{' '}
+										<input
+											style={{
+												border: '0',
+												borderBottom: '1px solid black',
+												outline: 'none',
+												fontSize: isSmallScreen ? '12px' : '12px',
+												width: isSmallScreen ? '2rem' : '3rem',
+												textAlign: 'center',
+												minWidth: isSmallScreen ? '2rem' : '3rem',
+											}}
+											type='text'
+											value={answers[2][1] || ''} 
+											onChange={(e) => handleChange(e, 2, 1)} 
+										/>{' '}
+										<strong>(my / mine)</strong> instead.
+										<br />
+									</>
+								),
+							},
+							{
+								id: 3,
+								text: (
+									<>
+										A: Is that{' '}
+										<input
+											style={{
+												border: '0',
+												borderBottom: '1px solid black',
+												outline: 'none',
+												fontSize: isSmallScreen ? '12px' : '12px',
+												width: isSmallScreen ? '2rem' : '3rem',
+												textAlign: 'center',
+												minWidth: isSmallScreen ? '2rem' : '3rem',
+											}}
+											type='text'
+											value={answers[3][0] || ''} 
+											onChange={(e) => handleChange(e, 3, 0)} 
+										/>{' '}
+										<strong>(her / hers)</strong> scarf?
+										<br />
+									</>
+								),
+							},
+							{
+								id: 4,
+								text: (
+									<>
+										A: Is this{' '}
+										<input
+											style={{
+												border: '0',
+												borderBottom: '1px solid black',
+												outline: 'none',
+												fontSize: isSmallScreen ? '12px' : '12px',
+												width: isSmallScreen ? '2rem' : '3rem',
+												textAlign: 'center',
+												minWidth: isSmallScreen ? '2rem' : '3rem',
+											}}
+											type='text'
+											value={answers[4][0] || ''} 
+											onChange={(e) => handleChange(e, 4, 0)} 
+										/>{' '}
+										<strong>(my / mine)</strong> laptop? I think it’s in the living room.
+										<br />
+										B: It’s not{' '}
+										<input
+											style={{
+												border: '0',
+												borderBottom: '1px solid black',
+												outline: 'none',
+												fontSize: isSmallScreen ? '12px' : '12px',
+												width: isSmallScreen ? '2rem' : '3rem',
+												textAlign: 'center',
+												minWidth: isSmallScreen ? '2rem' : '3rem',
+											}}
+											type='text'
+											value={answers[4][1] || ''} 
+											onChange={(e) => handleChange(e, 4, 1)} 
+										/>{' '}
+										<strong>(your / yours)</strong> either. It’s probably{' '}
+										<input
+											style={{
+												border: '0',
+												borderBottom: '1px solid black',
+												outline: 'none',
+												fontSize: isSmallScreen ? '12px' : '12px',
+												width: isSmallScreen ? '2rem' : '3rem',
+												textAlign: 'center',
+												minWidth: isSmallScreen ? '2rem' : '3rem',
+											}}
+											type='text'
+											value={answers[4][2] || ''}
+											onChange={(e) => handleChange(e, 4, 2)}
+										/>{' '}
+										<strong>(her / hers)</strong> laptop.
+										<br />
+									</>
+								),
+							},
+						].map((item) => (
+							<li key={item.id} style={{ marginBottom: '1.5rem' }}>
+								<ParagraphModal
+									sx={{
+										margin: 0,
+										textAlign: 'left',
+										fontSize: isSmallScreen ? '12px' : '14px',
+									}}
+								>
+									{item.text}
+								</ParagraphModal>
+							</li>
+						))}
+					</ol>
+				</Stack>
+			</FormPostToDB>
 		</Box>
-
-
-
 	)
 }

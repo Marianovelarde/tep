@@ -31,15 +31,6 @@ const questions = [
   "Visiting the zoo",
 ];
 
-const answeredInOrder = [
-  'Making pancakes for breakfast',
-  'Riding bikes in the park',
-  'Having a picnic',
-  'Preparing sandwiches for a picnic',
-  'Watching a comedy movie together',
-  'Helping Grandma in her garden'
-];
-
 export default function BasicModal({ exercise }) {
     const [open, setOpen] = useState(false);
     const handleClose = () => setOpen(false);
@@ -61,40 +52,19 @@ export default function BasicModal({ exercise }) {
 }
 
 function Content() {
-    const [answers, setAnswers] = useState({
-        1: '',
-        2: '',
-        3: '',
-        4: '',
-        5: '',
-        6: '',
-        7: '',
-        8: '',
-        9: '',
-        10: '',
-        11: '',
-        12: '',
-        13: '',
-        14: '',
-        15: '',
-    });
-
+    const [answers, setAnswers] = useState({});
     const [selectedAnswers, setSelectedAnswers] = useState([]);
 
     const isSmallScreen = useMediaQuery((theme) => theme.breakpoints.down('sm'));
 
     const toggleAnswer = (phrase) => {
         if (!selectedAnswers.includes(phrase)) {
-        
-            if (selectedAnswers.length < answeredInOrder.length && answeredInOrder[selectedAnswers.length] === phrase) {
-                setSelectedAnswers((prev) => [...prev, phrase]);
-                setAnswers((prev) => ({
-                    ...prev,
-                    [selectedAnswers.length + 1]: phrase 
-                }));
-            } 
+            setSelectedAnswers((prev) => [...prev, phrase]);
+            setAnswers((prev) => ({
+                ...prev,
+                [selectedAnswers.length + 1]: phrase,
+            }));
         } else {
-           
             const updatedAnswers = selectedAnswers.filter(item => item !== phrase);
             setSelectedAnswers(updatedAnswers);
             const newAnswers = { ...answers };
@@ -141,7 +111,7 @@ function Content() {
                         sx={{
                             width: '100%',
                             display: 'grid',
-                            gridTemplateColumns: isSmallScreen ? '1fr' : 'repeat(2, 1fr)', 
+                            gridTemplateColumns: isSmallScreen ? '1fr' : 'repeat(2, 1fr)',
                             gap: '0.2rem',
                         }}
                     >
@@ -154,10 +124,10 @@ function Content() {
                                     alignItems: 'center',
                                     width: '100%',
                                     fontSize: '0.875rem',
-                                    height: 'auto', 
+                                    height: 'auto',
                                     textAlign: 'left',
                                     gap: '1rem',
-                                    padding: '0.5rem', 
+                                    padding: '0.5rem',
                                 }}
                                 onClick={() => toggleAnswer(phrase)}
                             >
@@ -168,7 +138,6 @@ function Content() {
                                         sx={{ color: Colors.bookA2Square.blue }}
                                     />
                                 )}
-                         
                                 <span style={{ display: 'none' }}>{index + 1}. </span>
                                 <Typography
                                     variant='body2'
