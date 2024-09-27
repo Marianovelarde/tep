@@ -1,0 +1,35 @@
+import React, { useState } from 'react'
+import CompNavbarAdmin from '@/Components/Navbar/CompNavbarAdmin'
+import CompMenuAdmin from '@/Components/LateralMenu/CompMenuAdmin'
+import DashboardAdmin from './ViewDashboard'
+import ViewDocentes from './viewDocentes'
+import ViewStudents from './ViewStudents'
+
+const Admin = () => {
+	const [activeView, setActiveView] = useState('dashboard')
+
+	const renderActiveView = () => {
+		switch (activeView) {
+			case 'dashboard':
+				return <DashboardAdmin />
+			case 'docentes':
+				return <ViewDocentes />
+			case 'estudiantes':
+				return <ViewStudents />
+			default:
+				return <DashboardAdmin />
+		}
+	}
+
+	return (
+		<div className='flex'>
+			<CompMenuAdmin setActiveView={setActiveView} activeView={activeView} />
+			<div className='ml-64 h-screen'>
+				<CompNavbarAdmin />
+				<div className='pt-16 p-4 '>{renderActiveView()}</div>
+			</div>
+		</div>
+	)
+}
+
+export default Admin
