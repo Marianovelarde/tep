@@ -5,7 +5,7 @@ import { styled } from '@mui/material/styles'
 import BarChartIcon from '@mui/icons-material/BarChart'
 import AttachMoneyIcon from '@mui/icons-material/AttachMoney'
 
-const DashboardAdmin = () => {
+const DashboardAdmin = ({ setActiveView }) => {
 	const ColorButton = styled(Button)(({ theme }) => ({
 		color: theme.palette.getContrastText('#164773'),
 		backgroundColor: '#164773',
@@ -41,6 +41,7 @@ const DashboardAdmin = () => {
 							justifyContent: 'start',
 							borderRadius: '15px',
 						}}
+						onClick={() => setActiveView('docentes')}
 					>
 						<BarChartIcon
 							sx={{
@@ -66,6 +67,7 @@ const DashboardAdmin = () => {
 							justifyContent: 'start',
 							borderRadius: '15px',
 						}}
+						onClick={() => setActiveView('estudiantes')}
 					>
 						<AttachMoneyIcon
 							sx={{
@@ -129,7 +131,7 @@ const DashboardAdmin = () => {
 							</Stack>
 							<Stack>
 								<Typography sx={{ opacity: '60%' }}>
-									Numnero de cursos
+									Número de cursos
 								</Typography>
 								<Typography>50</Typography>
 							</Stack>

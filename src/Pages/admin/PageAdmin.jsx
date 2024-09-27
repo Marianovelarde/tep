@@ -11,7 +11,7 @@ const Admin = () => {
 	const renderActiveView = () => {
 		switch (activeView) {
 			case 'dashboard':
-				return <DashboardAdmin />
+				return <DashboardAdmin setActiveView={setActiveView} />
 			case 'docentes':
 				return <ViewDocentes />
 			case 'estudiantes':
