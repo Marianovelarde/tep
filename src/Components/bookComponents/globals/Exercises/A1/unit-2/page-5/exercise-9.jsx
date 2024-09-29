@@ -1,8 +1,6 @@
 import Box from '@mui/material/Box'
-import Modal from '@mui/material/Modal'
 import * as React from 'react'
-import QuizIcon from '@mui/icons-material/Quiz'
-import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
+import {Typography } from '@mui/material'
 import track from '../../../../../../../assets/modalMedia/A1/unit-2/exercise-9/track.mp3'
 import img1 from '../../../../../../../assets/modalMedia/A1/unit-2/exercise-9/1.png'
 import img2 from '../../../../../../../assets/modalMedia/A1/unit-2/exercise-9/2.png'
@@ -16,44 +14,30 @@ import img9 from '../../../../../../../assets/modalMedia/A1/unit-2/exercise-9/9.
 import img10 from '../../../../../../../assets/modalMedia/A1/unit-2/exercise-9/10.png'
 import img11 from '../../../../../../../assets/modalMedia/A1/unit-2/exercise-9/11.png'
 import img12 from '../../../../../../../assets/modalMedia/A1/unit-2/exercise-9/12.png'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 
+const formId = 'a1-u2-p5-e9'
+const exerciseNum = '9'
+const exerciseTitle = '11.- Listening Exercise: Numbers and Objects'
 
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
-import { useState } from 'react'
-const style = {
-	position: 'absolute',
-	top: '50%',
-	left: '50%',
-	transform: 'translate(-50%, -50%)',
-	width: 400,
-	height: 400,
-	bgcolor: '#164773',
-	boxShadow: 24,
-	padding: '20px',
-}
 
 export default function BasicModal({ exercise }) {
-	// ESTO ES UN EJEMPLO
+
 	const [open, setOpen] = React.useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
 	return (
-		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
-				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'11.- Listening Exercise: Numbers and Objects'} />
-			</Modal>
-		</>
+		<ModalContainer
+		open={open}
+		handleClick={handleClick}
+		handleClose={handleClose}
+		exercise={exercise}
+		exerciseTitle={exerciseTitle}
+		Content={Content}
+		formId={formId}
+		exerciseNum={exerciseNum}
+		sx={{ overflow: 'hidden' }}
+	/>
 	)
 }
 
@@ -82,7 +66,7 @@ export function Content() {
 				Listen to a list of items in a store. Write down the number of each item mentioned.
 			</Typography>
 			<Box sx={{display:'flex',flexDirection:'column',alignItems:'center',gap:'4rem'}}>
-				<audio controls style={{width:'35.75rem',height:'3.25rem'}} src={track}></audio>
+				<audio controls controlsList="nodownload" style={{width:'35.75rem',height:'3.25rem'}} src={track}></audio>
 				<Box sx={{display:'flex',flexWrap:'wrap',width:'42.5rem',justifyContent:'space-between',gap:'2.5rem'}}>
 					<Box sx={{width:'8.75rem'}}>
 						<img style={{width:'100%',height:'5.625rem'}} src={img1} alt="" />

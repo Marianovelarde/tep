@@ -1,8 +1,5 @@
-import Modal from '@mui/material/Modal'
-import QuizIcon from '@mui/icons-material/Quiz'
-import { MenuItem, ListItemIcon, ListItemText, Stack, Box } from '@mui/material'
 
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
+import { Stack, Box } from '@mui/material'
 import { useEffect, useState } from 'react'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import { ModalStyle } from '../../../ModalStyle'
@@ -10,32 +7,27 @@ import useInput from '../../../useInput'
 import AudioPlayer from '@/Components/bookComponents/globals/AudioPlayer'
 import audio1 from '@/assets/modalMedia/A1/unit-3/audio/A1_Unit_3_Modal_10.mp3'
 import ExerciseConversation from './ExerciseConversation'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+
+const formId = 'a1-u3-p5-e10'
+const exerciseNum = 10
+const exerciseTitle = '10.- Listening Exercise: Mealtime Conversations'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
 	return (
-		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
+		<ModalContainer
 				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises
-					close={handleClose}
-					Content={Content}
-					exerciseTitle={'10.- Listening Exercise: Mealtime Conversations'}
-				/>
-			</Modal>
-		</>
+				handleClick={handleClick}
+				handleClose={handleClose}
+				exercise={exercise}
+				exerciseTitle={exerciseTitle}
+				Content={Content}
+				formId={formId}
+				exerciseNum={exerciseNum}
+			/>
 	)
 }
 

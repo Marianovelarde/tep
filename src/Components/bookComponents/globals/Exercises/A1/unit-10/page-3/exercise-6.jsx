@@ -1,10 +1,6 @@
 import Box from '@mui/material/Box'
-import Modal from '@mui/material/Modal'
 import * as React from 'react'
-import QuizIcon from '@mui/icons-material/Quiz'
-import { MenuItem, ListItemIcon, ListItemText, Typography, TextField } from '@mui/material'
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
-import { useState } from 'react'
+import { Typography, TextField } from '@mui/material'
 import bedroomImg from '@/assets/modalMedia/A1/unit-10/exercise6-unit-10-1.png'
 import livingRoomImg from '@/assets/modalMedia/A1/unit-10/exercise6-unit-10-2.png'
 import bathroomImg from '@/assets/modalMedia/A1/unit-10/exercise6-unit-10-3.png'
@@ -12,42 +8,27 @@ import kitchenImg from '@/assets/modalMedia/A1/unit-10/exercise6-unit-10-4.png'
 
 import AudioPlayer from '@/Components/bookComponents/globals/AudioPlayer'
 import audio from '@/assets/modalMedia/A1/unit-10/Unit_10_track_22.mp3'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 
-const style = {
-    position: 'absolute',
-    top: '50%',
-    left: '50%',
-    transform: 'translate(-50%, -50%)',
-    width: '90vw',
-    maxWidth: '700px',
-    height: 'auto',
-    bgcolor: '#fff',
-    boxShadow: 24,
-    padding: '20px',
-    borderRadius: '10px',
-}
+const formId = 'a1-u10-p3-e6'
+const exerciseNum = 6
+const exerciseTitle = '7.- Match the descriptions with the correct picture'
 
 export default function BasicModal({ exercise }) {
     const [open, setOpen] = React.useState(false)
     const handleClose = () => setOpen(false)
     const handleClick = () => setOpen(true)
     return (
-        <>
-            <MenuItem onClick={handleClick}>
-                <ListItemIcon>
-                    <QuizIcon fontSize='small' />
-                </ListItemIcon>
-                <ListItemText>{exercise.title}</ListItemText>
-            </MenuItem>
-            <Modal
-                open={open}
-                onClose={handleClose}
-                aria-labelledby='modal-modal-title'
-                aria-describedby='modal-modal-description'
-            >
-                <ModalExercises close={handleClose} Content={Content} exerciseTitle={'CONVERSATION'} />
-            </Modal>
-        </>
+        <ModalContainer
+        open={open}
+        handleClick={handleClick}
+        handleClose={handleClose}
+        exercise={exercise}
+        exerciseTitle={exerciseTitle}
+        Content={Content}
+        formId={formId}
+        exerciseNum={exerciseNum}
+      />
     )
 }
 

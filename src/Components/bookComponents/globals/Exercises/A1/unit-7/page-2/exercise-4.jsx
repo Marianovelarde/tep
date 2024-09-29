@@ -1,27 +1,28 @@
-import Box from '@mui/material/Box'
-import Modal from '@mui/material/Modal'
 import * as React from 'react'
-import QuizIcon from '@mui/icons-material/Quiz'
+import Box from '@mui/material/Box'
 import {
-	MenuItem,
-	ListItemIcon,
-	ListItemText,
+	
 	Typography,
 	Grid,
 	TextField,
 } from '@mui/material'
 // import img1 from '../../../../../../../assets/modalImages/unit1_exercise2_1.png'
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
+
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { SendExercisesHandler } from '../../../utils/SendExercisesHandler'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+
+const formId = 'a1-u7-p2-e4'
+const exerciseNum = 4
+const exerciseTitle ='4.- Complete the sentence with the corresponding word in parenthesis'
 
 
 
 
 
 export default function BasicModal({ exercise }) {
-	// ESTO ES UN EJEMPLO
+
 
 	const [open, setOpen] = React.useState(false)
 	const handleClose = () => setOpen(false)
@@ -29,32 +30,16 @@ export default function BasicModal({ exercise }) {
 
 
 	return (
-		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
-				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises
-					close={handleClose}
-					Content={Content}
-					exerciseTitle={
-						'4.- Complete the sentences with the correct word in parenthesis. Then practice with a partner.'
-					}
-					book={book}
-					unit={unit}
-					exercise={exercise.id}
-					answers={answers}
-				/>
-			</Modal>
-		</>
+		<ModalContainer
+		open={open}
+		handleClick={handleClick}
+		handleClose={handleClose}
+		exercise={exercise}
+		exerciseTitle={exerciseTitle}
+		Content={Content}
+		formId={formId}
+		exerciseNum={exerciseNum}
+	/>
 	)
 }
 
@@ -90,8 +75,8 @@ export function Content() {
 					justifyContent: 'center',
 					alignItems: 'center',
 					width: '100%',
-					maxHeight: '80vh', // Altura máxima para el contenedor
-					overflowY: 'auto', // Scroll vertical en caso de desborde
+					maxHeight: '80vh', 
+					overflowY: 'auto', 
 				}}
 			>
 				<Box sx={{ padding: '20px' }}>

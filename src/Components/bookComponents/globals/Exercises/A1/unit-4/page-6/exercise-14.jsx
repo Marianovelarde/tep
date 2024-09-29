@@ -11,7 +11,7 @@ const exerciseNum = 14
 const exerciseTitle = '14.- Speaking activity: introducing family'
 
 export default function BasicModal({ exercise }) {
-	// ESTO ES UN EJEMPLO
+	
 	const [open, setOpen] = React.useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
@@ -64,18 +64,19 @@ export function Content() {
 			>
 				<img
 					style={{
-						width: isSmallScreen ? '100%' : '21.541rem', 
-						height: isSmallScreen ? 'auto' : '10.362rem', 
+						width: isSmallScreen ? '100%' : '21.541rem',
+						height: isSmallScreen ? 'auto' : '10.362rem',
 					}}
 					src={img}
 					alt='introducing family'
 				/>
 				<audio
 					style={{
-						width: isSmallScreen ? '100%' : '35.75rem', 
+						width: isSmallScreen ? '100%' : '35.75rem',
 						marginTop: '1rem',
 					}}
 					controls
+					controlsList="nodownload"
 					src={audio}
 				></audio>
 			</Box>

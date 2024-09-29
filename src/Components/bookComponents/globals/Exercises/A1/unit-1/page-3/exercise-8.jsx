@@ -1,8 +1,7 @@
 import Box from '@mui/material/Box'
-import Modal from '@mui/material/Modal'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer';
 import * as React from 'react'
-import QuizIcon from '@mui/icons-material/Quiz'
-import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
+import {Typography} from '@mui/material'
 import australia from '@/assets/modalMedia/A1/unit-1/exercise8/1.png'
 import mexico from '@/assets/modalMedia/A1/unit-1/exercise8/2.png'
 import switzerland from '@/assets/modalMedia/A1/unit-1/exercise8/3.png'
@@ -13,58 +12,40 @@ import egypt from '@/assets/modalMedia/A1/unit-1/exercise8/7.png'
 import italy from '@/assets/modalMedia/A1/unit-1/exercise8/8.png'
 import india from '@/assets/modalMedia/A1/unit-1/exercise8/9.png'
 import kenya from '@/assets/modalMedia/A1/unit-1/exercise8/10.png'
-import audio from '@/assets/modalMedia/A1/unit-1/exercise8/audio.mp3'
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
-import { useState } from 'react'
-const style = {
-	position: 'absolute',
-	top: '50%',
-	left: '50%',
-	transform: 'translate(-50%, -50%)',
-	width: 400,
-	height: 400,
-	bgcolor: '#164773',
-	boxShadow: 24,
-	padding: '20px',
-}
+
+const formId = 'a1-u1-p3-e8'
+const exerciseNum = 8
+const exerciseTitle = '8.- Pronunciation Exercise: Stressed Syllables'
 
 export default function BasicModal({ exercise }) {
-	// ESTO ES UN EJEMPLO
+
 	const [open, setOpen] = React.useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
 	return (
-		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
-				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'8. Pronunciation Exercise: Stressed Syllables'} />
-			</Modal>
-		</>
+		<ModalContainer
+            open={open}
+            handleClick={handleClick}
+            handleClose={handleClose}
+            exercise={exercise}
+            exerciseTitle={exerciseTitle}
+            Content={Content}
+            formId={formId}
+            exerciseNum={exerciseNum}
+            sx={{ overflow: 'hidden' }}
+        />
 	)
 }
 
 export function Content() {
 
-	let url = 'https://drive.google.com/uc?export=download&id=1qXRrig7oSlRsWDaIo7gQHCsLgNWgYeVY'
 	return (
 		<Box sx={{ display: 'flex', flexDirection: 'column',alignItems:'center', paddingLeft: '2rem', gap: '3rem', paddingTop: '1rem', paddingBottom: '2rem' }}>
 			<Typography sx={{ fontSize: '1rem', fontWeight: 400, lineHeight: '1.25rem' }}>
 				Listen carefully and repeat the names of these countries. Pay close attention to the stressed syllables, which are marked in bold.
 			</Typography>
-			<audio style={{width:'35.75rem'}} controls>
-				<source src={audio} type="audio/mp3" />
-				Tu navegador no soporta la reproducción de audio.
-			</audio>
+	
+			
 
 			<Box sx={{ display: 'flex',flexWrap:'wrap',columnGap:'1rem',rowGap:'2rem',justifyContent:'center' }}>
 

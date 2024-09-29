@@ -1,7 +1,8 @@
 import Box from '@mui/material/Box'
 import { useState } from 'react'
-//Falta la imagen correspondiente desde assets
-import modalImg2 from '@/assets/modalMedia/A1/unit-3/page-1/modal_2.jpg'
+import img1 from '@/assets/modalMedia/A1/unit-4/page-3/img1.webp'
+import img2 from '@/assets/modalMedia/A1/unit-4/page-3/img2.webp'
+import img3 from '@/assets/modalMedia/A1/unit-4/page-3/img3.webp'
 //Falta el audio correspondiente desde assets
 import AudioPlayer from '@/Components/bookComponents/globals/AudioPlayer'
 import audioModal from '@/assets/modalMedia/A1/unit-4/audios/A1_Unit_4_Modal_2.mp3'
@@ -40,10 +41,10 @@ export function Content() {
 			<Typography sx={{ fontSize: '16px', fontWeight: 400, paddingLeft: '2rem', width: '100%' }}>
 				Listen and repeat sentences, focusing on stressing the key word. (e.g, 'I cook dinner every nigth')
 			</Typography>
-			<Box sx={{display:'flex',flexDirection:'column',gap:'5rem'}}>
+			<Box sx={{display:'flex',flexDirection:'column',alignItems:'center', justifyContent:'center' , gap:'5rem'}}>
 				<Box sx={{display:'flex',gap:'6rem'}}>
 					<Box sx={{display:'flex',flexDirection:'column',gap:'3rem',width:'19.25rem'}}>
-                        <img style={{width:'25%',height:'5rem'}} src="" alt="" />
+                        <img style={{width:'55%',height:'6rem'}} src={img1} alt="exercise 4" />
 						<audio controls style={{width:'100%',height:'3.25rem'}} src=""></audio>
 						<Box sx={{display:'flex',justifyContent:'space-between',alignItems:'end'}}>
 							<Typography sx={{fontWeight: 400,fontSize:'15px',height:'1.125rem'}}>
@@ -51,8 +52,8 @@ export function Content() {
 							</Typography>
 						</Box>
 					</Box>
-					<Box sx={{display:'flex',flexDirection:'column',gap:'3rem',width:'19.25rem'}}>
-                        <img style={{width:'25%',height:'5rem'}} src="" alt="" />
+					<Box sx={{display:'flex',flexDirection:'column', alignItems:'center', justifyContent:'center' ,gap:'3rem',width:'19.25rem'}}>
+                        <img style={{width:'55%',height:'6rem'}} src={img2} alt="exercise 4" />
 						<audio controls style={{width:'100%',height:'3.25rem'}} src=""></audio>
 						<Box sx={{display:'flex',justifyContent:'space-between',alignItems:'end'}}>
 							<Typography sx={{fontWeight:400,fontSize:'15px',height:'1.125rem'}}>
@@ -62,8 +63,8 @@ export function Content() {
 					</Box>
 				</Box>
 				<Box sx={{display:'flex',gap:'6rem'}}>
-					<Box sx={{display:'flex',flexDirection:'column',gap:'3rem',width:'19.25rem'}}>
-                        <img style={{width:'25%',height:'5rem'}} src="" alt="" />
+					<Box sx={{display:'flex',flexDirection:'column',alignItems:'center', justifyContent:'center' ,gap:'3rem',width:'19.25rem'}}>
+                        <img style={{width:'55%',height:'6rem'}} src={img3} alt="exercise 4" />
 						<audio controls style={{width:'100%',height:'3.25rem'}} src=""></audio>
 						<Box sx={{display:'flex',justifyContent:'space-between',alignItems:'end'}}>
 							<Typography sx={{fontWeight:400,fontSize:'15px',height:'1.125rem'}}>

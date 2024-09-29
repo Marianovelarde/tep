@@ -3,9 +3,6 @@ import Modal from '@mui/material/Modal'
 import * as React from 'react'
 import QuizIcon from '@mui/icons-material/Quiz'
 import {
-	MenuItem,
-	ListItemIcon,
-	ListItemText,
 	Typography,
 	Button,
 } from '@mui/material'
@@ -14,46 +11,32 @@ import img2 from '@/assets/modalMedia/A1/unit-1/exercise2/2.png'
 import img3 from '@/assets/modalMedia/A1/unit-1/exercise2/3.png'
 import img4 from '@/assets/modalMedia/A1/unit-1/exercise2/4.png'
 import img5 from '@/assets/modalMedia/A1/unit-1/exercise2/5.png'
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer';
 import { useState } from 'react'
-const style = {
-	position: 'absolute',
-	top: '50%',
-	left: '50%',
-	transform: 'translate(-50%, -50%)',
-	width: 400,
-	height: 400,
-	bgcolor: '#164773',
-	boxShadow: 24,
-	padding: '20px',
-}
+
+
+const formId = 'a1-u1-p2-e2';
+const exerciseNum = 2;
+const exerciseTitle = '2.- Vocabulary exercise';
 
 export default function BasicModal({ exercise }) {
-	// ESTO ES UN EJEMPLO
+	
 	const [open, setOpen] = React.useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
 	return (
 		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
-				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises
-					close={handleClose}
-					Content={Content}
-					exerciseTitle={'2. Vocabulary Exercise:'}
-				/>
-			</Modal>
-		</>
+		<ModalContainer
+			open={open}
+			handleClick={handleClick}
+			handleClose={handleClose}
+			exercise={exercise}
+			exerciseTitle={exerciseTitle}
+			Content={Content}
+			formId={formId}
+			exerciseNum={exerciseNum}
+		/>
+	</>
 	)
 }
 
@@ -283,7 +266,7 @@ export function Content() {
 								height: '2.5rem',
 							}}
 						>
-							<b>3.</b> "Good afternoon, it's nice to see <br />
+							<b>3.</b> "Good afternoon, it’s nice to see <br />
 							you."
 						</Typography>
 					</Box>

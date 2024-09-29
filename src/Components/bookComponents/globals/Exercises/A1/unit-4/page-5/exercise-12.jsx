@@ -4,9 +4,9 @@ import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 import { Colors } from '@/utils/Colors'
 import { ModalStyle } from '../../../ModalStyle'
-import modalImg1 from '@/assets/modalMedia/A1/unit-4/page-5/exercise-12/image-1.webp'
-import modalImg2 from '@/assets/modalMedia/A1/unit-4/page-5/exercise-12/image-2.webp'
-import modalImg3 from '@/assets/modalMedia/A1/unit-4/page-5/exercise-12/image-3.webp'
+import modalImg1 from '@/assets/modalMedia/A1/unit-4/exercise-12/image-1.webp'
+import modalImg2 from '@/assets/modalMedia/A1/unit-4/exercise-12/image-2.webp'
+import modalImg3 from '@/assets/modalMedia/A1/unit-4/exercise-12/image-3.webp'
 import {
 	Stack,
 	Button,

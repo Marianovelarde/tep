@@ -1,48 +1,32 @@
-import Box from '@mui/material/Box'
-import Modal from '@mui/material/Modal'
-import * as React from 'react'
-import QuizIcon from '@mui/icons-material/Quiz'
-import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
-import exerciseImage from '@/assets/modalMedia/A1/unit-12/exercise2-unit-12.png';
-
-
-
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import { useState } from 'react'
-const style = {
-	position: 'absolute',
-	top: '50%',
-	left: '50%',
-	transform: 'translate(-50%, -50%)',
-	width: 400,
-	height: 400,
-	bgcolor: '#164773',
-	boxShadow: 24,
-	padding: '20px',
-}
+import Box from '@mui/material/Box'
+import * as React from 'react'
+import {Typography} from '@mui/material'
+import exerciseImage from '@/assets/modalMedia/A1/unit-12/exercise2-unit-12.png';
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+
+const formId = 'a1-u12-p4-e2'
+const exerciseNum = 2
+const exerciseTitle = '5.- Word power'
+
+
 
 export default function BasicModal({ exercise }) {
-	// ESTO ES UN EJEMPLO
+
 	const [open, setOpen] = React.useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
 	return (
-		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
-				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'5.- WORD POWER'} />
-			</Modal>
-		</>
+		<ModalContainer
+    open={open}
+    handleClick={handleClick}
+    handleClose={handleClose}
+    exercise={exercise}
+    exerciseTitle={exerciseTitle}
+    Content={Content}
+    formId={formId}
+    exerciseNum={exerciseNum}
+  />
 	)
 }
 
@@ -64,16 +48,15 @@ export function Content() {
 
    
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-	  <Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}>A) Go to a movie</Typography>
+	<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}>A) Go to a movie</Typography>
 		<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}>B) Attend a space exhibition</Typography>
 		<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}>C) Join for dinner</Typography>
 
       </Box>
 
-	  <Box>
-	  <img style={{ width: '14rem', height: '7rem' }} src={exerciseImage} alt="" />
-
-	  </Box>
+<Box>
+<img style={{ width: '14rem', height: '7rem' }} src={exerciseImage} alt="" />
+</Box>
  
     </Box>
 			

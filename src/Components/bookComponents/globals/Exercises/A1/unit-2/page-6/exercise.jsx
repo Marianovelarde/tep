@@ -1,46 +1,32 @@
-import Box from '@mui/material/Box'
-import Modal from '@mui/material/Modal'
 import * as React from 'react'
-import QuizIcon from '@mui/icons-material/Quiz'
-import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
-// import img1 from '../../../../../../../assets/modalMedia/A1/unit-2/exercise/1.png'
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
+import Box from '@mui/material/Box'
+import { Typography, Button } from '@mui/material'
+import img1 from '@/assets/modalMedia/A1/unit-2/img1.webp'
 import { useState } from 'react'
-import { Colors } from '@/utils/Colors'
-const style = {
-	position: 'absolute',
-	top: '50%',
-	left: '50%',
-	transform: 'translate(-50%, -50%)',
-	width: 400,
-	height: 400,
-	bgcolor: '#164773',
-	boxShadow: 24,
-	padding: '20px',
-}
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+
+const formId = 'a1-u2-p6-e10'
+const exerciseNum = '10'
+const exerciseTitle = 'Listening Exercise: Numbers and Objects'
+
 
 export default function BasicModal({ exercise }) {
-	// ESTO ES UN EJEMPLO
+
 	const [open, setOpen] = React.useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
 	return (
-		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
-				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'Describing a photo: saying where things are'} />
-			</Modal>
-		</>
+		<ModalContainer
+		open={open}
+		handleClick={handleClick}
+		handleClose={handleClose}
+		exercise={exercise}
+		exerciseTitle={exerciseTitle}
+		Content={Content}
+		formId={formId}
+		exerciseNum={exerciseNum}
+		sx={{ overflow: 'hidden' }}
+	/>
 	)
 }
 
@@ -66,7 +52,7 @@ export function Content() {
 			Choose true and false
 			</Typography>
 			<Box sx={{display:'flex',flexDirection:'column',alignItems:'center',gap:'2rem'}}>
-				<img style={{width:'43rem',height:'28.75rem'}} src='' alt="" />        
+				<img style={{width:'25rem',height:'15rem'}} src={img1} id='img1' alt="describing a photo" />        
 				<Box sx={{display:'flex',flexDirection:'column',alignItems:'center',gap:'1.5rem',width:'40rem'}}>
 					<Box sx={{display:'flex',justifyContent:'space-between',width:'100%',alignItems:'center'}}>
 						<Typography sx={{fontSize:'1rem',fontWeight:400,lineHeight:'1.25rem'}}>

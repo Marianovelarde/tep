@@ -60,7 +60,7 @@ export function Content() {
 	return (
 		<Stack sx={ModalStyle.stackContainerScroll}>
 			<ParagraphModal>
-				Listen to an audio description of someone's fridge and list the food
+				Listen to an audio description of someone’s fridge and list the food
 				items mentioned.
 			</ParagraphModal>
 
