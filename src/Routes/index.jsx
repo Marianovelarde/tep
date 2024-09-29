@@ -9,7 +9,7 @@ import DetailActivityPage from '../Pages/PageDetalleDeActividad'
 import PageEvaluaciones from '../Pages/PageEvaluaciones'
 import PageListaEstudiantes from '../Pages/PageListaEstudiantes'
 import PageLogin from '../Pages/PageLogin'
-import NotFound from '../Pages/PageNotFound'
+import NotFound from '../Pages/not-found/PageNotFound'
 import PageRedirect from '../Pages/PageRedirect'
 import PageActivities from '../Pages/student/PageActivities'
 import PageChatWindow from '../Pages/student/PageChatWindow'
@@ -165,6 +165,14 @@ export const router = createBrowserRouter([
 				path: 'editProfile',
 				element: <PageEditProfile />,
 			},
+			{
+				path: '*',
+				element: <NotFound />,
+			},
 		],
+	},
+	{
+		path: '*',
+		element: <NotFound />,
 	},
 ])
