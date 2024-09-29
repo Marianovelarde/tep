@@ -1,46 +1,29 @@
 import Box from '@mui/material/Box'
-import Modal from '@mui/material/Modal'
 import * as React from 'react'
-import QuizIcon from '@mui/icons-material/Quiz'
-import { MenuItem, ListItemIcon, ListItemText, Typography, Button, Stack, TextField } from '@mui/material'
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
+import {Typography, TextField } from '@mui/material'
 import { useState } from 'react'
-import ejercicio2 from '@/assets/modalMedia/A1/unit-8/exercise2-unit-8.png'
-import { Margin } from '@mui/icons-material'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 
-const style = {
-    position: 'absolute',
-    top: '50%',
-    left: '50%',
-    transform: 'translate(-50%, -50%)',
-    width: 100,
-    height: 100,
-    bgcolor: '#164773',
-    boxShadow: 24,
-    padding: '20px',
-}
+const formId = 'a1-u8-p6-e5'
+const exerciseNum = 5
+const exerciseTitle ='8.- Reading comprehension'
+
 
 export default function BasicModal({ exercise }) {
     const [open, setOpen] = React.useState(false)
     const handleClose = () => setOpen(false)
     const handleClick = () => setOpen(true)
     return (
-        <>
-            <MenuItem onClick={handleClick}>
-                <ListItemIcon>
-                    <QuizIcon fontSize='small' />
-                </ListItemIcon>
-                <ListItemText>{exercise.title}</ListItemText>
-            </MenuItem>
-            <Modal
-                open={open}
-                onClose={handleClose}
-                aria-labelledby='modal-modal-title'
-                aria-describedby='modal-modal-description'
-            >
-                <ModalExercises close={handleClose} Content={Content} exerciseTitle={'8.- READING COMPREHENSION '} />
-            </Modal>
-        </>
+      <ModalContainer
+      open={open}
+      handleClick={handleClick}
+      handleClose={handleClose}
+      exercise={exercise}
+      exerciseTitle={exerciseTitle}
+      Content={Content}
+      formId={formId}
+      exerciseNum={exerciseNum}
+    />
     )
 }
 

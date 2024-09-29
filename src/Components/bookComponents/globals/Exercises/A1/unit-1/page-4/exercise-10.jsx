@@ -1,45 +1,33 @@
 import Box from '@mui/material/Box'
-import Modal from '@mui/material/Modal'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 import * as React from 'react'
-import QuizIcon from '@mui/icons-material/Quiz'
-import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
-import track from '../../../../../../../assets/modalMedia/A1/unit-1/exercise10/track.mp3'
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
-import { useState } from 'react'
-const style = {
-	position: 'absolute',
-	top: '50%',
-	left: '50%',
-	transform: 'translate(-50%, -50%)',
-	width: 400,
-	height: 400,
-	bgcolor: '#164773',
-	boxShadow: 24,
-	padding: '20px',
-}
+import { Typography} from '@mui/material'
+import audio from '../../../../../../../assets/modalMedia/A1/unit-1/exercise10/track.mp3'
+import AudioPlayer from '@/Components/bookComponents/globals/AudioPlayer'
+
+const formId = 'a1-u1-p4-e10'
+const exerciseNum = 10
+const exerciseTitle = '10.- Listening exercise: Indentify nationalities'
+
+
 
 export default function BasicModal({ exercise }) {
-	// ESTO ES UN EJEMPLO
+
 	const [open, setOpen] = React.useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
 	return (
-		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
-				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'10.- Listening Exercise: Identify Nationalities'} />
-			</Modal>
-		</>
+		<ModalContainer
+			open={open}
+			handleClick={handleClick}
+			handleClose={handleClose}
+			exercise={exercise}
+			exerciseTitle={exerciseTitle}
+			Content={Content}
+			formId={formId}
+			exerciseNum={exerciseNum}
+			sx={{ overflow: 'hidden' }}
+		/>
 	)
 }
 
@@ -68,7 +56,7 @@ export function Content() {
 			<Box sx={{display:'flex',flexDirection:'column',gap:'5rem'}}>
 				<Box sx={{display:'flex',gap:'8rem'}}>
 					<Box sx={{display:'flex',flexDirection:'column',gap:'3rem',width:'19.25rem'}}>
-						<audio controls style={{width:'100%',height:'3.25rem'}} src=""></audio>
+					<AudioPlayer archive={audio} />
 						<Box sx={{display:'flex',justifyContent:'space-between',alignItems:'end'}}>
 							<Typography sx={{fontWeight:700,fontSize:'15px',height:'1.125rem'}}>
 								1. Nationality:
@@ -77,7 +65,7 @@ export function Content() {
 						</Box>
 					</Box>
 					<Box sx={{display:'flex',flexDirection:'column',gap:'3rem',width:'19.25rem'}}>
-						<audio controls style={{width:'100%',height:'3.25rem'}} src=""></audio>
+					<AudioPlayer archive={audio} />
 						<Box sx={{display:'flex',justifyContent:'space-between',alignItems:'end'}}>
 							<Typography sx={{fontWeight:700,fontSize:'15px',height:'1.125rem'}}>
 								2. Nationality:
@@ -88,7 +76,7 @@ export function Content() {
 				</Box>
 				<Box sx={{display:'flex',gap:'8rem'}}>
 					<Box sx={{display:'flex',flexDirection:'column',gap:'3rem',width:'19.25rem'}}>
-						<audio controls style={{width:'100%',height:'3.25rem'}} src=""></audio>
+					<AudioPlayer archive={audio} />
 						<Box sx={{display:'flex',justifyContent:'space-between',alignItems:'end'}}>
 							<Typography sx={{fontWeight:700,fontSize:'15px',height:'1.125rem'}}>
 								3. Nationality:
@@ -97,7 +85,7 @@ export function Content() {
 						</Box>
 					</Box>
 					<Box sx={{display:'flex',flexDirection:'column',gap:'3rem',width:'19.25rem'}}>
-						<audio controls style={{width:'100%',height:'3.25rem'}} src=""></audio>
+					<AudioPlayer archive={audio} />
 						<Box sx={{display:'flex',justifyContent:'space-between',alignItems:'end'}}>
 							<Typography sx={{fontWeight:700,fontSize:'15px',height:'1.125rem'}}>
 								4. Nationality:

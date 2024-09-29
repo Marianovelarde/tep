@@ -9,7 +9,7 @@ import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormP
 
 const formId = 'a1-u4-p3-e3'
 const exerciseNum = '3-a'
-const exerciseTitle = '3.a. - Grammar exercise: Present simple tense'
+const exerciseTitle = '3.- Grammar exercise: Present simple tense'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)

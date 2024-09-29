@@ -10,7 +10,7 @@
 */
 export default function AudioPlayer({ archive, width = '100%' }) {
 	return (
-		<audio controls style={{ width: width }}>
+		<audio controls style={{ width: width }} controlsList="nodownload">
 			<source
 				id='audio-player'
 				name='audio-player'

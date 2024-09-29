@@ -2,49 +2,35 @@ import { useState } from 'react'
 
 //Material Ui
 import Box from '@mui/material/Box'
-import MenuItem from '@mui/material/MenuItem'
-import ListItemIcon from '@mui/material/ListItemIcon'
-import ListItemText from '@mui/material/ListItemText'
-import Modal from '@mui/material/Modal'
 import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
-import Grid from '@mui/material/Grid'
+import Grid from '@mui/material/Grid' //Component
 
-//Material Icon
-import QuizIcon from '@mui/icons-material/Quiz'
-
-//Component
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 
 //Img
 import img1 from '@/assets/modalMedia/A1/unit-9/page-1/modal_1.png'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+
+const formId = 'a1-u9-p1-e1'
+const exerciseNum = 1
+const exerciseTitle = '1.- Speak up!'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
 	return (
-		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
-				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises
-					close={handleClose}
-					Content={Content}
-					exerciseTitle={'1.- SPEAK UP!'}
-				/>
-			</Modal>
-		</>
+		<ModalContainer
+			open={open}
+			handleClick={handleClick}
+			handleClose={handleClose}
+			exercise={exercise}
+			exerciseTitle={exerciseTitle}
+			Content={Content}
+			formId={formId}
+			exerciseNum={exerciseNum}
+		/>
 	)
 }
 
@@ -93,7 +79,7 @@ export function Content() {
 				<Grid container>
 					<Grid item xs={12} md={6}>
 						<Stack p={0} m={0} spacing={0} flexDirection={'row'}>
-							<ParagraphModal margin='0'>.</ParagraphModal>
+							<ParagraphModal margin='0' >•</ParagraphModal>
 							<ParagraphModal margin='0'>
 								What is the means of transportation that you use the most?
 							</ParagraphModal>
@@ -116,7 +102,7 @@ export function Content() {
 				<Grid container>
 					<Grid item xs={12} md={6}>
 						<Stack p={0} m={0} spacing={0} flexDirection={'row'}>
-							<ParagraphModal margin='0'>.</ParagraphModal>
+							<ParagraphModal margin='0'>• </ParagraphModal>
 							<ParagraphModal margin='0'>How do you get home?</ParagraphModal>
 						</Stack>
 					</Grid>
