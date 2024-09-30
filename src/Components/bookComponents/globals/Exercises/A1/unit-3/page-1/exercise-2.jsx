@@ -35,8 +35,8 @@ export function Content() {
 		<Box
 			sx={ModalStyle.boxContainer}
 		>
-			<img src={modalImg2} alt='modalImg2' />
-			<AudioPlayer archive={audioModal} />
+			<img src={modalImg2} alt='modalImg2'  />
+			<AudioPlayer archive={audioModal} controlList='nodownload' />
 		</Box>
 	)
 }

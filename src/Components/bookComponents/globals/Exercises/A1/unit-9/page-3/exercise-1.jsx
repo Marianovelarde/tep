@@ -1,45 +1,34 @@
 import { useEffect, useState } from 'react'
 
 //Material Ui
-import MenuItem from '@mui/material/MenuItem'
-import ListItemIcon from '@mui/material/ListItemIcon'
-import ListItemText from '@mui/material/ListItemText'
-import Modal from '@mui/material/Modal'
+
 import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 
-//Material Icon
-import QuizIcon from '@mui/icons-material/Quiz'
 
 //Component
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 
+const formId = 'a1-u9-p3-e1'
+const exerciseNum = 1
+const exerciseTitle = '4.- Use the vocabulary words to complete the sentences'
+ 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
 	return (
-		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
-				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises
-					close={handleClose}
-					Content={Content}
-					exerciseTitle={'USE THE VOCABULARY WORDS TO COMPLETE THE SENTENCES.'}
-				/>
-			</Modal>
-		</>
+		<ModalContainer
+		open={open}
+		handleClick={handleClick}
+		handleClose={handleClose}
+		exercise={exercise}
+		exerciseTitle={exerciseTitle}
+		Content={Content}
+		formId={formId}
+		exerciseNum={exerciseNum}
+	/>
 	)
 }
 

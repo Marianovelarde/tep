@@ -1,36 +1,26 @@
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
-import QuizIcon from '@mui/icons-material/Quiz'
-import { ListItemIcon, ListItemText, MenuItem } from '@mui/material'
-import Modal from '@mui/material/Modal'
 import { useState } from 'react'
 import styles from './exercise.module.css'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 
+const formId = 'a1-u6-p2-e4'
+const exerciseNum = 4
+const exerciseTitle = '4.- Practice Exercises'
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
 
 	return (
-		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
-				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises
-					close={handleClose}
-					Content={Content}
-					exerciseTitle={'4.- PRACTICE EXERCISES:'}
-				/>
-			</Modal>
-		</>
+		<ModalContainer
+			open={open}
+			handleClick={handleClick}
+			handleClose={handleClose}
+			exercise={exercise}
+			exerciseTitle={exerciseTitle}
+			Content={Content}
+			formId={formId}
+			exerciseNum={exerciseNum}
+		/>
 	)
 }
 

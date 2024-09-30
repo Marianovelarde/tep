@@ -1,254 +1,457 @@
-import Box from '@mui/material/Box';
-import Modal from '@mui/material/Modal';
-import * as React from 'react';
-import QuizIcon from '@mui/icons-material/Quiz';
-import { MenuItem, ListItemIcon, ListItemText, Typography } from '@mui/material';
-import exerciseImage from '@/assets/modalMedia/A1/unit-12/exercise1-unit-12.png';
-import ModalExercises from '@/Components/ModalExercises/ModalExercises';
-import { useState } from 'react';
+/* eslint-disable react/no-unescaped-entities */
+import Box from '@mui/material/Box'
+import * as React from 'react'
+import { Typography } from '@mui/material'
+import { Stack } from '@mui/material'
+import img from '@/assets/modalMedia/A1/unit-12/exercise1-unit-12.png'
+import { useState } from 'react'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+import { useMediaQuery } from '@mui/material'
 
-const style = {
-	position: 'absolute',
-	top: '50%',
-	left: '50%',
-	transform: 'translate(-50%, -50%)',
-	width: 400,
-	height: 400,
-	bgcolor: '#164773',
-	boxShadow: 24,
-	padding: '20px',
-};
+const formId = 'a1-u12-p2-e1'
+const exerciseNum = 2
+const exerciseTitle = '2.- Listening'
 
 export default function BasicModal({ exercise }) {
-	const [open, setOpen] = React.useState(false);
-	const handleClose = () => setOpen(false);
-	const handleClick = () => setOpen(true);
+	const [open, setOpen] = React.useState(false)
+	const handleClose = () => setOpen(false)
+	const handleClick = () => setOpen(true)
 
 	return (
-		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
-				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'2.-READING:'} />
-			</Modal>
-		</>
-	);
+		<ModalContainer
+			open={open}
+			handleClick={handleClick}
+			handleClose={handleClose}
+			exercise={exercise}
+			exerciseTitle={exerciseTitle}
+			Content={Content}
+			formId={formId}
+			exerciseNum={exerciseNum}
+		/>
+	)
 }
 
 export function Content() {
-	const [answer, setAnswer] = useState([]);
+	const isSmallScreen = useMediaQuery((theme) => theme.breakpoints.down('sm'))
 
-	const changeAnswer = (index, ans) => {
-		const arrayAnswers = [...answer];
-		arrayAnswers[index] = ans;
-		setAnswer(arrayAnswers);
-	};
+	const [answers, setAnswers] = useState({
+		1: '',
+		2: '',
+		3: '',
+		4: '',
+		5: '',
+		6: '',
+		7: '',
+		8: '',
+		9: '',
+		10: '',
+	})
+
+	const handleChange = (e, index) => {
+		const value = e.target.value
+		setAnswers((prevAnswers) => ({
+			...prevAnswers,
+			[index]: value,
+		}))
+	}
 
 	return (
-		<Box sx={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', paddingTop: '1rem', paddingBottom: '2rem', maxHeight: '480px', overflowY: 'auto' }}>
-			<Typography id='modal-modal-description' sx={{ mt: 2, fontSize: '12px', fontWeight: 500 }}>
-				Read the following text and choose the correct option for each gap, focusing on the use of 'be going to' for future intentions.
-			</Typography>
+		<>
 			<Box
-				component='img'
-				sx={{ width: '100%', height: 'auto', marginTop: '20px' }}
-				alt='Madrid Image'
-				src={exerciseImage}
-			/>
-			<Typography sx={{ fontWeight: 500, fontSize: '12px' }}>
-				Yesterday, I met my friend Anna.
-			</Typography>
-			<Typography sx={{ fontWeight: 500, fontSize: '12px' }}>
-				She is excited because she is making plans for the summer. Currently, she is taking Spanish lessons because she <b>(1)</b> 	____________ to travel to Spain. When I asked her about her itinerary, she mentioned she <b>(2)</b> _____________ visit Madrid first, as she <b>(3)</b> ___________ relatives there. She's unsure if she <b>(4)</b> ___________ stay with them or at a hotel. I was curious about whether she would travel alone, but she explained that she and her brother <b>(5)</b> ___________ go together.
-			</Typography>
-			<Typography sx={{ fontWeight: 500, fontSize: '12px' }}>
-				They <b>(6)</b> ___________ also thinking about visiting other cities like Barcelona and Valencia. Anna confessed they <b>(7)</b> ___________ not decided on all the details yet. She <b>(8)</b> ___________ to start packing soon and <b>(9)</b> ___________ buy a travel guide. Lastly, she hopes they <b>(10)</b> ___________ have a great time.
-			</Typography>
+				sx={{
+					maxHeight: isSmallScreen ? '75vh' : 'auto',
+					overflowY: 'auto',
+				}}
+			>
+				<Stack>
+					<Typography
+						sx={{
+							fontSize: '1rem',
+							fontWeight: 400,
+							lineHeight: '1.25rem',
+							marginTop: '1rem',
+						}}
+					>
+						Read the following text and choose the correct option for each gap,
+						focusing on the use of 'be going to' for future intentions.
+					</Typography>
 
-			<Box sx={{ display: 'flex', flexDirection: 'row', gap: '2rem', flexWrap: 'wrap', mt: 3 }}>
-  
-  <Box sx={{ display: 'flex', alignItems: 'flex-start' }}>
-    <Box sx={{ marginRight: '8px', fontSize: '13px' }}>
-      <b>1.</b>
-    </Box>
-    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        A) is going to
-      </Typography>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        B) is
-      </Typography>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        C) is staying
-      </Typography>
-    </Box>
-  </Box>
+					<Box
+						component='img'
+						sx={{ width: '100%', height: 'auto', marginTop: '10px' }}
+						alt='Madrid Image'
+						src={img}
+					/>
+					<Stack
+						sx={{
+							display: 'flex',
+							justifyContent: 'center',
+							alignItems: 'center',
+							gap: '1rem',
+							padding: '0 1rem', 
+						}}
+					>
+						<Typography
+							sx={{
+								fontSize: '1rem',
+								fontWeight: 400,
+								lineHeight: '1.3rem',
+								marginTop: '1rem',
+							}}
+						>
+							Yesterday, I met my friend Anna. She is excited because she is
+							making plans for the summer. Currently, she is taking Spanish
+							lessons because she <strong>(1)</strong>
+							<input
+								type='text'
+								value={answers[1]}
+								onChange={(e) => handleChange(e, 1)}
+								style={{
+									marginLeft: '0.5rem',
+									width: 'auto',
+									display: 'inline-block',
+									border: '0',
+									borderBottom: '1px solid black',
+									outline: 'none',
+								}}
+							/>
+							to travel to Spain. When I asked her about her itinerary, she
+							mentioned she <strong>(2)</strong>
+							<input
+								type='text'
+								value={answers[2]}
+								onChange={(e) => handleChange(e, 2)}
+								style={{
+									marginLeft: '0.5rem',
+									width: 'auto',
+									display: 'inline-block',
+									border: '0',
+									borderBottom: '1px solid black',
+									outline: 'none',
+								}}
+							/>
+							visit Madrid first, as she <strong>(3)</strong>
+							<input
+								type='text'
+								value={answers[3]}
+								onChange={(e) => handleChange(e, 3)}
+								style={{
+									marginLeft: '0.5rem',
+									width: 'auto',
+									display: 'inline-block',
+									border: '0',
+									borderBottom: '1px solid black',
+									outline: 'none',
+								}}
+							/>
+							relatives there. She's unsure if she <strong>(4)</strong>
+							<input
+								type='text'
+								value={answers[4]}
+								onChange={(e) => handleChange(e, 4)}
+								style={{
+									marginLeft: '0.5rem',
+									width: 'auto',
+									display: 'inline-block',
+									border: '0',
+									borderBottom: '1px solid black',
+									outline: 'none',
+								}}
+							/>
+							stay with them or at a hotel. I was curious about whether she
+							would travel alone, but she explained that she and her brother{' '}
+							<strong>(5)</strong>
+							<input
+								type='text'
+								value={answers[5]}
+								onChange={(e) => handleChange(e, 5)}
+								style={{
+									marginLeft: '0.5rem',
+									width: 'auto',
+									display: 'inline-block',
+									border: '0',
+									borderBottom: '1px solid black',
+									outline: 'none',
+								}}
+							/>
+							go together. They <strong>(6)</strong>
+							<input
+								type='text'
+								value={answers[6]}
+								onChange={(e) => handleChange(e, 6)}
+								style={{
+									marginLeft: '0.5rem',
+									width: 'auto',
+									display: 'inline-block',
+									border: '0',
+									borderBottom: '1px solid black',
+									outline: 'none',
+								}}
+							/>
+							also thinking about visiting other cities like Barcelona and
+							Valencia. Anna confessed they <strong>(7)</strong>
+							<input
+								type='text'
+								value={answers[7]}
+								onChange={(e) => handleChange(e, 7)}
+								style={{
+									marginLeft: '0.5rem',
+									width: 'auto',
+									display: 'inline-block',
+									border: '0',
+									borderBottom: '1px solid black',
+									outline: 'none',
+								}}
+							/>
+							not decided on all the details yet. She <strong>(8)</strong>
+							<input
+								type='text'
+								value={answers[8]}
+								onChange={(e) => handleChange(e, 8)}
+								style={{
+									marginLeft: '0.5rem',
+									width: 'auto',
+									display: 'inline-block',
+									border: '0',
+									borderBottom: '1px solid black',
+									outline: 'none',
+								}}
+							/>
+							to start packing soon and <strong>(9)</strong>
+							<input
+								type='text'
+								value={answers[9]}
+								onChange={(e) => handleChange(e, 9)}
+								style={{
+									marginLeft: '0.5rem',
+									width: 'auto',
+									display: 'inline-block',
+									border: '0',
+									borderBottom: '1px solid black',
+									outline: 'none',
+								}}
+							/>
+							buy a travel guide. Lastly, she hopes they <strong>(10)</strong>
+							<input
+								type='text'
+								value={answers[10]}
+								onChange={(e) => handleChange(e, 10)}
+								style={{
+									marginLeft: '0.5rem',
+									width: 'auto',
+									display: 'inline-block',
+									border: '0',
+									borderBottom: '1px solid black',
+									outline: 'none',
+								}}
+							/>
+							have a great time.
+						</Typography>
 
-  <Box sx={{ display: 'flex', alignItems: 'flex-start' }}>
-    <Box sx={{ marginRight: '8px', fontSize: '13px' }}>
-      <b>2.</b>
-    </Box>
-    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        A) are going to
-      </Typography>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        B) is going to
-      </Typography>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        C) are staying
-      </Typography>
-    </Box>
-  </Box>
+						<FormPostToDB
+							sx={{ overflow: 'hidden' }}
+							formId={formId}
+							objectAnswers={answers}
+							exerciseNum={exerciseNum}
+						/>
+					</Stack>
+				</Stack>
 
-  <Box sx={{ display: 'flex', alignItems: 'flex-start' }}>
-    <Box sx={{ marginRight: '8px',  fontSize: '13px' }}>
-      <b>3.</b>
-    </Box>
-    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        A) is going to meet
-      </Typography>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        B) is meeting
-      </Typography>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        C) is going to see
-      </Typography>
-    </Box>
-  </Box>
+				{/* Opciones */}
+				<Box
+					sx={{
+						display: 'flex',
+						justifyContent: 'flex-start',
+						alignItems: 'center',
+						flexDirection: 'row',
+						gap: '1.5rem',
+						flexWrap: 'wrap',
+						mt: 1,
+					}}
+				>
+					{/* Opción 1 */}
 
-  <Box sx={{ display: 'flex', alignItems: 'flex-start' }}>
-    <Box sx={{ marginRight: '8px',  fontSize: '13px'}}>
-      <b>4.</b>
-    </Box>
-    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        A) are going to
-      </Typography>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        B) is going to
-      </Typography>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        C) are staying
-      </Typography>
-    </Box>
-  </Box>
+					<Box sx={{ display: 'flex', alignItems: 'flex-start' }}>
+						<Box sx={{ marginRight: '8px', fontSize: '13px' }}>
+							<b>1.</b>
+						</Box>
+						<Box sx={{ display: 'flex', flexDirection: 'column' }}>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								A) is going to
+							</Typography>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								B) is
+							</Typography>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								C) is staying
+							</Typography>
+						</Box>
+					</Box>
 
-  <Box sx={{ display: 'flex', alignItems: 'flex-start' }}>
-    <Box sx={{ marginRight: '8px',  fontSize: '13px' }}>
-      <b>5.</b>
-    </Box>
-    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        A) is going to
-      </Typography>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        B) are going to
-      </Typography>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        C) is
-      </Typography>
-    </Box>
-  </Box>
+					{/* Opción 2 */}
+					<Box sx={{ display: 'flex', alignItems: 'flex-start' }}>
+						<Box sx={{ marginRight: '8px', fontSize: '13px' }}>
+							<b>2.</b>
+						</Box>
+						<Box sx={{ display: 'flex', flexDirection: 'column' }}>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								A) is going to
+							</Typography>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								B) is staying
+							</Typography>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								C) is going
+							</Typography>
+						</Box>
+					</Box>
 
-  <Box sx={{ display: 'flex', alignItems: 'flex-start' }}>
-    <Box sx={{ marginRight: '8px',  fontSize: '13px' }}>
-      <b>6.</b>
-    </Box>
-    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        A) are going to
-      </Typography>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        B) is going to
-      </Typography>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        C) have
-      </Typography>
-    </Box>
-  </Box>
+					{/* Opción 3 */}
+					<Box sx={{ display: 'flex', alignItems: 'flex-start' }}>
+						<Box sx={{ marginRight: '8px', fontSize: '13px' }}>
+							<b>3.</b>
+						</Box>
+						<Box sx={{ display: 'flex', flexDirection: 'column' }}>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								A) is going to
+							</Typography>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								B) is
+							</Typography>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								C) is staying
+							</Typography>
+						</Box>
+					</Box>
 
-  <Box sx={{ display: 'flex', alignItems: 'flex-start' }}>
-    <Box sx={{ marginRight: '8px',  fontSize: '13px' }}>
-      <b>7.</b>
-    </Box>
-    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        A) are going to
-      </Typography>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        B) is going to
-      </Typography>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        C) have
-      </Typography>
-    </Box>
-  </Box>
+					{/* Opción 4 */}
+					<Box sx={{ display: 'flex', alignItems: 'flex-start' }}>
+						<Box sx={{ marginRight: '8px', fontSize: '13px' }}>
+							<b>4.</b>
+						</Box>
+						<Box sx={{ display: 'flex', flexDirection: 'column' }}>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								A) are going to
+							</Typography>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								B) is going to
+							</Typography>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								C) are staying
+							</Typography>
+						</Box>
+					</Box>
 
-  <Box sx={{ display: 'flex', alignItems: 'flex-start' }}>
-    <Box sx={{ marginRight: '8px',  fontSize: '13px' }}>
-      <b>8.</b>
-    </Box>
-    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        A) is going to
-      </Typography>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        B) are going to
-      </Typography>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        C) is
-      </Typography>
-    </Box>
-  </Box>
+					{/* Opción 5 */}
+					<Box sx={{ display: 'flex', alignItems: 'flex-start' }}>
+						<Box sx={{ marginRight: '8px', fontSize: '13px' }}>
+							<b>5.</b>
+						</Box>
+						<Box sx={{ display: 'flex', flexDirection: 'column' }}>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								A) is going to
+							</Typography>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								B) are going to
+							</Typography>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								C) is
+							</Typography>
+						</Box>
+					</Box>
 
-  <Box sx={{ display: 'flex', alignItems: 'flex-start' }}>
-    <Box sx={{ marginRight: '8px',  fontSize: '13px' }}>
-      <b>9.</b>
-    </Box>
-    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        A) are going to
-      </Typography>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        B) is going to
-      </Typography>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        C) is
-      </Typography>
-    </Box>
-  </Box>
+					{/* Opción 6 */}
+					<Box sx={{ display: 'flex', alignItems: 'flex-start' }}>
+						<Box sx={{ marginRight: '8px', fontSize: '13px' }}>
+							<b>6.</b>
+						</Box>
+						<Box sx={{ display: 'flex', flexDirection: 'column' }}>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								A) are going to
+							</Typography>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								B) is going to
+							</Typography>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								C) have
+							</Typography>
+						</Box>
+					</Box>
 
-  <Box sx={{ display: 'flex', alignItems: 'flex-start' }}>
-    <Box sx={{ marginRight: '8px',  fontSize: '13px' }}>
-      <b>10.</b>
-    </Box>
-    <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        A) is going to
-      </Typography>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        B) are going to
-      </Typography>
-      <Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
-        C) have
-      </Typography>
-    </Box>
-  </Box>
+					{/* Opción 7 */}
+					<Box sx={{ display: 'flex', alignItems: 'flex-start' }}>
+						<Box sx={{ marginRight: '8px', fontSize: '13px' }}>
+							<b>7.</b>
+						</Box>
+						<Box sx={{ display: 'flex', flexDirection: 'column' }}>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								A) are going to
+							</Typography>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								B) is going to
+							</Typography>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								C) have
+							</Typography>
+						</Box>
+					</Box>
 
-</Box>
+					{/* Opción 8 */}
+					<Box sx={{ display: 'flex', alignItems: 'flex-start' }}>
+						<Box sx={{ marginRight: '8px', fontSize: '13px' }}>
+							<b>8.</b>
+						</Box>
+						<Box sx={{ display: 'flex', flexDirection: 'column' }}>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								A) is going to
+							</Typography>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								B) are going to
+							</Typography>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								C) is
+							</Typography>
+						</Box>
+					</Box>
 
-</Box>
+					{/* Opción 9 */}
+					<Box sx={{ display: 'flex', alignItems: 'flex-start' }}>
+						<Box sx={{ marginRight: '8px', fontSize: '13px' }}>
+							<b>9.</b>
+						</Box>
+						<Box sx={{ display: 'flex', flexDirection: 'column' }}>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								A) are going to
+							</Typography>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								B) is going to
+							</Typography>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								C) is
+							</Typography>
+						</Box>
+					</Box>
 
-	);
+					{/* Opción 10 */}
+					<Box sx={{ display: 'flex', alignItems: 'flex-start' }}>
+						<Box sx={{ marginRight: '8px', fontSize: '13px' }}>
+							<b>10.</b>
+						</Box>
+						<Box sx={{ display: 'flex', flexDirection: 'column' }}>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								A) is going to
+							</Typography>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								B) are going to
+							</Typography>
+							<Typography sx={{ fontSize: '12px', fontWeight: 500 }}>
+								C) have
+							</Typography>
+						</Box>
+					</Box>
+				</Box>
+			</Box>
+		</>
+	)
 }

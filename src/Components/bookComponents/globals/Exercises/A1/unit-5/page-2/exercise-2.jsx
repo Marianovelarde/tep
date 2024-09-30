@@ -1,38 +1,32 @@
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
-import QuizIcon from '@mui/icons-material/Quiz'
-import { ListItemIcon, ListItemText, MenuItem, Modal } from '@mui/material'
 import { useState } from 'react'
 import styles from './exercise-2.module.css'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+
+const formId = 'a1-u5-p2-e2'
+const exerciseNum = 2
+const exerciseTitle = '4.- Practice Exercises'
+
+
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
 
 	return (
-		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
-				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises
-					close={handleClose}
-					Content={content}
-					exerciseTitle={'4.- PRACTICE EXERCISES:'}
-				/>
-			</Modal>
-		</>
+		<ModalContainer
+                open={open}
+                handleClick={handleClick}
+                handleClose={handleClose}
+                exercise={exercise}
+                exerciseTitle={exerciseTitle}
+                Content={Content}
+                formId={formId}
+                exerciseNum={exerciseNum}
+            />
 	)
 }
 
-const content = () => {
+const Content = () => {
 	return (
 		<div className={styles.container}>
 			<p className={styles.instructions}>

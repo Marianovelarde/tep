@@ -1,300 +1,171 @@
 import Box from '@mui/material/Box'
-import Modal from '@mui/material/Modal'
+import { Colors } from '@/utils/Colors'
 import * as React from 'react'
-import QuizIcon from '@mui/icons-material/Quiz'
-import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
+import { Typography, Button, Stack } from '@mui/material'
 import { useState } from 'react'
+import { useMediaQuery } from '@mui/material'
 import ejercicio5 from '@/assets/modalMedia/A1/unit-10/exercise5-unit-10.png'
 import AudioPlayer from '@/Components/bookComponents/globals/AudioPlayer'
 import audio from '@/assets/modalMedia/A1/unit-10/Unit_10_track_22.mp3'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 
-const style = {
-    position: 'absolute',
-    top: '50%',
-    left: '50%',
-    transform: 'translate(-50%, -50%)',
-    width: 100,
-    height: 100,
-    bgcolor: '#164773',
-    boxShadow: 24,
-    padding: '20px',
-}
+const formId = 'a1-u10-p3-e5'
+const exerciseNum = 5
+const exerciseTitle = '6.- Listening'
 
 export default function BasicModal({ exercise }) {
-    const [open, setOpen] = React.useState(false)
-    const handleClose = () => setOpen(false)
-    const handleClick = () => setOpen(true)
-    return (
-        <>
-            <MenuItem onClick={handleClick}>
-                <ListItemIcon>
-                    <QuizIcon fontSize='small' />
-                </ListItemIcon>
-                <ListItemText>{exercise.title}</ListItemText>
-            </MenuItem>
-            <Modal
-                open={open}
-                onClose={handleClose}
-                aria-labelledby='modal-modal-title'
-                aria-describedby='modal-modal-description'
-            >
-                <ModalExercises close={handleClose} Content={Content} exerciseTitle={'LISTENING'} />
-            </Modal>
-        </>
-    )
+	const [open, setOpen] = React.useState(false)
+	const handleClose = () => setOpen(false)
+	const handleClick = () => setOpen(true)
+	return (
+		<ModalContainer
+			open={open}
+			handleClick={handleClick}
+			handleClose={handleClose}
+			exercise={exercise}
+			exerciseTitle={exerciseTitle}
+			Content={Content}
+			formId={formId}
+			exerciseNum={exerciseNum}
+		/>
+	)
 }
 
 export function Content() {
-    const [answer, setAnswer] = useState([]);
+	const questions = {
+		1: 'Tom has a big table in his kitchen.',
+		2: 'Tom loves cooking in his kitchen.',
+		3: 'Sarah has one bedside table in her bedroom.',
+		4: 'Sarah has a desk for studying in her bedroom.',
+		5: 'Alex has a TV in the living room.',
+		6: 'Alex has a piano in the living room.',
+		7: 'Lisa’s bathroom does not have a shower.',
+		8: 'There is a mirror above the sink in Lisa’s bathroom.',
+	}
 
-    const changeAnswer = (index, ans) => {
-        const arrayAnswers = [...answer];
-        arrayAnswers[index] = ans;
-        setAnswer(arrayAnswers);
-    };
+	const [answer, setAnswer] = useState({
+		1: null,
+		2: null,
+		3: null,
+		4: null,
+		5: null,
+		6: null,
+	})
 
-    return (
-        <Box
-            sx={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '2rem',
-                paddingTop: '1rem',
-                paddingBottom: '2rem',
-                alignItems: 'center',
-                maxWidth: '90vw', // Ajusta el ancho máximo al 90% del viewport
-                maxHeight: '60vh', // Ajusta la altura máxima al 80% del viewport
-                overflowY: 'auto', // Permite el scroll si el contenido es mayor al tamaño del modal
-            }}
-        >
+	
+	const isSmallScreen = useMediaQuery('(max-width:600px)')
 
-            <Typography
-                sx={{
-                    fontSize: '13px',
-                    fontWeight: '400',
-                    width: '75%',
-                    paddingBottom: '2rem'
-                }}
-            >
-                Based on the Listening please mark true or false
-            </Typography>
-            <Box sx={{ justifyContent: 'center', alignItems: 'center', width: '75%' }}>
-                <Box sx={{ display: 'flex', justifyContent: 'center' }}>
-                    <Box
-                        sx={{ width: '100%', height: '10rem', marginBottom: '0.5rem' }}
-                        component="img"
-                        src={ejercicio5}
-                        alt=""
-                    />
-                </Box>
-                <AudioPlayer archive={audio} />
-            </Box>
-            <Box sx={{ display: 'flex', flexDirection: 'column', width: '70%', gap: '0.8rem' }}>
-                <Box sx={{ display: 'flex', gap: '1rem', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
-                        <b>1.</b> Tom has a big table in his kitchen.
+	const changeAnswer = (questionNumber, value) => {
+		setAnswer((prevAnswers) => ({
+			...prevAnswers,
+			[questionNumber]: value,
+		}))
+	}
 
-                    </Typography>
-                    <Box sx={{ display: 'flex', gap: '0.5rem' }}>
-                        <Button
-                            variant="contained"
-                            color="success"
-                            sx={{ fontSize: '14px', fontWeight: '400' }}
-                            onClick={() => handleAnswerChange(0, 'True')}
-                        >
-                            True
-                        </Button>
-                        <Button
-                            variant="contained"
-                            color="error"
-                            sx={{ fontSize: '14px', fontWeight: '400' }}
-                            onClick={() => handleAnswerChange(0, 'False')}
-                        >
-                            False
-                        </Button>
-                    </Box>
-                </Box>
+	return (
+		<Box
+			sx={{
+				display: 'flex',
+				flexDirection: 'column',
+				gap: '2rem',
+				paddingTop: '1rem',
+				paddingBottom: '2rem',
+				alignItems: 'center',
+				maxWidth: '90vw',
+				maxHeight: '60vh',
+				overflowY: 'auto',
+			}}
+		>
+			<Typography
+				sx={{
+					fontWeight: '400',
+					width: '75%',
+					paddingBottom: '2rem',
+				}}
+			>
+				Based on the Listening please mark true or false
+			</Typography>
+			<Box
+				sx={{ justifyContent: 'center', alignItems: 'center', width: '75%' }}
+			>
+				<Box sx={{ display: 'flex', justifyContent: 'center' }}>
+					<Box
+						sx={{ width: '100%', height: isSmallScreen ? 'auto' : '10rem', marginBottom: '0.8rem' }}
+						component='img'
+						src={ejercicio5}
+						alt='exercise 6'
+					/>
+				</Box>
+				<AudioPlayer archive={audio} />
+			</Box>
+			<Box
+				sx={{
+					display: 'flex',
+					flexDirection: 'column',
+					width: '70%',
+					gap: '1rem',
+				}}
+			>
+				<FormPostToDB
+					formId={formId}
+					objectAnswers={answer}
+					exerciseNum={exerciseNum}
+				>
+					{Object.entries(questions).map(([questionNumber, questionText]) => (
+						<Stack
+							key={questionNumber}
+							sx={{
+								display: 'flex',
+								flexDirection: isSmallScreen ? 'column' : 'row', 
+								alignItems: isSmallScreen ? 'flex-start' : 'center', 
+								justifyContent: 'space-between',
+								marginBottom: '1rem',
+								gap: isSmallScreen ? '1rem' : '0', 
+							}}
+						>
+							<Typography
+								sx={{ fontSize: '15px', fontWeight: '400', gap: '2rem' }}
+							>
+								<b>{questionNumber}.</b> {questionText}
+							</Typography>
 
-                <Box sx={{ display: 'flex', gap: '1rem', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
-                        <b>2.</b>Tom loves cooking in his kitchen.
-                    </Typography>
-                    <Box sx={{ display: 'flex', gap: '0.5rem' }}>
-                        <Button
-                            variant="contained"
-                            color="success"
-                            sx={{ fontSize: '14px', fontWeight: '400' }}
-                            onClick={() => handleAnswerChange(1, 'True')}
-                        >
-                            True
-                        </Button>
-                        <Button
-                            variant="contained"
-                            color="error"
-                            sx={{ fontSize: '14px', fontWeight: '400' }}
-                            onClick={() => handleAnswerChange(1, 'False')}
-                        >
-                            False
-                        </Button>
-                    </Box>
-                </Box>
-
-                <Box sx={{ display: 'flex', gap: '1rem', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
-                        <b>3.</b> Sarah has one bedside table in her bedroom.
-                    </Typography>
-                    <Box sx={{ display: 'flex', gap: '0.5rem' }}>
-                        <Button
-                            variant="contained"
-                            color="success"
-                            sx={{ fontSize: '14px', fontWeight: '400' }}
-                            onClick={() => handleAnswerChange(2, 'True')}
-                        >
-                            True
-                        </Button>
-                        <Button
-                            variant="contained"
-                            color="error"
-                            sx={{ fontSize: '14px', fontWeight: '400' }}
-                            onClick={() => handleAnswerChange(2, 'False')}
-                        >
-                            False
-                        </Button>
-                    </Box>
-                </Box>
-
-                <Box sx={{ display: 'flex', gap: '1rem', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
-                        <b>4.</b> Sarah has a desk for studying in her bedroom.
-                    </Typography>
-                    <Box sx={{ display: 'flex', gap: '0.5rem' }}>
-                        <Button
-                            variant="contained"
-                            color="success"
-                            sx={{ fontSize: '14px', fontWeight: '400' }}
-                            onClick={() => handleAnswerChange(3, 'True')}
-                        >
-                            True
-                        </Button>
-                        <Button
-                            variant="contained"
-                            color="error"
-                            sx={{ fontSize: '14px', fontWeight: '400' }}
-                            onClick={() => handleAnswerChange(3, 'False')}
-                        >
-                            False
-                        </Button>
-                    </Box>
-                </Box>
-
-                <Box sx={{ display: 'flex', gap: '1rem', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
-                        <b>5.</b> Alex has a TV in the living room.
-                    </Typography>
-                    <Box sx={{ display: 'flex', gap: '0.5rem' }}>
-                        <Button
-                            variant="contained"
-                            color="success"
-                            sx={{ fontSize: '14px', fontWeight: '400' }}
-                            onClick={() => handleAnswerChange(4, 'True')}
-                        >
-                            True
-                        </Button>
-                        <Button
-                            variant="contained"
-                            color="error"
-                            sx={{ fontSize: '14px', fontWeight: '400' }}
-                            onClick={() => handleAnswerChange(4, 'False')}
-                        >
-                            False
-                        </Button>
-                    </Box>
-                </Box>
-
-                <Box sx={{ display: 'flex', gap: '1rem', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
-                        <b>6. </b> Alex has a piano in the living room.
-                    </Typography>
-                    <Box sx={{ display: 'flex', gap: '0.5rem' }}>
-                        <Button
-                            variant="contained"
-                            color="success"
-                            sx={{ fontSize: '14px', fontWeight: '400' }}
-                            onClick={() => handleAnswerChange(5, 'True')}
-                        >
-                            True
-                        </Button>
-                        <Button
-                            variant="contained"
-                            color="error"
-                            sx={{ fontSize: '14px', fontWeight: '500' }}
-                            onClick={() => handleAnswerChange(5, 'False')}
-                        >
-                            False
-                        </Button>
-                    </Box>
-
-
-
-
-                </Box>
-                <Box sx={{ display: 'flex', gap: '1rem', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
-                        <b>7. </b> Lisa's bathroom does not have a shower.
-                    </Typography>
-                    <Box sx={{ display: 'flex', gap: '0.5rem' }}>
-                        <Button
-                            variant="contained"
-                            color="success"
-                            sx={{ fontSize: '14px', fontWeight: '400' }}
-                            onClick={() => handleAnswerChange(5, 'True')}
-                        >
-                            True
-                        </Button>
-                        <Button
-                            variant="contained"
-                            color="error"
-                            sx={{ fontSize: '14px', fontWeight: '500' }}
-                            onClick={() => handleAnswerChange(5, 'False')}
-                        >
-                            False
-                        </Button>
-                    </Box>
-
-
-
-
-                </Box>
-                <Box sx={{ display: 'flex', gap: '1rem', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
-                        <b>8. </b> There is a mirror above the sink in Lisa's bathroom.
-                    </Typography>
-                    <Box sx={{ display: 'flex', gap: '0.5rem' }}>
-                        <Button
-                            variant="contained"
-                            color="success"
-                            sx={{ fontSize: '14px', fontWeight: '400' }}
-                            onClick={() => handleAnswerChange(5, 'True')}
-                        >
-                            True
-                        </Button>
-                        <Button
-                            variant="contained"
-                            color="error"
-                            sx={{ fontSize: '14px', fontWeight: '500' }}
-                            onClick={() => handleAnswerChange(5, 'False')}
-                        >
-                            False
-                        </Button>
-                    </Box>
-
-
-
-
-                </Box>
-            </Box>
-
-        </Box>
-    );
+							<Box sx={{ display: 'flex', gap: '1rem' }}>
+								<Button
+									variant='contained'
+									color='success'
+									sx={{
+										backgroundColor:
+											answer[questionNumber] === true
+												? Colors.bookA2Square.blue
+												: Colors.options.true,
+										padding: '0.2rem 0.4rem',
+										fontSize: '0.7rem',
+									}}
+									onClick={() => changeAnswer(questionNumber, true)}
+								>
+									True
+								</Button>
+								<Button
+									variant='contained'
+									color='error'
+									sx={{
+										backgroundColor:
+											answer[questionNumber] === false
+												? Colors.bookA2Square.blue
+												: Colors.options.false,
+										padding: '0.2rem 0.4rem',
+										fontSize: '0.7rem',
+									}}
+									onClick={() => changeAnswer(questionNumber, false)}
+								>
+									False
+								</Button>
+							</Box>
+						</Stack>
+					))}
+				</FormPostToDB>
+			</Box>
+		</Box>
+	)
 }

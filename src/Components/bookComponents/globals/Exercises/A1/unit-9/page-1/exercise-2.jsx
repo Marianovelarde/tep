@@ -2,20 +2,17 @@ import { useState } from 'react'
 
 //Material Ui
 import Box from '@mui/material/Box'
-import MenuItem from '@mui/material/MenuItem'
-import ListItemIcon from '@mui/material/ListItemIcon'
-import ListItemText from '@mui/material/ListItemText'
-import Modal from '@mui/material/Modal'
 import Stack from '@mui/material/Stack'
 import Grid from '@mui/material/Grid'
-import ListItem from '@mui/material/ListItem'
-
-//Material Icon
-import QuizIcon from '@mui/icons-material/Quiz'
+import { ListItem } from '@mui/material'
 
 //Component
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+
+const formId = 'a1-u9-p1-e2'
+const exerciseNum = 2
+const exerciseTitle = '2.- Word search'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -23,26 +20,16 @@ export default function BasicModal({ exercise }) {
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
 	return (
-		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
-				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises
-					close={handleClose}
-					Content={Content}
-					exerciseTitle={'2.- WORD SEARCH'}
-				/>
-			</Modal>
-		</>
+		<ModalContainer
+			open={open}
+			handleClick={handleClick}
+			handleClose={handleClose}
+			exercise={exercise}
+			exerciseTitle={exerciseTitle}
+			Content={Content}
+			formId={formId}
+			exerciseNum={exerciseNum}
+		/>
 	)
 }
 
