@@ -11,7 +11,7 @@ const PageNotFound = () => {
 			<Stack
 				sx={{
 					display: 'grid',
-					gridTemplateColumns: { xs: '1fr', md: '1fr 2fr' },
+					gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
 					height: '100vh',
 				}}
 			>
@@ -32,9 +32,9 @@ const PageNotFound = () => {
 							margin: '0 auto',
 							display: 'flex',
 							flexDirection: 'column',
-							alignItems: { xs: 'center', md: 'normal' },
+							alignItems: 'center',
 							gap: { xs: '20px', md: '30px' },
-							textAlign: { xs: 'center', md: 'left' },
+							textAlign: 'center',
 							paddingTop: { xs: '60px', md: '0' },
 						}}
 					>
@@ -68,6 +68,8 @@ const PageNotFound = () => {
 								padding: { xs: '40px', md: '0px' },
 								backgroundColor: { xs: '#fff', md: 'none' },
 								borderRadius: { xs: '20px', md: '0px' },
+								textAlign: 'center',
+								fontSize: { xs: '5.2rem', md: '10rem' },
 							}}
 						>
 							<section className='error-container'>
@@ -80,7 +82,12 @@ const PageNotFound = () => {
 								</span>
 							</section>
 
-							<Typography sx={{ textAlign: 'center', fontSize: '1.5rem' }}>
+							<Typography
+								sx={{
+									textAlign: 'center',
+									fontSize: { xs: '1.5rem', md: '1.8rem' },
+								}}
+							>
 								Oops, it seems you’re lost. There’s nothing here but don’t
 								worry...
 							</Typography>
@@ -103,7 +110,7 @@ const PageNotFound = () => {
 									},
 								}}
 							>
-								Come back to continue learning
+								Go Back to continue learning
 							</Button>
 						</Box>
 					</Box>
