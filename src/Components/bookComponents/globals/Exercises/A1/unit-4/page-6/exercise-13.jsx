@@ -77,8 +77,18 @@ export function Content() {
 					</span>
 				</ParagraphModal>
 
-				<Stack sx={{ gap: '1rem' }}>
-					<ol style={{ paddingLeft: '1.5rem', margin: 0, marginTop: '1rem' }}>
+				<Stack
+					sx={{ gap: '1rem', overflow: isSmallScreen ? 'auto' : 'hidden' }}
+				>
+					<ol
+						style={{
+							paddingLeft: isSmallScreen ? '0' : '1.5rem',
+							margin: 0,
+							marginTop: '1rem',
+							display: 'flex',
+							flexDirection: isSmallScreen ? 'column' : 'row',
+						}}
+					>
 						{[
 							{
 								id: 1,
@@ -110,6 +120,7 @@ export function Content() {
 								key={item.id}
 								style={{
 									display: 'flex',
+									flexDirection: 'row',
 									alignItems: 'center',
 									gap: '0.25rem',
 									marginBottom: '1rem',
@@ -150,9 +161,11 @@ export function Content() {
 
 								<div
 									style={{
-										overflow: 'hidden',
-										whiteSpace: isSmallScreen ? 'normal' : 'nowrap',
-										marginLeft: '0.10rem',
+										overflow: isSmallScreen ? 'auto' : 'hidden',
+										whiteSpace: isSmallScreen ? 'wrap' : 'nowrap',
+										marginLeft: isSmallScreen ? '1rem' : '0.10rem',
+										
+
 										fontWeight: 400,
 										fontSize: isSmallScreen ? '11px' : '14px',
 									}}

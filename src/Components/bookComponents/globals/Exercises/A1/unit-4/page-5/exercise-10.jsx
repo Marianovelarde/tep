@@ -4,8 +4,7 @@ import modalImg10 from '@/assets/modalMedia/A1/unit-4/page-5/exercise-10/modal-1
 import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 import Box from '@mui/material/Box'
-import { Stack, Typography } from '@mui/material'
-
+import { Stack, Typography, useMediaQuery } from '@mui/material'
 
 const formId = 'a1-u4-p5-e10'
 const exerciseNum = 10
@@ -18,23 +17,24 @@ export default function BasicModal({ exercise }) {
 	const handleClick = () => setOpen(true)
 
 	return (
-		<>		 
-            <ModalContainer
-                open={open}
-                handleClick={handleClick}
-                handleClose={handleClose}
-                exercise={exercise}
-                exerciseTitle={exerciseTitle}
-                Content={Content}
-                formId={formId}
-                exerciseNum={exerciseNum}
-            />
-        
+		<>
+			<ModalContainer
+				open={open}
+				handleClick={handleClick}
+				handleClose={handleClose}
+				exercise={exercise}
+				exerciseTitle={exerciseTitle}
+				Content={Content}
+				formId={formId}
+				exerciseNum={exerciseNum}
+			/>
 		</>
 	)
 }
 
 export function Content() {
+	const isSmallScreen = useMediaQuery((theme) => theme.breakpoints.down('sm'))
+
 	const [answers, setAnswers] = useState({
 		1: '',
 		2: '',
@@ -52,7 +52,7 @@ export function Content() {
 	}
 
 	return (
-		<Box sx={{ overflow: 'hidden', padding: '1rem' }}>
+		<Box sx={{ overflow: 'hidden', padding: isSmallScreen ? '0' : '1rem' }}>
 			<FormPostToDB
 				sx={{ overflow: 'hidden' }}
 				formId={formId}
@@ -61,12 +61,9 @@ export function Content() {
 			>
 				<Stack
 					sx={{
-						flexDirection: {
-							xs: 'column',
-							sm: 'row',
-						},
+						flexDirection: isSmallScreen ? 'column' : 'row',
 						width: '100%',
-						justifyContent: 'space-between',
+						justifyContent: isSmallScreen ? 'center' : 'space-between',
 						alignSelf: 'center',
 						gap: '1.2rem',
 						overflow: 'hidden',
@@ -94,18 +91,25 @@ export function Content() {
 										display: 'flex',
 										alignItems: 'center',
 										marginBottom: '3.2rem',
+										fontSize: isSmallScreen ? '12px' : '15px',
 									}}
 								>
-									<Typography sx={{ fontWeight: 600, marginRight: '0.5rem' }}>
+									<Typography
+										sx={{
+											fontWeight: 600,
+											marginRight: '0.5rem',
+											fontSize: isSmallScreen ? '12px' : '15px',
+										}}
+									>
 										{item.id}.
 									</Typography>
 									<Typography
 										sx={{
 											fontWeight: 400,
-											lineHeight: '0.92rem',
+											lineHeight: isSmallScreen ? '0.7rem' : '0.92rem',
 											flexGrow: 1,
 											marginRight: '0',
-											fontSize: '15px',
+											fontSize: isSmallScreen ? '11px' : '15px',
 											paddingRight: '0',
 										}}
 									>
@@ -116,8 +120,8 @@ export function Content() {
 											border: '0',
 											borderBottom: '1px solid black',
 											outline: 'none',
-											fontSize: '12px',
-											width: '9.5rem',
+											fontSize: isSmallScreen ? '10px' : '12px',
+											width: isSmallScreen ? '3rem' : '9.5rem',
 										}}
 										type='text'
 										value={answers[item.id]}
@@ -143,7 +147,12 @@ export function Content() {
 							display: 'block',
 						}}
 					>
-						<img src={modalImg10} alt='modal' width='100%' />
+						<img
+							src={modalImg10}
+							alt='modal'
+							width='100%'
+							height={isSmallScreen ? '80%' : '100%'}
+						/>
 					</Box>
 				</Stack>
 			</FormPostToDB>
