@@ -35,7 +35,7 @@ export function Content() {
 		1: 'I_ (often) go to bed late.',
 		2: 'She_ (never) skips breakfast.',
 		3: 'They_ (sometimes) walk to school.',
-		4: 'We_ (always) star t our meetings on time.',
+		4: 'We_ (always) start our meetings on time.',
 	}
 	const questions2 = {
 		1: "(Use 'rarely')",
