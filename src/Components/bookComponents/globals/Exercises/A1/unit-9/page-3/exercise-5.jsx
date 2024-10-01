@@ -9,6 +9,7 @@ import AudioPlayer from '@/Components/bookComponents/globals/AudioPlayer'
 
 //Media
 import track18 from '@/assets/modalMedia/A1/unit-9/audio/UNIT_9_track_18.mp3'
+import img from '@/assets/modalMedia/A1/unit-9/page-3/modal-5/modal-5.webp'
 
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 
@@ -22,15 +23,15 @@ export default function BasicModal({ exercise }) {
 	const handleClick = () => setOpen(true)
 	return (
 		<ModalContainer
-		open={open}
-		handleClick={handleClick}
-		handleClose={handleClose}
-		exercise={exercise}
-		exerciseTitle={exerciseTitle}
-		Content={Content}
-		formId={formId}
-		exerciseNum={exerciseNum}
-	/>
+			open={open}
+			handleClick={handleClick}
+			handleClose={handleClose}
+			exercise={exercise}
+			exerciseTitle={exerciseTitle}
+			Content={Content}
+			formId={formId}
+			exerciseNum={exerciseNum}
+		/>
 	)
 }
 
@@ -98,14 +99,14 @@ export function Content() {
 				<Box
 					component='img'
 					sx={{
-						width: '617px',
-						height: '180px',
+						width: '80%',
+						height: '14.5rem',
 						marginX: 'auto',
 
 						bgcolor: '#D9D9D9',
 					}}
 					alt=''
-					src={''}
+					src={img}
 				/>
 
 				<AudioPlayer archive={track18} width='35.75rem' />
