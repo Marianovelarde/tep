@@ -1,11 +1,11 @@
-import {Stack,Button,} from '@mui/material'
+import { Stack, Button} from '@mui/material'
 import { useState } from 'react'
 import modalImg3 from '@/assets/modalMedia/A1/unit-3/page-2/modal_3.webp'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import { Colors } from '@/utils/Colors'
-import { ModalStyle } from '../../../ModalStyle'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+import {ModalStyle} from '../../../ModalStyle'
 
 const formId = 'a1-u3-p2-e3'
 const exerciseNum = 3
@@ -17,16 +17,16 @@ export default function BasicModal({ exercise }) {
 	const handleClick = () => setOpen(true)
 	return (
 		<>
-				<ModalContainer
-					open={open}
-					handleClick={handleClick}
-					handleClose={handleClose}
-					exercise={exercise}
-					exerciseTitle={exerciseTitle}
-					Content={Content}
-					formId={formId}
-					exerciseNum={exerciseNum}
-				/>
+			<ModalContainer
+				open={open}
+				handleClick={handleClick}
+				handleClose={handleClose}
+				exercise={exercise}
+				exerciseTitle={exerciseTitle}
+				Content={Content}
+				formId={formId}
+				exerciseNum={exerciseNum}
+			/>
 		</>
 	)
 }
@@ -66,8 +66,8 @@ export function Content() {
 	return (
 		<Stack
 			direction='column'
-			sx={ModalStyle.stackContainerScroll
-			}
+			sx={ModalStyle.stackContainerScroll}
+
 		>
 			<ParagraphModal>
 				Read the paragraph about meals of the day and then decide if the
@@ -76,86 +76,91 @@ export function Content() {
 
 			<img
 				src={modalImg3}
-				alt='modalImg2'
+				alt='modalImg3'
 				style={{
 					width: '280px',
 					margin: 'auto',
 				}}
 			/>
 
-			<ParagraphModal bold={true} italic={true} margin='auto 10%'>
-				Ever y day, people eat dif ferent meals. In the morning, they eat
+			<ParagraphModal fontSize={{ xs: '.5rem', sm: '.9rem' }} bold={true} italic={true} margin='auto 5%' align='center'>
+				Every day, people eat different meals. In the morning, they eat
 				breakfast . Breakfast is the first meal. Many people eat eggs or cereal
 				for breakfast . In the af ternoon, people eat lunch. Lunch is a small
 				meal. People of ten eat sandwiches or salads for lunch. In the evening,
 				people eat dinner. Dinner is a big meal. For dinner, people eat chicken,
-				vegetables, or pasta. Meals are impor tant for energy
+				vegetables, or pasta. Meals are important for energy
 			</ParagraphModal>
 			<FormPostToDB
 				formId={formId}
 				objectAnswers={answer}
-				exerciseNum={exerciseNum}>
-
-			<Stack
-				sx={{
-					marginTop: '2rem',
-					gap: '1.5rem',
-				}}
-			>
-				{Object.keys(questions).map((key) => (
-					<Stack
-						key={key}
-						direction='row'
-						sx={{
-							justifyContent: 'space-between',
-							alignItems: 'center',
-						}}
-					>
-						<ParagraphModal>
-							<span style={ModalStyle.textBold}>{key}.</span>{' '}
-							{questions[key]}
-						</ParagraphModal>
+				exerciseNum={exerciseNum}
+				isScrollYNeeded={false}
+				>
+				<Stack
+					sx={{
+						marginTop: '2rem',
+						gap: '1.5rem',
+					}}
+				>
+					{Object.keys(questions).map((key) => (
 						<Stack
+							key={key}
 							direction='row'
 							sx={{
-								height: '2rem',
-								gap: '1rem',
+								justifyContent: 'space-between',
+								alignItems: 'center',
+								overflowY:'unset'
 							}}
+
 						>
-							<Button
-								variant='contained'
-								onClick={() => changeAnswer(key, true)}
+							<ParagraphModal>
+								<span>{key}.</span>{' '}
+								{questions[key]}
+							</ParagraphModal>
+							<Stack
+
+								direction='row'
 								sx={{
-									backgroundColor: answer[key]
-										? Colors.bookA2Square.blue
-										: Colors.options.true,
+									height: '2rem',
+									gap: '1rem',
+									overflowY:'unset'
 								}}
 							>
-								<ParagraphModal bold={true} white={answer[key] && true}>
-									True
-								</ParagraphModal>
-							</Button>
-							<Button
-								variant='contained'
-								onClick={() => changeAnswer(key, false)}
-								sx={{
-									backgroundColor:
-										answer[key] === false
+								<Button
+									variant='contained'
+									onClick={() => changeAnswer(key, true)}
+									sx={{
+										backgroundColor: answer[key]
 											? Colors.bookA2Square.blue
-											: Colors.options.false,
-								}}
-							>
-								<ParagraphModal
-									bold={true}
-									white={answer[key] === false && true}
+											: Colors.options.true,
+									}}
 								>
-									False
-								</ParagraphModal>
-							</Button>
+									<ParagraphModal bold={true} white={answer[key] && true}>
+										True
+									</ParagraphModal>
+								</Button>
+								<Button
+									variant='contained'
+									onClick={() => changeAnswer(key, false)}
+									sx={{
+										backgroundColor:
+											answer[key] === false
+												? Colors.bookA2Square.blue
+												: Colors.options.false,
+									}}
+								>
+									<ParagraphModal
+										bold={true}
+										white={answer[key] === false && true}
+									>
+										False
+									</ParagraphModal>
+								</Button>
+							</Stack>
 						</Stack>
-					</Stack>
-				))}
-			</Stack>
+					))}
+				</Stack>
 			</FormPostToDB>
 		</Stack>
 	)

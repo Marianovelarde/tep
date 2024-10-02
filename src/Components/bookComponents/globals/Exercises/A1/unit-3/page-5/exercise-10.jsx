@@ -8,6 +8,7 @@ import AudioPlayer from '@/Components/bookComponents/globals/AudioPlayer'
 import audio1 from '@/assets/modalMedia/A1/unit-3/audio/A1_Unit_3_Modal_10.mp3'
 import ExerciseConversation from './ExerciseConversation'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 
 const formId = 'a1-u3-p5-e10'
 const exerciseNum = 10
@@ -71,6 +72,11 @@ export function Content() {
 			<Box sx={{ width: '90%', margin: 'auto' }}>
 				<AudioPlayer archive={audio1} />
 			</Box>
+			<FormPostToDB
+			formId={formId}
+			objectAnswers={{ answers, answers2, answers3 }}
+			exerciseNum={exerciseNum}>
+				
 			<Box sx={{ margin: 'auto' }}>
 				<Stack
 					sx={{
@@ -87,6 +93,7 @@ export function Content() {
 					<ExerciseConversation nro={3} q={questions3} fx={changeAnswers3} />
 				</Stack>
 			</Box>
+			</FormPostToDB>
 		</Stack>
 	)
 }

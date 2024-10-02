@@ -8,6 +8,7 @@ export default function FormPostToDB({
 	formId,
 	objectAnswers,
 	exerciseNum,
+	isScrollYNeeded
 }) {
 	const { handlePostAnswers } = usePostAnswers({
 		exerciseNum: exerciseNum,
@@ -17,9 +18,9 @@ export default function FormPostToDB({
 	useEffect(() => {
 		console.log('Student Answers = ', objectAnswers)
 	}, [objectAnswers])
-		
+
 	return (
-		<Stack sx={ModalStyle.stackContainerScroll}>
+		<Stack sx={isScrollYNeeded ? ModalStyle.stackContainerScroll : null}>
 			<form id={formId} onSubmit={handlePostAnswers}>
 				{children}
 			</form>
