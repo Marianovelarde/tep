@@ -33,10 +33,10 @@ export default function BasicModal({ exercise }) {
 }
 
 export function Content() {
-	const [answer, setAnswer] = useState([])
+	const [answer, setAnswer] = useState({})
 
 	const changeAnswer = (index, ans) => {
-		const arrayAnswers = [...answer]
+		const arrayAnswers = {...answer}
 		arrayAnswers[index] = ans
 		setAnswer(arrayAnswers)
 	}
