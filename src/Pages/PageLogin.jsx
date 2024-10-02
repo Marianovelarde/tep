@@ -39,13 +39,13 @@ export default function PageLogin() {
 					result?.data.user.roleId.roleName === 'Superadmin' ||
 					result?.data.user.roleId.roleName === 'Admin'
 				) {
-					localStorage.setItem('token', result.token)
+					localStorage.setItem('token', result.data.token)
 					navigate('/admin')
 				} else if (result?.data.user.roleId.roleName === 'Student') {
-					localStorage.setItem('token', result.token)
+					localStorage.setItem('token', result.data.token)
 					navigate('/homeStudent')
 				} else if (result?.data.user.roleId.roleName === 'Teacher') {
-					localStorage.setItem('token', result.token)
+					localStorage.setItem('token', result.data.token)
 					navigate('/homeTeacher')
 				}
 			} else {
