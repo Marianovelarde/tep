@@ -11,8 +11,8 @@ import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormP
 
 const formId = 'a1-u3-p4-e8'
 const exerciseNum = 8
-// El nombre de este title esta mal escrito desde las rutas, copie exacto como esta alli
-const exerciseTitle = '8.- Vocabul ary Exercise: foods and Frequency'
+
+const exerciseTitle = '8.- Vocabulary Exercise: foods and Frequency'
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
 	const handleClose = () => setOpen(false)
