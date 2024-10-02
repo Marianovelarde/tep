@@ -667,12 +667,12 @@ export const getA1Pages = () => {
 			'page-3': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-2', title: '4a.- Reading' },
-						{ element: 'exercise-3', title: '4b.- Reading' },
+						{ element: 'exercise-4.1', title: '4.1.- Reading' },
+						{ element: 'exercise-4.2', title: '4.2.- Reading' },
 					],
 				},
 				secondPage: {
-					exercises: [{ element: 'exercise-4', title: '4c.- Reading' }],
+					exercises: [{ element: 'exercise-4.3', title: '4.3.- Reading' }],
 				},
 			},
 			'page-4': {

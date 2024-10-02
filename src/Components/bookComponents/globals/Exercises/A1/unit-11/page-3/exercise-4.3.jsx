@@ -5,9 +5,9 @@ import { useState } from 'react'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 
-const formId = 'a1-u11-p3-e4'
-const exerciseNum = 4
-const exerciseTitle = '4.- Reading'
+const formId = 'a1-u11-p3-e4.3'
+const exerciseNum = '4.3'
+const exerciseTitle = '4.3.- Reading'
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
 	const handleClose = () => setOpen(false)
@@ -28,10 +28,10 @@ export default function BasicModal({ exercise }) {
 	)
 }
 export function Content() {
-	const [answer, setAnswer] = useState([])
+	const [answer, setAnswer] = useState({})
 
 	const changeAnswer = (index, ans) => {
-		const arrayAnswers = [...answer]
+		const arrayAnswers = {...answer}
 		arrayAnswers[index] = ans
 		setAnswer(arrayAnswers)
 	}
