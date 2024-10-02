@@ -250,20 +250,20 @@ export const getA1Pages = () => {
 				firstPage: {
 					exercises: [
 						{
-							element: 'exercise-3-a',
-							title: '3.a. - Grammar exercise: Present simple tense',
+							element: 'exercise-3.1',
+							title: '3.1. - Grammar exercise: Present simple tense',
 						},
 						{
-							element: 'exercise-3-b',
-							title: '3.b. - Grammar exercise: Present simple tense',
+							element: 'exercise-3.2',
+							title: '3.2. - Grammar exercise: Present simple tense',
 						},
 					],
 				},
 				secondPage: {
 					exercises: [
 						{
-							element: 'exercise-3-c',
-							title: '3.c. - Grammar exercise: Present simple tense',
+							element: 'exercise-3.3',
+							title: '3.3. - Grammar exercise: Present simple tense',
 						},
 						{
 							element: 'exercise-4',
