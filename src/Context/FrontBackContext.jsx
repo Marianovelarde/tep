@@ -21,28 +21,38 @@ export const FrontBackProvider = ({ children }) => {
 	const reset = () => setStatus(initialState)
 
 	const url = 'https://tep-back.onrender.com/api'
-
 	const axiosInstance = axios.create({
+		baseURL: url,
 		validateStatus: function (status) {
 			return status !== 200
 		},
 	})
 
+	 axiosInstance.interceptors.request.use((config) => {
+		const token = localStorage.getItem('token');
+		if (token) {
+			config.headers.Authorization = `Bearer ${token}`
+		}
+		return config;
+	 }, (error) => {
+		return Promise.reject(error);
+	 })
 	const handlePromise = (promise) => {
 		return promise
 			.then((response) => {
 				if (response.status === 401) {
 					console.log('Solicitud correcta, pero faltan credenciales')
 				}
-				return response
+				return response;
 			})
 			.catch((error) => {
-				console.log('Fallo la solicitud, no se conecta con la BD', error)
-				throw error
+				console.log('Fallo la solicitud, no se conecta con la BD', error);
+				throw error;
 			})
 	}
 
 	const axiosBase = (send, del, axiosFx) => {
+		
 		if (send) {
 			setStatus({ loading: true, error: null, done: false, delete: false })
 		}
@@ -83,17 +93,21 @@ export const FrontBackProvider = ({ children }) => {
 		}
 	}
 
-	const postAnswers = async (answers) =>
-		axiosBase(
+	const postAnswers = async (answers) => {
+		const token = localStorage.getItem('token');
+		console.log('Enviando Token', token);
+		return axiosBase(
 			true,
 			false,
-			await handlePromise(axios.post(`${url}/studentAnswers`, answers)),
-		)
+			await handlePromise(axiosInstance.post(`${url}/studentAnswers`, answers)),
+		)}
 
 	// /api/studentAnswers/:book/:chapter/:exerciseNum
 	// Start again
-	const deleteAnswers = async (exerciseNumber) =>
-		axiosBase(
+	const deleteAnswers = async (exerciseNumber) => {
+		const token = localStorage.getItem('token');
+		console.log('Enviando Token', token);
+		return axiosBase(
 			false,
 			true,
 			await handlePromise(
@@ -102,6 +116,8 @@ export const FrontBackProvider = ({ children }) => {
 				),
 			),
 		)
+	}
+		
 
 	// /api/studentAnswers/:id
 	// Es para la corrección del docente de las respuestas del estudiante que son para desarrollar
@@ -110,7 +126,7 @@ export const FrontBackProvider = ({ children }) => {
 		axiosBase(
 			true,
 			false,
-			await handlePromise(axios.patch(`${url}/studentAnswers/${studentId}`)),
+			await handlePromise(axiosInstance.patch(`${url}/studentAnswers/${studentId}`)),
 		)
 
 	// /api/bookAnswers/:book/:chapter/:exerciseNum
@@ -119,7 +135,7 @@ export const FrontBackProvider = ({ children }) => {
 			true,
 			false,
 			await handlePromise(
-				axios.get(`${url}/bookAnswers/${book}/${unit}/${exerciseNumber}`),
+				axiosInstance.get(`${url}/bookAnswers/${book}/${unit}/${exerciseNumber}`),
 			),
 		)
 
@@ -129,7 +145,7 @@ export const FrontBackProvider = ({ children }) => {
 			false,
 			false,
 			await handlePromise(
-				axios.get(
+				axiosInstance.get(
 					`${url}/bookAnswers/${book}/${unit}/${exerciseNumber}/${answerNumber}`,
 				),
 			),
@@ -140,7 +156,7 @@ export const FrontBackProvider = ({ children }) => {
 		axiosBase(
 			false,
 			false,
-			await handlePromise(axios.get(`${url}/studentAnswers/${studentId}`)),
+			await handlePromise(axiosInstance.get(`${url}/studentAnswers/${studentId}`)),
 		)
 
 	return (
