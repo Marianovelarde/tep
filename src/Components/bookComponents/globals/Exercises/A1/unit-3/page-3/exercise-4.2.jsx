@@ -9,9 +9,9 @@ import { ModalStyle } from '../../../ModalStyle'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 
-const formId = 'a1-u3-p3-e4'
-const exerciseNum = '4-b'
-const exerciseTitle = '4.- Grammar Focus:'
+const formId = 'a1-u3-p3-e4.2'
+const exerciseNum = '4.2'
+const exerciseTitle = '4.2- Grammar Focus:'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)

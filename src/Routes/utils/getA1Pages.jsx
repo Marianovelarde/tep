@@ -178,8 +178,8 @@ export const getA1Pages = () => {
 			'page-3': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-4-a', title: '4.a. - Grammar Focus:' },
-						{ element: 'exercise-4-b', title: '4.b. - Grammar Focus:' },
+						{ element: 'exercise-4.1', title: '4.1. - Grammar Focus:' },
+						{ element: 'exercise-4.2', title: '4.2. - Grammar Focus:' },
 					],
 				},
 				secondPage: {
