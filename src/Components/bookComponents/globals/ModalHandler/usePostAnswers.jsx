@@ -34,7 +34,7 @@ export default function usePostAnswers({ exerciseNum, objectAnswers }) {
 
 	//	console.log('alumno', answers)
 		const response = await postAnswers(answers)
-	//	console.log('respuesta del servidor', response)
+		//console.log('respuesta del servidor', response)
 	}
 
 	return { handlePostAnswers }

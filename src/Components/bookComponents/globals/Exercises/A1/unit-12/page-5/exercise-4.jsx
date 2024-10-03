@@ -1,60 +1,135 @@
 import * as React from 'react'
 import { useState } from 'react'
 import Box from '@mui/material/Box'
-import {Typography} from '@mui/material'
-import exerciseImage from '@/assets/modalMedia/A1/unit-12/exercise4-unit-12.png';
+import Grid from '@mui/material/Grid'
+import { Typography, Radio, FormControlLabel, RadioGroup } from '@mui/material'
+import exerciseImage from '@/assets/modalMedia/A1/unit-12/exercise4-unit-12.png'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+import { useMediaQuery } from '@mui/material'
 
 const formId = 'a1-u12-p5-e4'
 const exerciseNum = 4
 const exerciseTitle = '5.- Word power'
 
+const options = [
+	{ value: 'A', label: 'A) How to speak Italian' },
+	{ value: 'B', label: 'B) How to prepare Italian dishes' },
+	{ value: 'C', label: 'C) How to write Italian recipes' },
+]
 
-
-
+// Componente principal del Modal
 export default function BasicModal({ exercise }) {
-	
 	const [open, setOpen] = React.useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
+
 	return (
 		<ModalContainer
-		open={open}
-		handleClick={handleClick}
-		handleClose={handleClose}
-		exercise={exercise}
-		exerciseTitle={exerciseTitle}
-		Content={Content}
-		formId={formId}
-		exerciseNum={exerciseNum}
-	/>
+			open={open}
+			handleClick={handleClick}
+			handleClose={handleClose}
+			exercise={exercise}
+			exerciseTitle={exerciseTitle}
+			Content={Content}
+			formId={formId}
+			exerciseNum={exerciseNum}
+		/>
 	)
 }
 
+// Componente para el contenido del modal
 export function Content() {
+	const [selectedAnswer, setSelectedAnswer] = useState('')
+	const [answers, setAnswers] = useState({})
+	const isSmallScreen = useMediaQuery('(max-width:900px)')
 
-	const [answer, setAnswer] = useState([])
-
-	const changeAnswer = (index,ans) =>{
-		const arrayAnswers=[...answer]
-		arrayAnswers[index]=ans
-		setAnswer(arrayAnswers)
+	const handleRadioChange = (event) => {
+		const selectedOption = options.find(
+			(option) => option.value === event.target.value,
+		)
+		if (selectedOption) {
+			const fullAnswer = selectedOption.label
+			setSelectedAnswer(selectedOption.value)
+			setAnswers({ answer: fullAnswer })
+		}
 	}
-  return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', paddingLeft: '2rem', gap: '2rem', paddingTop: '1rem', paddingBottom: '2rem' }}>
-      <Typography sx={{ fontSize: '16px', fontWeight: 400 }}>
-        <b>What can you learn in Chef Anna's class?</b>
-      </Typography>
-      <Box sx={{ display: 'flex', flexDirection: 'row', gap: '1.5rem' }}>
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-          <Typography sx={{ fontWeight: 400, fontSize: '1rem', width: '24.75rem' }}>A) How to speak Italian</Typography>
-          <Typography sx={{ fontWeight: 400, fontSize: '1rem', width: '24.75rem' }}>B) How to prepare Italian dishes</Typography>
-          <Typography sx={{ fontWeight: 400, fontSize: '1rem', width: '24.75rem' }}>C) How to write Italian recipes</Typography>
-        </Box>
-        <Box>
-          <img style={{ width: '15rem', height: '8rem' }} src={exerciseImage} alt="Exercise Image" />
-        </Box>
-      </Box>
-    </Box>
-  )
+
+	return (
+		<Box
+			sx={{
+				padding: '2rem',
+			}}
+		>
+			<Grid
+				container
+				spacing={2}
+				direction={isSmallScreen ? 'column' : 'row'}
+				alignItems='center'
+			>
+				{/* Columna de la izquierda (Pregunta y Respuestas) */}
+				<Grid item xs={12} md={6}>
+					<Typography
+						sx={{
+							fontSize: '16px',
+							fontWeight: 400,
+							textAlign: isSmallScreen ? 'center' : 'left',
+						}}
+					>
+						<b>What can you learn in Chef Anna’s class?</b>
+					</Typography>
+					<FormPostToDB
+						formId={formId}
+						objectAnswers={answers}
+						exerciseNum={exerciseNum}
+					>
+						<RadioGroup
+							value={selectedAnswer}
+							onChange={handleRadioChange}
+							sx={{
+								mt: '1rem',
+								display: 'flex',
+								flexDirection: 'column',
+								justifyContent: 'center',
+								alignItems: isSmallScreen ? 'center' : 'start',
+								mr: isSmallScreen ? '2rem' : 'auto',
+								gap: '1.2rem',
+							}}
+						>
+							{options.map((option, index) => (
+								<FormControlLabel
+									key={index}
+									value={option.value}
+									control={<Radio />}
+									label={option.label}
+									sx={{
+										textAlign: isSmallScreen ? 'center' : 'left',
+										wordBreak: 'break-word',
+									}}
+								/>
+							))}
+						</RadioGroup>
+					</FormPostToDB>
+				</Grid>
+
+				{/* Columna de la derecha (Imagen) */}
+				<Grid
+					item
+					xs={12}
+					md={6}
+					sx={{
+						display: 'flex',
+						justifyContent: 'center',
+						alignItems: 'center',
+					}}
+				>
+					<img
+						style={{ width: '80%', height: '13rem' }}
+						src={exerciseImage}
+						alt='exercise-5c'
+					/>
+				</Grid>
+			</Grid>
+		</Box>
+	)
 }
