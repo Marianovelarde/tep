@@ -1,18 +1,26 @@
-import Box from '@mui/material/Box'
-import Modal from '@mui/material/Modal'
 import * as React from 'react'
-import QuizIcon from '@mui/icons-material/Quiz'
-import {
-	Typography,
+import { 
+	Box, 
+	Typography, 
+	Grid, 
+	Card, 
+	CardMedia, 
+	CardContent, 
+	FormControl, 
+	RadioGroup, 
+	FormControlLabel, 
+	Radio,
 	Button,
-} from '@mui/material'
-import img1 from '@/assets/modalMedia/A1/unit-1/exercise2/1.png'
-import img2 from '@/assets/modalMedia/A1/unit-1/exercise2/2.png'
-import img3 from '@/assets/modalMedia/A1/unit-1/exercise2/3.png'
-import img4 from '@/assets/modalMedia/A1/unit-1/exercise2/4.png'
-import img5 from '@/assets/modalMedia/A1/unit-1/exercise2/5.png'
+	useMediaQuery
+  } from '@mui/material';
+import img1 from '@/assets/modalMedia/A1/unit-1/exercise2/img1.webp'
+import img2 from '@/assets/modalMedia/A1/unit-1/exercise2/img2.webp'
+import img3 from '@/assets/modalMedia/A1/unit-1/exercise2/img3.webp'
+import img4 from '@/assets/modalMedia/A1/unit-1/exercise2/img4.webp'
+import img5 from '@/assets/modalMedia/A1/unit-1/exercise2/img5.webp'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer';
 import { useState } from 'react'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB';
 
 
 const formId = 'a1-u1-p2-e2';
@@ -41,444 +49,111 @@ export default function BasicModal({ exercise }) {
 }
 
 export function Content() {
-	const [answer, setAnswer] = useState([])
+  const greetings = [
+    {
+      image: img1,
+      text: 'Good evening',
+      options: ['Morning', 'Evening']
+    },
+    {
+      image: img2,
+      text: 'Hello, how are you?',
+      options: ['Anytime', 'Night']
+    },
+    {
+      image: img3,
+      text: 'Good afternoon, it\'s nice to see you.',
+      options: ['Afternoon', 'Anytime']
+    },
+    {
+      image: img4,
+      text: 'Have a good night, see you tomorrow.',
+      options: ['Night', 'Evening']
+    },
+    {
+      image: img5,
+      text: 'Take care, good night!',
+      options: ['Night', 'Evening']
+    }
+  ];
 
-	const changeAnswer = (index, ans) => {
-		const arrayAnswers = [...answer]
-		arrayAnswers[index] = ans
-		setAnswer(arrayAnswers)
-	}
-	return (
-		<Box
-			sx={{
-				display: 'flex',
-				flexDirection: 'column',
-				gap: '2rem',
-				paddingY: '2rem',
-			}}
-		>
-			<Typography
-				sx={{
-					fontSize: '1rem',
-					fontWeight: 400,
-					paddingLeft: '2rem',
-					lineHeight: '1.25rem',
-				}}
-			>
-				Match Greetings with intention
-			</Typography>
-			<Box
-				sx={{
-					display: 'flex',
-					flexWrap: 'wrap',
-					rowGap: '4rem',
-					columnGap: '5rem',
-					width: '100%',
-					justifyContent: 'center',
-				}}
-			>
-				<Box
-					sx={{
-						display: 'flex',
-						flexDirection: 'column',
-						alignItems: 'center',
-						gap: '1rem',
-					}}
-				>
-					<Box
-						sx={{
-							display: 'flex',
-							flexDirection: 'column',
-							alignItems: 'center',
-							gap: '1rem',
-						}}
-					>
-						<img
-							style={{ width: '8.75rem', height: '5.625rem' }}
-							src={img1}
-							alt=''
-						/>
-						<Typography
-							sx={{
-								fontSize: '16px',
-								fontWeight: 400,
-								lineHeight: '1.25rem',
-								height: '2.5rem',
-							}}
-						>
-							<b>1.</b> Good Evening
-						</Typography>
-					</Box>
-					<input
-						style={{
-							maxWidth: '8.375rem',
-							height: '1.8125rem',
-							borderRadius: '1.25rem',
-							display: 'flex',
-							textAlign: 'center',
-							border: '1px solid black',
-						}}
-						value={answer[0] || ''}
-						type='text'
-						disabled
-					/>
-					<Box sx={{ display: 'flex', gap: '1rem' }}>
-						<Button
-							variant='text'
-							onClick={() => {
-								changeAnswer(0, 'Morning')
-							}}
-							sx={{
-								fontSize: '16px',
-								fontWeight: 700,
-								bgcolor: 'white',
-								boxShadow: 'none',
-								color: answer[0] == 'Morning' ? 'blue' : 'black',
-								height: '1.25rem',
-							}}
-						>
-							Morning
-						</Button>
-						<Button
-							variant='text'
-							onClick={() => {
-								changeAnswer(0, 'Evening')
-							}}
-							sx={{
-								fontSize: '16px',
-								fontWeight: 700,
-								bgcolor: 'white',
-								boxShadow: 'none',
-								color: answer[0] == 'Evening' ? 'blue' : 'black',
-								height: '1.25rem',
-							}}
-						>
-							Evening
-						</Button>
-					</Box>
-				</Box>
-				<Box
-					sx={{
-						display: 'flex',
-						flexDirection: 'column',
-						alignItems: 'center',
-						gap: '1rem',
-					}}
-				>
-					<Box
-						sx={{
-							display: 'flex',
-							flexDirection: 'column',
-							alignItems: 'center',
-							gap: '1rem',
-						}}
-					>
-						<img
-							style={{ width: '8.75rem', height: '5.625rem' }}
-							src={img2}
-							alt=''
-						/>
-						<Typography
-							sx={{
-								fontSize: '16px',
-								fontWeight: 400,
-								lineHeight: '1.25rem',
-								height: '2.5rem',
-							}}
-						>
-							<b>2.</b> Hello, how are you?
-						</Typography>
-					</Box>
-					<input
-						style={{
-							maxWidth: '8.375rem',
-							height: '1.8125rem',
-							borderRadius: '1.25rem',
-							display: 'flex',
-							textAlign: 'center',
-							border: '1px solid black',
-						}}
-						value={answer[1] || ''}
-						type='text'
-						disabled
-					/>
-					<Box sx={{ display: 'flex', gap: '1rem' }}>
-						<Button
-							variant='text'
-							onClick={() => {
-								changeAnswer(1, 'Anytime')
-							}}
-							sx={{
-								fontSize: '16px',
-								fontWeight: 700,
-								bgcolor: 'white',
-								boxShadow: 'none',
-								color: answer[1] == 'Anytime' ? 'blue' : 'black',
-								height: '1.25rem',
-							}}
-						>
-							Anytime
-						</Button>
-						<Button
-							variant='text'
-							onClick={() => {
-								changeAnswer(1, 'Night')
-							}}
-							sx={{
-								fontSize: '16px',
-								fontWeight: 700,
-								bgcolor: 'white',
-								boxShadow: 'none',
-								color: answer[1] == 'Night' ? 'blue' : 'black',
-								height: '1.25rem',
-							}}
-						>
-							Night
-						</Button>
-					</Box>
-				</Box>
-				<Box
-					sx={{
-						display: 'flex',
-						flexDirection: 'column',
-						alignItems: 'center',
-						gap: '1rem',
-					}}
-				>
-					<Box
-						sx={{
-							display: 'flex',
-							flexDirection: 'column',
-							alignItems: 'center',
-							gap: '1rem',
-						}}
-					>
-						<img
-							style={{ width: '8.75rem', height: '5.625rem' }}
-							src={img3}
-							alt=''
-						/>
-						<Typography
-							sx={{
-								fontSize: '16px',
-								fontWeight: 400,
-								lineHeight: '1.25rem',
-								height: '2.5rem',
-							}}
-						>
-							<b>3.</b> "Good afternoon, it’s nice to see <br />
-							you."
-						</Typography>
-					</Box>
-					<input
-						style={{
-							maxWidth: '8.375rem',
-							height: '1.8125rem',
-							borderRadius: '1.25rem',
-							display: 'flex',
-							textAlign: 'center',
-							border: '1px solid black',
-						}}
-						value={answer[2] || ''}
-						type='text'
-						disabled
-					/>
-					<Box sx={{ display: 'flex', gap: '1rem' }}>
-						<Button
-							variant='text'
-							onClick={() => {
-								changeAnswer(2, 'Afternoon')
-							}}
-							sx={{
-								fontSize: '16px',
-								fontWeight: 700,
-								bgcolor: 'white',
-								boxShadow: 'none',
-								color: answer[2] == 'Afternoon' ? 'blue' : 'black',
-								height: '1.25rem',
-							}}
-						>
-							Afternoon
-						</Button>
-						<Button
-							variant='text'
-							onClick={() => {
-								changeAnswer(2, 'Anytime')
-							}}
-							sx={{
-								fontSize: '16px',
-								fontWeight: 700,
-								bgcolor: 'white',
-								boxShadow: 'none',
-								color: answer[2] == 'Anytime' ? 'blue' : 'black',
-								height: '1.25rem',
-							}}
-						>
-							Anytime
-						</Button>
-					</Box>
-				</Box>
-				<Box
-					sx={{
-						display: 'flex',
-						flexDirection: 'column',
-						alignItems: 'center',
-						gap: '1rem',
-					}}
-				>
-					<Box
-						sx={{
-							display: 'flex',
-							flexDirection: 'column',
-							alignItems: 'center',
-							gap: '1rem',
-						}}
-					>
-						<img
-							style={{ width: '8.75rem', height: '5.625rem' }}
-							src={img4}
-							alt=''
-						/>
-						<Typography
-							sx={{
-								fontSize: '16px',
-								fontWeight: 400,
-								lineHeight: '1.25rem',
-								height: '2.5rem',
-							}}
-						>
-							<b>4.</b> "Have a good night, see <br /> you tomorrow."
-						</Typography>
-					</Box>
-					<input
-						style={{
-							maxWidth: '8.375rem',
-							height: '1.8125rem',
-							borderRadius: '1.25rem',
-							display: 'flex',
-							textAlign: 'center',
-							border: '1px solid black',
-						}}
-						value={answer[3] || ''}
-						type='text'
-						disabled
-					/>
-					<Box sx={{ display: 'flex', gap: '1rem' }}>
-						<Button
-							variant='text'
-							onClick={() => {
-								changeAnswer(3, 'Night')
-							}}
-							sx={{
-								fontSize: '16px',
-								fontWeight: 700,
-								bgcolor: 'white',
-								boxShadow: 'none',
-								color: answer[3] == 'Night' ? 'blue' : 'black',
-								height: '1.25rem',
-							}}
-						>
-							Night
-						</Button>
-						<Button
-							variant='text'
-							onClick={() => {
-								changeAnswer(3, 'Evening')
-							}}
-							sx={{
-								fontSize: '16px',
-								fontWeight: 700,
-								bgcolor: 'white',
-								boxShadow: 'none',
-								color: answer[3] == 'Evening' ? 'blue' : 'black',
-								height: '1.25rem',
-							}}
-						>
-							Evening
-						</Button>
-					</Box>
-				</Box>
-				<Box
-					sx={{
-						display: 'flex',
-						flexDirection: 'column',
-						alignItems: 'center',
-						gap: '1rem',
-					}}
-				>
-					<Box
-						sx={{
-							display: 'flex',
-							flexDirection: 'column',
-							alignItems: 'center',
-							gap: '1rem',
-						}}
-					>
-						<img
-							style={{ width: '8.75rem', height: '5.625rem' }}
-							src={img5}
-							alt=''
-						/>
-						<Typography
-							sx={{
-								fontSize: '16px',
-								fontWeight: 400,
-								lineHeight: '1.25rem',
-								height: '2.5rem',
-							}}
-						>
-							<b>5.</b> "Take care, good night!"
-						</Typography>
-					</Box>
-					<input
-						style={{
-							maxWidth: '8.375rem',
-							height: '1.8125rem',
-							borderRadius: '1.25rem',
-							display: 'flex',
-							textAlign: 'center',
-							border: '1px solid black',
-						}}
-						value={answer[4] || ''}
-						type='text'
-						disabled
-					/>
-					<Box sx={{ display: 'flex', gap: '1rem' }}>
-						<Button
-							variant='text'
-							onClick={() => {
-								changeAnswer(4, 'Night')
-							}}
-							sx={{
-								fontSize: '16px',
-								fontWeight: 700,
-								bgcolor: 'white',
-								boxShadow: 'none',
-								color: answer[4] == 'Night' ? 'blue' : 'black',
-								height: '1.25rem',
-							}}
-						>
-							Night
-						</Button>
-						<Button
-							variant='text'
-							onClick={() => {
-								changeAnswer(4, 'Evening')
-							}}
-							sx={{
-								fontSize: '16px',
-								fontWeight: 700,
-								bgcolor: 'white',
-								boxShadow: 'none',
-								color: answer[4] == 'Evening' ? 'blue' : 'black',
-								height: '1.25rem',
-							}}
-						>
-							Evening
-						</Button>
-					</Box>
-				</Box>
-			</Box>
-		</Box>
-	)
+  const [answers, setAnswers] = useState({});
+
+
+  const handleSelect = (index, option) => {
+    setAnswers({ ...answers, [index]: option });
+  };
+
+  return (
+    <FormPostToDB 
+      formId={formId}
+      exerciseNum={exerciseNum}
+      objectAnswers={answers}
+      isScrollYNeeded={true}
+    >
+      <Typography
+        fontSize={{ xs: '1.5rem', sm: '2.5rem', md: '16px' }}
+        fontWeight={500}
+        align="flex-start"
+      >
+        Match Greetings with intention
+      </Typography>
+      <Box sx={{ padding: 'unset' }}>
+        <form>
+          <Grid
+            container
+            spacing={2}
+            justifyContent="space-around"
+			padding={'unset'}
+          >
+            {greetings.map((greeting, index) => (
+              <Grid
+                item
+                xs={12}
+                sm={6}
+                md={5}
+                key={index}
+              >
+                <Card sx={{ textAlign: 'center', borderColor: 'black' }}>
+                  <img
+                    width="xs:100%"
+                    height="xs:100%"
+                    src={greeting.image}
+                    alt={greeting.text}
+                  />
+                  <CardContent>
+                    <Typography gutterBottom variant="subtitle1">
+                      {`${index + 1}. ${greeting.text}`}
+                    </Typography>
+                    {greeting.options.map((option) => (
+                      <Box
+                        key={option}
+                        onClick={() => handleSelect(index, option)}
+                        sx={{
+                          flex: 1,
+                          padding: '10px',
+                          cursor: 'pointer',
+                          textAlign: 'center',
+                          color:
+                            answers[index] === option ? 'blue' : 'inherit',
+                          fontWeight:
+                            answers[index] === option ? 'bold' : 'normal',
+                          '&:hover': {
+                            color: 'blue',
+                          },
+                        }}
+                      >
+                        {option}
+                      </Box>
+                    ))}
+                  </CardContent>
+                </Card>
+              </Grid>
+            ))}
+          </Grid>
+        </form>
+      </Box>
+      </FormPostToDB>
+  );
 }
+
