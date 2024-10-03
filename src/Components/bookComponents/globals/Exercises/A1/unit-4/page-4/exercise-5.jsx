@@ -76,11 +76,11 @@ export function Content() {
                 formId={formId}
                 objectAnswers={answer}
                 exerciseNum={exerciseNum}
+                isScrollYNeeded={true}
             >
                 <Stack
                     direction='column'
                     sx={{
-                        width: '80%',
                         alignItems: 'center',
                         alignSelf: 'center',
                         gap: '2rem',
