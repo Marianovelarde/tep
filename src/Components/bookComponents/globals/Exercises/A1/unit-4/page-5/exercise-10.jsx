@@ -54,7 +54,7 @@ export function Content() {
 	return (
 		<Box sx={{ overflow: 'hidden', padding: isSmallScreen ? '0' : '1rem' }}>
 			<FormPostToDB
-				sx={{ overflow: 'hidden' }}
+				isScrollYNeeded={false}
 				formId={formId}
 				objectAnswers={answers}
 				exerciseNum={exerciseNum}
