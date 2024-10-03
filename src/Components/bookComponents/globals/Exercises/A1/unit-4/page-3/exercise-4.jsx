@@ -36,47 +36,48 @@ export default function BasicModal({ exercise }) {
 
 export function Content() {
 	return (
-        <Stack sx={ModalStyle.stackContainerScroll}>
-		<Box sx={{display: 'flex', flexDirection: 'column', gap: '2rem', paddingTop: '1rem', paddingBottom: '2rem' }}>
-			<Typography sx={{ fontSize: '16px', fontWeight: 400, paddingLeft: '2rem', width: '100%' }}>
-				Listen and repeat sentences, focusing on stressing the key word. (e.g, 'I cook dinner every nigth')
-			</Typography>
-			<Box sx={{display:'flex',flexDirection:'column',alignItems:'center', justifyContent:'center' , gap:'5rem'}}>
-				<Box sx={{display:'flex',gap:'6rem'}}>
-					<Box sx={{display:'flex',flexDirection:'column',gap:'3rem',width:'19.25rem'}}>
-                        <img style={{width:'55%',height:'6rem'}} src={img1} alt="exercise 4" />
-						<audio controls style={{width:'100%',height:'3.25rem'}} src=""></audio>
-						<Box sx={{display:'flex',justifyContent:'space-between',alignItems:'end'}}>
-							<Typography sx={{fontWeight: 400,fontSize:'15px',height:'1.125rem'}}>
-								1. 'We always go to the park on Sundays':
-							</Typography>
+		<Stack>
+			<Box sx={ModalStyle.stackContainerScroll}>
+				<Typography sx={{ fontSize: '15px', fontWeight: 400, padding: '.8rem' }}>
+					 Listen and repeat sentences, focusing on stressing the key words(e,g, 'I cook dinner, every night').
+				</Typography>
+				<Box display={'flex'} justifyContent={'center'} paddingY={'2rem'}>
+					<Box >
+						<Box>
+							<img style={{ width: '100%',height: '6rem', align:'center' }} src={img1} alt="exercise 4" />
+							<audio controls style={{ width: '100%', height: '3.25rem' }} src=""></audio>
+							<Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'end' }}>
+								<Typography sx={{ fontWeight: 600, fontSize: '15px', height: '1.125rem', padding:'.5rem' }}>
+									1. 'We always go to the park on Sundays':
+								</Typography>
+							</Box>
 						</Box>
-					</Box>
-					<Box sx={{display:'flex',flexDirection:'column', alignItems:'center', justifyContent:'center' ,gap:'3rem',width:'19.25rem'}}>
-                        <img style={{width:'55%',height:'6rem'}} src={img2} alt="exercise 4" />
-						<audio controls style={{width:'100%',height:'3.25rem'}} src=""></audio>
-						<Box sx={{display:'flex',justifyContent:'space-between',alignItems:'end'}}>
-							<Typography sx={{fontWeight:400,fontSize:'15px',height:'1.125rem'}}>
-								2. 'She reads a book before bedtime every night'
-							</Typography>
-						</Box>
-					</Box>
-				</Box>
-				<Box sx={{display:'flex',gap:'6rem'}}>
-					<Box sx={{display:'flex',flexDirection:'column',alignItems:'center', justifyContent:'center' ,gap:'3rem',width:'19.25rem'}}>
-                        <img style={{width:'55%',height:'6rem'}} src={img3} alt="exercise 4" />
-						<audio controls style={{width:'100%',height:'3.25rem'}} src=""></audio>
-						<Box sx={{display:'flex',justifyContent:'space-between',alignItems:'end'}}>
-							<Typography sx={{fontWeight:400,fontSize:'15px',height:'1.125rem'}}>
-								3. 'he buys fresh fruit from the market each morning'
-							</Typography>
+						<Box>
+							<Box>
+								<img style={{ width: '100%', height: '6rem', align:'center' }} src={img2} alt="exercise 4" />
+								<audio controls style={{ width: '100%', height: '3.25rem' }} src=""></audio>
+								<Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'end' }}>
+									<Typography sx={{ fontWeight: 600, fontSize: '15px', height: '1.125rem', padding:'.5rem' }}>
+										2. 'She reads a book before bedtime every night'
+									</Typography>
+								</Box>
+							</Box>
+							<Box>
+								<Box>
+									<img style={{ width: '100%', height: '6rem', align:'center' }} src={img3} alt="exercise 4" />
+									<audio controls style={{ width: '100%', height: '3.25rem' }} src=""></audio>
+									<Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'end' }}>
+										<Typography sx={{ fontWeight: 600, fontSize: '15px', height: '1.125rem', padding:'.5rem' }}>
+											3. 'he buys fresh fruit from the market each morning'
+										</Typography>
+									</Box>
+								</Box>
+							</Box>
 						</Box>
 					</Box>
 				</Box>
 			</Box>
-
-
-		</Box>
-        </Stack>
+		</Stack>
 	)
 }
+
