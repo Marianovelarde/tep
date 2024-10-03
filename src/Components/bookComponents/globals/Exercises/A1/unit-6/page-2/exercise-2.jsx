@@ -1,6 +1,10 @@
 import { useState } from 'react'
-import styles from './exercise.module.css'
+import { Stack, TextField, useMediaQuery } from '@mui/material'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import { ModalStyle } from '../../../ModalStyle'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
+import useInput from '../../../useInput'
 
 const formId = 'a1-u6-p2-e2'
 const exerciseNum = 2
@@ -26,44 +30,83 @@ export default function BasicModal({ exercise }) {
 }
 
 const Content = () => {
-	return (
-		<div className={styles.container}>
-			<p className={styles.instructions}>
-				Write sentences in the present simple about different jobs:
-			</p>
-			<div className={styles.main}>
-				<form className={styles.main}>
-					{items.map((item, index) => (
-						<Item
-							number={index + 1}
-							text={item.text}
-							urlImage={item.urlImage}
-							key={index}
-							focus={index === 0}
-						/>
-					))}
-				</form>
-			</div>
-		</div>
-	)
-}
-const Item = ({ number, text, focus, urlImage }) => {
-	return (
-		<div className={styles.item}>
-			<div className={styles.textAndInput}>
-				<strong className={styles.number}>{number}. </strong>
-				<p>{text[0]}</p>
-				<input required autoFocus={focus} className={styles.input} />
-				<p>{text[1]}</p>
-			</div>
-			<div className={styles.imageContainer}>
-				<img src={`/modals/unit-6/${urlImage}`} alt='' />
-			</div>
-		</div>
-	)
-}
+	const questions = {
+		1: { text: 'A teacher.(teach). students.', image: 'p2-teach.png' },
+		2: { text: 'A chef.(cook). food in a restaurant.', image: 'p2-cook.png' },
+	}
 
-const items = [
-	{ text: ['A teacher', '(teach) students.'], urlImage: 'p2-teach.png' },
-	{ text: ['A chef', '(cook) food in a restaurant'], urlImage: 'p2-cook.png' },
-]
+	const answersList = {
+		1: '',
+		2: '',
+	}
+
+	const [answers, changeAnswers] = useInput({ answersList })
+	const isSmallScreen = useMediaQuery((theme) => theme.breakpoints.down('sm'))
+
+	return (
+		<>
+			<Stack>
+				<ParagraphModal>
+					Write sentences in the present simple about different jobs:
+				</ParagraphModal>
+				<FormPostToDB
+					formId={formId}
+					objectAnswers={answers}
+					exerciseNum={exerciseNum}
+				>
+					<Stack sx={{ marginTop: '1rem', gap: '1rem' }}>
+						{Object.keys(questions).map((key) => {
+							const question = questions[key]
+							return (
+								<Stack
+									key={key}
+									direction='row'
+									alignItems='center'
+									justifyContent='space-around'
+									spacing={1}
+								>
+									{/* Pregunta */}
+									<ParagraphModal sx={{ flexGrow: 1 }}>
+										<span style={ModalStyle.textBold}>{key}. </span>
+										{question.text.split('.')[0]}
+										<TextField
+											id={`standard-basic-${key}`}
+											variant='standard'
+											size='small'
+											sx={{
+												marginX: '0.5rem',
+												width: isSmallScreen ? '60px' : '70px',
+												'& .MuiInputBase-input': {
+													padding: '2px 4px',
+													fontSize: '0.75rem',
+												},
+											}}
+											onChange={(event) =>
+												changeAnswers(key, event.target.value)
+											}
+										/>
+										<span style={ModalStyle.textBold}>
+											{question.text.split('.')[1]}
+										</span>
+										{question.text.split('.')[2]}
+									</ParagraphModal>
+
+									{/* Imagen */}
+									<img
+										src={`/modals/unit-6/${question.image}`}
+										alt={`Image for question ${key}`}
+										style={{
+											width: isSmallScreen ? '80px' : '6rem',
+											height: 'auto',
+											marginRight: isSmallScreen ? '0' : '17rem',
+										}}
+									/>
+								</Stack>
+							)
+						})}
+					</Stack>
+				</FormPostToDB>
+			</Stack>
+		</>
+	)
+}
