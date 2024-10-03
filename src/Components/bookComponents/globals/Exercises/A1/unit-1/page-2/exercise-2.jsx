@@ -4,15 +4,7 @@ import {
 	Typography, 
 	Grid, 
 	Card, 
-	CardMedia, 
-	CardContent, 
-	FormControl, 
-	RadioGroup, 
-	FormControlLabel, 
-	Radio,
-	Button,
-	useMediaQuery
-  } from '@mui/material';
+	CardContent,} from '@mui/material';
 import img1 from '@/assets/modalMedia/A1/unit-1/exercise2/img1.webp'
 import img2 from '@/assets/modalMedia/A1/unit-1/exercise2/img2.webp'
 import img3 from '@/assets/modalMedia/A1/unit-1/exercise2/img3.webp'
