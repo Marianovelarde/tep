@@ -1,7 +1,7 @@
 import Box from '@mui/material/Box'
 import * as React from 'react'
-import ModalContainer from '@/Components/ModalExercises/ModalContainer';
-import { Typography, Button } from '@mui/material'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import { Typography, useMediaQuery } from '@mui/material'
 import img1 from '@/assets/modalMedia/A1/unit-1/exercise6/1.png'
 import img2 from '@/assets/modalMedia/A1/unit-1/exercise6/2.png'
 import img3 from '@/assets/modalMedia/A1/unit-1/exercise6/3.png'
@@ -13,213 +13,187 @@ import img8 from '@/assets/modalMedia/A1/unit-1/exercise6/8.png'
 import img9 from '@/assets/modalMedia/A1/unit-1/exercise6/9.png'
 import img10 from '@/assets/modalMedia/A1/unit-1/exercise6/10.png'
 import { useState } from 'react'
-
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 
 const formId = 'a1-u1-p3-e6'
 const exerciseNum = 6
 const exerciseTitle = '6.- Nationalities and countries'
 
 export default function BasicModal({ exercise }) {
-	// ESTO ES UN EJEMPLO
 	const [open, setOpen] = React.useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
 	return (
 		<ModalContainer
-            open={open}
-            handleClick={handleClick}
-            handleClose={handleClose}
-            exercise={exercise}
-            exerciseTitle={exerciseTitle}
-            Content={Content}
-            formId={formId}
-            exerciseNum={exerciseNum}
-            sx={{ overflow: 'hidden' }}
-        />
+			open={open}
+			handleClick={handleClick}
+			handleClose={handleClose}
+			exercise={exercise}
+			exerciseTitle={exerciseTitle}
+			Content={Content}
+			formId={formId}
+			exerciseNum={exerciseNum}
+			sx={{ overflow: 'hidden' }}
+		/>
 	)
 }
 
 export function Content() {
+	const countries = [
+		{
+			image: img1,
+			text: 'Japan',
+			options: ['Japanese', 'Chinese'],
+		},
+		{
+			image: img2,
+			text: 'Brazil',
+			options: ['Brazilian', 'Argentinean'],
+		},
+		{
+			image: img3,
+			text: 'Canada',
+			options: ['Canadian', 'American'],
+		},
+		{
+			image: img4,
+			text: 'France',
+			options: ['French', 'Spanish'],
+		},
+		{
+			image: img5,
+			text: 'India',
+			options: ['indian', 'indonesian'],
+		},
+		{
+			image: img6,
+			text: 'Egypt',
+			options: ['Egyptian', 'Ethiopian'],
+		},
+		{
+			image: img7,
+			text: 'Australia',
+			options: ['Australian', 'Austrian'],
+		},
+		{
+			image: img8,
+			text: 'Russia',
+			options: ['Russian', 'Romanian'],
+		},
+		{
+			image: img9,
+			text: 'Italy',
+			options: ['Italian', 'Irish'],
+		},
+		{
+			image: img10,
+			text: 'Kenya',
+			options: ['Kenyan', 'Korean'],
+		},
+	]
 
-	const [answer, setAnswer] = useState([])
+	const [answers, setAnswers] = useState({})
 
-	const changeAnswer = (index, ans) => {
-		const arrayAnswers = [...answer]
-		arrayAnswers[index] = ans
-		setAnswer(arrayAnswers)
+	const isMobile = useMediaQuery((theme) => theme.breakpoints.down('sm'))
+	const handleSelect = (index, option) => {
+		setAnswers({ ...answers, [index]: option })
 	}
+
 	return (
-		<Box sx={{ display: 'flex', flexDirection: 'column', paddingLeft: '2rem', gap: '2rem', paddingTop: '1rem', paddingBottom: '2rem' }}>
-			<Typography sx={{ fontSize: '16px', fontWeight: 400 }}>
-				Vocabulary Exercise: underline the correct adjective according to the country given
-			</Typography>
-			<Box sx={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}>
-				<Box sx={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-					<Box sx={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-						<img style={{ width: '3.5rem', height: '2.25rem' }} src={img1} alt="" />
-						<Box sx={{ display: 'flex', alignItems: 'center' }}>
-							<Typography sx={{ fontWeight: 400 }}>
-								<b>1.</b> Japan - <b>(</b>
-							</Typography>
-							<Button variant='text' onClick={() => { changeAnswer(0, 'Japanese') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[0] == 'Japanese' ? 'blue' : 'black' }}>
-								Japanese
-							</Button>
-							<Typography sx={{ fontWeight: 700 }}>/</Typography>
-							<Button variant='text' onClick={() => { changeAnswer(0, 'Chinese') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[0] == 'Chinese' ? 'blue' : 'black' }}>
-								Chinese
-							</Button>
-							<Typography sx={{ fontWeight: 700 }}>)</Typography>
+		<FormPostToDB
+			formId={formId}
+			exerciseNum={exerciseNum}
+			objectAnswers={answers}
+			isScrollYNeeded={true}
+		>
+			<Box
+				sx={{
+					display: 'flex',
+					flexDirection: 'column',
+					justifyContent: 'center',
+					alignItems: 'center',
+					height: 'auto',
+					gap: '2rem',
+				}}
+			>
+				<Typography
+					fontSize={isMobile ? '12px' : '16px'}
+					fontWeight={500}
+					align='flex-start'
+				>
+					Vocabulary Exercise: underline the correct adjective according to the
+					country given.
+				</Typography>
+
+				<Box
+					sx={{
+						display: 'flex',
+						flexDirection: 'column',
+						gap: '1.5rem',
+					}}
+				>
+					{countries.map((country, index) => (
+						<Box
+							key={index}
+							sx={{
+								display: 'flex',
+								flexDirection: 'row',
+								alignItems: 'center',
+								justifyContent: 'space-between',
+								gap: '1rem',
+								width: '100%',
+								maxWidth: '500px',
+								flexWrap: 'wrap',
+							}}
+						>
+							<Box sx={{ flexShrink: 0 }}>
+								<img
+									width={isMobile ? '50%' : '90px'}
+									height='auto'
+									src={country.image}
+									alt={country.text}
+								/>
+							</Box>
+
+							<Box sx={{ flexGrow: 1 }}>
+								<Typography gutterBottom variant='subtitle1'>
+									{`${index + 1}. ${country.text}`}
+								</Typography>
+							</Box>
+
+							<Box
+								sx={{
+									display: 'flex',
+									alignItems: 'center',
+									gap: '0.5rem',
+									fontSize: '14px',
+								}}
+							>
+								{country.options.map((option, optionIndex) => (
+									<Box
+										key={option}
+										onClick={() => handleSelect(index, option)}
+										sx={{
+											padding: '10px',
+											cursor: 'pointer',
+											textAlign: 'center',
+											color: answers[index] === option ? 'blue' : 'inherit',
+											fontWeight: answers[index] === option ? 'bold' : 'normal',
+											fontSize: '0.9rem',
+											'&:hover': {
+												color: 'blue',
+											},
+										}}
+									>
+										{option}
+										{optionIndex === 0 && ' / '}
+									</Box>
+								))}
+							</Box>
 						</Box>
-					</Box>
-					<Box sx={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-						<img style={{ width: '3.5rem', height: '2.25rem' }} src={img2} alt="" />
-						<Box sx={{ display: 'flex', alignItems: 'center' }}>
-							<Typography sx={{ fontWeight: 400 }}>
-								<b>2.</b> Brazil - <b>(</b>
-							</Typography>
-							<Button variant='text' onClick={() => { changeAnswer(1, 'Brazilian') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[1] == 'Brazilian' ? 'blue' : 'black' }}>
-								Brazilian
-							</Button>
-							<Typography sx={{ fontWeight: 700 }}>/</Typography>
-							<Button variant='text' onClick={() => { changeAnswer(1, 'Argentinean') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[1] == 'Argentinean' ? 'blue' : 'black' }}>
-								Argentinean
-							</Button>
-							<Typography sx={{ fontWeight: 700 }}>)</Typography>
-						</Box>
-					</Box>
-					<Box sx={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-						<img style={{ width: '3.5rem', height: '2.25rem' }} src={img3} alt="" />
-						<Box sx={{ display: 'flex', alignItems: 'center' }}>
-							<Typography sx={{ fontWeight: 400 }}>
-								<b>3.</b> Canada - <b>(</b>
-							</Typography>
-							<Button variant='text' onClick={() => { changeAnswer(2, 'Canadian') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[2] == 'Canadian' ? 'blue' : 'black' }}>
-								Canadian
-							</Button>
-							<Typography sx={{ fontWeight: 700 }}>/</Typography>
-							<Button variant='text' onClick={() => { changeAnswer(2, 'American') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[2] == 'American' ? 'blue' : 'black' }}>
-								American
-							</Button>
-							<Typography sx={{ fontWeight: 700 }}>)</Typography>
-						</Box>
-					</Box>
-					<Box sx={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-						<img style={{ width: '3.5rem', height: '2.25rem' }} src={img4} alt="" />
-						<Box sx={{ display: 'flex', alignItems: 'center' }}>
-							<Typography sx={{ fontWeight: 400 }}>
-								<b>4.</b> France - <b>(</b>
-							</Typography>
-							<Button variant='text' onClick={() => { changeAnswer(3, 'French') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[3] == 'French' ? 'blue' : 'black' }}>
-								French
-							</Button>
-							<Typography sx={{ fontWeight: 700 }}>/</Typography>
-							<Button variant='text' onClick={() => { changeAnswer(3, 'Spanish') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[3] == 'Spanish' ? 'blue' : 'black' }}>
-								Spanish
-							</Button>
-							<Typography sx={{ fontWeight: 700 }}>)</Typography>
-						</Box>
-					</Box>
-					<Box sx={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-						<img style={{ width: '3.5rem', height: '2.25rem' }} src={img5} alt="" />
-						<Box sx={{ display: 'flex', alignItems: 'center' }}>
-							<Typography sx={{ fontWeight: 400 }}>
-								<b>5.</b> India - <b>(</b>
-							</Typography>
-							<Button variant='text' onClick={() => { changeAnswer(4, 'Indian') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[4] == 'Indian' ? 'blue' : 'black' }}>
-								Indian
-							</Button>
-							<Typography sx={{ fontWeight: 700 }}>/</Typography>
-							<Button variant='text' onClick={() => { changeAnswer(4, 'Indonesian') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[4] == 'Indonesian' ? 'blue' : 'black' }}>
-								Indonesian
-							</Button>
-							<Typography sx={{ fontWeight: 700 }}>)</Typography>
-						</Box>
-					</Box>
-				</Box>
-				<Box sx={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-					<Box sx={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-						<img style={{ width: '3.5rem', height: '2.25rem' }} src={img6} alt="" />
-						<Box sx={{ display: 'flex', alignItems: 'center' }}>
-							<Typography sx={{ fontWeight: 400 }}>
-								<b>6.</b> Egypt - <b>(</b>
-							</Typography>
-							<Button variant='text' onClick={() => { changeAnswer(5, 'Egyptian') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[5] == 'Egyptian' ? 'blue' : 'black' }}>
-								Egyptian
-							</Button>
-							<Typography sx={{ fontWeight: 700 }}>/</Typography>
-							<Button variant='text' onClick={() => { changeAnswer(5, 'Ethiopian') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[5] == 'Ethiopian' ? 'blue' : 'black' }}>
-								Ethiopian
-							</Button>
-							<Typography sx={{ fontWeight: 700 }}>)</Typography>
-						</Box>
-					</Box>
-					<Box sx={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-						<img style={{ width: '3.5rem', height: '2.25rem' }} src={img7} alt="" />
-						<Box sx={{ display: 'flex', alignItems: 'center' }}>
-							<Typography sx={{ fontWeight: 400 }}>
-								<b>7.</b> Australia - <b>(</b>
-							</Typography>
-							<Button variant='text' onClick={() => { changeAnswer(6, 'Australian') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[6] == 'Australian' ? 'blue' : 'black' }}>
-								Australian
-							</Button>
-							<Typography sx={{ fontWeight: 700 }}>/</Typography>
-							<Button variant='text' onClick={() => { changeAnswer(6, 'Austrian') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[6] == 'Austrian' ? 'blue' : 'black' }}>
-								Austrian
-							</Button>
-							<Typography sx={{ fontWeight: 700 }}>)</Typography>
-						</Box>
-					</Box>
-					<Box sx={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-						<img style={{ width: '3.5rem', height: '2.25rem' }} src={img8} alt="" />
-						<Box sx={{ display: 'flex', alignItems: 'center' }}>
-							<Typography sx={{ fontWeight: 400 }}>
-								<b>8.</b> Russia - <b>(</b>
-							</Typography>
-							<Button variant='text' onClick={() => { changeAnswer(7, 'Russian') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[7] == 'Russian' ? 'blue' : 'black' }}>
-								Russian
-							</Button>
-							<Typography sx={{ fontWeight: 700 }}>/</Typography>
-							<Button variant='text' onClick={() => { changeAnswer(7, 'Romanian') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[7] == 'Romanian' ? 'blue' : 'black' }}>
-								Romanian
-							</Button>
-							<Typography sx={{ fontWeight: 700 }}>)</Typography>
-						</Box>
-					</Box>
-					<Box sx={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-						<img style={{ width: '3.5rem', height: '2.25rem' }} src={img9} alt="" />
-						<Box sx={{ display: 'flex', alignItems: 'center' }}>
-							<Typography sx={{ fontWeight: 400 }}>
-								<b>9.</b> Italy - <b>(</b>
-							</Typography>
-							<Button variant='text' onClick={() => { changeAnswer(8, 'Italian') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[8] == 'Italian' ? 'blue' : 'black' }}>
-								Italian
-							</Button>
-							<Typography sx={{ fontWeight: 700 }}>/</Typography>
-							<Button variant='text' onClick={() => { changeAnswer(8, 'Irish') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[8] == 'Irish' ? 'blue' : 'black' }}>
-								Irish
-							</Button>
-							<Typography sx={{ fontWeight: 700 }}>)</Typography>
-						</Box>
-					</Box>
-					<Box sx={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-						<img style={{ width: '3.5rem', height: '2.25rem' }} src={img10} alt="" />
-						<Box sx={{ display: 'flex', alignItems: 'center' }}>
-							<Typography sx={{ fontWeight: 400 }}>
-								<b>10.</b> Kenya - <b>(</b>
-							</Typography>
-							<Button variant='text' onClick={() => { changeAnswer(9, 'Kenyan') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[9] == 'Kenyan' ? 'blue' : 'black' }}>
-								Kenyan
-							</Button>
-							<Typography sx={{ fontWeight: 700 }}>/</Typography>
-							<Button variant='text' onClick={() => { changeAnswer(9, 'Korean') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[9] == 'Korean' ? 'blue' : 'black' }}>
-								Korean
-							</Button>
-							<Typography sx={{ fontWeight: 700 }}>)</Typography>
-						</Box>
-					</Box>
+					))}
 				</Box>
 			</Box>
-
-		</Box>
+		</FormPostToDB>
 	)
 }
