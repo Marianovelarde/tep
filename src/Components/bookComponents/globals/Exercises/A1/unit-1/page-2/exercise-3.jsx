@@ -1,6 +1,6 @@
 import Box from '@mui/material/Box'
 import * as React from 'react'
-import {  Typography, Button } from '@mui/material'
+import { Typography, Button, useMediaQuery } from '@mui/material'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer';
 import { useState } from 'react'
 import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB';
@@ -16,99 +16,99 @@ export default function BasicModal({ exercise }) {
 	const handleClick = () => setOpen(true)
 	return (
 		<ModalContainer
-            open={open}
-            handleClick={handleClick}
-            handleClose={handleClose}
-            exercise={exercise}
-            exerciseTitle={exerciseTitle}
-            Content={Content}
-            formId={formId}
-            exerciseNum={exerciseNum}
-        />
+			open={open}
+			handleClick={handleClick}
+			handleClose={handleClose}
+			exercise={exercise}
+			exerciseTitle={exerciseTitle}
+			Content={Content}
+			formId={formId}
+			exerciseNum={exerciseNum}
+		/>
 	)
 }
 
 export function Content() {
-
-	const [answer, setAnswer] = useState({})
+	const questions = [
+		{ text: 'Hi there! How are you doing?', index: 1 },
+		{ text: 'Good evening, Professor Smith. May i enter?', index: 2 },
+		{ text: 'Sup? Anything fun happening tonight?', index: 3 },
+		{ text: 'Hey, buddy! Long time no see!', index: 4 }
+	]
+		
+	const [answer, setAnswer] = useState({});
 
 	const changeAnswer = (index, ans) => {
-		const arrayAnswers = {...answer}
-		arrayAnswers[index] = ans
-		setAnswer(arrayAnswers)
-	}
+		setAnswer({ ...answer, [index]: ans });
+	};
+	
+	const isMobile = useMediaQuery((theme) => theme.breakpoints.down('sm'));
+
 	return (
 		<FormPostToDB
 			formId={formId}
 			exerciseNum={exerciseNum}
 			objectAnswers={answer}
-			isScrollYNeeded={false}>
-			
-		<Box sx={{ display: 'flex', flexDirection: 'column', gap: '2rem',paddingY:'2rem'}}>
-			<Typography sx={{ fontSize: '1rem', fontWeight: 400, paddingLeft: '2rem',lineHeight:'1.25rem' }}>
-				Formal vs. Informal Address
-			</Typography>
-			<Box sx={{ display: 'flex',flexDirection:'column',height:'12.5rem',justifyContent:'space-between',paddingLeft:'2rem',alignItems:'start' }}>
-				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'2rem' }}>
-					<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}><b>1.</b> "Hi there! How are you doing?"</Typography>
-					<Box sx={{ display: 'flex', alignItems: 'center' }}>
-						<Typography>(</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(1, 'Informal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[1]=='Informal' ? 'blue': 'black' }}>
-							Informal
-						</Button>
-						<Typography>/</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(1, 'Formal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', height: '1.25rem', color: answer[1]=='Formal' ? 'blue' : 'black' }}>
-							Formal
-						</Button>
-						<Typography>)</Typography>
-					</Box>
+			isScrollYNeeded={true}
+		>
+			<Box sx={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+				<Typography sx={{ fontSize: { xs: '0.875rem', sm: '1rem' }, fontWeight: 400, paddingLeft: '2rem', lineHeight: '1.25rem' }}>
+					Formal vs. Informal Address
+				</Typography>
+				<Box sx={{ display: 'flex', flexDirection: 'column', gap: '2rem', paddingLeft: '2rem', alignItems: 'start' }}>
+					{questions.map(({ text, index }) => (
+						<Box
+							key={index}
+							sx={{
+								display: 'flex',
+								flexDirection: isMobile ? 'column' : 'row',
+								justifyContent: 'space-between',
+								alignContent: isMobile ? 'start' : 'center',
+								alignItems: 'center',
+								gap: '2rem',
+								width: '100%',
+							}}
+						>
+							<Typography sx={{ fontWeight: 400, fontSize: { xs: '0.875rem', sm: '1rem' }, width: isMobile ? '100%' : '24.75rem' }}>
+								<b>{index}.</b> {text}
+							</Typography>
+							<Box sx={{ display: 'flex', alignItems: 'center' }}>
+								<Typography>(</Typography>
+								<Button
+									variant='text'
+									onClick={() => changeAnswer(index, 'Informal')}
+									sx={{
+										fontSize: '16px',
+										fontWeight: 700,
+										bgcolor: 'white',
+										boxShadow: 'none',
+										height: '1.25rem',
+										color: answer[index] === 'Informal' ? 'blue' : 'black',
+									}}
+								>
+									Informal
+								</Button>
+								<Typography>/</Typography>
+								<Button
+									variant='text'
+									onClick={() => changeAnswer(index, 'Formal')}
+									sx={{
+										fontSize: '16px',
+										fontWeight: 700,
+										bgcolor: 'white',
+										boxShadow: 'none',
+										height: '1.25rem',
+										color: answer[index] === 'Formal' ? 'blue' : 'black',
+									}}
+								>
+									Formal
+								</Button>
+								<Typography>)</Typography>
+							</Box>
+						</Box>
+					))}
 				</Box>
-				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'2rem' }}>
-					<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}><b>2.</b> "Good evening, Professor Smith. May I enter?"</Typography>
-					<Box sx={{ display: 'flex', alignItems: 'center' }}>
-						<Typography>(</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(2, 'Informal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[2]=='Informal' ? 'blue': 'black', height: '1.25rem' }}>
-							Informal
-						</Button>
-						<Typography>/</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(2, 'Formal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[2]=='Formal' ? 'blue': 'black', height: '1.25rem' }}>
-							Formal
-						</Button>
-						<Typography>)</Typography>
-					</Box>
-				</Box>
-				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'2rem' }}>
-					<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}><b>3.</b>  "Sup? Anything fun happening tonight?"</Typography>
-					<Box sx={{ display: 'flex', alignItems: 'center' }}>
-						<Typography>(</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(3, 'Informal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[3]=='Informal' ? 'blue': 'black', height: '1.25rem' }}>
-							Informal
-						</Button>
-						<Typography>/</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(3, 'Formal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[3]=='Formal' ? 'blue': 'black', height: '1.25rem' }}>
-							Formal
-						</Button>
-						<Typography>)</Typography>
-					</Box>
-				</Box>
-				<Box sx={{ display: 'flex', justifyContent: 'space-between',gap:'2rem' }}>
-					<Typography sx={{fontWeight:400,fontSize:'1rem',width:'24.75rem'}}><b>4.</b> "Hey, buddy! Long time no see!"</Typography>
-					<Box sx={{ display: 'flex', alignItems: 'center' }}>
-						<Typography>(</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(4, 'Informal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[4]=='Informal' ? 'blue': 'black', height: '1.25rem' }}>
-							Informal
-						</Button>
-						<Typography>/</Typography>
-						<Button variant='text' onClick={() => { changeAnswer(4, 'Formal') }} sx={{ fontSize: '16px', fontWeight: 700, bgcolor: 'white', boxShadow: 'none', color: answer[4]=='Formal' ? 'blue': 'black', height: '1.25rem' }}>
-							Formal
-						</Button>
-						<Typography>)</Typography>
-					</Box>
-				</Box>
-			</Box>                      
-
-
-		</Box>
+			</Box>
 		</FormPostToDB>
-	)
+	);
 }
