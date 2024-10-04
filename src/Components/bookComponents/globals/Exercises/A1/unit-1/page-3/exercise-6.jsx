@@ -134,7 +134,7 @@ export function Content() {
 				>
 					{countries.map((country, index) => (
 						<Box
-							key={index}
+							key={index + 1}
 							sx={{
 								display: 'flex',
 								flexDirection: 'row',
@@ -172,13 +172,13 @@ export function Content() {
 								{country.options.map((option, optionIndex) => (
 									<Box
 										key={option}
-										onClick={() => handleSelect(index, option)}
+										onClick={() => handleSelect(index + 1, option)}
 										sx={{
 											padding: '10px',
 											cursor: 'pointer',
 											textAlign: 'center',
-											color: answers[index] === option ? 'blue' : 'inherit',
-											fontWeight: answers[index] === option ? 'bold' : 'normal',
+											color: answers[index + 1] === option ? 'blue' : 'inherit',
+											fontWeight: answers[index + 1] === option ? 'bold' : 'normal',
 											fontSize: '0.9rem',
 											'&:hover': {
 												color: 'blue',
