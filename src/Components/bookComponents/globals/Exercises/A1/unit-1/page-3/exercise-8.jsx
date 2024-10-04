@@ -12,6 +12,7 @@ import egypt from '@/assets/modalMedia/A1/unit-1/exercise8/7.png'
 import italy from '@/assets/modalMedia/A1/unit-1/exercise8/8.png'
 import india from '@/assets/modalMedia/A1/unit-1/exercise8/9.png'
 import kenya from '@/assets/modalMedia/A1/unit-1/exercise8/10.png'
+import audio from '@/assets/modalMedia/A1/unit-1/exercise4/exercise4.mp3'
 
 const formId = 'a1-u1-p3-e8'
 const exerciseNum = 8
@@ -44,9 +45,17 @@ export function Content() {
 			<Typography sx={{ fontSize: '1rem', fontWeight: 400, lineHeight: '1.25rem' }}>
 				Listen carefully and repeat the names of these countries. Pay close attention to the stressed syllables, which are marked in bold.
 			</Typography>
-	
-			
 
+			
+			{/*El cliente aun no nos ha especificado si este modal contendra un audio,
+			 por lo tanto es solo por si debe ser usado en un futuro*/}
+			<audio
+					autoPlay
+					controls
+					controlsList='nodownload'
+					src={audio}
+				></audio> 
+			
 			<Box sx={{ display: 'flex',flexWrap:'wrap',columnGap:'1rem',rowGap:'2rem',justifyContent:'center' }}>
 
 				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'end', gap: '0.25rem' }}>
