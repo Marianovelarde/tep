@@ -1,4 +1,4 @@
-import { Stack, TextField } from '@mui/material'
+import { Box, Stack, TextField } from '@mui/material'
 import { useState } from 'react'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import useInput from '../../../useInput'
@@ -8,7 +8,7 @@ import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormP
 
 const formId = 'a1-u1-p3-e7'
 const exerciseNum = 7
-const exerciseTitle = '7.- Grammar exercise'
+const exerciseTitle = '7.- Grammar exercise:'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -16,16 +16,16 @@ export default function BasicModal({ exercise }) {
 	const handleClick = () => setOpen(true)
 	return (
 		<ModalContainer
-		open={open}
-		handleClick={handleClick}
-		handleClose={handleClose}
-		exercise={exercise}
-		exerciseTitle={exerciseTitle}
-		Content={Content}
-		formId={formId}
-		exerciseNum={exerciseNum}
-		sx={{ overflow: 'hidden' }}
-	/>
+			open={open}
+			handleClick={handleClick}
+			handleClose={handleClose}
+			exercise={exercise}
+			exerciseTitle={exerciseTitle}
+			Content={Content}
+			formId={formId}
+			exerciseNum={exerciseNum}
+			sx={{ overflow: 'hidden' }}
+		/>
 	)
 }
 
@@ -50,12 +50,13 @@ export function Content() {
 		7: '',
 	}
 
+	//No coinciden con la Bd
 	const [answers, changeAnswers] = useInput({ answersList })
 
 
 	return (<Stack
 		direction='column'
-		sx={ModalStyle.stackContainerScroll}
+		sx={{maxHeight: '55vh' }}
 	>
 		<ParagraphModal>
 			Fill in the blanks with 'am', 'is', or 'are'.
@@ -65,33 +66,28 @@ export function Content() {
 			formId={formId}
 			objectAnswers={answers}
 			exerciseNum={exerciseNum}
+			isScrollYNeeded={true}
 		>
+			<Stack>
+					{Object.keys(questions).map((key) => (
+						<ParagraphModal key={key}>
+							<span style={ModalStyle.textBold}>{key}. </span>
+							{questions[key].split('.')[0]}
 
-			<Stack
-				sx={{
-					marginTop: '1rem',
-					gap: '1rem',
-				}}
-			>
-				{Object.keys(questions).map((key) => (
-					<ParagraphModal key={key}>
-						<span style={ModalStyle.textBold}>{key}. </span>
-						{questions[key].split('.')[0]}
+							<TextField
+								id={`standard-basic-${key}`}
+								variant='standard'
+								size='small'
+								sx={{ margin: '0 .5rem' }}
+								onChange={(event) => changeAnswers(key, event.target.value)}
+							/>
 
-						<TextField
-							id={`standard-basic-${key}`}
-							variant='standard'
-							size='small'
-							sx={{ margin: '0 .5rem' }}
-							onChange={(event) => changeAnswers(key, event.target.value)}
-						/>
-
-						<span style={ModalStyle.textBold}>
-							{questions[key].split('.')[1]}
-						</span>
-						{questions[key].split('.')[2]}
-					</ParagraphModal>
-				))}
+							<span style={ModalStyle.textBold}>
+								{questions[key].split('.')[1]}
+							</span>
+							{questions[key].split('.')[2]}
+						</ParagraphModal>
+					))}
 			</Stack>
 		</FormPostToDB>
 	</Stack>
