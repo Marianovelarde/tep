@@ -33,7 +33,6 @@ export default function BasicModal({ exercise }) {
 			Content={Content}
 			formId={formId}
 			exerciseNum={exerciseNum}
-			sx={{ overflow: 'hidden' }}
 		/>
 	)
 }
@@ -106,6 +105,7 @@ export function Content() {
 			objectAnswers={answers}
 			isScrollYNeeded={true}
 		>
+			<Box sx={{maxHeight: '50vh'}}>			
 			<Box
 				sx={{
 					display: 'flex',
@@ -142,7 +142,6 @@ export function Content() {
 								justifyContent: 'space-between',
 								gap: '1rem',
 								width: '100%',
-								maxWidth: '500px',
 								flexWrap: 'wrap',
 							}}
 						>
@@ -193,6 +192,7 @@ export function Content() {
 						</Box>
 					))}
 				</Box>
+			</Box>
 			</Box>
 		</FormPostToDB>
 	)
