@@ -124,7 +124,7 @@ export function Content() {
 				>
 					{questions.map((question, index) => (
 						<Box
-							key={index}
+							key={index + 1}
 							sx={{
 								display: 'flex',
 								flexDirection: 'row',
@@ -154,16 +154,16 @@ export function Content() {
 								{question.options.map((option, optionIndex) => (
 									<React.Fragment key={option}>
 										<Box
-											onClick={() => handleSelect(index, option)}
+											onClick={() => handleSelect(index + 1, option)}
 											sx={{
 												padding: '2px 8px',
 												cursor: 'pointer',
 												textAlign: 'center',
-												color: answers[index] === option ? 'primary.main' : 'text.primary',
-												fontWeight: answers[index] === option ? 'bold' : 'normal',
+												color: answers[index + 1] === option ? 'primary.main' : 'text.primary',
+												fontWeight: answers[index + 1] === option ? 'bold' : 'normal',
 												fontSize: '0.9rem',
 												borderRadius: '2px',
-												backgroundColor: answers[index] === option ? 'action.selected' : 'transparent',
+												backgroundColor: answers[index + 1] === option ? 'action.selected' : 'transparent',
 											}}
 										>
 											{option}
