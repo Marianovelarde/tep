@@ -65,7 +65,7 @@ export const getA1Pages = () => {
 			'page-5': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-1', title: '1.- Greetings and Introductions' },
+						{ element: 'exercise-12', title: '12.- Greetings and Introductions' },
 					],
 				},
 				secondPage: null,
