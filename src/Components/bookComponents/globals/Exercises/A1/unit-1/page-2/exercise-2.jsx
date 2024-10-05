@@ -77,20 +77,24 @@ export function Content() {
   };
 
   return (
+    <>    
+    <Typography
+        fontSize={{ xs: '0.8rem', sm: '1rem', md: '16px' }}
+        fontWeight={500}
+        align="flex-start"
+        marginX={'1.5rem'}
+        marginY={'0.7rem'}
+      >
+        Match Greetings with intention
+      </Typography>
     <FormPostToDB 
       formId={formId}
       exerciseNum={exerciseNum}
       objectAnswers={answers}
       isScrollYNeeded={true}
     >
-      <Typography
-        fontSize={{ xs: '1.5rem', sm: '2.5rem', md: '16px' }}
-        fontWeight={500}
-        align="flex-start"
-      >
-        Match Greetings with intention
-      </Typography>
-      <Box sx={{ padding: 'unset' }}>
+      
+      <Box sx={{ maxHeight: '50vh'}}>
         <form>
           <Grid
             container
@@ -104,7 +108,7 @@ export function Content() {
                 xs={12}
                 sm={6}
                 md={5}
-                key={index}
+                key={index + 1}
               >
                 <Card sx={{ textAlign: 'center', borderColor: 'black' }}>
                   <img
@@ -120,16 +124,16 @@ export function Content() {
                     {greeting.options.map((option) => (
                       <Box
                         key={option}
-                        onClick={() => handleSelect(index, option)}
+                        onClick={() => handleSelect(index + 1, option)}
                         sx={{
                           flex: 1,
                           padding: '10px',
                           cursor: 'pointer',
                           textAlign: 'center',
                           color:
-                            answers[index] === option ? 'blue' : 'inherit',
+                            answers[index + 1] === option ? 'blue' : 'inherit',
                           fontWeight:
-                            answers[index] === option ? 'bold' : 'normal',
+                            answers[index + 1] === option ? 'bold' : 'normal',
                           '&:hover': {
                             color: 'blue',
                           },
@@ -146,6 +150,7 @@ export function Content() {
         </form>
       </Box>
       </FormPostToDB>
+      </>
   );
 }
 
