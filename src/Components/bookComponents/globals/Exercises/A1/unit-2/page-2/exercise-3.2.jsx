@@ -3,9 +3,9 @@ import Box from '@mui/material/Box'
 import {Typography} from '@mui/material'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 
-const formId = 'a1-u2-p2-e3b'
-const exerciseNum = '3b'
-const exerciseTitle = '3.- Grammar Focus: it’s/it’s not'
+const formId = 'a1-u2-p2-e3.2'
+const exerciseNum = '3.2'
+const exerciseTitle = '3.2- Grammar Focus: it’s/it’s not'
 
 export default function BasicModal({ exercise }) {
 	// ESTO ES UN EJEMPLO
