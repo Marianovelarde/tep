@@ -116,7 +116,7 @@ const Content = () => {
         setDraggedOption(option);
     };
 
-    // Maneja el evento de soltar en el TextField para opciones táctiles
+    // Manejar el evento de soltar en el TextField para opciones táctiles
     const handleTouchEnd = (index) => {
         handleFieldDrop(index);
         setDraggedOption(''); 

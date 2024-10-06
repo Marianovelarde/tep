@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Typography, Stack, Box, TextField } from '@mui/material'
+import { Typography, Stack, Box, TextField, useMediaQuery } from '@mui/material'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
@@ -37,10 +37,10 @@ const Content = () => {
 	]
 
 	const [answers, setAnswers] = useState({
+		0: null,
 		1:'',
 		2:'',
 		3:'',
-		4:'',
 	}
 		
 	)
@@ -52,6 +52,7 @@ const Content = () => {
 			[index]: value,
 		}))
 	}
+	const isSmallScreen = useMediaQuery((theme) => theme.breakpoints.down('sm'))
 
 
 	return (
@@ -78,7 +79,7 @@ const Content = () => {
 					component='img'
 					src={mapImage}
 					alt='Map'
-					sx={{ width: '55%', height: '15rem'}}
+					sx={{ width: isSmallScreen ? '100%' : '55%', height: '15rem'}}
 				/>
 			</Box>
 

@@ -1,7 +1,9 @@
-import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 import { useState } from 'react'
-import styles from './exercise-7.module.css'
-
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import { Stack, TextField } from '@mui/material'
+import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+import useInput from '../../../useInput'
 
 const formId = 'a1-u5-p4-e7'
 const exerciseNum = 7
@@ -14,39 +16,62 @@ export default function BasicModal({ exercise }) {
 
 	return (
 		<ModalContainer
-		open={open}
-		handleClick={handleClick}
-		handleClose={handleClose}
-		exercise={exercise}
-		exerciseTitle={exerciseTitle}
-		Content={Content}
-		formId={formId}
-		exerciseNum={exerciseNum}
-	/>
+			open={open}
+			handleClick={handleClick}
+			handleClose={handleClose}
+			exercise={exercise}
+			exerciseTitle={exerciseTitle}
+			Content={Content}
+			formId={formId}
+			exerciseNum={exerciseNum}
+		/>
 	)
 }
 
 const Content = () => {
+	const answersList = {
+		1: '', 
+		2: '',
+	}
+
+	const [answers, changeAnswers] = useInput({answersList })
+
 	return (
-		<div className={styles.container}>
-			<p className={styles.instructions}>Answer the Direction Questions:</p>
-			<form className={styles.main}>
-				<div className={styles.askAndTextarea}>
-					<p>
-						<strong>1.</strong>How can I get to the train station? <br />
+		<Stack spacing={2}>
+			<ParagraphModal>Answer the Direction Questions:</ParagraphModal>
+			<FormPostToDB formId={formId} objectAnswers={answers} exerciseNum={exerciseNum}>
+				{/* Pregunta 1 */}
+				<Stack spacing={2}>
+					<ParagraphModal>
+						<strong>1.</strong> How can I get to the train station? <br />
 						Response:
-					</p>
-					<textarea className={styles.textarea} required />
-				</div>
-				<div className={styles.askAndTextarea}>
-					<p>
-						<strong>2.</strong>Where is the nearest restroom?
-						<br />
+					</ParagraphModal>
+					<TextField
+						variant="outlined"
+						multiline
+						rows={4}
+						fullWidth
+						value={answers[1]} // Para la clave 1
+						onChange={(event) => changeAnswers(1, event.target.value)} 
+					/>
+				</Stack>
+
+				{/* Pregunta 2 */}
+				<Stack spacing={2}>
+					<ParagraphModal>
+						<strong>2.</strong> Where is the nearest restroom? <br />
 						Response:
-					</p>
-					<textarea className={styles.textarea} required />
-				</div>
-			</form>
-		</div>
+					</ParagraphModal>
+					<TextField
+						variant="outlined"
+						multiline
+						rows={4}
+						fullWidth
+						value={answers[2]} 
+						onChange={(event) => changeAnswers(2, event.target.value)} 
+					/>
+				</Stack>
+			</FormPostToDB>
+		</Stack>
 	)
 }

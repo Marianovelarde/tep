@@ -1,9 +1,17 @@
-import { useEffect, useState } from 'react'
-import styles from './exercise.module.css'
+import { useState } from 'react'
+import {
+	Grid,
+	TextField,
+	Typography,
+	useMediaQuery,
+	Box,
+	Stack,
+} from '@mui/material'
 import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
-import useButtonOverwrite from '../../../useButtonOverwrite'
-import ExerciseButtonSelect from './ExerciseButtonSelect'
+import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
+import useInput from '../../../useInput'
+import { ModalStyle } from '../../../ModalStyle'
 
 const formId = 'a1-u5-p1-e1'
 const exerciseNum = 1
@@ -27,22 +35,52 @@ export default function BasicModal({ exercise }) {
 		/>
 	)
 }
+
 const Content = () => {
-	const objects = {
-		1: 'Books',
-		2: 'Medicine',
-		3: 'Fresh Vegetables',
-		4: 'Movie Tickets',
-		5: 'Sports Equipment',
-		6: 'Laptop',
-		7: 'Clothes',
-		8: 'Art Supplies',
-		9: 'Train Ticket',
-		10: 'Coffee',
-	}
+	const options = [
+		{
+			item: 1,
+			object: 'Books',
+		},
+		{
+			item: 2,
+			object: 'Medicine',
+		},
+		{
+			item: 3,
+			object: 'Fresh Vegetables',
+		},
+		{
+			item: 4,
+			object: 'Movie Tickets',
+		},
+		{
+			item: 5,
+			object: 'Sports Equipment',
+		},
+		{
+			item: 6,
+			object: 'Laptop',
+		},
+		{
+			item: 7,
+			object: 'Clothes',
+		},
+		{
+			item: 8,
+			object: 'Art Supplies',
+		},
+		{
+			item: 9,
+			object: 'Train Ticket',
+		},
+		{
+			item: 10,
+			object: 'Coffee',
+		},
+	]
 
 	const answersList = {
-		0: null, // fix MUI, no render
 		1: '',
 		2: '',
 		3: '',
@@ -56,12 +94,6 @@ const Content = () => {
 	}
 
 	const items = [
-		{
-			urlImage: null,
-			letter: null,
-			title: null,
-			name: null,
-		},
 		{
 			urlImage: 'sport-store.png',
 			letter: 'A',
@@ -123,50 +155,112 @@ const Content = () => {
 			title: 'Library',
 		},
 	]
+	const [answers, changeAnswers] = useInput({ answersList })
+	const isSmallScreen = useMediaQuery('(max-width:600px)')
 
-	const [answers, changeAnswers] = useButtonOverwrite(answersList)
-	
-	// Control de respuestas del alumno
-	useEffect(() => {
-		console.log(answers)
-	}, [answers])
- 
 	return (
-		<FormPostToDB
-		formId={formId}
-		objectAnswers={answers}
-		exerciseNum={exerciseNum}
-	>
-		
-			<p className={styles.instructions}>
-				Instructions: Match each object to the place in the city where you are
-				most likely to find it. Write the letter of the correct place next to
-				each object.
-			</p>
-			<p className={styles.title}>Places:</p>
+		<Stack
+			overflowY='auto'
+			sx={{
+				...ModalStyle.stackContainer,
+				height: isSmallScreen ? '70vh' : 'auto',
+				overflow: 'auto',
+				maxHeight: '73vh',
+				padding: '0.5rem',
+			}}
+		>
+			<FormPostToDB
+				formId={formId}
+				objectAnswers={answers}
+				exerciseNum={exerciseNum}
+			>
+				<ParagraphModal>
+					Match each object to the place in the city where you are most likely
+					to find it. Write the letter of the correct place next to each object.
+				</ParagraphModal>
 
+				<Typography>Places:</Typography>
 
-				<div className={styles.itemsContainer}>
-					<ExerciseButtonSelect
-						answers={answers}
-						fx={changeAnswers}
-						options={objects}
-						item={items}
-					/>
-				</div>
+				<Grid
+					container
+					spacing={3}
+					sx={{
+						justifyContent: isSmallScreen ? 'flex-end' : 'flex-start',
+						marginTop: isSmallScreen ? '0' : '1rem',
+					}}
+				>
+					{items.map((item, index) => (
+						<Grid item xs={6} sm={6} md={2} key={item.name}>
+							<img
+								src={`/modals/unit-5/${item.urlImage}`}
+								alt={item.title}
+								style={{
+									width: isSmallScreen ? '55%' : '75%',
+									height: 'auto',
+									margin: '0 auto',
+								}}
+							/>
 
-			<p className={styles.objectTitle}>
-				<strong>Objects:</strong>
-			</p>
-			<div className={styles.objectsContainer}>
-				{Object.values(objects).map((object, index) => (
-					<p key={index} className={styles.object}>
-						<strong>{index + 1}. </strong>
-						{object}
-					</p>
-				))}
-			</div>
-		</FormPostToDB>
+							<Typography
+								sx={{
+									fontWeight: 'bold',
+									fontSize: '0.70rem',
+									marginTop: '0.5rem',
+								}}
+							>
+								{item.letter}. {item.title}
+							</Typography>
 
+							<TextField
+								variant='outlined'
+								size='small'
+								value={answers[index + 1]}
+								onChange={(event) =>
+									changeAnswers(index + 1, event.target.value)
+								}
+								sx={{
+									marginTop: '1rem',
+									width: isSmallScreen ? '50%' : '70%',
+									padding: '0',
+									fontSize: '0.875rem',
+								}}
+							/>
+						</Grid>
+					))}
+				</Grid>
+
+				{/* Lista de opciones */}
+				<Box
+					display='grid'
+					gap={2}
+					sx={{ marginTop: '1.5rem' }}
+					gridTemplateColumns={
+						isSmallScreen ? 'repeat(3, 1fr)' : 'repeat(5, 1fr)'
+					}
+				>
+					{options.map((option) => (
+						<Box
+							key={option.item}
+							sx={{ display: 'flex', alignItems: 'center' }}
+						>
+							<Typography
+								sx={{
+									fontWeight: 'bold',
+									marginRight: '0.5rem',
+									fontSize: isSmallScreen ? '0.65rem' : '0.875rem',
+								}}
+							>
+								{option.item}.
+							</Typography>
+							<Typography
+								sx={{ fontSize: isSmallScreen ? '0.65rem' : '0.875rem' }}
+							>
+								{option.object}
+							</Typography>
+						</Box>
+					))}
+				</Box>
+			</FormPostToDB>
+		</Stack>
 	)
 }
