@@ -60,7 +60,7 @@ export function Content() {
 			exerciseNum={exerciseNum}
 			isScrollYNeeded={true}
 		>
-			<Stack sx={{ display: 'flex', flexDirection:'row', flexWrap: 'wrap', justifyContent:'space-between' }}>
+			<Stack sx={{ display: 'flex', flexDirection:'column',gap: '1rem' }}>
 					{Object.keys(questions).map((key) => (
 						<ParagraphModal key={key} sx={{ direction: 'row', flexWrap: 'wrap' }}>
 							<span style={{ marginRight: '.5rem' }}>{key}. </span>
