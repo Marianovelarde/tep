@@ -90,7 +90,7 @@ export const getA1Pages = () => {
 							title: '3.1.- Grammar Focus: it’s/it’s not',
 						},
 						{
-							element: 'exercise-3.2.',
+							element: 'exercise-3.2',
 							title: '3.2.- Grammar Focus: it’s/it’s not',
 						},
 					],

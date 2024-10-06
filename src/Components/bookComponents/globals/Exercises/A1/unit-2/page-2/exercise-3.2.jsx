@@ -1,15 +1,16 @@
-import * as React from 'react'
-import Box from '@mui/material/Box'
-import {Typography} from '@mui/material'
+import { Box, Stack, TextField} from '@mui/material'
+import { useState } from 'react'
+import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
+import useInput from '../../../useInput'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+
 
 const formId = 'a1-u2-p2-e3.2'
 const exerciseNum = '3.2'
-const exerciseTitle = '3.2- Grammar Focus: it’s/it’s not'
-
+const exerciseTitle = '3.2.- Grammar Focus: it’s/it’s not'
 export default function BasicModal({ exercise }) {
-	// ESTO ES UN EJEMPLO
-	const [open, setOpen] = React.useState(false)
+	const [open, setOpen] = useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
 	return (
@@ -28,35 +29,48 @@ export default function BasicModal({ exercise }) {
 }
 
 export function Content() {
-
-	const actualAnswer = {
-		1: null,
-		2: null
+	const questions = {
+		1: "it is a cloudy day.",
+		2: "it is my jacket.",
 	}
-	const changeAnswer = (index, ans) => {
-		if (ans.length == 0) {
-			actualAnswer[index] = null
-		} else {
-			actualAnswer[index] = ans
-		}		
+
+	const answersList = {
+		1: '',
+		2: '',
 	}
-	return (
-		<Box sx={{ display: 'flex', flexDirection: 'column', gap: '2rem',paddingTop:'1rem',paddingBottom:'2rem' }}>
-			<Typography sx={{ fontSize: '1rem', fontWeight: 400, paddingLeft: '2rem',lineHeight:'1.25rem' }}>
-			Rewrite the sentences using 'it's not':
-			</Typography>
-			<Box sx={{display:'flex',gap:'3rem',flexWrap:'wrap',height:'4rem',width:'100%',justifyContent:'center'}}>
-				<Box sx={{display:'flex',flexDirection:'column',gap:'2rem', alignItems:'center'}}>
-					<Typography sx={{fontWeight:400,fontSize:'1rem',lineHeight:'1.25rem'}}><b>1.</b> It is a cloudy day.</Typography>
-					<input onChange={e=>changeAnswer(1,e.target.value)} type="text" style={{border:0,borderBottom:'1px solid black',outline:'none',width:'8.625rem',textAlign:'center',fontSize:'1rem',fontWeight:400,fontFamily:'Montserrat'}} />
-                </Box>
-                <Box sx={{display:'flex',flexDirection:'column',gap:'2rem', alignItems:'center'}}>
-					<Typography sx={{fontWeight:400,fontSize:'1rem',lineHeight:'1.25rem'}}><b>2.</b> It is my jacket.</Typography>
-					<input onChange={e=>changeAnswer(2,e.target.value)} type="text" style={{border:0,borderBottom:'1px solid black',outline:'none',width:'8.625rem',textAlign:'center',fontSize:'1rem',fontWeight:400,fontFamily:'Montserrat'}} />
-                </Box>
-			</Box>                    
+	// No coinciden con la bd, hay que modificar la logica //
+	const [answers, changeAnswers] = useInput({ answersList })
 
 
-		</Box>
+	return (<Stack
+		sx={{maxHeight: '55vh' }}
+	>
+		<ParagraphModal>
+			Rewrite the sentences using it's not':
+		</ParagraphModal>
+
+		<FormPostToDB
+			formId={formId}
+			objectAnswers={answers}
+			exerciseNum={exerciseNum}
+			isScrollYNeeded={true}
+		>
+			<Box sx={{ display: 'flex', direction:'row' }} >
+					{Object.keys(questions).map((key) => (
+						<ParagraphModal key={key} >
+							<span style={{ margin: '1rem', textAlign: 'center'}} sx={{ dispaly:'flex',direction: 'column' }}>{key}. </span>
+							{questions[key].split('.')[0] }
+							<TextField
+								id={`standard-basic-${key}`}
+								variant='standard'
+								size='large'
+								sx={{ padding: '.5rem', textAlign: 'center'}}
+								onChange={(event) => changeAnswers(key, event.target.value)}
+							/>
+						</ParagraphModal>
+					))}
+			</Box>
+		</FormPostToDB>
+	</Stack>
 	)
 }
