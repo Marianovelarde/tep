@@ -7,8 +7,8 @@ import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormP
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal';
 import useInput from '../../../useInput';
 
-const formId = 'a1-u5-p2-e2';
-const exerciseNum = 2;
+const formId = 'a1-u5-p2-e4';
+const exerciseNum = '4-a';
 const exerciseTitle = '4.- Practice Exercises';
 
 export default function BasicModal({ exercise }) {

@@ -1,4 +1,3 @@
-/* eslint-disable react/no-unescaped-entities */
 import { useState } from 'react'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 import { ModalStyle } from '../../../ModalStyle'
@@ -9,7 +8,7 @@ import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import useInput from '../../../useInput'
 
 const formId = 'a1-u5-p2-e4'
-const exerciseNum = 4
+const exerciseNum = '4-b'
 const exerciseTitle = '4.- Practice Exercises'
 
 export default function BasicModal({ exercise }) {
@@ -33,15 +32,19 @@ export default function BasicModal({ exercise }) {
 
 const Content = () => {
 	const items = {
-		1: '(About a post office)',
-		2: '(About restaurants in a neighborhood)',
-		3: '(About a playground for children)',
+		1: 'There is a hospital near the park.',
+		2: 'There are many hotels in the downtown area.',
+		3: 'There is a cinema in my neighborhood.',
+		4: 'There are three banks on this street.',
+		5: 'There is a bus stop in front of my house.',
 	}
 
 	const answersList = {
 		1: '',
 		2: '',
 		3: '',
+		4: '',
+		5: '',
 	}
 
 	const [answers, changeAnswers] = useInput({ answersList })
@@ -51,43 +54,41 @@ const Content = () => {
 		<Stack
 			spacing={2}
 			gap={1}
-			sx={{
-				...ModalStyle.stackContainer,
-				padding: '1rem',
-				height: isSmallScreen ? '70vh' : 'auto',
-				overflowY: 'auto',
-			}}
+			sx={{ ...ModalStyle.stackContainer, padding: isSmallScreen ? '0.5rem' : '1rem', height: isSmallScreen ? '70vh' : 'auto', overflowY: 'auto' }}
 		>
-			<ParagraphModal>Create Questions Using 'There is/are':</ParagraphModal>
+			<ParagraphModal>
+				Change the Following Sentences to Negative Form
+			</ParagraphModal>
 
 			<FormPostToDB
 				formId={formId}
 				objectAnswers={answers}
 				exerciseNum={exerciseNum}
 			>
-				<Stack spacing={1} sx={{ marginTop: isSmallScreen ? '2rem' : '1rem' }}>
+				<Stack spacing={1} sx={{ marginTop: '1rem' }}>
 					<ul style={{ padding: 0 }}>
+						
 						{Object.keys(items).map((key) => (
 							<li key={key} style={{ marginBottom: '1rem' }}>
 								{isSmallScreen ? (
-									<Stack spacing={2}>
+									<Stack spacing={1}>
 										{/* Número de oración  */}
-										<Typography sx={{ fontWeight: 'bold' }}>{key}.</Typography>
+										<Typography sx={{ fontWeight: 'bold' }}>
+											{key}.
+										</Typography>
 										{/* Oración */}
 										<Typography>{items[key]}</Typography>
-										{/* Campo de respuesta  */}
+										{/* Campo de respuesta debajo de la oración */}
 										<TextField
 											variant='standard'
 											value={answers[key]}
-											onChange={(event) =>
-												changeAnswers(key, event.target.value)
-											}
+											onChange={(event) => changeAnswers(key, event.target.value)}
 											fullWidth
 										/>
 									</Stack>
 								) : (
 									<div style={{ display: 'flex', alignItems: 'center' }}>
-										{/* Número de oración*/}
+										{/* Número de oración en negrita */}
 										<Typography
 											sx={{
 												fontWeight: 'bold',
@@ -98,16 +99,12 @@ const Content = () => {
 											{key}.
 										</Typography>
 										{/* Oración */}
-										<ParagraphModal sx={{ marginRight: '0.5rem' }}>
-											{items[key]}
-										</ParagraphModal>
-										{/* Campo de respuesta alineado  */}
+										<ParagraphModal sx={{ marginRight: '0.5rem' }}>{items[key]}</ParagraphModal>
+										{/* Campo de respuesta alineado horizontalmente */}
 										<TextField
 											variant='standard'
 											value={answers[key]}
-											onChange={(event) =>
-												changeAnswers(key, event.target.value)
-											}
+											onChange={(event) => changeAnswers(key, event.target.value)}
 											sx={{ flex: 0.6, marginBottom: '1rem' }}
 										/>
 									</div>
