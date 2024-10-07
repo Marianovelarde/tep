@@ -7,7 +7,7 @@ import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal';
 import useInput from '../../../useInput';
 
 const formId = 'a1-u6-p2-e4';
-const exerciseNum = 4;
+const exerciseNum = '4-c';
 const exerciseTitle = '4.- Practice Exercises';
 
 export default function BasicModal({ exercise }) {

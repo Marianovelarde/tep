@@ -6,9 +6,9 @@ import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormP
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import useInput from '../../../useInput'
 
-const formId = 'a1-u6-p2-e2'
-const exerciseNum = 2
-const exerciseTitle = '4.- Practice Exercises'
+const formId = 'a1-u6-p4-e11'
+const exerciseNum = '11-a'
+const exerciseTitle = '11.- Grammar exercise: Adverbs of frequency'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -31,8 +31,8 @@ export default function BasicModal({ exercise }) {
 
 const Content = () => {
 	const questions = {
-		1: { text: 'A teacher.(teach). students.', image: 'p2-teach.png' },
-		2: { text: 'A chef.(cook). food in a restaurant.', image: 'p2-cook.png' },
+		1: { text: 'I.(sometimes). play football after school.' },
+		2: { text: 'My sister.(never). watches horror movies.' },
 	}
 
 	const answersList = {
@@ -47,38 +47,36 @@ const Content = () => {
 		<>
 			<Stack>
 				<ParagraphModal>
-					Write sentences in the present simple about different jobs:
+					Fill in the blanks with an adverb of frequency:
 				</ParagraphModal>
+
 				<FormPostToDB
 					formId={formId}
 					objectAnswers={answers}
 					exerciseNum={exerciseNum}
 				>
-					<Stack sx={{ marginTop: '1rem', gap: '1rem' }}>
+					<Stack sx={{ marginTop: '2rem', gap: '3rem' }}>
 						{Object.keys(questions).map((key) => {
 							const question = questions[key]
 							return (
-								<Stack
-									key={key}
-									direction='row'
-									alignItems='center'
-									justifyContent='space-around'
-									spacing={1}
-								>
+								<Stack key={key}>
 									{/* Pregunta */}
-									<ParagraphModal sx={{ flexGrow: 1 }}>
+									<ParagraphModal sx={{ flexGrow: 1}}>
+
 										<span style={ModalStyle.textBold}>{key}. </span>
+
 										{question.text.split('.')[0]}
+
 										<TextField
 											id={`standard-basic-${key}`}
 											variant='standard'
 											size='small'
 											sx={{
 												marginX: '0.5rem',
-												width: isSmallScreen ? '60px' : '70px',
+												width: isSmallScreen ? '60px' : '85px',
 												'& .MuiInputBase-input': {
 													padding: '2px 4px',
-													fontSize: '0.75rem',
+													fontSize: '1rem',
 												},
 											}}
 											onChange={(event) =>
@@ -90,17 +88,6 @@ const Content = () => {
 										</span>
 										{question.text.split('.')[2]}
 									</ParagraphModal>
-
-									{/* Imagen */}
-									<img
-										src={`/modals/unit-6/${question.image}`}
-										alt={`Image for question ${key}`}
-										style={{
-											width: isSmallScreen ? '80px' : '6rem',
-											height: 'auto',
-											marginRight: isSmallScreen ? '0' : '17rem',
-										}}
-									/>
 								</Stack>
 							)
 						})}

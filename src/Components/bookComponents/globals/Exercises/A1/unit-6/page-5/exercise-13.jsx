@@ -7,8 +7,8 @@ import useInput from '../../../useInput'
 import AudioPlayer from '@/Components/bookComponents/globals/AudioPlayer'
 import audio from '/modals/unit-6/Unit-6-A1-Track-13.mp3'
 
-const formId = 'a1-u6-p5-e11'
-const exerciseNum = 11
+const formId = 'a1-u6-p5-e13'
+const exerciseNum = 13
 const exerciseTitle = '13.- Listening Exercise: A typical day'
 
 export default function BasicModal({ exercise }) {
@@ -48,7 +48,7 @@ const Content = () => {
 	const [answers, changeAnswers] = useInput({ answersList })
 	const isSmallScreen = useMediaQuery((theme) => theme.breakpoints.down('sm'))
 
-	// Adjust image size for small screens
+	
 	const imageSize = isSmallScreen
 		? { width: '6rem', height: '5rem' }
 		: { width: '15rem', height: '10rem' }
