@@ -3,9 +3,9 @@ import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 import * as React from 'react'
 import { Typography } from '@mui/material'
 
-const formId = 'a1-u1-p5-e1'
-const exerciseNum = 1
-const exerciseTitle = '1.- Greetings and Introductions'
+const formId = 'a1-u1-p5-e12'
+const exerciseNum = 12
+const exerciseTitle = '12.- Greetings and Introductions'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = React.useState(false)
@@ -52,6 +52,8 @@ export function Content() {
 				</b>
 			</Typography>
 
+			{/*El cliente aun no nos ha especificado si este modal contendra un audio,
+			 por lo tanto es solo por si debe ser usado en un futuro*/}
 			<audio
 				controls
 				controlsList='nodownload'
