@@ -46,7 +46,7 @@ export function Content() {
 
 			<FormPostToDB
 				formId={formId}
-				objectAnswers={{answer}}
+				objectAnswers={answer}
 				exerciseNum={exerciseNum}
 			>
 				<Stack direction='column' gap={'1rem'} alignItems={'center'}>
