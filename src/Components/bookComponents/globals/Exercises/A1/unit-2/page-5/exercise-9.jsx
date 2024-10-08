@@ -22,6 +22,7 @@ import img10 from '../../../../../../../assets/modalMedia/A1/unit-2/exercise-9/1
 import img11 from '../../../../../../../assets/modalMedia/A1/unit-2/exercise-9/11.png'
 import img12 from '../../../../../../../assets/modalMedia/A1/unit-2/exercise-9/12.png'
 import useInput from '../../../useInput';
+import AudioPlayer from '@/Components/bookComponents/globals/AudioPlayer';
 
 const formId = 'a1-u2-p5-e9'
 const exerciseNum = '9'
@@ -114,13 +115,7 @@ export function Content() {
 			>
 				<Box sx={{maxHeight:'50vh'}}>
 
-				<audio	
-				style={{ width: '100%',marginBottom: '.5rem'}}	
-					autoPlay
-					controls
-					controlsList='nodownload'
-					src={track}
-				></audio> 
+				<AudioPlayer archive={track} width='100%' controlList='nodownload' />
 					
 				<Box sx={{display:'grid', gridTemplateColumns:isMobile?'repeat(2, 1fr)':'repeat(4, 1fr)', gap:'2rem', padding:'2rem'}}>
 					{questions.map((question,key) => (
