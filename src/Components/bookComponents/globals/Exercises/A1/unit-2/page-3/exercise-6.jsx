@@ -112,7 +112,9 @@ export function Content() {
     <FormPostToDB
       formId={formId}
       exerciseNum={exerciseNum}
-      objectAnswers={{ office: officeObjects, classroom: classroomObjects }}
+      objectAnswers={{
+        answer: `Office: ${Object.values(officeObjects).join(', ')}, Classroom: ${Object.values(classroomObjects).join(', ')}`
+      }}
       isScrollYNeeded={true}
     >
       <>
