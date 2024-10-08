@@ -140,8 +140,8 @@ export const getA1Pages = () => {
 				firstPage: {
 					exercises: [
 						{
-							element: 'exercise',
-							title: 'Describing a photo: saying where things are',
+							element: 'exercise-10',
+							title: '10.-Describing a photo: saying where things are',
 						},
 					],
 				},
