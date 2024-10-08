@@ -16,7 +16,7 @@ import ModalContainer from '@/Components/ModalExercises/ModalContainer';
 
 const formId = 'a1-u2-p3-e6';
 const exerciseNum = '6';
-const exerciseTitle = '6.- Classify the objects into Office or Classroom categories';
+const exerciseTitle = '6.- Possessions and Common Objects';
 
 export default function BasicModal({ exercise }) {
   const [open, setOpen] = useState(false);
