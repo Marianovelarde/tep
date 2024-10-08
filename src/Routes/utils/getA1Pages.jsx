@@ -129,7 +129,7 @@ export const getA1Pages = () => {
 				firstPage: {
 					exercises: [
 						{
-							element: 'exercise-9',
+							element: 'exercise-11',
 							title: '11.- Listening Exercise: Numbers and Objects',
 						},
 					],
@@ -140,8 +140,8 @@ export const getA1Pages = () => {
 				firstPage: {
 					exercises: [
 						{
-							element: 'exercise-10',
-							title: '10.-Describing a photo: saying where things are',
+							element: 'exercise-12',
+							title: '12.-Describing a photo: saying where things are',
 						},
 					],
 				},

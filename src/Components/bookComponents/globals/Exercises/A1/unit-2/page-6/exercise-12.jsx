@@ -8,9 +8,9 @@ import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 import { Colors } from '@/utils/Colors'
 
-const formId = 'a1-u2-p6-e10'
-const exerciseNum = 10
-const exerciseTitle = '10.-Describing a photo: saying where things are'
+const formId = 'a1-u2-p6-e12'
+const exerciseNum = 12
+const exerciseTitle = '12.-Describing a photo: saying where things are'
 
 
 export default function BasicModal({ exercise }) {
