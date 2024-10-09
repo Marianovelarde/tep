@@ -3,6 +3,7 @@ import Box from '@mui/material/Box'
 import img from '../../../../../../../assets/modalMedia/A1/unit-2/exercise-2/1.png'
 import track from '../../../../../../../assets/modalMedia/A1/unit-2/exercise-2/track.mp3'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import AudioPlayer from '@/Components/bookComponents/globals/AudioPlayer'
 
 const formId = 'a1-u2-p1-e2'
 const exerciseNum = 2
@@ -40,16 +41,12 @@ export function Content() {
 			}}
 		>
 			<img
-				style={{ width: '17.125rem', height: '14.75rem' }}
+				style={{ width: '35%', align: 'center' }}
 				src={img}
-				alt=''
+				alt='imgModalExcersise2'
 			/>
-			<audio
-				style={{ width: '35.75rem' }}
-				controls
-				controlsList='nodownload'
-				src={track}
-			></audio>
+			<AudioPlayer width='60%' archive={track} controlList='nodownload' />
+			
 		</Box>
 	)
 }

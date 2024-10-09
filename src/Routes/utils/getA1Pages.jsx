@@ -86,12 +86,12 @@ export const getA1Pages = () => {
 				firstPage: {
 					exercises: [
 						{
-							element: 'exercise-3a',
-							title: '3a.- Grammar Focus: it’s/it’s not',
+							element: 'exercise-3.1',
+							title: '3.1.- Grammar Focus: it’s/it’s not',
 						},
 						{
-							element: 'exercise-3b',
-							title: '3b.- Grammar Focus: it’s/it’s not',
+							element: 'exercise-3.2',
+							title: '3.2.- Grammar Focus: it’s/it’s not',
 						},
 					],
 				},
@@ -129,7 +129,7 @@ export const getA1Pages = () => {
 				firstPage: {
 					exercises: [
 						{
-							element: 'exercise-9',
+							element: 'exercise-11',
 							title: '11.- Listening Exercise: Numbers and Objects',
 						},
 					],
@@ -140,8 +140,8 @@ export const getA1Pages = () => {
 				firstPage: {
 					exercises: [
 						{
-							element: 'exercise',
-							title: 'Describing a photo: saying where things are',
+							element: 'exercise-12',
+							title: '12.-Describing a photo: saying where things are',
 						},
 					],
 				},
