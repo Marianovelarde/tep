@@ -12,6 +12,7 @@ import track18 from '@/assets/modalMedia/A1/unit-9/audio/UNIT_9_track_18.mp3'
 import img from '@/assets/modalMedia/A1/unit-9/page-3/modal-5/modal-5.webp'
 
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 
 const formId = 'a1-u9-p3-e5'
 const exerciseNum = 5
@@ -66,23 +67,12 @@ export function Content() {
 	}, [answers])
 
 	return (
-		<Stack
-			direction='column'
-			sx={{
-				gap: '2rem',
-				paddingTop: '2rem',
-				paddingBottom: {
-					xs: 0,
-					sm: '4rem',
-				},
-				paddingX: '1rem',
-				width: '90%',
-				margin: 'auto',
-				maxHeight: '65vh',
-				overflowY: 'scroll',
-				scrollbarWidth: 'thin',
-			}}
+		<FormPostToDB
+			formId={formId}
+			objectAnswers={answers}
+			exerciseNum={exerciseNum}
 		>
+
 			<ParagraphModal>
 				Listen carefully and complete the following questions, you can only
 				include ONE word, a number or a date.
@@ -137,6 +127,6 @@ export function Content() {
 					</ParagraphModal>
 				))}
 			</Stack>
-		</Stack>
+		</FormPostToDB>
 	)
 }
