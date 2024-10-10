@@ -580,7 +580,7 @@ export const getA1Pages = () => {
 				firstPage: null,
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: '4.- Activity 1: True or false' },
+						{ element: 'exercise-4.1', title: '4.1.- Activity 1: True or false' },
 					],
 				},
 			},
