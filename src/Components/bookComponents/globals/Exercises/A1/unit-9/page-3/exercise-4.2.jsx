@@ -1,12 +1,6 @@
-import { useEffect, useState } from 'react'
-
-//Material Ui
-
+import {useState } from 'react'
 import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
-
-
-//Component
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
@@ -42,32 +36,40 @@ export function Content() {
 		5: 'The   .    morning was a relief after the.       heatwave, but it made the roads.    and tricky to navigate.',
 	}
 
+	//Hacemos un objecto con arrays para cada respuesta multiple
 	const [answers, setAnswers] = useState({
-        1: ['', ''],
-        2: ['', ''],
-        3: ['', '',''],
-        4: ['', ''],
-        5: ['', '', ''],
-    })
-
-
-    const changeAnswers = (questionNumber, value, index) => {
-        setAnswers((prevAnswers) => ({
-            ...prevAnswers,
-            [questionNumber]: prevAnswers[questionNumber].map((ans, i) =>
-                i === index ? value : ans),
-        }))
-    }
-
-
-	useEffect(() => {
-		console.log(answers)
-	}, [answers])
+		1: ['', ''], 
+		2: ['', ''],
+		3: ['', '', ''],
+		4: ['', ''],
+		5: ['', '', '']
+	});
+	
+	//las guarda en cada array sin sobreescribir la resp anterior
+	const changeAnswers = (questionNumber, value, index) => {
+		setAnswers(prevAnswers => ({
+			...prevAnswers,
+			[questionNumber]: prevAnswers[questionNumber].map((ans, i) =>
+				i === index ? value : ans
+			)
+		}));
+	};
+	
+	// pasamos los array a un solo objecto para que el backend lo procese bien, uniendo cada resp con una coma
+	const prepareAnswersForBackend = () => {
+		const transformedAnswers = Object.fromEntries(
+			Object.entries(answers).map(([question, ansArray]) => [
+				question,
+				ansArray.join(',') 
+			])
+		);
+		return transformedAnswers;
+	};
 
 	return (
 		<FormPostToDB
 		formId={formId}
-		objectAnswers={answers}
+		objectAnswers={prepareAnswersForBackend()}
 		exerciseNum={exerciseNum}
 		isScrollYNeeded={true}>
 			
