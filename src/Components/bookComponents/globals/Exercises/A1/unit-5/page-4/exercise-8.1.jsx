@@ -5,8 +5,8 @@ import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 import useInput from '../../../useInput'
 
-const formId = 'a1-u5-p4-e8'
-const exerciseNum = '8-a'
+const formId = 'a1-u5-p4-e8.1'
+const exerciseNum = '8.1'
 const exerciseTitle = '8.- Ask About and Say Where Places Are: giving directions'
 
 export default function BasicModal({ exercise }) {

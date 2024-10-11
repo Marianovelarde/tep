@@ -5,8 +5,8 @@ import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormP
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import mapImage from '/modals/unit-5/map-10.png'
 
-const formId = 'a1-u5-p4-e9'
-const exerciseNum = 9
+const formId = 'a1-u5-p4-e10'
+const exerciseNum = 10
 const exerciseTitle = '10.- Reading Activity: Map reading'
 
 export default function BasicModal({ exercise }) {

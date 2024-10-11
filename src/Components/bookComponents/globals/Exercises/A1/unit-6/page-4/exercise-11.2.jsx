@@ -5,8 +5,8 @@ import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormP
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import useInput from '../../../useInput'
 
-const formId = 'a1-u6-p4-e11'
-const exerciseNum = '11-b'
+const formId = 'a1-u6-p4-e11.2'
+const exerciseNum = '11.2'
 const exerciseTitle = '11.- Grammar exercise: Adverbs of frequency'
 
 export default function BasicModal({ exercise }) {

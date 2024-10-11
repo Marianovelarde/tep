@@ -6,8 +6,8 @@ import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormP
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal';
 import useInput from '../../../useInput';
 
-const formId = 'a1-u6-p2-e4';
-const exerciseNum = '4-b';
+const formId = 'a1-u6-p2-e4.3';
+const exerciseNum = '4.3';
 const exerciseTitle = '4.- Practice Exercises';
 
 export default function BasicModal({ exercise }) {
@@ -32,10 +32,10 @@ export default function BasicModal({ exercise }) {
 const Content = () => {
 	const questions = {
 		1: {
-			text: 'A shop assistant.(not work). in an office.',
-			image: 'p2-work.png',
+			text: 'you.(work). in a hospital?',
+			image: 'p2-hospital.png',
 		},
-		2: { text: 'A driver.(not teach). at school.', image: 'p2-driver.png' },
+		2: { text: 'he.(manage). a shop?', image: 'p2-shop.png' },
 	};
 
 	const answersList = {
@@ -57,9 +57,12 @@ const Content = () => {
 					objectAnswers={answers}
 					exerciseNum={exerciseNum}
 				>
-					<Stack sx={{ marginTop: '1rem', gap: '1rem' }}>
+					<Stack
+						sx={{ marginTop: '1rem', gap: isSmallScreen ? '0.5rem' : '2rem' }}
+					>
 						{Object.keys(questions).map((key) => {
 							const question = questions[key];
+							const parts = question.text.split('.');
 							return (
 								<Stack
 									key={key}
@@ -70,15 +73,17 @@ const Content = () => {
 								>
 									{/* Pregunta */}
 									<ParagraphModal sx={{ flexGrow: 1 }}>
-										<span style={ModalStyle.textBold}>{key}. </span>
-										{question.text.split('.')[0]}
+										{/* Índice  */}
+										<span style={ModalStyle.textBold}>
+											{key}.&nbsp;
+										</span>
 										<TextField
 											id={`standard-basic-${key}`}
 											variant='standard'
 											size='small'
 											sx={{
 												marginX: '0.5rem',
-												width: isSmallScreen ? '60px' : '70px',
+												width: isSmallScreen ? '60px' : '80px',
 												'& .MuiInputBase-input': {
 													padding: '2px 4px',
 													fontSize: '0.75rem',
@@ -89,9 +94,12 @@ const Content = () => {
 											}
 										/>
 										<span style={ModalStyle.textBold}>
-											{question.text.split('.')[1]}
+											{parts[0]}&nbsp;
 										</span>
-										{question.text.split('.')[2]}
+										<span style={ModalStyle.textBold}>
+											{parts[1]}
+										</span>
+										{parts[2]}
 									</ParagraphModal>
 
 									{/* Imagen */}
@@ -101,7 +109,7 @@ const Content = () => {
 										style={{
 											width: isSmallScreen ? '80px' : '6rem',
 											height: 'auto',
-											marginLeft: '1rem', // Añadir margen a la izquierda para separar la imagen del texto
+											marginLeft: '5rem',
 										}}
 									/>
 								</Stack>

@@ -1,19 +1,19 @@
-import { useState } from 'react';
-import { Stack, TextField, useMediaQuery } from '@mui/material';
-import ModalContainer from '@/Components/ModalExercises/ModalContainer';
-import { ModalStyle } from '../../../ModalStyle';
-import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB';
-import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal';
-import useInput from '../../../useInput';
+import { useState } from 'react'
+import { Stack, TextField, useMediaQuery } from '@mui/material'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import { ModalStyle } from '../../../ModalStyle'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
+import useInput from '../../../useInput'
 
-const formId = 'a1-u6-p2-e4';
-const exerciseNum = '4-c';
-const exerciseTitle = '4.- Practice Exercises';
+const formId = 'a1-u6-p2-e4.1'
+const exerciseNum = '4.1'
+const exerciseTitle = '4.- Practice Exercises'
 
 export default function BasicModal({ exercise }) {
-	const [open, setOpen] = useState(false);
-	const handleClose = () => setOpen(false);
-	const handleClick = () => setOpen(true);
+	const [open, setOpen] = useState(false)
+	const handleClose = () => setOpen(false)
+	const handleClick = () => setOpen(true)
 
 	return (
 		<ModalContainer
@@ -26,25 +26,22 @@ export default function BasicModal({ exercise }) {
 			formId={formId}
 			exerciseNum={exerciseNum}
 		/>
-	);
+	)
 }
 
 const Content = () => {
 	const questions = {
-		1: {
-			text: 'you.(work). in a hospital?',
-			image: 'p2-hospital.png',
-		},
-		2: { text: 'he.(manage). a shop?', image: 'p2-shop.png' },
-	};
+		1: { text: 'A teacher.(teach). students.', image: 'p2-teach.png' },
+		2: { text: 'A chef.(cook). food in a restaurant.', image: 'p2-cook.png' },
+	}
 
 	const answersList = {
 		1: '',
 		2: '',
-	};
+	}
 
-	const [answers, changeAnswers] = useInput({ answersList });
-	const isSmallScreen = useMediaQuery((theme) => theme.breakpoints.down('sm'));
+	const [answers, changeAnswers] = useInput({ answersList })
+	const isSmallScreen = useMediaQuery((theme) => theme.breakpoints.down('sm'))
 
 	return (
 		<>
@@ -57,33 +54,28 @@ const Content = () => {
 					objectAnswers={answers}
 					exerciseNum={exerciseNum}
 				>
-					<Stack
-						sx={{ marginTop: '1rem', gap: isSmallScreen ? '0.5rem' : '2rem' }}
-					>
+					<Stack sx={{ marginTop: '1rem', gap: '1rem' }}>
 						{Object.keys(questions).map((key) => {
-							const question = questions[key];
-							const parts = question.text.split('.');
+							const question = questions[key]
 							return (
 								<Stack
 									key={key}
 									direction='row'
 									alignItems='center'
-									justifyContent='flex-start'
+									justifyContent='space-around'
 									spacing={1}
 								>
 									{/* Pregunta */}
 									<ParagraphModal sx={{ flexGrow: 1 }}>
-										{/* Índice  */}
-										<span style={ModalStyle.textBold}>
-											{key}.&nbsp;
-										</span>
+										<span style={ModalStyle.textBold}>{key}. </span>
+										{question.text.split('.')[0]}
 										<TextField
 											id={`standard-basic-${key}`}
 											variant='standard'
 											size='small'
 											sx={{
 												marginX: '0.5rem',
-												width: isSmallScreen ? '60px' : '80px',
+												width: isSmallScreen ? '60px' : '70px',
 												'& .MuiInputBase-input': {
 													padding: '2px 4px',
 													fontSize: '0.75rem',
@@ -94,12 +86,9 @@ const Content = () => {
 											}
 										/>
 										<span style={ModalStyle.textBold}>
-											{parts[0]}&nbsp;
+											{question.text.split('.')[1]}
 										</span>
-										<span style={ModalStyle.textBold}>
-											{parts[1]}
-										</span>
-										{parts[2]}
+										{question.text.split('.')[2]}
 									</ParagraphModal>
 
 									{/* Imagen */}
@@ -109,15 +98,15 @@ const Content = () => {
 										style={{
 											width: isSmallScreen ? '80px' : '6rem',
 											height: 'auto',
-											marginLeft: '5rem',
+											marginRight: isSmallScreen ? '0' : '17rem',
 										}}
 									/>
 								</Stack>
-							);
+							)
 						})}
 					</Stack>
 				</FormPostToDB>
 			</Stack>
 		</>
-	);
-};
+	)
+}

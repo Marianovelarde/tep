@@ -8,9 +8,9 @@ import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 
 import useInput from '../../../useInput'
 
-const formId = 'a1-u5-p2-e4'
-const exerciseNum = '4-c'
-const exerciseTitle = '4.- Practice Exercises'
+const formId = 'a1-u5-p2-e8.2'
+const exerciseNum = '8.2'
+const exerciseTitle = '8.- Ask About and Say Where Places Are: giving directions'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -33,15 +33,13 @@ export default function BasicModal({ exercise }) {
 
 const Content = () => {
 	const items = {
-		1: '(About a post office)',
-		2: '(About restaurants in a neighborhood)',
-		3: '(About a playground for children)',
+		1: '(Directions to the city park)',
+		2: ' (Directions to a local café)',
 	}
 
 	const answersList = {
 		1: '',
 		2: '',
-		3: '',
 	}
 
 	const [answers, changeAnswers] = useInput({ answersList })
@@ -58,19 +56,29 @@ const Content = () => {
 				overflowY: 'auto',
 			}}
 		>
-			<ParagraphModal>Create Questions Using 'There is/are':</ParagraphModal>
+			<ParagraphModal>
+				Create Simple Directions for Given Locations:
+			</ParagraphModal>
 
 			<FormPostToDB
 				formId={formId}
 				objectAnswers={answers}
 				exerciseNum={exerciseNum}
 			>
-				<Stack spacing={1} sx={{ marginTop: isSmallScreen ? '2rem' : '1rem' }}>
+				<Stack spacing={1} sx={{ marginTop: isSmallScreen ? '5rem' : '1rem' }}>
 					<ul style={{ padding: 0 }}>
 						{Object.keys(items).map((key) => (
-							<li key={key} style={{ marginBottom: '1rem' }}>
+							<li
+								key={key}
+								style={{
+									marginBottom: '1rem',
+								}}
+							>
 								{isSmallScreen ? (
-									<Stack spacing={2}>
+									<Stack
+										spacing={2}
+										sx={{ marginBottom: '1rem', padding: '0.5rem' }}
+									>
 										{/* Número de oración  */}
 										<Typography sx={{ fontWeight: 'bold' }}>{key}.</Typography>
 										{/* Oración */}

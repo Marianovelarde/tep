@@ -81,6 +81,7 @@ const Content = () => {
 	]
 
 	const answersList = {
+		
 		1: '',
 		2: '',
 		3: '',
@@ -157,6 +158,8 @@ const Content = () => {
 	]
 	const [answers, changeAnswers] = useInput({ answersList })
 	const isSmallScreen = useMediaQuery('(max-width:600px)')
+	
+
 
 	return (
 		<Stack
@@ -211,13 +214,15 @@ const Content = () => {
 								{item.letter}. {item.title}
 							</Typography>
 
-							<TextField
+							<TextField id={`standard-basic-${index + 1}`}
+							type='text'
 								variant='outlined'
 								size='small'
-								value={answers[index + 1]}
-								onChange={(event) =>
-									changeAnswers(index + 1, event.target.value)
-								}
+								value={answers[index + 1] || ''}
+								onChange={(event) => {
+									const inputValue = event.target.value;									
+									changeAnswers(index + 1, inputValue);
+								}}
 								sx={{
 									marginTop: '1rem',
 									width: isSmallScreen ? '50%' : '70%',

@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Stack, Box, Typography } from '@mui/material'
-import AudioPlayer from '@/Components/bookComponents/globals/AudioPlayer'
 import jobs from '/modals/unit-6/jobs.png'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
@@ -43,7 +42,7 @@ const Content = () => {
 				Listen and practice the pronunciation of the following job titles:
 			</ParagraphModal>
 
-			<AudioPlayer />
+			{/* <AudioPlayer /> */}
 
 			<Stack
 				direction={{ xs: 'column', md: 'row' }}
