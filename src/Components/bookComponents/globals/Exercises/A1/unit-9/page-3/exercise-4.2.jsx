@@ -1,18 +1,13 @@
-import { useEffect, useState } from 'react'
-
-//Material Ui
-
+import {useState } from 'react'
 import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
-
-
-//Component
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 
-const formId = 'a1-u9-p3-e1'
-const exerciseNum = 1
-const exerciseTitle = '4.- Use the vocabulary words to complete the sentences'
+const formId = 'a1-u9-p3-e4.2'
+const exerciseNum = '4.2'
+const exerciseTitle = '4.2.- Use the vocabulary words to complete the sentences'
  
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
@@ -41,43 +36,43 @@ export function Content() {
 		5: 'The   .    morning was a relief after the.       heatwave, but it made the roads.    and tricky to navigate.',
 	}
 
+	//Hacemos un objecto con arrays para cada respuesta multiple
 	const [answers, setAnswers] = useState({
-		1: '',
-		2: '',
-		3: '',
-		4: '',
-		5: '',
-	})
-
-	const changeAnswers = (questionNumber, value) => {
-		setAnswers((prevAnswers) => ({
+		1: ['', ''], 
+		2: ['', ''],
+		3: ['', '', ''],
+		4: ['', ''],
+		5: ['', '', '']
+	});
+	
+	//las guarda en cada array sin sobreescribir la resp anterior
+	const changeAnswers = (questionNumber, value, index) => {
+		setAnswers(prevAnswers => ({
 			...prevAnswers,
-			[questionNumber]: value,
-		}))
-	}
-
-	useEffect(() => {
-		console.log(answers)
-	}, [answers])
+			[questionNumber]: prevAnswers[questionNumber].map((ans, i) =>
+				i === index ? value : ans
+			)
+		}));
+	};
+	
+	// pasamos los array a un solo objecto para que el backend lo procese bien, uniendo cada resp con una coma
+	const prepareAnswersForBackend = () => {
+		const transformedAnswers = Object.fromEntries(
+			Object.entries(answers).map(([question, ansArray]) => [
+				question,
+				ansArray.join(',') 
+			])
+		);
+		return transformedAnswers;
+	};
 
 	return (
-		<Stack
-			direction='column'
-			sx={{
-				gap: '2rem',
-				paddingTop: '2rem',
-				paddingBottom: {
-					xs: 0,
-					sm: '4rem',
-				},
-				paddingX: '1rem',
-				width: '100%',
-				margin: 'auto',
-				maxHeight: '65vh',
-				overflowY: 'scroll',
-				scrollbarWidth: 'thin',
-			}}
-		>
+		<FormPostToDB
+		formId={formId}
+		objectAnswers={prepareAnswersForBackend()}
+		exerciseNum={exerciseNum}
+		isScrollYNeeded={true}>
+			
 			<ParagraphModal>
 				Each sentence may include more than one blank; fill each blank with a
 				different weather word from the list below
@@ -104,7 +99,7 @@ export function Content() {
 							variant='standard'
 							size='small'
 							sx={{ margin: '0 .5rem' }}
-							onChange={(event) => changeAnswers(key, event.target.value)}
+							onChange={(event) => changeAnswers(key, event.target.value,0)}
 						/>
 
 						<span>{questions[key].split('.')[1]}</span>
@@ -113,7 +108,7 @@ export function Content() {
 							variant='standard'
 							size='small'
 							sx={{ margin: '0 .5rem' }}
-							onChange={(event) => changeAnswers(key, event.target.value)}
+							onChange={(event) => changeAnswers(key, event.target.value,1)}
 						/>
 
 						<span>{questions[key].split('.')[2]}</span>
@@ -123,7 +118,7 @@ export function Content() {
 								variant='standard'
 								size='small'
 								sx={{ margin: '0 .5rem' }}
-								onChange={(event) => changeAnswers(key, event.target.value)}
+								onChange={(event) => changeAnswers(key, event.target.value,2)}
 							/>
 						) : (
 							'.'
@@ -133,6 +128,6 @@ export function Content() {
 					</ParagraphModal>
 				))}
 			</Stack>
-		</Stack>
+		</FormPostToDB>
 	)
 }

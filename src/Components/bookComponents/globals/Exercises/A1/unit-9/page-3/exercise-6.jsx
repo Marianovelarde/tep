@@ -1,18 +1,9 @@
-import { useEffect, useState } from 'react'
-
-//Material Ui
-
+import { useState } from 'react'
 import Stack from '@mui/material/Stack'
 import Box from '@mui/material/Box'
 import Grid from '@mui/material/Grid'
-
-
-
-//Componen
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import AudioPlayer from '@/Components/bookComponents/globals/AudioPlayer'
-
-//Media
 import track19 from '@/assets/modalMedia/A1/unit-9/audio/Unit_9_Track_19.mp3'
 import img1 from '@/assets/modalMedia/A1/unit-9/page-3/image1.png'
 import img2 from '@/assets/modalMedia/A1/unit-9/page-3/image2.png'
@@ -53,13 +44,13 @@ export function Content() {
 		5: 'What do you wear when you go to a place like this?',
 	}
 
-	const [answers] = useState({
-		1: '',
-		2: '',
-		3: '',
-		4: '',
-		5: '',
-	})
+	// const [answers] = useState({
+	// 	1: '',
+	// 	2: '',
+	// 	3: '',
+	// 	4: '',
+	// 	5: '',
+	// })
 
 	const itemData = [
 		{
@@ -87,9 +78,9 @@ export function Content() {
 	// 	}))
 	// }
 
-	useEffect(() => {
-		console.log(answers)
-	}, [answers])
+	// useEffect(() => {
+	// 	console.log(answers)
+	// }, [answers])
 
 	return (
 		<Stack

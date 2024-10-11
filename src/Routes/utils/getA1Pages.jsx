@@ -580,7 +580,7 @@ export const getA1Pages = () => {
 				firstPage: null,
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: '4.- Activity 1: True or false' },
+						{ element: 'exercise-4.1', title: '4.1.- Activity 1: True or false' },
 					],
 				},
 			},
@@ -588,8 +588,8 @@ export const getA1Pages = () => {
 				firstPage: {
 					exercises: [
 						{
-							element: 'exercise-1',
-							title: '4.- Use the vocabulary words to complete the sentences.',
+							element: 'exercise-4.2',
+							title: '4.2.- Use the vocabulary words to complete the sentences.',
 						},
 						{
 							element: 'exercise-5',

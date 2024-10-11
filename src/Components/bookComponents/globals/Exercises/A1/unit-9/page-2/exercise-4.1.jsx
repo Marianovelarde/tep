@@ -1,25 +1,19 @@
+import * as React from 'react'
+import {Button, Stack } from '@mui/material'
 import { useState } from 'react'
-
-//Material Ui
-import Stack from '@mui/material/Stack'
-import Grid from '@mui/material/Grid'
-
-
-//Component
-import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
-import { Button } from '@mui/material'
-
-//Utils
-import { Colors } from '@/utils/Colors'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+import { Colors } from '@/utils/Colors'
 
-const formId = 'a1-u9-p2-e1'
-const exerciseNum = 1
-const exerciseTitle = '4.- Activity 1: True or false'
 
+const formId = 'a1-u9-p2-e4'
+const exerciseNum = '4.1'
+const exerciseTitle = '4.1.- Activity 1: True or false'
 
 export default function BasicModal({ exercise }) {
-	const [open, setOpen] = useState(false)
+
+	const [open, setOpen] = React.useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
 	return (
@@ -32,6 +26,7 @@ export default function BasicModal({ exercise }) {
 		Content={Content}
 		formId={formId}
 		exerciseNum={exerciseNum}
+		sx={{ overflow: 'hidden' }}
 	/>
 	)
 }
@@ -56,52 +51,47 @@ export function Content() {
 			[questionNumber]: value,
 		}))
 	}
-
+	
 	return (
-		<Stack
-			direction='column'
-			sx={{
-				gap: '2rem',
-				paddingTop: '2rem',
-				paddingBottom: {
-					xs: 0,
-					sm: '4rem',
-				},
-				paddingX: '1rem',
-				width: '90%',
-				margin: 'auto',
-				maxHeight: '65vh',
-				overflowY: 'scroll',
-				scrollbarWidth: 'thin',
-			}}
-		>
+		<FormPostToDB
+				formId={formId}
+				objectAnswers={answer}
+				exerciseNum={exerciseNum}
+				isScrollYNeeded={true}
+				>
 			<ParagraphModal>
-				Decide if the following statements are true or false based on the
-				reading.
+				Decide if the following statements are true or false based on the reading.
 			</ParagraphModal>
+			
+				<Stack
+					sx={{
+						marginTop: '2rem',
+						gap: '1.5rem',
+					}}
+				>
+					{Object.keys(questions).map((key) => (
+						<Stack
+							key={key}
+							direction='row'
+							sx={{
+								justifyContent: 'space-between',
+								alignItems: 'center',
+								overflowY:'unset'
+							}}
 
-			<Stack
-				sx={{
-					marginTop: '2rem',
-					gap: '1.5rem',
-				}}
-			>
-				{Object.keys(questions).map((key) => (
-					<Grid container key={key} alignItems={'center'}>
-						<Grid item md={8}>
+						>
 							<ParagraphModal>
-								<span style={{ fontWeight: 'bold' }}>{key}.</span>{' '}
+								<span>{key}.</span>{' '}
 								{questions[key]}
 							</ParagraphModal>
-						</Grid>
-						<Grid item md={4}>
 							<Stack
+
 								direction='row'
 								sx={{
 									height: '2rem',
 									gap: '1rem',
+									overflowY:'unset'
 								}}
-								justifyContent={'center'}
 							>
 								<Button
 									variant='contained'
@@ -134,10 +124,10 @@ export function Content() {
 									</ParagraphModal>
 								</Button>
 							</Stack>
-						</Grid>
-					</Grid>
-				))}
-			</Stack>
-		</Stack>
+						</Stack>
+					))}
+				</Stack>
+			</FormPostToDB>
 	)
+
 }
