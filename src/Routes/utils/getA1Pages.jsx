@@ -691,7 +691,7 @@ export const getA1Pages = () => {
 				firstPage: null,
 
 				secondPage: {
-					exercises: [{ element: 'exercise-1', title: '2.- Reading' }],
+					exercises: [{ element: 'exercise-2', title: '2.- Reading' }],
 				},
 			},
 			'page-3': {
@@ -702,21 +702,21 @@ export const getA1Pages = () => {
 			'page-4': {
 				firstPage: null,
 				secondPage: {
-					exercises: [{ element: 'exercise-2', title: '5a.- Word Power' }],
+					exercises: [{ element: 'exercise-5.1', title: '5.1.- Word Power' }],
 				},
 			},
 
 			'page-5': {
 				firstPage: {
-					exercises: [{ element: 'exercise-3', title: '5b.- Word Power' }],
+					exercises: [{ element: 'exercise-5.2', title: '5.2.- Word Power' }],
 				},
 				secondPage: {
-					exercises: [{ element: 'exercise-4', title: '5c.- Word Power' }],
+					exercises: [{ element: 'exercise-5.3', title: '5.3.- Word Power' }],
 				},
 			},
 			'page-6': {
 				firstPage: {
-					exercises: [{ element: 'exercise-5', title: '5d.- Word Power' }],
+					exercises: [{ element: 'exercise-5.4', title: '5.4.- Word Power' }],
 				},
 				secondPage: null,
 			},
