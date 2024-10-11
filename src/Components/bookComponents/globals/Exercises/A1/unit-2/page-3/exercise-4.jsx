@@ -1,4 +1,4 @@
-import { Box, Stack, TextField } from '@mui/material'
+import { Stack, TextField } from '@mui/material'
 import { useState } from 'react'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import useInput from '../../../useInput'
@@ -29,12 +29,12 @@ export default function BasicModal({ exercise }) {
 
 export function Content() {
 	const questions = {
-		1: "(John).is from Canada",
-		2: "i see (Mary and John).at the park",
-		3: "(Lisa).has a book",
-		4: "(The dog).is big",
-		5: "(My parents).are nice",
-		6: "(Tom and I).are friends",
+		1: '(John)-is from Canada.',
+		2: '(Mary and John)-are at the park.',
+		3: '(Lisa)-has a book.',
+		4: '(The dog)-is big.',
+		5: '(My parents)-are nice.',
+		6: '(Tom and I)-are friends.',
 	}
 
 	const answersList = {
@@ -48,22 +48,23 @@ export function Content() {
 	// No coinciden con la bd, hay que modificar la logica //
 	const [answers, changeAnswers] = useInput({ answersList })
 
-
-	return (<Stack
-		direction='column'
-		sx={{maxHeight: '55vh' }}
-	>
-		<FormPostToDB
-			formId={formId}
-			objectAnswers={answers}
-			exerciseNum={exerciseNum}
-			isScrollYNeeded={true}
-		>
-			<Stack sx={{ display: 'flex', flexDirection:'column',gap: '1rem' }}>
+	return (
+		<Stack direction='column' sx={{ maxHeight: '55vh' }}>
+			<FormPostToDB
+				formId={formId}
+				objectAnswers={answers}
+				exerciseNum={exerciseNum}
+				isScrollYNeeded={true}
+			>
+				<Stack sx={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
 					{Object.keys(questions).map((key) => (
-						<ParagraphModal key={key} sx={{ direction: 'row', flexWrap: 'wrap' }}>
+						<ParagraphModal
+							key={key}
+							sx={{ direction: 'row', flexWrap: 'wrap' }}
+						>
 							<span style={{ marginRight: '.5rem' }}>{key}. </span>
-							{questions[key].split('.')[0]}
+							<strong>{questions[key].split('-')[0]}</strong>
+
 							<TextField
 								id={`standard-basic-${key}`}
 								variant='standard'
@@ -71,12 +72,11 @@ export function Content() {
 								sx={{ margin: '0 .5rem', width: '11rem', alignItems: 'center' }}
 								onChange={(event) => changeAnswers(key, event.target.value)}
 							/>
-							{questions[key].split('.')[1]}
-
+							{questions[key].split('-')[1]}
 						</ParagraphModal>
 					))}
-			</Stack>
-		</FormPostToDB>
-	</Stack>
+				</Stack>
+			</FormPostToDB>
+		</Stack>
 	)
 }
