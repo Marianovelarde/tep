@@ -7,9 +7,9 @@ import { ModalStyle } from '../../../ModalStyle'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 
-const formId = 'a1-u4-p3-e3'
-const exerciseNum = '3-c'
-const exerciseTitle = '3. - Grammar exercise: Present simple tense'
+const formId = 'a1-u4-p3-e3.3'
+const exerciseNum = '3.3'
+const exerciseTitle = '3.3. - Grammar exercise: Present simple tense'
 
 export default function BasicModal({ exercise }) {
     const [open, setOpen] = useState(false)

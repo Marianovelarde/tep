@@ -59,7 +59,7 @@ export function Content() {
 			}}
 		>
 			<FormPostToDB
-				sx={{ overflow: 'hidden' }}
+				isScrollYNeeded={false}
 				formId={formId}
 				objectAnswers={answers}
 				exerciseNum={exerciseNum}

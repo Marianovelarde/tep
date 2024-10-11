@@ -73,7 +73,7 @@ export function Content() {
 			</Typography>
 
 			<Grid container sx={{ height: '68vh' }}>
-				<Grid item xs={5} sx={{ overflowY: 'auto' }}>
+				<Grid item xs={5}sx={{ overflowY: 'auto', overflowX: 'hidden' }}>
 					<Stack direction='column' sx={{ ...ModalStyle.stackContainerScroll }}>
 						<Stack
 							direction='column'
@@ -93,7 +93,7 @@ export function Content() {
 							/>
 							<Typography
 								variant='body2'
-								sx={{ fontSize: '0.85rem', textAlign: 'center' }}
+								sx={{ fontSize: '0.85rem', textAlign: 'justify' }}
 							>
 								My mother’s sister, Aunt Emma, is the most cheerful person in
 								our family. She always wears colorful dresses and has a warm
@@ -112,7 +112,7 @@ export function Content() {
 								src={modalImg2}
 								alt='modalImg2'
 								style={{
-									width: '150px',
+									maxWidth: '150px',
 									height: '120px',
 									marginBottom: '0.3rem',
 									display: 'flex',
@@ -122,7 +122,7 @@ export function Content() {
 							/>
 							<Typography
 								variant='body2'
-								sx={{ fontSize: '0.85rem', textAlign: 'center' }}
+								 sx={{ fontSize: '0.85rem', textAlign: 'justify' }}
 							>
 								Uncle Alex is quite the adventurer and has stories from all
 								around the world. He has a small white dog named Snowy that he
@@ -151,7 +151,7 @@ export function Content() {
 							/>
 							<Typography
 								variant='body2'
-								sx={{ fontSize: '0.85rem', textAlign: 'center' }}
+								 sx={{ fontSize: '0.85rem', textAlign: 'justify' }}
 							>
 								My brother has a daughter named Lily. She is very happy and full
 								of energy. Lily is four years old. She loves to learn new
@@ -163,7 +163,7 @@ export function Content() {
 					</Stack>
 				</Grid>
 
-				<Grid item xs={7} sx={{ overflowY: 'auto', padding: '1rem' }}>
+				<Grid item xs={7} sx={{ overflowY: 'auto', padding: '1rem', maxHeight: '68vh' }}>
 					<FormPostToDB
 						formId={formId}
 						objectAnswers={answer}

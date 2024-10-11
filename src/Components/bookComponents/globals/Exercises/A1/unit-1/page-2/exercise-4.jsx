@@ -3,6 +3,7 @@ import * as React from 'react'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer';
 import {
 	Typography,
+	useMediaQuery,
 } from '@mui/material'
 import img from '@/assets/modalMedia/A1/unit-1/exercise4/1.png'
 import audio from '@/assets/modalMedia/A1/unit-1/exercise4/exercise4.mp3'
@@ -33,6 +34,8 @@ export default function BasicModal({ exercise }) {
 }
 
 export function Content() {
+	const isMobile = useMediaQuery((theme) => theme.breakpoints.down('sm'))
+
 	return (
 		<Box
 			sx={{
@@ -50,7 +53,7 @@ export function Content() {
 					lineHeight: '1.25rem',
 				}}
 			>
-				• Dialogue
+				Dialogue
 			</Typography>
 
 			<Box
@@ -67,7 +70,7 @@ export function Content() {
 					alt=''
 				/>
 				<audio
-					style={{ width: '35.75rem' }}
+					style={isMobile ? {width:'100%'} : {width:'35.75rem'}}
 					controls
 					controlsList='nodownload'
 					src={audio}

@@ -65,7 +65,7 @@ export const getA1Pages = () => {
 			'page-5': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-1', title: '1.- Greetings and Introductions' },
+						{ element: 'exercise-12', title: '12.- Greetings and Introductions' },
 					],
 				},
 				secondPage: null,
@@ -86,12 +86,12 @@ export const getA1Pages = () => {
 				firstPage: {
 					exercises: [
 						{
-							element: 'exercise-3a',
-							title: '3a.- Grammar Focus: it’s/it’s not',
+							element: 'exercise-3.1',
+							title: '3.1.- Grammar Focus: it’s/it’s not',
 						},
 						{
-							element: 'exercise-3b',
-							title: '3b.- Grammar Focus: it’s/it’s not',
+							element: 'exercise-3.2',
+							title: '3.2.- Grammar Focus: it’s/it’s not',
 						},
 					],
 				},
@@ -129,7 +129,7 @@ export const getA1Pages = () => {
 				firstPage: {
 					exercises: [
 						{
-							element: 'exercise-9',
+							element: 'exercise-11',
 							title: '11.- Listening Exercise: Numbers and Objects',
 						},
 					],
@@ -140,8 +140,8 @@ export const getA1Pages = () => {
 				firstPage: {
 					exercises: [
 						{
-							element: 'exercise',
-							title: 'Describing a photo: saying where things are',
+							element: 'exercise-12',
+							title: '12.-Describing a photo: saying where things are',
 						},
 					],
 				},
@@ -250,20 +250,20 @@ export const getA1Pages = () => {
 				firstPage: {
 					exercises: [
 						{
-							element: 'exercise-3-a',
-							title: '3.a. - Grammar exercise: Present simple tense',
+							element: 'exercise-3.1',
+							title: '3.1. - Grammar exercise: Present simple tense',
 						},
 						{
-							element: 'exercise-3-b',
-							title: '3.b. - Grammar exercise: Present simple tense',
+							element: 'exercise-3.2',
+							title: '3.2. - Grammar exercise: Present simple tense',
 						},
 					],
 				},
 				secondPage: {
 					exercises: [
 						{
-							element: 'exercise-3-c',
-							title: '3.c. - Grammar exercise: Present simple tense',
+							element: 'exercise-3.3',
+							title: '3.3. - Grammar exercise: Present simple tense',
 						},
 						{
 							element: 'exercise-4',
@@ -340,17 +340,7 @@ export const getA1Pages = () => {
 			'page-9': {
 				firstPage: null,
 				secondPage: null,
-			},
-
-			'page-10': {
-				firstPage: {
-					exercises: [
-						{ element: 'exercise-1', title: 'Match the routines page 9' },
-						{ element: 'exercise-1', title: 'Answer question page 9' },
-					],
-				},
-				secondPage: null,
-			},
+			}
 		},
 
 		'unit-5': {
@@ -590,7 +580,7 @@ export const getA1Pages = () => {
 				firstPage: null,
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: '4.- Activity 1: True or false' },
+						{ element: 'exercise-4.1', title: '4.1.- Activity 1: True or false' },
 					],
 				},
 			},
@@ -598,8 +588,8 @@ export const getA1Pages = () => {
 				firstPage: {
 					exercises: [
 						{
-							element: 'exercise-1',
-							title: '4.- Use the vocabulary words to complete the sentences.',
+							element: 'exercise-4.2',
+							title: '4.2.- Use the vocabulary words to complete the sentences.',
 						},
 						{
 							element: 'exercise-5',
