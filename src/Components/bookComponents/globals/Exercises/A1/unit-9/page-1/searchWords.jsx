@@ -85,7 +85,7 @@ const SearchWords = ({ answers, setAnswers }) => {
 	}, [selectedCells])
 
 	return (
-		<Box sx={{ mt: 2, mx:'auto', width: {xs :'90%',sm:'70%',md:'90%',lg:'100%'},}}>
+		<Box sx={{ mt: 2, mx:'auto', width: {xs :'80%',sm:'70%',md:'90%',lg:'95%'}, maxHeight:{lg:'50vh'}}}>
 			<Box
 				sx={{
 					p: 2,
@@ -94,7 +94,7 @@ const SearchWords = ({ answers, setAnswers }) => {
 					display: 'inline-block',
 				}}
 			>
-				<Grid container spacing={0.3}>
+				<Grid container spacing={{xs:0.1, sm:0.3, md:0.3, lg:0.3}}>
 					{grid.map((row, rowIndex) =>
 						row.split('').map((letter, colIndex) => {
 							const isSelected = selectedCells.some(
@@ -111,7 +111,7 @@ const SearchWords = ({ answers, setAnswers }) => {
 									<Paper
 										elevation={3}
 										sx={{
-											height: {xs :15,sm:25,md:27,lg:50},
+											height: {xs :15,sm:25,md:27,lg:34},
 											width: {xs :15,sm:25,md:37,lg:40},
 											display: 'flex',
 											justifyContent: 'center',
@@ -138,7 +138,7 @@ const SearchWords = ({ answers, setAnswers }) => {
 				</Grid>
 			</Box>
 
-			<Typography variant='subtitle1' gutterBottom sx={{ mt: 2 }}>
+			<Typography variant='subtitle1' gutterBottom sx={{ my: 2 }}>
 				Palabras encontradas:
 			</Typography>
 			<Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
