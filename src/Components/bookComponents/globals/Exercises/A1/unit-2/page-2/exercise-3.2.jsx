@@ -1,3 +1,4 @@
+/* eslint-disable react/no-unescaped-entities */
 import { Box, Stack, TextField} from '@mui/material'
 import { useState } from 'react'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'

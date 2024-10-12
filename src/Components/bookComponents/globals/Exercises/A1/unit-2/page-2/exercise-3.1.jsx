@@ -1,4 +1,5 @@
-import { Box, Stack, TextField } from '@mui/material'
+/* eslint-disable react/no-unescaped-entities */
+import { Stack, TextField } from '@mui/material'
 import { useState } from 'react'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import useInput from '../../../useInput'
@@ -51,7 +52,7 @@ export function Content() {
 		sx={{maxHeight: '55vh' }}
 	>
 		<ParagraphModal>
-			fill in the blanks with 'it's' or 'it's not':
+			Fill in the blanks with 'it's' or 'it's not':
 		</ParagraphModal>
 
 		<FormPostToDB

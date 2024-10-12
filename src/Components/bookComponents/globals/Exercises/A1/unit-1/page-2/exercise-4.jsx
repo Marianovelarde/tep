@@ -53,7 +53,7 @@ export function Content() {
 					lineHeight: '1.25rem',
 				}}
 			>
-				• Dialogue
+				Dialogue
 			</Typography>
 
 			<Box
