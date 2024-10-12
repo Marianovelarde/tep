@@ -88,8 +88,7 @@ const PageNotFound = () => {
 									fontSize: { xs: '1.5rem', md: '1.8rem' },
 								}}
 							>
-								Oops, it seems you’re lost. There’s nothing here but don’t
-								worry...
+								Oops, no hay nada aquí...
 							</Typography>
 							<Button
 								onClick={() => navigate(-1)}
@@ -110,7 +109,7 @@ const PageNotFound = () => {
 									},
 								}}
 							>
-								Go Back to continue learning
+								Vuelve y continúa aprendiendo
 							</Button>
 						</Box>
 					</Box>
