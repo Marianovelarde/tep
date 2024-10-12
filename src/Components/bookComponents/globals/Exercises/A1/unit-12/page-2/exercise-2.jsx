@@ -56,6 +56,11 @@ export function Content() {
         'is',
         'are going to',
         'have',
+		'are staying',
+		'is going to meet',
+		'is meeting',
+		'is going to see',
+		
     ];
 
     return (
@@ -71,7 +76,6 @@ export function Content() {
                         sx={{
                             fontSize: '1rem',
                             fontWeight: 400,
-                            lineHeight: '1.25rem',
                             marginTop: '1rem',
                         }}
                     >
@@ -104,7 +108,7 @@ export function Content() {
                             sx={{
                                 fontSize: '1rem',
                                 fontWeight: 400,
-                                lineHeight: '1.3rem',
+                                lineHeight: '2rem',
                                 marginTop: '1rem',
                             }}
                         >

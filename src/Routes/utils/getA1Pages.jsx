@@ -263,7 +263,7 @@ export const getA1Pages = () => {
 					exercises: [
 						{
 							element: 'exercise-3.3',
-							title: '3Grammar exercise: Present simple tense',
+							title: 'Grammar exercise: Present simple tense',
 						},
 						{
 							element: 'exercise-4',
