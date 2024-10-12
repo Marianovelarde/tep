@@ -348,7 +348,7 @@ export const getA1Pages = () => {
 				firstPage: null,
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: 'Vocabulary ', id: 1 },
+						{ element: 'exercise-1', title: '1.- Vocabulary ', id: 1 },
 					],
 				},
 			},
@@ -356,34 +356,34 @@ export const getA1Pages = () => {
 				firstPage: null,
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-4.1', title: '4.1.- Practice exercises', id: 2 },
-						{ element: 'exercise-4.2', title: '4.2.- Practice exercises', id: 3 },
-						{ element: 'exercise-4.3', title: '4.3.- Practice exercises', id: 4 },
+						{ element: 'exercise-2', title: '4.a.- Practice exercises', id: 2 },
+						{ element: 'exercise-3', title: '4.b.- Practice exercises', id: 3 },
+						{ element: 'exercise-4', title: '4.c.- Practice exercises', id: 4 },
 					],
 				},
 			},
 			'page-3': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-6', title: '6.- Reading activity', id: 5 },
+						{ element: 'exercise-5', title: '6.- Reading activity', id: 5 },
 					],
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-7', title: '7.- Writing exercise', id: 6 },
+						{ element: 'exercise-6', title: '7.- Writing exercise', id: 6 },
 					],
 				},
 			},
 			'page-4': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-8.1', title: '8.1.- Ask about', id: 7 },
-						{ element: 'exercise-8.2', title: '8.2.- Ask about', id: 8 },
+						{ element: 'exercise-7', title: '8.a.- Ask about', id: 7 },
+						{ element: 'exercise-8', title: '8.b.- Ask about', id: 8 },
 					],
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-10', title: '10.- Reading activity', id: 9 },
+						{ element: 'exercise-9', title: '10.- Reading activity', id: 9 },
 					],
 				},
 			},
@@ -406,37 +406,37 @@ export const getA1Pages = () => {
 				firstPage: null,
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-4.1', title: '4.1.- Practice exercise', id: 2 },
-						{ element: 'exercise-4.2', title: '4.2.- Practice exercise', id: 3 },
-						{ element: 'exercise-4.3', title: '4.3.- Practice exercise', id: 4 },
+						{ element: 'exercise-2', title: '4.a.- Practice exercise', id: 2 },
+						{ element: 'exercise-3', title: '4.b.- Practice exercise', id: 3 },
+						{ element: 'exercise-4', title: '4.c.- Practice exercise', id: 4 },
 					],
 				},
 			},
 			'page-3': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-6', title: '6.- Reading activity', id: 5 },
+						{ element: 'exercise-5', title: '6.- Reading activity', id: 5 },
 					],
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-7', title: '7.- Writing exercise', id: 6 },
+						{ element: 'exercise-6', title: '7.- Writing exercise', id: 6 },
 					],
 				},
 			},
 			'page-4': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-9', title: '9.- Listening exercise', id: 7 },
-						{ element: 'exercise-10', title: '10.- Vocabulary exercise', id: 8 },
+						{ element: 'exercise-7', title: '9.- Listening exercise', id: 7 },
+						{ element: 'exercise-8', title: '10.- Vocabulary exercise', id: 8 },
 					],
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-11', title: '11.1.- Grammar excercise', id: 9 },
+						{ element: 'exercise-9', title: '11.a.- Grammar excercise', id: 9 },
 						{
-							element: 'exercise-11',
-							title: '11.2.- Grammar excercise',
+							element: 'exercise-10',
+							title: '11.b.- Grammar excercise',
 							id: 10,
 						},
 					],
@@ -446,7 +446,7 @@ export const getA1Pages = () => {
 				firstPage: {
 					exercises: [
 						{
-							element: 'exercise-13',
+							element: 'exercise-11',
 							title: '13.- Listening exercise',
 							id: 11,
 						},
