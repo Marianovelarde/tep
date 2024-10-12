@@ -16,29 +16,29 @@ export const getA1Pages = () => {
 					exercises: [
 						{
 							element: 'exercise-2',
-							title: '2.- Vocabulary Exercise',
+							title: 'Vocabulary Exercise',
 						},
-						{ element: 'exercise-3', title: '3.- Grammar Exercise' },
+						{ element: 'exercise-3', title: 'Grammar Exercise' },
 					],
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-4', title: '4.- Introduce Yourself' },
+						{ element: 'exercise-4', title: 'Introduce Yourself' },
 					],
 				},
 			},
 			'page-3': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-6', title: '6.- Nationalities and countries' },
+						{ element: 'exercise-6', title: 'Nationalities and countries' },
 					],
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-7', title: '7.- Grammar Exercise:' },
+						{ element: 'exercise-7', title: 'Grammar Exercise:' },
 						{
 							element: 'exercise-8',
-							title: '8.- Pronunciation Exercise: Stressed Syllables',
+							title: 'Pronunciation Exercise: Stressed Syllables',
 						},
 					],
 				},
@@ -48,7 +48,7 @@ export const getA1Pages = () => {
 					exercises: [
 						{
 							element: 'exercise-9',
-							title: '9.- Reading Activity: Comprehension Questions',
+							title: 'Reading Activity: Comprehension Questions',
 						},
 					],
 				},
@@ -56,16 +56,16 @@ export const getA1Pages = () => {
 					exercises: [
 						{
 							element: 'exercise-10',
-							title: '10.- Listening Exercise: Identify Nationalities',
+							title: 'Listening Exercise: Identify Nationalities',
 						},
-						{ element: 'exercise-11', title: '11.- People You Know' },
+						{ element: 'exercise-11', title: 'People You Know' },
 					],
 				},
 			},
 			'page-5': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-12', title: '12.- Greetings and Introductions' },
+						{ element: 'exercise-12', title: 'Greetings and Introductions' },
 					],
 				},
 				secondPage: null,
@@ -77,8 +77,8 @@ export const getA1Pages = () => {
 				firstPage: null,
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: '1.- Vocabulary Exercise' },
-						{ element: 'exercise-2', title: '2.- Speaking: conversation' },
+						{ element: 'exercise-1', title: 'Vocabulary Exercise' },
+						{ element: 'exercise-2', title: 'Speaking: conversation' },
 					],
 				},
 			},
@@ -87,11 +87,11 @@ export const getA1Pages = () => {
 					exercises: [
 						{
 							element: 'exercise-3.1',
-							title: '3.1.- Grammar Focus: it’s/it’s not',
+							title: 'Grammar Focus: it’s/it’s not',
 						},
 						{
 							element: 'exercise-3.2',
-							title: '3.2.- Grammar Focus: it’s/it’s not',
+							title: 'Grammar Focus: it’s/it’s not',
 						},
 					],
 				},
@@ -102,11 +102,11 @@ export const getA1Pages = () => {
 					exercises: [
 						{
 							element: 'exercise-4',
-							title: '4.- Replace the Nouns with the Correct Personal Pronouns',
+							title: 'Replace the Nouns with the Correct Personal Pronouns',
 						},
 						{
 							element: 'exercise-5',
-							title: '5.- Choose the Correct Possessive Adjective',
+							title: 'Choose the Correct Possessive Adjective',
 						},
 					],
 				},
@@ -114,14 +114,14 @@ export const getA1Pages = () => {
 					exercises: [
 						{
 							element: 'exercise-6',
-							title: '6.- Possessions and Common Objects',
+							title: 'Possessions and Common Objects',
 						},
 					],
 				},
 			},
 			'page-4': {
 				firstPage: {
-					exercises: [{ element: 'exercise-7', title: '7.- Writing exercise' }],
+					exercises: [{ element: 'exercise-7', title: 'Writing exercise' }],
 				},
 				secondPage: null,
 			},
@@ -130,7 +130,7 @@ export const getA1Pages = () => {
 					exercises: [
 						{
 							element: 'exercise-11',
-							title: '11.- Listening Exercise: Numbers and Objects',
+							title: 'Listening Exercise: Numbers and Objects',
 						},
 					],
 				},
@@ -141,7 +141,7 @@ export const getA1Pages = () => {
 					exercises: [
 						{
 							element: 'exercise-12',
-							title: '12.-Describing a photo: saying where things are',
+							title: 'Describing a photo: saying where things are',
 						},
 					],
 				},
@@ -155,11 +155,11 @@ export const getA1Pages = () => {
 					exercises: [
 						{
 							element: 'exercise-1',
-							title: '1.- Vocabulary exercise: match food with quantities',
+							title: 'Vocabulary exercise: match food with quantities',
 						},
 						{
 							element: 'exercise-2',
-							title: '2.- Speaking: What do you have for breakfast? ',
+							title: 'Speaking: What do you have for breakfast? ',
 						},
 					],
 				},
@@ -169,7 +169,7 @@ export const getA1Pages = () => {
 					exercises: [
 						{
 							element: 'exercise-3',
-							title: '3.- Reading: Meals of the day',
+							title: 'Reading: Meals of the day',
 						},
 					],
 				},
@@ -178,16 +178,16 @@ export const getA1Pages = () => {
 			'page-3': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-4.1', title: '4.1. - Grammar Focus:' },
-						{ element: 'exercise-4.2', title: '4.2. - Grammar Focus:' },
+						{ element: 'exercise-4.1', title: 'Grammar Focus:' },
+						{ element: 'exercise-4.2', title: 'Grammar Focus:' },
 					],
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-5', title: '5.- Writing Exercise' },
+						{ element: 'exercise-5', title: 'Writing Exercise' },
 						{
 							element: 'exercise-7',
-							title: '7.- Listening Exercise: Identify Food Items',
+							title: 'Listening Exercise: Identify Food Items',
 						},
 					],
 				},
@@ -197,7 +197,7 @@ export const getA1Pages = () => {
 					exercises: [
 						{
 							element: 'exercise-8',
-							title: '8.- Vocabulary Exercise: foods and Frequency',
+							title: 'Vocabulary Exercise: foods and Frequency',
 						},
 					],
 				},
@@ -205,7 +205,7 @@ export const getA1Pages = () => {
 					exercises: [
 						{
 							element: 'exercise-9',
-							title: '9.- Common Adverbs of Frequency',
+							title: 'Common Adverbs of Frequency',
 						},
 					],
 				},
@@ -215,12 +215,12 @@ export const getA1Pages = () => {
 					exercises: [
 						{
 							element: 'exercise-10',
-							title: '10.- Listening Exercise: Mealtime Conversations',
+							title: 'Listening Exercise: Mealtime Conversations',
 						},
 					],
 				},
 				secondPage: {
-					exercises: [{ element: 'exercise-11', title: '1.- At the Café' }],
+					exercises: [{ element: 'exercise-11', title: 'At the Café' }],
 				},
 			},
 			'page-6': {
@@ -234,10 +234,10 @@ export const getA1Pages = () => {
 				firstPage: null,
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: '1.- Vocabulary: Action verbs' },
+						{ element: 'exercise-1', title: 'Vocabulary: Action verbs' },
 						{
 							element: 'exercise-2',
-							title: '2.- Speaking: Tell me about your family',
+							title: 'Speaking: Tell me about your family',
 						},
 					],
 				},
@@ -251,11 +251,11 @@ export const getA1Pages = () => {
 					exercises: [
 						{
 							element: 'exercise-3.1',
-							title: '3.1. - Grammar exercise: Present simple tense',
+							title: 'Grammar exercise: Present simple tense',
 						},
 						{
 							element: 'exercise-3.2',
-							title: '3.2. - Grammar exercise: Present simple tense',
+							title: 'Grammar exercise: Present simple tense',
 						},
 					],
 				},
@@ -263,11 +263,11 @@ export const getA1Pages = () => {
 					exercises: [
 						{
 							element: 'exercise-3.3',
-							title: '3.3. - Grammar exercise: Present simple tense',
+							title: '3Grammar exercise: Present simple tense',
 						},
 						{
 							element: 'exercise-4',
-							title: '4.- Pronunciation exercise: sentence stress',
+							title: 'Pronunciation exercise: sentence stress',
 						},
 					],
 				},
@@ -277,11 +277,11 @@ export const getA1Pages = () => {
 					exercises: [
 						{
 							element: 'exercise-5',
-							title: '5.- Listening activity: Daily Routines',
+							title: 'Listening activity: Daily Routines',
 						},
 						{
 							element: 'exercise-6',
-							title: '6-Writing exercise: Personal daily activities',
+							title: 'Writing exercise: Personal daily activities',
 						},
 					],
 				},
@@ -293,7 +293,7 @@ export const getA1Pages = () => {
 						{
 							element: 'exercise-10',
 							title:
-								'10.- Fill in the blanks with the corresponding family members',
+								'Fill in the blanks with the corresponding family members',
 						},
 					],
 				},
@@ -301,7 +301,7 @@ export const getA1Pages = () => {
 					exercises: [
 						{
 							element: 'exercise-12',
-							title: '12.- Reading Activity: family descriptions',
+							title: 'Reading Activity: family descriptions',
 						},
 					],
 				},
@@ -315,11 +315,11 @@ export const getA1Pages = () => {
 					exercises: [
 						{
 							element: 'exercise-13',
-							title: '13.- Complete with the corresponding adjective',
+							title: 'Complete with the corresponding adjective',
 						},
 						{
 							element: 'exercise-14',
-							title: '14.- Speaking activity: introducing family',
+							title: 'Speaking activity: introducing family',
 						},
 					],
 				},
@@ -328,7 +328,7 @@ export const getA1Pages = () => {
 			'page-7': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-15', title: '15.- Ask and talk about photos' },
+						{ element: 'exercise-15', title: 'Ask and talk about photos' },
 					],
 				},
 				secondPage: null,
@@ -348,7 +348,7 @@ export const getA1Pages = () => {
 				firstPage: null,
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: '1.- Vocabulary ', id: 1 },
+						{ element: 'exercise-1', title: 'Vocabulary ', id: 1 },
 					],
 				},
 			},
@@ -356,34 +356,34 @@ export const getA1Pages = () => {
 				firstPage: null,
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-2', title: '4.a.- Practice exercises', id: 2 },
-						{ element: 'exercise-3', title: '4.b.- Practice exercises', id: 3 },
-						{ element: 'exercise-4', title: '4.c.- Practice exercises', id: 4 },
+						{ element: 'exercise-2', title: 'Practice exercises', id: 2 },
+						{ element: 'exercise-3', title: 'Practice exercises', id: 3 },
+						{ element: 'exercise-4', title: 'Practice exercises', id: 4 },
 					],
 				},
 			},
 			'page-3': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-5', title: '6.- Reading activity', id: 5 },
+						{ element: 'exercise-5', title: 'Reading activity', id: 5 },
 					],
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-6', title: '7.- Writing exercise', id: 6 },
+						{ element: 'exercise-6', title: 'Writing exercise', id: 6 },
 					],
 				},
 			},
 			'page-4': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-7', title: '8.a.- Ask about', id: 7 },
-						{ element: 'exercise-8', title: '8.b.- Ask about', id: 8 },
+						{ element: 'exercise-7', title: 'Ask about', id: 7 },
+						{ element: 'exercise-8', title: 'Ask about', id: 8 },
 					],
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-9', title: '10.- Reading activity', id: 9 },
+						{ element: 'exercise-9', title: 'Reading activity', id: 9 },
 					],
 				},
 			},
@@ -398,7 +398,7 @@ export const getA1Pages = () => {
 				firstPage: null,
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: '1.- Vocabulary exercise', id: 1 },
+						{ element: 'exercise-1', title: 'Vocabulary exercise', id: 1 },
 					],
 				},
 			},
@@ -406,37 +406,37 @@ export const getA1Pages = () => {
 				firstPage: null,
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-2', title: '4.a.- Practice exercise', id: 2 },
-						{ element: 'exercise-3', title: '4.b.- Practice exercise', id: 3 },
-						{ element: 'exercise-4', title: '4.c.- Practice exercise', id: 4 },
+						{ element: 'exercise-2', title: 'Practice exercise', id: 2 },
+						{ element: 'exercise-3', title: 'Practice exercise', id: 3 },
+						{ element: 'exercise-4', title: 'Practice exercise', id: 4 },
 					],
 				},
 			},
 			'page-3': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-5', title: '6.- Reading activity', id: 5 },
+						{ element: 'exercise-5', title: 'Reading activity', id: 5 },
 					],
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-6', title: '7.- Writing exercise', id: 6 },
+						{ element: 'exercise-6', title: 'Writing exercise', id: 6 },
 					],
 				},
 			},
 			'page-4': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-7', title: '9.- Listening exercise', id: 7 },
-						{ element: 'exercise-8', title: '10.- Vocabulary exercise', id: 8 },
+						{ element: 'exercise-7', title: 'Listening exercise', id: 7 },
+						{ element: 'exercise-8', title: 'Vocabulary exercise', id: 8 },
 					],
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-9', title: '11.a.- Grammar excercise', id: 9 },
+						{ element: 'exercise-9', title: 'Grammar excercise', id: 9 },
 						{
 							element: 'exercise-10',
-							title: '11.b.- Grammar excercise',
+							title: 'Grammar excercise',
 							id: 10,
 						},
 					],
@@ -447,7 +447,7 @@ export const getA1Pages = () => {
 					exercises: [
 						{
 							element: 'exercise-11',
-							title: '13.- Listening exercise',
+							title: 'Listening exercise',
 							id: 11,
 						},
 					],
@@ -461,7 +461,7 @@ export const getA1Pages = () => {
 				firstPage: null,
 
 				secondPage: {
-					exercises: [{ element: 'exercise-2', title: '2.- Speak up!' }],
+					exercises: [{ element: 'exercise-2', title: 'Speak up!' }],
 				},
 			},
 			'page-2': {
@@ -471,9 +471,9 @@ export const getA1Pages = () => {
 						{
 							element: 'exercise-4',
 							title:
-								'4.- Complete the sentences with the correct word in parenthesis.',
+								'Complete the sentences with the correct word in parenthesis.',
 						},
-						{ element: 'exercise-5', title: '5.- Vocabulary Focus' },
+						{ element: 'exercise-5', title: 'Vocabulary Focus' },
 					],
 				},
 			},
@@ -483,7 +483,7 @@ export const getA1Pages = () => {
 						{
 							element: 'exercise-6',
 							title:
-								'6.- Label the vocabulary words related to shopping and fashion with the correct images.',
+								'Label the vocabulary words related to shopping and fashion with the correct images.',
 						},
 					],
 				},
@@ -493,8 +493,8 @@ export const getA1Pages = () => {
 			'page-4': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-7', title: '7. Grammar Plus' },
-						{ element: 'exercise-8', title: '8. Listening' },
+						{ element: 'exercise-7', title: 'Grammar Plus' },
+						{ element: 'exercise-8', title: 'Listening' },
 					],
 				},
 				secondPage: null,
@@ -502,7 +502,7 @@ export const getA1Pages = () => {
 			'page-5': {
 				firstPage: null,
 				secondPage: {
-					exercises: [{ element: 'exercise-9', title: '9. Reading' }],
+					exercises: [{ element: 'exercise-9', title: 'Reading' }],
 				},
 			},
 			'page-6': {
@@ -517,7 +517,7 @@ export const getA1Pages = () => {
 
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: '1.- Listen and practice' },
+						{ element: 'exercise-1', title: 'Listen and practice' },
 					],
 				},
 			},
@@ -527,7 +527,7 @@ export const getA1Pages = () => {
 					exercises: [
 						{
 							element: 'exercise-2',
-							title: '3.- Read the following conversation...',
+							title: 'Read the following conversation...',
 						},
 					],
 				},
@@ -546,7 +546,8 @@ export const getA1Pages = () => {
 						{
 							element: 'exercise-3',
 							title:
-								'ACTIVITY: COMPLETE THE SENTENCES WITH THE SIMPLE PAST TENSE OF THE VERBS IN BRACKETS',
+								'Complete the sentences with the simple past tense of the verbs in brackets.',
+							
 						},
 					],
 				},
@@ -555,8 +556,8 @@ export const getA1Pages = () => {
 			'page-6': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-4', title: 'READING COMPREHENSION' },
-						{ element: 'exercise-5', title: 'READING COMPREHENSION' },
+						{ element: 'exercise-4', title: 'Reading comprehension' },
+						{ element: 'exercise-5', title: 'Reading comprehension' },
 					],
 				},
 				secondPage: null,
@@ -568,10 +569,10 @@ export const getA1Pages = () => {
 				firstPage: null,
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: '1.- Speak up!' },
+						{ element: 'exercise-1', title: 'Speak up!' },
 						{
 							element: 'exercise-2',
-							title: '2.- Word search',
+							title: 'Word search',
 						},
 					],
 				},
@@ -580,7 +581,7 @@ export const getA1Pages = () => {
 				firstPage: null,
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-4.1', title: '4.1.- Activity 1: True or false' },
+						{ element: 'exercise-4.1', title: 'True or false' },
 					],
 				},
 			},
@@ -589,16 +590,16 @@ export const getA1Pages = () => {
 					exercises: [
 						{
 							element: 'exercise-4.2',
-							title: '4.2.- Use the vocabulary words to complete the sentences.',
+							title: 'Use the vocabulary words to complete the sentences.',
 						},
 						{
 							element: 'exercise-5',
-							title: '5.- Listening Activity: Weather and Seasons Tour',
+							title: 'Listening Activity: Weather and Seasons Tour',
 						},
 					],
 				},
 				secondPage: {
-					exercises: [{ element: 'exercise-6', title: '6.- Speak up!' }],
+					exercises: [{ element: 'exercise-6', title: 'Speak up!' }],
 				},
 			},
 		},
@@ -612,25 +613,25 @@ export const getA1Pages = () => {
 			'page-2': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-1', title: '2.- Conversation' },
-						{ element: 'exercise-2', title: '3.- Fill in the blanks activity' },
+						{ element: 'exercise-1', title: 'Conversation' },
+						{ element: 'exercise-2', title: 'Fill in the blanks activity' },
 					],
 				},
 				secondPage: {
 					// eslint-disable-next-line no-sparse-arrays
-					exercises: [{ element: 'exercise-3', title: '4.-Speak up!' }, ,],
+					exercises: [{ element: 'exercise-3', title: 'Speak up!' }, ,],
 				},
 			},
 			'page-3': {
 				firstPage: {
-					exercises: [{ element: 'exercise-4', title: '5.- Grammar focus' }],
+					exercises: [{ element: 'exercise-4', title: 'Grammar focus' }],
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-5', title: '6.- Listening' },
+						{ element: 'exercise-5', title: 'Listening' },
 						{
 							element: 'exercise-6',
-							title: '7.- Match the descriptions with the correct picture',
+							title: 'Match the descriptions with the correct picture',
 						},
 					],
 				},
@@ -650,33 +651,33 @@ export const getA1Pages = () => {
 				firstPage: null,
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-1', title: '3.- Practice exercises' },
+						{ element: 'exercise-1', title: 'Practice exercises' },
 					],
 				},
 			},
 			'page-3': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-4.1', title: '4.1.- Reading' },
-						{ element: 'exercise-4.2', title: '4.2.- Reading' },
+						{ element: 'exercise-4.1', title: 'Reading' },
+						{ element: 'exercise-4.2', title: 'Reading' },
 					],
 				},
 				secondPage: {
-					exercises: [{ element: 'exercise-4.3', title: '4.3.- Reading' }],
+					exercises: [{ element: 'exercise-4.3', title: 'Reading' }],
 				},
 			},
 			'page-4': {
 				firstPage: {
 					exercises: [
-						{ element: 'exercise-5', title: '5.- Practice exercises' },
-						{ element: 'exercise-6', title: '6.- Grammar focus' },
+						{ element: 'exercise-5', title: 'Practice exercises' },
+						{ element: 'exercise-6', title: 'Grammar focus' },
 					],
 				},
 				secondPage: null,
 			},
 			'page-5': {
 				firstPage: {
-					exercises: [{ element: 'exercise-7', title: '7.- Listening' }],
+					exercises: [{ element: 'exercise-7', title: 'Listening' }],
 				},
 				secondPage: null,
 			},
@@ -691,7 +692,7 @@ export const getA1Pages = () => {
 				firstPage: null,
 
 				secondPage: {
-					exercises: [{ element: 'exercise-2', title: '2.- Reading' }],
+					exercises: [{ element: 'exercise-2', title: 'Reading' }],
 				},
 			},
 			'page-3': {
@@ -702,21 +703,21 @@ export const getA1Pages = () => {
 			'page-4': {
 				firstPage: null,
 				secondPage: {
-					exercises: [{ element: 'exercise-5.1', title: '5.1.- Word Power' }],
+					exercises: [{ element: 'exercise-5.1', title: 'Word Power' }],
 				},
 			},
 
 			'page-5': {
 				firstPage: {
-					exercises: [{ element: 'exercise-5.2', title: '5.2.- Word Power' }],
+					exercises: [{ element: 'exercise-5.2', title: 'Word Power' }],
 				},
 				secondPage: {
-					exercises: [{ element: 'exercise-5.3', title: '5.3.- Word Power' }],
+					exercises: [{ element: 'exercise-5.3', title: 'Word Power' }],
 				},
 			},
 			'page-6': {
 				firstPage: {
-					exercises: [{ element: 'exercise-5.4', title: '5.4.- Word Power' }],
+					exercises: [{ element: 'exercise-5.4', title: ' Word Power' }],
 				},
 				secondPage: null,
 			},
