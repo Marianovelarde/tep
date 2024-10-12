@@ -12,7 +12,8 @@ import { useState } from 'react'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
-import AudioPlayer from '@/Components/bookComponents/globals/AudioPlayer' // Import your AudioPlayer component
+import AudioPlayer from '@/Components/bookComponents/globals/AudioPlayer' 
+import useInput from '../../../useInput'
 
 const formId = 'a1-u7-p4-e8'
 const exerciseNum = 8
@@ -40,14 +41,16 @@ export default function BasicModal({ exercise }) {
 }
 
 export function Content() {
-	const [answers, setAnswers] = useState({
+	const answersList = {
 		1: '',
 		2: '',
 		3: '',
 		4: '',
 		5: '',
 		6: '',
-	})
+	}
+
+	const [answers, changeAnswers] = useInput({ answersList })
 
 	const isSmallScreen = useMediaQuery((theme) => theme.breakpoints.down('sm'))
 
@@ -61,7 +64,7 @@ export function Content() {
 			</ParagraphModal>
 			<Box>
 				<Grid container spacing={2} sx={{ justifyContent: 'center' }}>
-					{/* Stack image and audio player based on screen size */}
+				
 					<Grid item xs={8} md={6} container justifyContent='center'>
 						<Box
 							component='img'
@@ -103,9 +106,7 @@ export function Content() {
 								<TextField
 									variant='standard'
 									value={answers[key]}
-									onChange={(e) =>
-										setAnswers((prev) => ({ ...prev, [key]: e.target.value }))
-									}
+									onChange={(event) => changeAnswers(key, event.target.value)}
 									sx={{
 										width: '100%',
 										maxWidth: isSmallScreen ? '100px' : '150px',
@@ -127,9 +128,7 @@ export function Content() {
 								<TextField
 									variant='standard'
 									value={answers[key]}
-									onChange={(e) =>
-										setAnswers((prev) => ({ ...prev, [key]: e.target.value }))
-									}
+									onChange={(event) => changeAnswers(key, event.target.value)}
 									sx={{ maxWidth: isSmallScreen ? '100px' : '150px' }}
 								/>
 							</Stack>
