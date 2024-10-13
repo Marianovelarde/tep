@@ -51,7 +51,7 @@ export function Content() {
 			 por lo tanto es solo por si debe ser usado en un futuro*/}
 			<audio	
 				style={{ width: '100%', marginTop: '.5rem', marginBottom: '.5rem' }}	
-					autoPlay
+				
 					controls
 					controlsList='nodownload'
 					src={audio}
