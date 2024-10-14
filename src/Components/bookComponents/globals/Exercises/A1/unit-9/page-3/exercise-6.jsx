@@ -44,13 +44,6 @@ export function Content() {
 		5: 'What do you wear when you go to a place like this?',
 	}
 
-	// const [answers] = useState({
-	// 	1: '',
-	// 	2: '',
-	// 	3: '',
-	// 	4: '',
-	// 	5: '',
-	// })
 
 	const itemData = [
 		{
@@ -70,17 +63,6 @@ export function Content() {
 			title: 'img',
 		},
 	]
-
-	// const changeAnswers = (questionNumber, value) => {
-	// 	setAnswers((prevAnswers) => ({
-	// 		...prevAnswers,
-	// 		[questionNumber]: value,
-	// 	}))
-	// }
-
-	// useEffect(() => {
-	// 	console.log(answers)
-	// }, [answers])
 
 	return (
 		<Stack
@@ -114,7 +96,7 @@ export function Content() {
 					gap: '1.5rem',
 				}}
 			>
-				<AudioPlayer archive={track19} width='35.75rem' />
+				<AudioPlayer archive={track19} width='80%' align='center' />
 			</Box>
 
 			<Grid container gap={2}>
@@ -138,7 +120,7 @@ export function Content() {
 				sx={{
 					marginTop: '0rem',
 					gap: '0rem',
-					width: '617px',
+					width: 'auto',
 					mx: 'auto',
 				}}
 			>

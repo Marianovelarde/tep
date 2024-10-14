@@ -99,13 +99,11 @@ export function Content() {
 					src={img}
 				/>
 
-				<AudioPlayer archive={track18} width='35.75rem' />
+				<AudioPlayer archive={track18} width='80%' align='center' />
 			</Box>
 
 			<Stack
 				sx={{
-					marginTop: '0rem',
-					gap: '0rem',
 					width: '617px',
 					mx: 'auto',
 				}}
