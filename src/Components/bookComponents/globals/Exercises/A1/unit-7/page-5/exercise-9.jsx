@@ -7,11 +7,9 @@ import { ModalStyle } from '../../../ModalStyle'
 import {
 	Stack,
 	Button,
-	Typography,
 	TextField,
 	useMediaQuery,
 } from '@mui/material'
-import Box from '@mui/material/Box'
 
 const formId = 'a1-u7-p5-e9'
 
@@ -74,27 +72,34 @@ export function Content() {
 
 	return (
 		<>
-			<Typography
+			<ParagraphModal
 				sx={{ textAlign: 'center', marginTop: '0.5rem', fontWeight: 'normal' }}
 			>
 				Read the texts again. Are the statements true (T) or false (F)? Correct
 				the false statements
-			</Typography>
-			<Box>
+			</ParagraphModal>
+
+			<Stack
+				sx={{ height: isSmallScreen ? '71vh' : 'auto', overflowY: 'auto' }}
+			>
 				<FormPostToDB
 					formId={formId}
 					objectAnswers={answers}
 					exerciseNum={exerciseNum}
 				>
-					<Stack sx={{ marginTop: '0', gap: '2rem', width: '100%' }}>
-						{/* Mapeamos las preguntas para renderizar cada una */}
+					<Stack sx={{ marginTop: '2rem', gap: '2rem', width: '100%' }}>
 						{Object.keys(questions).map((key) => (
 							<Stack
 								key={key}
 								direction='column'
 								sx={{ alignItems: 'flex-start' }}
 							>
-								<Stack direction={isSmallScreen ? 'column' : 'row'} spacing={3} alignItems={isSmallScreen ? 'center' : 'flex-start'} justifyContent='center'>
+								<Stack
+									direction={isSmallScreen ? 'column' : 'row'}
+									spacing={3}
+									alignItems={isSmallScreen ? 'center' : 'flex-start'}
+									justifyContent='center'
+								>
 									<ParagraphModal style={{ fontSize: '0.35rem' }}>
 										<span style={ModalStyle.textBold}>{key}.</span>{' '}
 										{questions[key]}
@@ -152,14 +157,13 @@ export function Content() {
 									sx={{
 										marginTop: '1rem',
 										width: isSmallScreen ? '90%' : '50%',
-										
 									}}
 								/>
 							</Stack>
 						))}
 					</Stack>
 				</FormPostToDB>
-			</Box>
+			</Stack>
 		</>
 	)
 }

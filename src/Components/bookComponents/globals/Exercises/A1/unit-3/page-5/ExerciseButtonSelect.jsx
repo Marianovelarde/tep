@@ -5,7 +5,6 @@ import {
 	FormHelperText,
 	InputLabel,
 	MenuItem,
-	Paper,
 	Select,
 	Stack,
 } from '@mui/material'
@@ -49,7 +48,7 @@ export default function ExerciseButtonSelect({ answers, fx, options }) {
 								}}
 							/>
 
-							<FormControl required>
+							<FormControl >
 								<InputLabel
 									id={`select-required-${key}`}
 									sx={{ color: Colors.lightGray.main }}
@@ -77,11 +76,9 @@ export default function ExerciseButtonSelect({ answers, fx, options }) {
 								</Select>
 								<Stack direction='row' sx={{ justifyContent: 'space-between' }}>
 									<FormHelperText sx={{ color: Colors.blue.main }}>
-										Click me!
+										Select
 									</FormHelperText>
-									<FormHelperText sx={{ color: 'tomato' }}>
-										* Required
-									</FormHelperText>
+									
 								</Stack>
 							</FormControl>
 						</Box>
