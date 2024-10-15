@@ -8,9 +8,9 @@ import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 import { useMediaQuery } from '@mui/material'
 
-const formId = 'a1-u12-p5-e4'
-const exerciseNum = 4
-const exerciseTitle = '5.- Word power'
+const formId = 'a1-u12-p5-e5.3'
+const exerciseNum = '5.3'
+const exerciseTitle = '5.3.- Word power'
 
 const options = [
 	{ value: 'A', label: 'A) How to speak Italian' },

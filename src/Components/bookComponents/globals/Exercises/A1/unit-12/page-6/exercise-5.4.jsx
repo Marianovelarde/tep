@@ -3,21 +3,22 @@ import { useState } from 'react'
 import Box from '@mui/material/Box'
 import Grid from '@mui/material/Grid'
 import { Typography, Radio, FormControlLabel, RadioGroup } from '@mui/material'
-import exerciseImage from '@/assets/modalMedia/A1/unit-12/exercise2-unit-12.png'
+import exerciseImage from '@/assets/modalMedia/A1/unit-12/exercise5-unit-12.png'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 import { useMediaQuery } from '@mui/material'
 
-const formId = 'a1-u12-p4-e2'
-const exerciseNum = 2
-const exerciseTitle = '5.- Word power'
+const formId = 'a1-u12-p6-e5.4'
+const exerciseNum = '5.4'
+const exerciseTitle = '5.4.- Word power'
 
 const options = [
-	{ value: 'A', label: 'A) Go to a movie' },
-	{ value: 'B', label: 'B) Attend a space exhibition' },
-	{ value: 'C', label: 'C) Join for dinner' },
+	{ value: 'A', label: 'A) 6:00' },
+	{ value: 'B', label: 'B) 6:30' },
+	{ value: 'C', label: 'C) At the end of the movie' },
 ]
 
+// Componente principal del Modal
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = React.useState(false)
 	const handleClose = () => setOpen(false)
@@ -37,6 +38,7 @@ export default function BasicModal({ exercise }) {
 	)
 }
 
+
 export function Content() {
 	const [selectedAnswer, setSelectedAnswer] = useState('')
 	const [answers, setAnswers] = useState({})
@@ -54,14 +56,18 @@ export function Content() {
 	}
 
 	return (
-		<Box sx={{ padding: '2rem' }}>
+		<Box
+			sx={{
+				padding: '2rem',
+			}}
+		>
 			<Grid
 				container
 				spacing={2}
 				direction={isSmallScreen ? 'column' : 'row'}
-				alignItems="center"
+				alignItems='center'
 			>
-				{/* Columna izquierda (Pregunta y opciones) */}
+				{/* Columna de la izquierda (Pregunta y Respuestas) */}
 				<Grid item xs={12} md={6}>
 					<Typography
 						sx={{
@@ -70,7 +76,7 @@ export function Content() {
 							textAlign: isSmallScreen ? 'center' : 'left',
 						}}
 					>
-						<b>What is Jamie inviting Alex to do?</b>
+						<b>What time should Sam and Mia meet?</b>
 					</Typography>
 					<FormPostToDB
 						formId={formId}
@@ -106,7 +112,7 @@ export function Content() {
 					</FormPostToDB>
 				</Grid>
 
-				{/* Columna derecha (Imagen) */}
+				{/* Columna de la derecha (Imagen) */}
 				<Grid
 					item
 					xs={12}
@@ -120,7 +126,7 @@ export function Content() {
 					<img
 						style={{ width: '80%', height: '13rem' }}
 						src={exerciseImage}
-						alt="exercise-5a"
+						alt='exercise-5c'
 					/>
 				</Grid>
 			</Grid>
