@@ -170,6 +170,8 @@ const Content = () => {
 				overflow: 'auto',
 				maxHeight: '73vh',
 				padding: '0.5rem',
+				textAlign: 'center',
+				margin: 'auto',
 			}}
 		>
 			<FormPostToDB
