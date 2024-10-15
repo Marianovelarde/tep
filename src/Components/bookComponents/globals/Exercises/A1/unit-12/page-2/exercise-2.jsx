@@ -50,17 +50,17 @@ export function Content() {
 
 	const [answers, changeAnswers] = useInput({ answersList })
 
-    const options = [
-        'is going to',
-        'is staying',
-        'is',
-        'are going to',
-        'have',
-		'are staying',
-		'is going to meet',
-		'is meeting',
-		'is going to see',
-		
+    const selectOptions = [
+        ['is going to', 'is', 'is staying'], 
+        ['are going to', 'is going to', 'are staying'],
+        ['is going to meet', 'is meeting', 'is going to see'], 
+        ['are going to', 'is going to', 'are staying'], 
+        ['is going to', 'are going to', 'is'], 
+        ['are going to', 'is going to', 'have'], 
+        ['are going to', 'is going to', 'have'], 
+        ['is going to', 'are going to', 'is'], 
+        ['are going to', 'is going to', 'is'], 
+        ['is going to', 'are going to', 'have'], 
     ];
 
     return (
@@ -125,7 +125,7 @@ export function Content() {
                                 }}
                             >
                                 <option value=''>Select</option>
-                                {options.map((option, index) => (
+                                {selectOptions[0].map((option, index) => (
                                     <option key={index} value={option}>{option}</option>
                                 ))}
                             </select>
@@ -141,7 +141,7 @@ export function Content() {
                                 }}
                             >
                                 <option value=''>Select</option>
-                                {options.map((option, index) => (
+                                {selectOptions[1].map((option, index) => (
                                     <option key={index} value={option}>{option}</option>
                                 ))}
                             </select>
@@ -156,7 +156,7 @@ export function Content() {
                                 }}
                             >
                                 <option value=''>Select</option>
-                                {options.map((option, index) => (
+                                {selectOptions[2].map((option, index) => (
                                     <option key={index} value={option}>{option}</option>
                                 ))}
                             </select>
@@ -170,8 +170,7 @@ export function Content() {
                                     borderRadius: '4px',
                                 }}
                             >
-                                <option value=''>Select</option>
-                                {options.map((option, index) => (
+                               {selectOptions[3].map((option, index) => (
                                     <option key={index} value={option}>{option}</option>
                                 ))}
                             </select>
@@ -188,7 +187,7 @@ export function Content() {
                                 }}
                             >
                                 <option value=''>Select</option>
-                                {options.map((option, index) => (
+                                {selectOptions[4].map((option, index) => (
                                     <option key={index} value={option}>{option}</option>
                                 ))}
                             </select>
@@ -203,7 +202,7 @@ export function Content() {
                                 }}
                             >
                                 <option value=''>Select</option>
-                                {options.map((option, index) => (
+                                {selectOptions[5].map((option, index) => (
                                     <option key={index} value={option}>{option}</option>
                                 ))}
                             </select>
@@ -219,7 +218,7 @@ export function Content() {
                                 }}
                             >
                                 <option value=''>Select</option>
-                                {options.map((option, index) => (
+                                {selectOptions[6].map((option, index) => (
                                     <option key={index} value={option}>{option}</option>
                                 ))}
                             </select>
@@ -233,8 +232,7 @@ export function Content() {
                                     borderRadius: '4px',
                                 }}
                             >
-                                <option value=''>Select</option>
-                                {options.map((option, index) => (
+                               {selectOptions[7].map((option, index) => (
                                     <option key={index} value={option}>{option}</option>
                                 ))}
                             </select>
@@ -249,7 +247,7 @@ export function Content() {
                                 }}
                             >
                                 <option value=''>Select</option>
-                                {options.map((option, index) => (
+                                {selectOptions[8].map((option, index) => (
                                     <option key={index} value={option}>{option}</option>
                                 ))}
                             </select>
@@ -264,7 +262,7 @@ export function Content() {
                                 }}
                             >
                                 <option value=''>Select</option>
-                                {options.map((option, index) => (
+                                {selectOptions[9].map((option, index) => (
                                     <option key={index} value={option}>{option}</option>
                                 ))}
                             </select>
