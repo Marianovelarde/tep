@@ -42,7 +42,7 @@ export function Content() {
 		8: '',
 		9: '',
 		10: '',
-		//       misma estructura para más ejercicio, solo cambiar número
+		
 	}) 
 
 	return (

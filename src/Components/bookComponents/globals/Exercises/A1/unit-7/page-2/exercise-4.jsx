@@ -1,52 +1,51 @@
-import * as React from 'react'
-import Box from '@mui/material/Box'
-import {
-	
-	Typography,
-	Grid,
-	TextField,
-} from '@mui/material'
-// import img1 from '../../../../../../../assets/modalImages/unit1_exercise2_1.png'
-
+import { Stack, TextField, useMediaQuery } from '@mui/material'
 import { useState } from 'react'
-import { useParams } from 'react-router-dom'
-import { SendExercisesHandler } from '../../../utils/SendExercisesHandler'
+import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
+import useInput from '../../../useInput'
+import { ModalStyle } from '../../../ModalStyle'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 
 const formId = 'a1-u7-p2-e4'
 const exerciseNum = 4
-const exerciseTitle ='4.- Complete the sentence with the corresponding word in parenthesis'
-
-
-
-
+const exerciseTitle =
+	'4.- Complete the sentence with the correct word in parenthesis. Then practice with a partner'
 
 export default function BasicModal({ exercise }) {
-
-
-	const [open, setOpen] = React.useState(false)
+	const [open, setOpen] = useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
-
-
 	return (
-		<ModalContainer
-		open={open}
-		handleClick={handleClick}
-		handleClose={handleClose}
-		exercise={exercise}
-		exerciseTitle={exerciseTitle}
-		Content={Content}
-		formId={formId}
-		exerciseNum={exerciseNum}
-	/>
+		<>
+			<ModalContainer
+				open={open}
+				handleClick={handleClick}
+				handleClose={handleClose}
+				exercise={exercise}
+				exerciseTitle={exerciseTitle}
+				Content={Content}
+				formId={formId}
+				exerciseNum={exerciseNum}
+			/>
+		</>
 	)
 }
 
 export function Content() {
-	const { unit, book } = useParams()
-	const numExcercise = 4
-	const [answers, setAnswers] = useState({
+	const questions = {
+		1: '"Can I try on-(this/those)- pair of jeans?"',
+		2: '"-(this/those)- scarf looks beautiful. How much does it cost?"',
+		3: '"Do you like-(this/that)- shirt I’m wearing?"',
+		4: '"I would like to buy-(these/those)- shoes in the window"',
+		5: '"-(this/that)- jacket is too expensive for me"',
+		6: '"Are-(these/those)- sockets on sale?"',
+		7: '"-(this/that)- dress is perfect for the party"',
+		8: '"Can you show me-(this/those)- hat in another color?"',
+		9: '"I prefer- (this/those)- gloves to keep warm in winter"',
+		10: '"-(this/that)- tie matches your suit perfectly"',
+	}
+
+	const answersList = {
 		1: '',
 		2: '',
 		3: '',
@@ -57,140 +56,49 @@ export function Content() {
 		8: '',
 		9: '',
 		10: '',
-	})
+	}
 
-	const handleChange = (e) => {
-		setAnswers({
-			...answers,
-			[e.target.name]: e.target.value,
-		});
-	};
-
-
+	const [answers, changeAnswers] = useInput({ answersList })
+	const isSmallScreen = useMediaQuery((theme) => theme.breakpoints.down('sm'))
 
 	return (
-		<Box component='form' onSubmit={(e)=> SendExercisesHandler(e, book, unit, numExcercise, answers)} id='form' sx={{ display: 'flex', flexDirection: 'column', gap: '2rem', paddingTop: '1rem', paddingBottom: '2rem', justifyContent: 'center', alignItems: 'center' }}>
-			<Box
-				sx={{
-					justifyContent: 'center',
-					alignItems: 'center',
-					width: '100%',
-					maxHeight: '80vh', 
-					overflowY: 'auto', 
-				}}
+		<Stack direction='column'>
+			
+
+			<FormPostToDB
+				formId={formId}
+				objectAnswers={answers}
+				exerciseNum={exerciseNum}
 			>
-				<Box sx={{ padding: '20px' }}>
-					<Grid container spacing={2}>
-						{[
-							{
-								id: 1,
-								text: 'Can I try on ',
-								placeholder: '(This / That)',
-								text2: 'pair of jeans?',
-								name: '1',
-							},
-							{
-								id: 2,
-								text: ' ',
-								placeholder: '(This / That)',
-								text2: ' scarf looks beautiful. How much does it cost?',
-								name: '2',
-							},
-							{
-								id: 3,
-								text: 'Do you like ',
-								placeholder: '(Our / We)',
-								text2: ' friends are kind.',
-								name: '3',
-							},
-							{
-								id: 4,
-								text: 'I would like to buy ',
-								placeholder: '(This / That)',
-								text2: ' shoes in the window.',
-								name: '4',
-							},
-							{
-								id: 5,
-								text: ' ',
-								placeholder: '(This / That)',
-								text2: ' jacket is too expensive for me.',
-								name: '5',
-							},
-							{
-								id: 6,
-								text: 'Are ',
-								placeholder: '(This / That)',
-								text2: ' socks on sale?',
-								name: '6',
-							},
-							{
-								id: 7,
-								text: ' ',
-								placeholder: '(This / That)',
-								text2: ' dress is perfect for the party.',
-								name: '7',
-							},
-							{
-								id: 8,
-								text: 'Can you show me ',
-								text2: '(this / those) hat in another color?',
-								name: '8',
-							},
-							{
-								id: 9,
-								text: 'I prefer ',
-								placeholder: '(This / That)',
-								text2: ' gloves to keep warm in winter.',
-								name: '9',
-							},
-							{
-								id: 10,
-								text: ' ',
-								placeholder: '(This / That)',
-								text2: 'tie matches your suit perfectly.',
-								name: '10',
-							},
-						].map(({ id, text, text2, placeholder, name }) => (
-							<Grid
-								item
-								sx={{
-									display: 'flex',
-									flexDirection: { xs: 'column', sm: 'row' },
-									alignItems: { xs: 'flex-start', sm: 'center' },
-									width: '100%',
-								}}
-								xs={12}
-								key={id}
-							>
-								<Box sx={{ display: 'flex' }}>
-									<Typography
-										sx={{ fontWeight: 'bold', marginRight: '0.5rem' }}
-									>
-										{id}.
-									</Typography>
-									<Typography component='span'>{text}</Typography>
-								</Box>
-								<TextField
-									variant='standard'
-									size='small'
-									name={name}
-									value={answers[name]}
-									onChange={handleChange}
-									sx={{
-										marginLeft: { xs: 0, sm: 1 },
-										marginRight: { xs: 0, sm: 1 },
-										marginBottom: { xs: '1rem', sm: 0 },
-										width: '200px',
-									}}
-								/>
-								<Typography sx={{ fontWeight: 'bold' }}>{placeholder}</Typography>
-								<Typography  >{text2}</Typography>
-							</Grid>
-						))}
-					</Grid>
-				</Box>
-			</Box>
-		</Box>
+				<Stack
+					sx={{
+						marginTop: '1rem',
+						gap: '1rem',
+						height: isSmallScreen ? '70vh' : 'auto',
+						overflowY: 'auto',
+					}}
+				>
+					{Object.keys(questions).map((key) => (
+						<ParagraphModal key={key}>
+							<span style={ModalStyle.textBold}>{key}. </span>
+							{questions[key].split('-')[0]}
+
+							<TextField
+								id={`standard-basic-${key}`}
+								variant='standard'
+								size='small'
+								sx={{ margin: '0 .5rem' }}
+								onChange={(event) => changeAnswers(key, event.target.value)}
+							/>
+
+							<span style={ModalStyle.textBold}>
+								{questions[key].split('-')[1]}
+							</span>
+							{questions[key].split('-')[2]}
+						</ParagraphModal>
+					))}
+				</Stack>
+			</FormPostToDB>
+		</Stack>
 	)
 }
