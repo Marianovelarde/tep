@@ -8,7 +8,7 @@
 
 */
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 export default function useInput({ answersList }) {
 	const [answers, setAnswer] = useState(answersList)
