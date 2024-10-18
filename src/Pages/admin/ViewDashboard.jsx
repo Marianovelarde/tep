@@ -93,6 +93,7 @@ const DashboardAdmin = ({ setActiveView }) => {
 							justifyContent: 'start',
 							borderRadius: '15px',
 						}}
+						onClick={() => setActiveView('libros')}
 					>
 						<AttachMoneyIcon
 							sx={{
@@ -107,7 +108,33 @@ const DashboardAdmin = ({ setActiveView }) => {
 								padding: '10px',
 							}}
 						/>
-						<Typography paddingLeft={'10px'}>Libros</Typography>
+						<Typography paddingLeft={'10px'}>libros</Typography>
+					</ColorButton>
+					<ColorButton
+						variant='contained'
+						sx={{
+							height: '60px',
+							width: '200px',
+							display: 'flex',
+							justifyContent: 'start',
+							borderRadius: '15px',
+						}}
+						onClick={() => setActiveView('cursos')}
+					>
+						<AttachMoneyIcon
+							sx={{
+								backgroundColor: 'white',
+								color: '#4318FF',
+								borderRadius: '50%',
+								display: 'flex',
+								alignItems: 'center',
+								justifyContent: 'center',
+								height: '20px',
+								width: '20px',
+								padding: '10px',
+							}}
+						/>
+						<Typography paddingLeft={'10px'}>cursos</Typography>
 					</ColorButton>
 				</Stack>
 				<Stack>

@@ -4,6 +4,8 @@ import CompMenuAdmin from '@/Components/LateralMenu/CompMenuAdmin'
 import DashboardAdmin from './ViewDashboard'
 import ViewDocentes from './viewDocentes'
 import ViewStudents from './ViewStudents'
+import CreateCourse from './modalCreateCourse'
+import CreateBook from './modalCreateLibro'
 
 const Admin = () => {
 	const [activeView, setActiveView] = useState('dashboard')
@@ -16,6 +18,10 @@ const Admin = () => {
 				return <ViewDocentes />
 			case 'estudiantes':
 				return <ViewStudents />
+			case 'cursos':
+				return <CreateCourse />
+				case 'libros':
+				return <CreateBook />
 			default:
 				return <DashboardAdmin />
 		}
