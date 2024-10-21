@@ -6,12 +6,12 @@ import {
 	useMediaQuery,
 	Box,
 	Stack,
+	Button,
 } from '@mui/material'
 import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
-import useInput from '../../../useInput'
-import { ModalStyle } from '../../../ModalStyle'
+//import useInput from '../../../useInput'
 
 const formId = 'a1-u5-p1-e1'
 const exerciseNum = 1
@@ -37,51 +37,68 @@ export default function BasicModal({ exercise }) {
 }
 
 const Content = () => {
-	const options = [
+	const initialOptions = [
+		{ item: 1, object: 'Books' },
+		{ item: 2, object: 'Medicine' },
+		{ item: 3, object: 'Fresh Vegetables' },
+		{ item: 4, object: 'Movie Tickets' },
+		{ item: 5, object: 'Sports Equipment' },
+		{ item: 6, object: 'Laptop' },
+		{ item: 7, object: 'Clothes' },
+		{ item: 8, object: 'Art Supplies' },
+		{ item: 9, object: 'Train Ticket' },
+		{ item: 10, object: 'Coffee' },
+	]
+
+	const items = [
 		{
-			item: 1,
-			object: 'Books',
+			urlImage: 'sport-store.png',
+			letter: 'A',
+			title: 'Sports Store',
+			name: 'sports-store',
 		},
 		{
-			item: 2,
-			object: 'Medicine',
+			urlImage: 'electronics-store.png',
+			letter: 'B',
+			title: 'Electronics Store',
+			name: 'electronic-store',
 		},
 		{
-			item: 3,
-			object: 'Fresh Vegetables',
+			urlImage: 'clothing-store.png',
+			letter: 'C',
+			title: 'Clothing Store',
+			name: 'clothing-store',
 		},
 		{
-			item: 4,
-			object: 'Movie Tickets',
+			urlImage: 'art-store.png',
+			letter: 'D',
+			title: 'Art Store',
+			name: 'art-store',
 		},
 		{
-			item: 5,
-			object: 'Sports Equipment',
+			urlImage: 'train-station.png',
+			letter: 'E',
+			title: 'Train Station',
+			name: 'train-station',
 		},
+		{ urlImage: 'cafe.png', letter: 'F', title: 'Café', name: 'cafe' },
 		{
-			item: 6,
-			object: 'Laptop',
+			urlImage: 'supermarket.png',
+			letter: 'G',
+			title: 'Supermarket',
+			name: 'supermarket',
 		},
+		{ urlImage: 'cinema.png', letter: 'H', title: 'Cinema', name: 'cinema' },
 		{
-			item: 7,
-			object: 'Clothes',
+			urlImage: 'pharmacy.png',
+			letter: 'I',
+			title: 'Pharmacy',
+			name: 'pharmacy',
 		},
-		{
-			item: 8,
-			object: 'Art Supplies',
-		},
-		{
-			item: 9,
-			object: 'Train Ticket',
-		},
-		{
-			item: 10,
-			object: 'Coffee',
-		},
+		{ urlImage: 'library.png', letter: 'J', title: 'Library', name: 'library' },
 	]
 
 	const answersList = {
-		
 		1: '',
 		2: '',
 		3: '',
@@ -94,78 +111,49 @@ const Content = () => {
 		10: '',
 	}
 
-	const items = [
-		{
-			urlImage: 'sport-store.png',
-			letter: 'A',
-			title: 'Sports Store',
-			name: 'sports-store',
-		},
-		{
-			urlImage: 'electronics-store.png',
-			letter: 'B',
-			name: 'electronic-store',
-			title: 'Electronics Store',
-		},
-		{
-			urlImage: 'clothing-store.png',
-			letter: 'C',
-			name: 'clothing-store',
-			title: 'Clothing Store',
-		},
-		{
-			urlImage: 'art-store.png',
-			letter: 'D',
-			name: 'art-store',
-			title: 'Art Store',
-		},
-		{
-			urlImage: 'train-station.png',
-			letter: 'E',
-			name: 'train-station',
-			title: 'Train Station',
-		},
-		{
-			urlImage: 'cafe.png',
-			letter: 'F',
-			name: 'cafe',
-			title: 'Café',
-		},
-		{
-			urlImage: 'supermarket.png',
-			letter: 'G',
-			name: 'supermarket',
-			title: 'Supermarket',
-		},
-		{
-			urlImage: 'cinema.png',
-			letter: 'H',
-			name: 'cinema',
-			title: 'Cinema',
-		},
-		{
-			urlImage: 'pharmacy.png',
-			letter: 'I',
-			name: 'pharmacy',
-			title: 'Pharmacy',
-		},
-		{
-			urlImage: 'library.png',
-			letter: 'J',
-			name: 'library',
-			title: 'Library',
-		},
-	]
-	const [answers, changeAnswers] = useInput({ answersList })
+	const [answers, changeAnswers] = useState(answersList)
+	const [options, setOptions] = useState(initialOptions)
+	const [draggedOption, setDraggedOption] = useState(null)
 	const isSmallScreen = useMediaQuery('(max-width:600px)')
-	
 
+	const handleDragStart = (option) => {
+		setDraggedOption(option)
+	}
+
+	const handleFieldDrop = (index) => {
+		if (draggedOption) {
+			const newAnswers = { ...answers }
+			const prevAnswer = newAnswers[index]
+
+			newAnswers[index] = draggedOption.object
+			changeAnswers(newAnswers)
+
+			setOptions(options.filter((opt) => opt.object !== draggedOption.object))
+
+			if (prevAnswer) {
+				setOptions([...options, { item: index, object: prevAnswer }])
+			}
+		}
+		setDraggedOption(null) 
+	}
+
+	const handleClearAnswer = (index) => {
+		const newAnswers = { ...answers }
+		const clearedAnswer = newAnswers[index]
+
+		if (clearedAnswer) {
+			setOptions([...options, { item: index, object: clearedAnswer }])
+		}
+
+		newAnswers[index] = ''
+		changeAnswers(newAnswers)
+	}
 
 	return (
 		<Stack
 			overflowY='auto'
+			spacing={2}
 			sx={{
-				...ModalStyle.stackContainer,
 				height: isSmallScreen ? '70vh' : 'auto',
 				overflow: 'auto',
 				maxHeight: '73vh',
@@ -205,7 +193,6 @@ const Content = () => {
 									margin: '0 auto',
 								}}
 							/>
-
 							<Typography
 								sx={{
 									fontWeight: 'bold',
@@ -216,55 +203,49 @@ const Content = () => {
 								{item.letter}. {item.title}
 							</Typography>
 
-							<TextField id={`standard-basic-${index + 1}`}
-							type='text'
-								variant='outlined'
-								size='small'
-								value={answers[index + 1] || ''}
-								onChange={(event) => {
-									const inputValue = event.target.value;									
-									changeAnswers(index + 1, inputValue);
-								}}
-								sx={{
-									marginTop: '1rem',
+							<div
+								onDrop={() => handleFieldDrop(index + 1)}
+								onDragOver={(e) => e.preventDefault()}
+								style={{
 									width: isSmallScreen ? '50%' : '70%',
-									padding: '0',
-									fontSize: '0.875rem',
+									margin: '0 auto',
+									marginTop: '1rem',
 								}}
-							/>
+							>
+								<TextField
+									id={`standard-basic-${index + 1}`}
+									type='text'
+									variant='outlined'
+									size='small'
+									value={answers[index + 1] || ''}
+									onChange={() => handleClearAnswer(index + 1)}
+									sx={{
+										width: '100%',
+										fontSize: '0.875rem',
+									}}
+								/>
+							</div>
 						</Grid>
 					))}
 				</Grid>
 
-				{/* Lista de opciones */}
 				<Box
 					display='grid'
 					gap={2}
 					sx={{ marginTop: '1.5rem' }}
 					gridTemplateColumns={
-						isSmallScreen ? 'repeat(3, 1fr)' : 'repeat(5, 1fr)'
+						isSmallScreen ? 'repeat(2, 1fr)' : 'repeat(5, 1fr)'
 					}
 				>
 					{options.map((option) => (
-						<Box
+						<Button
 							key={option.item}
-							sx={{ display: 'flex', alignItems: 'center' }}
+							draggable
+							onDragStart={() => handleDragStart(option)}
+							sx={{ width: isSmallScreen ? '90%' : '85%', padding: '5px' }}
 						>
-							<Typography
-								sx={{
-									fontWeight: 'bold',
-									marginRight: '0.5rem',
-									fontSize: isSmallScreen ? '0.65rem' : '0.875rem',
-								}}
-							>
-								{option.item}.
-							</Typography>
-							<Typography
-								sx={{ fontSize: isSmallScreen ? '0.65rem' : '0.875rem' }}
-							>
-								{option.object}
-							</Typography>
-						</Box>
+							{option.object}
+						</Button>
 					))}
 				</Box>
 			</FormPostToDB>
