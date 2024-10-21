@@ -48,7 +48,7 @@ export function Content() {
 				paddingTop: '1rem',
 				paddingBottom: '2rem',
 				alignItems: 'center',
-				maxWidth: '90vw', // Ajusta el ancho máximo al 90% del viewport
+				maxWidth: {xs: 'unset', md:'90vw'}, // Ajusta el ancho máximo al 90% del viewport
 				maxHeight: '60vh', // Ajusta la altura máxima al 80% del viewport
 				overflowY: 'auto', // Permite el scroll si el contenido es mayor al tamaño del modal
 			}}
@@ -58,10 +58,10 @@ export function Content() {
 			>
 				<Box sx={{ display: 'flex', justifyContent: 'center' }}>
 					<Box
-						sx={{ width: '85%', height: '15rem', marginBottom: '0.5rem' }}
+						sx={{ width: {xs: '100%', sm:'85%'}, marginBottom: '0.5rem' }}
 						component='img'
 						src={ejercicio1}
-						alt=''
+						alt='Woman and man with ladder and curtains in the background'
 					/>
 				</Box>
 				<AudioPlayer archive={audio} />
