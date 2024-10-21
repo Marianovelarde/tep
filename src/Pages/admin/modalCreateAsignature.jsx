@@ -9,7 +9,6 @@ const CreateAsignature = () => {
 	const [loading, setLoading] = useState(true);
 	const token = localStorage.getItem('token')
 
-	// Traer los libros
 	useEffect(() => {
 		fetch('https://tep-back.onrender.com/api/asignatures', {
 			method: 'GET',
@@ -27,7 +26,6 @@ const CreateAsignature = () => {
 		setLoading(false);
 	}, [token])
 
-	// Manejar la creación del curso
 	const handleCreateAsignature = () => {
 		const asignaturedata = { asignatureName }
 
@@ -42,14 +40,14 @@ const CreateAsignature = () => {
 			.then((response) => response.json())
 			.then((data) => {
 				console.log('asignature created:', data)
-				// Lógica adicional después de crear el curso
+				alert('asignatura creada con exito')
 			})
-		alert('asignatura creada con exito')
 			.catch((error) => console.error('Error creating asignature:', error))
 	}
 
 	return (
 		<Box width={'100vw'} height={'100vh'} sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+
 			<Box>
 				<h1>Asignaturas existentes</h1>
 
@@ -58,48 +56,44 @@ const CreateAsignature = () => {
 				) : asignatures.length > 0 ? (
 					<ul>
 						{asignatures.map((asignature) => (
-							<li style={{ marginBottom: '10px' }} key={asignature._id}>{asignature.asignatureName}</li> 
+							<li style={{ marginBottom: '10px' }} key={asignature._id}>{asignature.asignatureName}</li>
 						))}
 					</ul>
 				) : (
 					<p>No hay asignaturas disponibles</p>
 				)}
 			</Box>
-			<Box
-			>
+
+			<Box width={'50%'} sx={{ mx: 'auto' }}>
 				<h1>Crear asignatura</h1>
-				<Box>
-					<h2>Libro virtual</h2>
-				</Box>
-				<Box>
-					<TextField
-						label='Nombre de la asignatura'
-						placeholder='Pre junior'
-						variant='outlined'
-						fullWidth
-						value={asignatureName}
-						onChange={(e) => setAsignatureName(e.target.value)}
-						
-					/>
-				</Box>
-				<Box>
-					<Button
-						variant='contained'
-						color='primary'
-						onClick={handleCreateAsignature}
-					>
-						Crear asignatura
-					</Button>
-					<Button
-						variant='outlined'
-						color='secondary'
-						style={{ marginLeft: '10px' }}
-					>
-						Cancelar
-					</Button>
+
+				<TextField
+					label='Nombre de la asignatura'
+					placeholder='Pre junior'
+					variant='outlined'
+					fullWidth
+					value={asignatureName}
+					onChange={(e) => setAsignatureName(e.target.value)}
+
+				/>
+				<Box sx={{ display: 'flex', justifyContent: 'center'}}>
+				<Button
+					variant='contained'
+					color='primary'
+					onClick={handleCreateAsignature}
+					fullWidth
+				>
+					Crear asignatura
+				</Button>
+				<Button
+					variant='outlined'
+					color='secondary'
+					style={{ marginLeft: '10px' }}
+				>
+					Cancelar
+				</Button>
 				</Box>
 			</Box>
-
 		</Box>
 	)
 }

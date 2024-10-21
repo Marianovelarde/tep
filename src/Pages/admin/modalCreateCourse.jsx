@@ -1,11 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { TextField, Button, FormControl, InputLabel, Select, MenuItem, Box } from '@mui/material';
 
-// Componente de creación de curso
 const CreateCourse = () => {
     const [courseName, setCourseName] = useState('');
     const [startDate, setStartDate] = useState('');
-    const [period, setPeriod] = useState('');
     const [asignatureId, setAsignature] = useState('');
     const [bookId, setBook] = useState('');
     const [teacherId, setTeacher] = useState('');
