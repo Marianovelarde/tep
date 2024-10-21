@@ -2,17 +2,16 @@ import React, { useState, useEffect } from 'react'
 import { TextField, Grid, Button, Box } from '@mui/material'
 
 // Componente de creación de curso
-const CreateBook = () => {
-	const [title, setBookTitle] = useState('')
-	const [description, setBookDescription] = useState('')
+const CreateAsignature = () => {
+	const [asignatureName, setAsignatureName] = useState('')
 
-	const [books, setBooks] = useState([])
+	const [asignatures, setAsignatures] = useState({})
 
 	const token = localStorage.getItem('token')
 
 	// Traer los libros
 	useEffect(() => {
-		fetch('https://tep-back.onrender.com/api/books', {
+		fetch('https://tep-back.onrender.com/api/asignatures', {
             method: 'GET',
 			headers: {
 				Authorization: `Bearer ${token}`,
@@ -20,44 +19,44 @@ const CreateBook = () => {
 		})
 			.then((response) => response.json())
 			.then((data) => {
-                setBooks(data.data)
-                console.log(data.data)
+                setAsignatures(data)
+                console.log(data)
             })
-			.catch((error) => console.error('Error fetching books:', error))
+			.catch((error) => console.error('Error fetching asignatures:', error))
 	}, [])
 
 	// Manejar la creación del curso
-	const handleCreateBook = () => {
-		const bookdata = { title, description }
+	const handleCreateAsignature = () => {
+		const asignaturedata = { asignatureName }
 
-		fetch('https://tep-back.onrender.com/api/books', {
+		fetch('https://tep-back.onrender.com/api/asignatures', {
 			method: 'POST',
 			headers: {
 				'Content-Type': 'application/json',
 				Authorization: `Bearer ${token}`,
 			},
-			body: JSON.stringify(bookdata),
+			body: JSON.stringify(asignaturedata),
 		})
 			.then((response) => response.json())
 			.then((data) => {
-				console.log('book created:', data)
+				console.log('asignature created:', data)
 				// Lógica adicional después de crear el curso
 			})
-            alert('Libro creado con exito')
-			.catch((error) => console.error('Error creating book:', error))
+            alert('asignatura creada con exito')
+			.catch((error) => console.error('Error creating asignature:', error))
 	}
 
 	return (
 		<>
-        <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.25rem', position: 'relative' }}>
-        <h1>Libros existentes</h1>
+        <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.25rem', position: 'relative', color: 'black' }}>
+        <h1>asignaturas existentes</h1>
 			<li>
-                {books.map((book)=> (
-                    <p>{book.title}</p>
+                {asignatures && Object.keys(asignatures).map((asignature)=> (
+                    <p>{asignature.asignatureName}</p>
                     ))}
             </li>
         </Box>
-            <h1>Crear libro</h1>
+            <h1>Crear asignatura</h1>
 			<Grid
 				container
 				spacing={2}
@@ -73,31 +72,21 @@ const CreateBook = () => {
 				</Grid>
 				<Grid item xs={12}>
 					<TextField
-						label='Titulo del libro'
-                        placeholder='REAL WORLD A1 '
+						label='Nombre de la asignatura'
+                        placeholder='Pre junior'
 						variant='outlined'
 						fullWidth
-						value={title}
-						onChange={(e) => setBookTitle(e.target.value)}
-					/>
-				</Grid>
-				<Grid item xs={12}>
-                <TextField
-						label='Descripcion del libro'
-                        placeholder='Dedicado para pre-junior'
-						variant='outlined'
-						fullWidth
-						value={description}
-						onChange={(e) => setBookDescription(e.target.value)}
+						value={asignatureName}
+						onChange={(e) => setAsignatureName(e.target.value)}
 					/>
 				</Grid>
 				<Grid item xs={12}>
 					<Button
 						variant='contained'
 						color='primary'
-						onClick={handleCreateBook}
+						onClick={handleCreateAsignature}
 					>
-						Crear curso
+						Crear asignatura
 					</Button>
 					<Button
 						variant='outlined'
@@ -113,4 +102,4 @@ const CreateBook = () => {
 	)
 }
 
-export default CreateBook
+export default CreateAsignature

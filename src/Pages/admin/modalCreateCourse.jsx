@@ -125,7 +125,7 @@ const CreateCourse = () => {
                         {asignatures && asignatures.length > 0 ? (
                             asignatures.map((asignature) => (
                                 <MenuItem key={asignature._id} value={asignature._id}>
-                                    {asignature.title}
+                                    {asignature.asignatureName}
                                 </MenuItem>
                             ))
                         ) : (

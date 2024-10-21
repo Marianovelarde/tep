@@ -138,6 +138,29 @@ const CompMenuAdmin = ({ setActiveView, activeView }) => {
 						marginTop: '25px',
 						cursor: 'pointer',
 					}}
+					onClick={() => setActiveView('asignaturas')}
+				>
+					<MenuBookIcon />
+					<Typography
+						variant='p'
+						sx={{
+							fontWeight: 'bold',
+						}}
+					>
+						Gestionar asignaturas
+					</Typography>
+				</Stack>
+				<Stack
+					color='#8988AA'
+					sx={{
+						display: 'flex',
+						flexDirection: 'row',
+						alignItems: 'center',
+
+						gap: '15px',
+						marginTop: '25px',
+						cursor: 'pointer',
+					}}
 					onClick={() => setActiveView('libros')}
 				>
 					<MenuBookIcon />
@@ -147,9 +170,33 @@ const CompMenuAdmin = ({ setActiveView, activeView }) => {
 							fontWeight: 'bold',
 						}}
 					>
-						Asignar Libros
+						Gestionar Libros
 					</Typography>
 				</Stack>
+				<Stack
+					color='#8988AA'
+					sx={{
+						display: 'flex',
+						flexDirection: 'row',
+						alignItems: 'center',
+
+						gap: '15px',
+						marginTop: '25px',
+						cursor: 'pointer',
+					}}
+					onClick={() => setActiveView('cursos')}
+				>
+					<MenuBookIcon />
+					<Typography
+						variant='p'
+						sx={{
+							fontWeight: 'bold',
+						}}
+					>
+						Gestionar Cursos
+					</Typography>
+				</Stack>
+				
 			</Stack>
 		</Stack>
 	)
