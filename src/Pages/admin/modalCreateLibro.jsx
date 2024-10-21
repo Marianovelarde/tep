@@ -7,24 +7,26 @@ const CreateBook = () => {
 	const [description, setBookDescription] = useState('')
 
 	const [books, setBooks] = useState([])
-
+	const [loading, setLoading] = useState(true)
 	const token = localStorage.getItem('token')
 
 	// Traer los libros
 	useEffect(() => {
 		fetch('https://tep-back.onrender.com/api/books', {
-            method: 'GET',
+			method: 'GET',
 			headers: {
 				Authorization: `Bearer ${token}`,
 			},
 		})
 			.then((response) => response.json())
 			.then((data) => {
-                setBooks(data.data)
-                console.log(data.data)
-            })
+				setBooks(data.data)
+				setLoading(false)
+				console.log(data.data)
+			})
 			.catch((error) => console.error('Error fetching books:', error))
-	}, [])
+			setLoading(false)
+	}, [token])
 
 	// Manejar la creación del curso
 	const handleCreateBook = () => {
@@ -43,55 +45,51 @@ const CreateBook = () => {
 				console.log('book created:', data)
 				// Lógica adicional después de crear el curso
 			})
-            alert('Libro creado con exito')
+		alert('Libro creado con exito')
 			.catch((error) => console.error('Error creating book:', error))
 	}
 
 	return (
-		<>
-        <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.25rem', position: 'relative' }}>
-        <h1>Libros existentes</h1>
-			<li>
-                {books.map((book)=> (
-                    <p>{book.title}</p>
-                    ))}
-            </li>
-        </Box>
-            <h1>Crear libro</h1>
-			<Grid
-				container
-				spacing={2}
-				style={{
-					padding: '20px',
-					width: '50%',
-					align: 'center',
-					marginLeft: '50%',
-				}}
-			>
-				<Grid item xs={12}>
+		<Box width={'100vw'} height={'100vh'} sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}> 
+			<Box>
+				<h1>Libros existentes</h1>
+				{loading ? (
+					<p>Loading...</p>
+				) : books.length === 0 ? (
+					<p>No hay libros</p>
+				) : (
+					books.map((book) => (
+						<p>{book.title}</p>
+					))
+				)}
+			</Box>
+			<h1>Crear libro</h1>
+			<Box>
+				<Box>
 					<h2>Libro virtual</h2>
-				</Grid>
-				<Grid item xs={12}>
+				</Box>
+				<Box>
 					<TextField
 						label='Titulo del libro'
-                        placeholder='REAL WORLD A1 '
+						placeholder='REAL WORLD A1 '
 						variant='outlined'
 						fullWidth
 						value={title}
 						onChange={(e) => setBookTitle(e.target.value)}
 					/>
-				</Grid>
-				<Grid item xs={12}>
-                <TextField
+				</Box>
+				<Box>
+					<TextField
 						label='Descripcion del libro'
-                        placeholder='Dedicado para pre-junior'
+						placeholder='Dedicado para pre-junior'
 						variant='outlined'
 						fullWidth
 						value={description}
 						onChange={(e) => setBookDescription(e.target.value)}
+						sx={{ my: 2}}
 					/>
-				</Grid>
-				<Grid item xs={12}>
+				</Box>
+				<Box>
 					<Button
 						variant='contained'
 						color='primary'
@@ -106,10 +104,10 @@ const CreateBook = () => {
 					>
 						Cancelar
 					</Button>
-				</Grid>
-			</Grid>
+				</Box>
+			</Box>
 
-		</>
+		</Box>
 	)
 }
 
