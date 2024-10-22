@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { TextField, Button, FormControl, InputLabel, Select, MenuItem, Box } from '@mui/material';
+import { TextField, Button, FormControl, InputLabel, Select, MenuItem, Box, TableContainer, Table, TableHead, TableRow, TableCell, TableBody, Typography } from '@mui/material';
+import DeleteIcon from '@mui/icons-material/Delete';
+import EditIcon from '@mui/icons-material/Edit';
 
 const CreateCourse = () => {
     const [courseName, setCourseName] = useState('');
@@ -84,7 +86,7 @@ const CreateCourse = () => {
     }, [token]);
 
     const handleCreateCourse = () => {
-        const courseData = { courseName,bookId, teacherId, asignatureId, startDate };
+        const courseData = { courseName, bookId, teacherId, asignatureId, startDate };
 
         fetch('https://tep-back.onrender.com/api/courses', {
             method: 'POST',
@@ -100,25 +102,124 @@ const CreateCourse = () => {
                 alert('Curso creado con exito');
             })
             .catch((error) => console.error('Error creating course:', error));
-    };
+    }
+
+
+    const handleDeleteCourse = (courseId) => {
+        
+        fetch(`https://tep-back.onrender.com/api/courses/${courseId}`, {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${token}`,
+            },
+        })
+            .then((response) => response.json())
+            .then((data) => {
+                console.log('Course deleted:', data);
+                alert('Curso eliminado con exito');
+            })
+            .catch((error) => console.error('Error deleting course:', error));
+    }
+
+    const handleEditCourse = (courseId) => {
+        console.log('Course ID:', courseId);
+        alert('Curso editado con exito');
+    }
 
     return (
         <Box width={'100vw'} height={'100vh'} sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-            <Box>
-                <h1>Cursos existentes</h1>
 
-                {loading ? (
-                    <p>Cargando...</p>
-                ) : courses.length > 0 ? (
-                    <ul>
-                        {courses.map((course) => (
-                            <li style={{ marginBottom: '10px' }} key={course._id}>{course.courseName}</li> 
-                        ))}
-                    </ul>
-                ) : (
-                    <p>No hay Cursos disponibles</p>
-                )}
-            </Box>
+            <TableContainer
+                sx={{
+                    width: '50%',
+                    borderRadius: '8px',
+                    boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
+                    backgroundColor: '#f9fafc',
+                    mb: 4,
+                }}
+            >
+                <Table aria-label='styled table'>
+                    <TableHead>
+                        <TableRow sx={{ backgroundColor: '#f1f3f5' }}>
+                            <TableCell>
+                                <Typography sx={{ fontWeight: 'bold', color: '#164773' }}>
+                                    Course Name
+                                </Typography>
+                            </TableCell>
+                            {/* <TableCell align='left'>
+                                    <Typography sx={{ fontWeight: 'bold', color: '#164773' }}>
+                                        Book Name
+                                    </Typography>
+                                </TableCell> */}
+
+                            <TableCell align='left'>
+                                <Typography sx={{ fontWeight: 'bold', color: '#164773' }}>
+                                    Start Date
+                                </Typography>
+                            </TableCell>
+                            <TableCell align='left'>
+                                <Typography sx={{ fontWeight: 'bold', color: '#164773' }}>
+                                    Teacher Name
+                                </Typography>
+                            </TableCell>
+                            <TableCell align='left'>
+                                <Typography sx={{ fontWeight: 'bold', color: '#164773' }}>
+                                    Book asign
+                                </Typography>
+                            </TableCell>
+                            <TableCell align='left'>
+                                <Typography sx={{ fontWeight: 'bold', color: '#164773' }}>
+                                    Editar
+                                </Typography>
+                            </TableCell>
+                            <TableCell align='left'>
+                                <Typography sx={{ fontWeight: 'bold', color: '#164773' }}>
+                                    Borrar
+                                </Typography>
+                            </TableCell>
+                        </TableRow>
+                    </TableHead>
+                    <TableBody>
+                        {
+                            courses ? (courses.map((course) => (
+                                <TableRow
+                                    key={course._id}
+                                    sx={{
+                                        '&:last-child td, &:last-child th': { border: 0 },
+                                        '&:hover': { backgroundColor: '#eef2f7' }, // Efecto hover
+                                    }}
+                                >
+                                    <TableCell component='th' scope='row' sx={{ color: '#164773' }}>
+                                        {course.courseName}
+                                    </TableCell>
+                                    <TableCell align='left' sx={{ color: '#164773' }}>
+                                        {new Date(course.startDate).toLocaleDateString()}
+                                    </TableCell>
+                                    <TableCell align='left' sx={{ color: '#164773' }}>
+                                        {course.teacherId?.firstName} {course.teacherId?.lastName}
+                                    </TableCell>
+                                    <TableCell align='left' sx={{ color: '#164773' }}>
+                                        {course.bookId?.title}
+                                    </TableCell>
+                                    <TableCell align='left' sx={{ color: '#164773' }}>
+                                        {<Button onClick={() => handleEditCourse(course._id)}>{<EditIcon />}</Button>}
+                                    </TableCell>
+                                    <TableCell align='left' sx={{ color: '#164773' }}>
+                                        {<Button onClick={() => handleDeleteCourse(course._id)}>{<DeleteIcon />}</Button>}
+                                    </TableCell>
+                                </TableRow>
+                            ))
+                            ) : (
+                                <TableRow>
+                                    <TableCell align="center">
+                                        <Typography>No hay resultados</Typography>
+                                    </TableCell>
+                                </TableRow>
+                            )}
+                    </TableBody>
+                </Table>
+            </TableContainer>
 
             <h2>Cursos Virtuales</h2>
 
@@ -147,7 +248,7 @@ const CreateCourse = () => {
                         value={asignatureId}
                         onChange={(e) => setAsignature(e.target.value)}
                     >
-                        {loading ? ( 
+                        {loading ? (
                             <MenuItem>Loading...</MenuItem>
                         ) : asignatures && asignatures.length > 0 ? (
                             asignatures.map((asignature) => (
@@ -171,7 +272,7 @@ const CreateCourse = () => {
                         ) : books && books.length > 0 ? (
                             books.map((book) => (
                                 <MenuItem key={book._id} value={book._id}>
-                                    {book.title} 
+                                    {book.title}
                                 </MenuItem>
                             ))
                         ) : (
