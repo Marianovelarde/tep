@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { TextField, Button, FormControl, InputLabel, Select, MenuItem, Box, TableContainer, Table, TableHead, TableRow, TableCell, TableBody, Typography } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
+// import { useDispatch, useSelector } from 'react-redux';
+// import { selectSelectedBook } from '../redux/booksSlice';
 
 const CreateCourse = () => {
     const [courseName, setCourseName] = useState('');
@@ -10,13 +12,18 @@ const CreateCourse = () => {
     const [bookId, setBook] = useState('');
     const [teacherId, setTeacher] = useState('');
 
+    const [books, setBooks]=useState([]);
+
     const [asignatures, setAsignatures] = useState([]);
-    const [books, setBooks] = useState([]);
     const [teachers, setTeachers] = useState([]);
     const [courses, setCourses] = useState([]);
     const [loading, setLoading] = useState(true);
     const token = localStorage.getItem('token');
 
+    // const books = useSelector((state) => state.books); // Obtener libros desde Redux
+    // const selectedBook = useSelector(selectSelectedBook); // Obtener el libro seleccionado
+
+        // const dispatch = useDispatch(); // Crear dispatch
     // Traer los cursos
     useEffect(() => {
         fetch('https://tep-back.onrender.com/api/courses', {
@@ -48,23 +55,6 @@ const CreateCourse = () => {
                 console.log(data.data);
             })
             .catch((error) => console.error('Error fetching asignatures:', error));
-        setLoading(false);
-    }, [token]);
-
-    // Traer los libros
-    useEffect(() => {
-        fetch('https://tep-back.onrender.com/api/books', {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
-        })
-            .then((response) => response.json())
-            .then((data) => {
-                setBooks(data.data);
-                setLoading(false);
-                console.log(data.data);
-            })
-            .catch((error) => console.error('Error fetching books:', error));
         setLoading(false);
     }, [token]);
 
@@ -106,7 +96,7 @@ const CreateCourse = () => {
 
 
     const handleDeleteCourse = (courseId) => {
-        
+
         fetch(`https://tep-back.onrender.com/api/courses/${courseId}`, {
             method: 'DELETE',
             headers: {
@@ -126,6 +116,12 @@ const CreateCourse = () => {
         console.log('Course ID:', courseId);
         alert('Curso editado con exito');
     }
+
+    // const handleSelectBook = (event) => {
+    //     const bookId = event.target.value;
+    //     setBook(bookId);
+    //     dispatch(selectedBook(bookId)); // Usamos dispatch para seleccionar el libro
+    // };
 
     return (
         <Box width={'100vw'} height={'100vh'} sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
@@ -265,13 +261,11 @@ const CreateCourse = () => {
                     <InputLabel>Libro</InputLabel>
                     <Select
                         value={bookId}
-                        onChange={(e) => setBook(e.target.value)}
+                        onChange={books} // Llamar a handleSelectBook
                     >
-                        {loading ? (
-                            <MenuItem>Loading...</MenuItem>
-                        ) : books && books.length > 0 ? (
+                        {books && books.length > 0 ? (
                             books.map((book) => (
-                                <MenuItem key={book._id} value={book._id}>
+                                <MenuItem key={book.id} value={book.id}>
                                     {book.title}
                                 </MenuItem>
                             ))
@@ -280,6 +274,14 @@ const CreateCourse = () => {
                         )}
                     </Select>
                 </FormControl>
+
+                {/*}
+            {selectedBook && (
+                <Typography variant="body1" sx={{ mt: 2 }}>
+                    Libro seleccionado: {selectedBook.title}
+                </Typography>
+            )}
+                {*/}
 
                 <FormControl fullWidth sx={{ my: 1 }}>
                     <InputLabel>Docente</InputLabel>
