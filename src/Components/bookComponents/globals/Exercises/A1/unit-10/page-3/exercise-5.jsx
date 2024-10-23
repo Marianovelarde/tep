@@ -1,6 +1,5 @@
 import Box from '@mui/material/Box'
 import { Colors } from '@/utils/Colors'
-import * as React from 'react'
 import { Typography, Button, Stack } from '@mui/material'
 import { useState } from 'react'
 import { useMediaQuery } from '@mui/material'
@@ -15,7 +14,7 @@ const exerciseNum = 5
 const exerciseTitle = '6.- Listening'
 
 export default function BasicModal({ exercise }) {
-	const [open, setOpen] = React.useState(false)
+	const [open, setOpen] = useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
 	return (
@@ -44,7 +43,7 @@ export function Content() {
 		8: 'There is a mirror above the sink in Lisa’s bathroom.',
 	}
 
-	const [answer, setAnswer] = useState({
+	const [answers, setAnswers] = useState({
 		1: null,
 		2: null,
 		3: null,
@@ -56,116 +55,122 @@ export function Content() {
 	
 	const isSmallScreen = useMediaQuery('(max-width:600px)')
 
-	const changeAnswer = (questionNumber, value) => {
-		setAnswer((prevAnswers) => ({
-			...prevAnswers,
-			[questionNumber]: value,
-		}))
+	const changeAnswer = (index, ans) => {
+    setAnswers(prevAnswer => ({
+			...prevAnswer,
+			[index]: ans
+		}));
 	}
 
 	return (
-		<Box
-			sx={{
-				display: 'flex',
-				flexDirection: 'column',
-				gap: '2rem',
-				paddingTop: '1rem',
-				paddingBottom: '2rem',
-				alignItems: 'center',
-				maxWidth: '90vw',
-				maxHeight: '60vh',
-				overflowY: 'auto',
-			}}
-		>
-			<Typography
-				sx={{
-					fontWeight: '400',
-					width: '75%',
-					paddingBottom: '2rem',
-				}}
-			>
-				Based on the Listening please mark true or false
-			</Typography>
-			<Box
-				sx={{ justifyContent: 'center', alignItems: 'center', width: '75%' }}
-			>
-				<Box sx={{ display: 'flex', justifyContent: 'center' }}>
-					<Box
-						sx={{ width: '100%', height: isSmallScreen ? 'auto' : '10rem', marginBottom: '0.8rem' }}
-						component='img'
-						src={ejercicio5}
-						alt='exercise 6'
-					/>
-				</Box>
-				<AudioPlayer archive={audio} />
-			</Box>
-			<Box
-				sx={{
-					display: 'flex',
-					flexDirection: 'column',
-					width: '70%',
-					gap: '1rem',
-				}}
-			>
-				<FormPostToDB
-					formId={formId}
-					objectAnswers={answer}
-					exerciseNum={exerciseNum}
-				>
-					{Object.entries(questions).map(([questionNumber, questionText]) => (
-						<Stack
-							key={questionNumber}
-							sx={{
-								display: 'flex',
-								flexDirection: isSmallScreen ? 'column' : 'row', 
-								alignItems: isSmallScreen ? 'flex-start' : 'center', 
-								justifyContent: 'space-between',
-								marginBottom: '1rem',
-								gap: isSmallScreen ? '1rem' : '0', 
-							}}
-						>
-							<Typography
-								sx={{ fontSize: '15px', fontWeight: '400', gap: '2rem' }}
-							>
-								<b>{questionNumber}.</b> {questionText}
-							</Typography>
+    <FormPostToDB
+      formId={formId}
+      objectAnswers={answers}
+      exerciseNum={exerciseNum}
+    >
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '2rem',
+          paddingTop: '1rem',
+          paddingBottom: '2rem',
+          alignItems: 'center',
+          maxWidth: {xs: 'unset', md:'90vw'},
+          maxHeight: '60vh',
+          overflowY: 'auto',
+        }}
+      >
+        <Typography
+          sx={{
+            fontWeight: '400',
+            width: '75%',
+            paddingBottom: '2rem',
+          }}
+        >
+          Based on the Listening please mark true or false
+        </Typography>
+        <Box
+          sx={{ justifyContent: 'center', alignItems: 'center', width: '75%' }}
+        >
+          <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+            <Box
+              sx={{ width: '100%', height: isSmallScreen ? 'auto' : '10rem', marginBottom: '0.8rem' }}
+              component='img'
+              src={ejercicio5}
+              alt='exercise 6'
+            />
+          </Box>
+          <AudioPlayer archive={audio} />
+        </Box>
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            width: '70%',
+            gap: '1rem',
+          }}
+        >
+            {Object.entries(questions).map(([questionNumber, questionText]) => (
+              <Stack
+                key={questionNumber}
+                sx={{
+                  display: 'flex',
+                  flexDirection: isSmallScreen ? 'column' : 'row', 
+                  alignItems: isSmallScreen ? 'flex-start' : 'center', 
+                  justifyContent: 'space-between',
+                  marginBottom: '1rem',
+                  gap: isSmallScreen ? '1rem' : '0', 
+                }}
+              >
+                <Typography
+                  sx={{ fontSize: '15px', fontWeight: '400', gap: '2rem' }}
+                >
+                  <b>{questionNumber}.</b> {questionText}
+                </Typography>
 
-							<Box sx={{ display: 'flex', gap: '1rem' }}>
-								<Button
-									variant='contained'
-									color='success'
-									sx={{
-										backgroundColor:
-											answer[questionNumber] === true
-												? Colors.bookA2Square.blue
-												: Colors.options.true,
-										padding: '0.2rem 0.4rem',
-										fontSize: '0.7rem',
-									}}
-									onClick={() => changeAnswer(questionNumber, true)}
-								>
-									True
-								</Button>
-								<Button
-									variant='contained'
-									color='error'
-									sx={{
-										backgroundColor:
-											answer[questionNumber] === false
-												? Colors.bookA2Square.blue
-												: Colors.options.false,
-										padding: '0.2rem 0.4rem',
-										fontSize: '0.7rem',
-									}}
-									onClick={() => changeAnswer(questionNumber, false)}
-								>
-									False
-								</Button>
-							</Box>
-						</Stack>
-					))}
-				</FormPostToDB>
-			</Box>
-		</Box>
+                <Box sx={{ display: 'flex', gap: '1rem' }}>
+                  <Button
+                    variant='contained'
+                    color='success'
+                    sx={{
+                      backgroundColor:
+                        answers[questionNumber] === true
+                          ? Colors.bookA2Square.blue
+                          : Colors.options.true,
+                      padding: '0.2rem 0.4rem',
+                      fontSize: '0.7rem',
+                      '&:focus': {
+                        backgroundColor: Colors.bookA2Square.blue,
+                      },
+                    }}
+                    onClick={() => changeAnswer(questionNumber, true)}
+                  >
+                    True
+                  </Button>
+                  <Button
+                    variant='contained'
+                    color='error'
+                    sx={{
+                      backgroundColor:
+                        answers[questionNumber] === false
+                          ? Colors.bookA2Square.blue
+                          : Colors.options.false,
+                      padding: '0.2rem 0.4rem',
+                      fontSize: '0.7rem',
+                      '&:focus': {
+                        backgroundColor: Colors.bookA2Square.blue,
+                      },
+                    }}
+                    onClick={() => changeAnswer(questionNumber, false)}
+                  >
+                    False
+                  </Button>
+                </Box>
+              </Stack>
+            ))}
+        </Box>
+      </Box>
+    </FormPostToDB>
 	)
 }

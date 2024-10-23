@@ -1,14 +1,14 @@
 import Box from '@mui/material/Box'
-import * as React from 'react'
 import {Typography, TextField } from '@mui/material'
 import { useState } from 'react'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 
 const formId = 'a1-u10-p3-e4'
 const exerciseNum = 4
 const exerciseTitle = '5.- Grammar Focus'
 export default function BasicModal({ exercise }) {
-    const [open, setOpen] = React.useState(false)
+    const [open, setOpen] = useState(false)
     const handleClose = () => setOpen(false)
     const handleClick = () => setOpen(true)
     return (
@@ -26,107 +26,86 @@ export default function BasicModal({ exercise }) {
 }
 
 export function Content() {
-    const [answer, setAnswer] = useState([]);
+	const answerList = {
+		1: '',
+		2: '',
+		3: '',
+		4: '',
+		5: '',
+		6: '',
+		7: '',
+		8: '',
+		9: '',
+		10: '',
+	}
+	const [answers, setAnswers] = useState(answerList)
 
-    const changeAnswer = (index, ans) => {
-        const arrayAnswers = [...answer];
-        arrayAnswers[index] = ans;
-        setAnswer(arrayAnswers);
-    };
+	const changeAnswer = (index, ans) => {
+    setAnswers(prevAnswer => ({
+			...prevAnswer,
+			[index]: ans
+		}));
+	}
 
-    return (
-        <Box
-            sx={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '1rem',
-                paddingTop: '1rem',
-                alignItems: 'center',
-                maxWidth: '90vw', // Ajusta el ancho máximo al 90% del viewport
-                maxHeight: '60vh', // Ajusta la altura máxima al 80% del viewport
-                overflowY: 'auto', // Permite el scroll si el contenido es mayor al tamaño del modal
-            }}
-        >
-            <Typography
-                sx={{
-                    fontSize: '13px',
-                    fontWeight: '400',
-                    width: '75%',
-                    paddingBottom:'2rem'
-                }}
-            >
-                Fill in the blanks with the correct form of the present continuous tense of the verbs in brackets.
-            </Typography>
+	const questions = [
+		{ id: 1, text: "I", verb: "(sit) on the sofa right now." },
+		{ id: 2, text: "He", verb: "(read) a book in his bedroom." },
+		{ id: 3, text: "They", verb: "(eat) dinner in the dining room." },
+		{ id: 4, text: "She", verb: "(take) a bath in the bathroom." },
+		{ id: 5, text: "We", verb: "(study) at the kitchen table." },
+		{ id: 6, text: "My brother", verb: "(play) video games in the living room." },
+		{ id: 7, text: "The cat", verb: "(sleep) under the bed." },
+		{ id: 8, text: "You", verb: "(watch) television in the living room." },
+		{ id: 9, text: "It", verb: "(rain) outside right now." },
+		{ id: 10, text: "My parents", verb: "(talk) in their bedroom." }
+	];
 
-            {/* Pregunta 1 */}
-            <Box sx={{ width: '75%', textAlign: 'left'}}>
-                <Typography sx={{ fontSize: '14px', fontWeight: 400 }}>
-                    <b>1.</b> I <TextField variant="standard" size="small" sx={{ width: 200, fontWeight: 400 }} onChange={(e) => changeAnswer(0, e.target.value)} /> (sit) on the sofa right now.
-                </Typography>
-            </Box>
+	return (
+		<FormPostToDB
+			formId={formId}
+			objectAnswers={answers}
+			exerciseNum={exerciseNum}
+		>
+			<Box sx={{
+						display: 'flex',
+						flexDirection: 'column',
+						gap: '2rem',
+						paddingTop: '1rem',
+						alignItems: 'center',
+						maxWidth: {xs: 'unset', md:'90vw'},
+						maxHeight: '60vh',
+						overflowY: 'auto',
+			}}>
+				<Typography
+					sx={{
+							fontSize: '14px',
+							fontWeight: '400',
+							width: '75%',
+							marginY:'1rem'
+					}}
+				>
+						Fill in the blanks with the correct form of the present continuous tense of the verbs in brackets.
+				</Typography>
 
-            {/* Pregunta 2 */}
-            <Box sx={{ width: '75%', textAlign: 'left' }}>
-                <Typography sx={{ fontSize: '14px', fontWeight: 400 }}>
-                    <b>2.</b> He <TextField variant="standard" size="small" sx={{ width: 200, fontWeight: 400 }} onChange={(e) => changeAnswer(1, e.target.value)} /> (read) a book in his bedroom.
-                </Typography>
-            </Box>
-
-            {/* Pregunta 3 */}
-            <Box sx={{ width: '75%', textAlign: 'left' }}>
-                <Typography sx={{ fontSize: '14px', fontWeight: 400 }}>
-                    <b>3.</b> They <TextField variant="standard" size="small" sx={{ width: 200, fontWeight: 400 }} onChange={(e) => changeAnswer(2, e.target.value)} /> (eat) dinner in the dining room.
-                </Typography>
-            </Box>
-
-            {/* Pregunta 4 */}
-            <Box sx={{ width: '75%', textAlign: 'left' }}>
-                <Typography sx={{ fontSize: '14px', fontWeight: 400 }}>
-                    <b>4.</b> She <TextField variant="standard" size="small" sx={{ width: 200, fontWeight: 400 }} onChange={(e) => changeAnswer(3, e.target.value)} /> (take) a bath in the bathroom.
-                </Typography>
-            </Box>
-
-            {/* Pregunta 5 */}
-            <Box sx={{ width: '75%', textAlign: 'left'}}>
-                <Typography sx={{ fontSize: '14px', fontWeight: 400 }}>
-                    <b>5.</b> We <TextField variant="standard" size="small" sx={{ width: 200, fontWeight: 400 }} onChange={(e) => changeAnswer(4, e.target.value)} /> (study) at the kitchen table.
-                </Typography>
-            </Box>
-
-            {/* Pregunta 6 */}
-            <Box sx={{ width: '75%', textAlign: 'left' }}>
-                <Typography sx={{ fontSize: '14px', fontWeight: 400 }}>
-                    <b>6.</b> My brother <TextField variant="standard" size="small" sx={{ width: 200, fontWeight: 400 }} onChange={(e) => changeAnswer(5, e.target.value)} /> (play) video games in the living room.
-                </Typography>
-            </Box>
-
-            {/* Pregunta 7 */}
-            <Box sx={{ width: '75%', textAlign: 'left' }}>
-                <Typography sx={{ fontSize: '14px', fontWeight: 400 }}>
-                    <b>7.</b> The cat <TextField variant="standard" size="small" sx={{ width: 200, fontWeight: 400 }} onChange={(e) => changeAnswer(6, e.target.value)} /> (sleep) under the bed.
-                </Typography>
-            </Box>
-
-            {/* Pregunta 8 */}
-            <Box sx={{ width: '75%', textAlign: 'left' }}>
-                <Typography sx={{ fontSize: '14px', fontWeight: 400 }}>
-                    <b>8.</b> You <TextField variant="standard" size="small" sx={{ width: 200, fontWeight: 400 }} onChange={(e) => changeAnswer(7, e.target.value)} /> (watch) television in the living room.
-                </Typography>
-            </Box>
-
-            {/* Pregunta 9 */}
-            <Box sx={{ width: '75%', textAlign: 'left'}}>
-                <Typography sx={{ fontSize: '14px', fontWeight: 400 }}>
-                    <b>9.</b> It <TextField variant="standard" size="small" sx={{ width: 200, fontWeight: 400 }} onChange={(e) => changeAnswer(8, e.target.value)} /> (rain) outside right now.
-                </Typography>
-            </Box>
-
-            {/* Pregunta 10 */}
-            <Box sx={{ width: '75%', textAlign: 'left' }}>
-                <Typography sx={{ fontSize: '14px', fontWeight: 400 }}>
-                    <b>10.</b> My parents <TextField variant="standard" size="small" sx={{ width: 200, fontWeight: 400 }} onChange={(e) => changeAnswer(9, e.target.value)} /> (talk) in their bedroom.
-                </Typography>
-            </Box>
-        </Box>
-    );
+				{questions.map((question) => (
+					<Box key={question.id} sx={{ width: '75%', textAlign: 'left' }}>
+						<Typography sx={{ fontSize: '14px', fontWeight: 400 }}>
+							<b>{question.id}.</b> {question.text} 
+							<TextField
+								variant="standard"
+								size="small"
+								sx={{ 
+									width: 200, 
+									fontWeight: 400, 
+									marginX: '0.5rem',
+									transform: 'translateY(-0.2rem)'
+								}}
+								onChange={(e) => changeAnswer(question.id, e.target.value)}
+							/> {question.verb}
+						</Typography>
+					</Box>
+				))}
+			</Box>
+		</FormPostToDB>
+	);
 }

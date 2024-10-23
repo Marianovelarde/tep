@@ -10,7 +10,7 @@ export default function StartAgainButton({ exerciseNum }) {
 			variant='outlined'
 			startIcon={<RefreshIcon />}
 			onClick={handleDelete}
-			className={[styles.button, styles.button_start_again]}
+			className={`${styles.button} ${styles.button_start_again}`}
 		>
 			Start again
 		</Button>

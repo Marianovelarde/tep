@@ -433,9 +433,9 @@ export const getA1Pages = () => {
 				},
 				secondPage: {
 					exercises: [
-						{ element: 'exercise-11', title: 'Grammar excercise', id: 9 },
+						{ element: 'exercise-11.1', title: 'Grammar excercise', id: 9 },
 						{
-							element: 'exercise-11',
+							element: 'exercise-11.2',
 							title: 'Grammar excercise',
 							id: 10,
 						},
