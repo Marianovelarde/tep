@@ -78,14 +78,14 @@ const DashboardAdmin = ({ setActiveView }) => {
 	}))
 
 	return (
-		<>
-			<Box paddingLeft={'20px'} paddingTop={'64px'}>
+		<Box sx={{ overflowY: 'auto', flex:1 }}>
+			<Box paddingLeft={'20px'} paddingTop={'30px'}>
 				<Typography
-					color={'#2B3674'}
 					sx={{
+            color: '#2B3674',
 						fontWeight: 'bold',
+            fontSize: '20px',
 					}}
-					fontSize={'20px'}
 				>
 					Main Dashboard
 				</Typography>
@@ -100,7 +100,7 @@ const DashboardAdmin = ({ setActiveView }) => {
         Accesos rápidos
       </Typography>
       <Box>
-				<Box sx={{mx: 'auto', my: 'auto',display: 'flex', justifyContent: 'space-evenly', flexWrap: 'wrap', pt: 1 }}>
+				<Box sx={{display: 'flex', gap: '1rem', justifyContent: 'space-evenly', flexWrap: 'wrap', pt: 1 }}>
 					<ColorButton
 						variant='contained'
 						sx={{
@@ -216,17 +216,23 @@ const DashboardAdmin = ({ setActiveView }) => {
         >
           Estadisticas recientes
         </Typography>
-					<Box sx={{ width: '100%', display: 'flex', justifyContent: 'space-between',flexWrap:'wrap' }}>
+					<Box sx={{ 
+            width: '100%', 
+            display: 'flex', 
+            justifyContent: 'space-evenly', 
+            flexWrap:'wrap',  
+          }}>
 						<Card
 							sx={{
 								height: '8rem',
 								width: '20rem',
 								display: 'flex',
 								flexDirection: 'row',
-								padding:'1rem',
-								margin: '1rem',
+								margin:'1rem',
 								alignItems: 'center',
 								justifyContent: 'start',
+                borderRadius: '20px',
+                backgroundColor: '#d9e3f7',
 							}}
 						>
 							<Box>
@@ -245,10 +251,11 @@ const DashboardAdmin = ({ setActiveView }) => {
 								width: '20rem',
 								display: 'flex',
 								flexDirection: 'row',
-								padding:'1rem',
 								margin: '1rem',
 								alignItems: 'center',
 								justifyContent: 'start',
+                borderRadius: '20px',
+                backgroundColor: '#d9e3f7',
 							}}
 						>
 							<Box>
@@ -265,10 +272,11 @@ const DashboardAdmin = ({ setActiveView }) => {
 								width: '20rem',
 								display: 'flex',
 								flexDirection: 'row',
-								padding:'1rem',
 								margin: '1rem',
 								alignItems: 'center',
 								justifyContent: 'start',
+                borderRadius: '20px',
+                backgroundColor: '#d9e3f7',
 							}}
 						>
 							<Box>
@@ -284,7 +292,7 @@ const DashboardAdmin = ({ setActiveView }) => {
 					</Box>
 				</Box>
 			</Box>
-		</>
+		</Box>
 	)
 }
 
