@@ -1,11 +1,74 @@
-import { Stack, Typography } from '@mui/material'
+import { Box , Typography, CircularProgress } from '@mui/material'
 import Button from '@mui/material/Button'
 import Card from '@mui/material/Card'
 import { styled } from '@mui/material/styles'
 import BarChartIcon from '@mui/icons-material/BarChart'
-import AttachMoneyIcon from '@mui/icons-material/AttachMoney'
+import PersonIcon from '@mui/icons-material/Person';
+import Groups2Icon from '@mui/icons-material/Groups2';
+import ModeEditOutlineIcon from '@mui/icons-material/ModeEditOutline';
+import { useEffect, useState } from 'react'
 
 const DashboardAdmin = ({ setActiveView }) => {
+
+	const [courses, setCourses] = useState([])
+	const [students, setStudents] = useState([])
+	const [teachers, setTeachers] = useState([])
+	const [loading, setLoading] = useState(true)
+	const token = localStorage.getItem('token')
+
+	useEffect(() => {
+		setLoading(true)
+        fetch('https://tep-back.onrender.com/api/courses', {
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        })
+            .then((response) => response.json())
+            .then((data) => {
+                setCourses(data.data.length)
+                console.log('Numero de cursos',data.data.length)
+            })
+            .catch((error) => console.error('Error fetching courses:', error
+			))
+			.finally(() => {
+				setLoading(false)
+			})
+
+		
+    }, [token]);
+
+	useEffect(() => {
+        fetch('https://tep-back.onrender.com/api/students', {
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        })
+            .then((response) => response.json())
+            .then((data) => {
+                setStudents(data.data.length)
+				setLoading(false)
+                console.log('Numero de estudiantes',data.data.length)
+            })
+            .catch((error) => console.error('Error fetching students:', error));
+		setLoading(false);
+    }, [token]);
+
+	useEffect(() => {
+        fetch('https://tep-back.onrender.com/api/teachers', {
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        })
+            .then((response) => response.json())
+            .then((data) => {
+                setTeachers(data.data.length)
+				setLoading(false)
+                console.log('Numero de docentes',data.data.length)
+            })
+            .catch((error) => console.error('Error fetching teachers:', error));
+		setLoading(false);
+    }, [token]);
+
 	const ColorButton = styled(Button)(({ theme }) => ({
 		color: theme.palette.getContrastText('#164773'),
 		backgroundColor: '#164773',
@@ -15,8 +78,8 @@ const DashboardAdmin = ({ setActiveView }) => {
 	}))
 
 	return (
-		<Stack paddingLeft={'300px'} paddingTop={'64px'}>
-			<Stack paddingLeft={'20px'} paddingTop={'64px'}>
+		<Box paddingLeft={'300px'} paddingTop={'64px'}>
+			<Box paddingLeft={'20px'} paddingTop={'64px'}>
 				<Typography
 					color={'#2B3674'}
 					sx={{
@@ -26,24 +89,24 @@ const DashboardAdmin = ({ setActiveView }) => {
 				>
 					Main Dashboard
 				</Typography>
-			</Stack>
-			<Stack paddingLeft={'20px'} paddingTop={'30px'}>
-				<Stack>
+			</Box>
+			<Box paddingLeft={'20px'} paddingTop={'30px'}>
+				<Box>
 					<Typography color={'#2B3674'}>Accesos rápidos</Typography>
-				</Stack>
-				<Stack direction='row' spacing={2} paddingTop={'20px'}>
+				</Box>
+				<Box sx={{mx: 'auto', my: 'auto',display: 'flex', justifyContent: 'space-evenly', flexWrap: 'wrap', pt: 1 }}>
 					<ColorButton
 						variant='contained'
 						sx={{
-							height: '60px',
-							width: '200px',
+							height: '3.8rem',
+							width: '12rem',
 							display: 'flex',
 							justifyContent: 'start',
 							borderRadius: '15px',
 						}}
 						onClick={() => setActiveView('docentes')}
 					>
-						<BarChartIcon
+						<PersonIcon
 							sx={{
 								backgroundColor: 'white',
 								color: '#4318FF',
@@ -56,20 +119,20 @@ const DashboardAdmin = ({ setActiveView }) => {
 								padding: '10px',
 							}}
 						/>
-						<Typography paddingLeft={'10px'}>Docentes</Typography>
+						<Typography textAlign='center'>Docentes</Typography>
 					</ColorButton>
 					<ColorButton
 						variant='contained'
 						sx={{
-							height: '60px',
-							width: '200px',
+							height: '4.4rem',
+							width: '12rem',
 							display: 'flex',
 							justifyContent: 'start',
 							borderRadius: '15px',
 						}}
 						onClick={() => setActiveView('estudiantes')}
 					>
-						<AttachMoneyIcon
+						<PersonIcon
 							sx={{
 								backgroundColor: 'white',
 								color: '#4318FF',
@@ -87,14 +150,15 @@ const DashboardAdmin = ({ setActiveView }) => {
 					<ColorButton
 						variant='contained'
 						sx={{
-							height: '60px',
-							width: '200px',
+							height: '4.4rem',
+							width: '12rem',
 							display: 'flex',
 							justifyContent: 'start',
 							borderRadius: '15px',
 						}}
+						onClick={() => setActiveView('cursos')}
 					>
-						<AttachMoneyIcon
+						<Groups2Icon
 							sx={{
 								backgroundColor: 'white',
 								color: '#4318FF',
@@ -107,79 +171,108 @@ const DashboardAdmin = ({ setActiveView }) => {
 								padding: '10px',
 							}}
 						/>
-						<Typography paddingLeft={'10px'}>Libros</Typography>
+						<Typography paddingLeft={'10px'}>cursos</Typography>
 					</ColorButton>
-				</Stack>
-				<Stack>
-					<Stack paddingTop={'50px'}>
+					<ColorButton
+						variant='contained'
+						sx={{
+							height: '4.4rem',
+							width: '12rem',
+							display: 'flex',
+							justifyContent: 'start',
+							borderRadius: '15px',
+						}}
+						onClick={() => setActiveView('asignaturas')}
+					>
+						<ModeEditOutlineIcon
+							sx={{
+								backgroundColor: 'white',
+								color: '#4318FF',
+								borderRadius: '50%',
+								display: 'flex',
+								alignItems: 'center',
+								justifyContent: 'center',
+								height: '20px',
+								width: '20px',
+								padding: '10px',
+							}}
+						/>
+						<Typography paddingLeft={'10px'}>asignaturas</Typography>
+					</ColorButton>
+				</Box>
+				<Box>
+					<Box paddingTop={'50px'}>
 						<Typography color={'#2B3674'}>Estadisticas recientes</Typography>
-					</Stack>
-					<Stack direction='row' spacing={2} paddingTop={'20px'}>
+					</Box>
+					<Box sx={{ width: '100%', display: 'flex', justifyContent: 'space-between',flexWrap:'wrap' }}>
 						<Card
 							sx={{
-								height: '150px',
-								width: '400px',
+								height: '8rem',
+								width: '20rem',
 								display: 'flex',
 								flexDirection: 'row',
-								gap: '10px',
+								padding:'1rem',
+								margin: '1rem',
 								alignItems: 'center',
 								justifyContent: 'start',
 							}}
 						>
-							<Stack>
+							<Box>
 								<BarChartIcon sx={{ color: '#4318FF', margin: '40px' }} />
-							</Stack>
-							<Stack>
+							</Box>
+							<Box>
 								<Typography sx={{ opacity: '60%' }}>
 									Número de cursos
 								</Typography>
-								<Typography>50</Typography>
-							</Stack>
+								<Typography>{loading ? <CircularProgress/> : courses}</Typography>
+							</Box>
 						</Card>
 						<Card
 							sx={{
-								height: '150px',
-								width: '400px',
+								height: '8rem',
+								width: '20rem',
 								display: 'flex',
 								flexDirection: 'row',
-								gap: '10px',
+								padding:'1rem',
+								margin: '1rem',
 								alignItems: 'center',
 								justifyContent: 'start',
 							}}
 						>
-							<Stack>
+							<Box>
 								<BarChartIcon sx={{ color: '#4318FF', margin: '40px' }} />
-							</Stack>
-							<Stack>
+							</Box>
+							<Box>
 								<Typography sx={{ opacity: '60%' }}>Estudiantes</Typography>
-								<Typography>1.000</Typography>
-							</Stack>
+								<Typography>{students}</Typography>
+							</Box>
 						</Card>
 						<Card
 							sx={{
-								height: '150px',
-								width: '400px',
+								height: '8rem',
+								width: '20rem',
 								display: 'flex',
 								flexDirection: 'row',
-								gap: '10px',
+								padding:'1rem',
+								margin: '1rem',
 								alignItems: 'center',
 								justifyContent: 'start',
 							}}
 						>
-							<Stack>
+							<Box>
 								<BarChartIcon sx={{ color: '#4318FF', margin: '40px' }} />
-							</Stack>
-							<Stack>
+							</Box>
+							<Box>
 								<Typography sx={{ opacity: '60%' }}>
 									Número de Docentes
 								</Typography>
-								<Typography>20</Typography>
-							</Stack>
+								<Typography>{teachers}</Typography>
+							</Box>
 						</Card>
-					</Stack>
-				</Stack>
-			</Stack>
-		</Stack>
+					</Box>
+				</Box>
+			</Box>
+		</Box>
 	)
 }
 

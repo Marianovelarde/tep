@@ -1,7 +1,8 @@
 import { Stack, useMediaQuery, Typography } from '@mui/material'
 import WebIcon from '@mui/icons-material/Web'
 import PeopleIcon from '@mui/icons-material/People'
-import MenuBookIcon from '@mui/icons-material/MenuBook'
+import ModeEditOutlineIcon from '@mui/icons-material/ModeEditOutline';
+import Groups2Icon from '@mui/icons-material/Groups2';
 import logo from '../../assets/imgLogin/LogoColor.png'
 import { useTheme } from '@emotion/react'
 import { useNavigate } from 'react-router-dom'
@@ -138,18 +139,43 @@ const CompMenuAdmin = ({ setActiveView, activeView }) => {
 						marginTop: '25px',
 						cursor: 'pointer',
 					}}
-					onClick={() => setActiveView('libros')}
+					onClick={() => setActiveView('asignaturas')}
 				>
-					<MenuBookIcon />
+					<ModeEditOutlineIcon />
 					<Typography
 						variant='p'
 						sx={{
 							fontWeight: 'bold',
 						}}
 					>
-						Asignar Libros
+						Gestionar asignaturas
 					</Typography>
 				</Stack>
+				
+				<Stack
+					color='#8988AA'
+					sx={{
+						display: 'flex',
+						flexDirection: 'row',
+						alignItems: 'center',
+
+						gap: '15px',
+						marginTop: '25px',
+						cursor: 'pointer',
+					}}
+					onClick={() => setActiveView('cursos')}
+				>
+					<Groups2Icon />
+					<Typography
+						variant='p'
+						sx={{
+							fontWeight: 'bold',
+						}}
+					>
+						Gestionar Cursos
+					</Typography>
+				</Stack>
+				
 			</Stack>
 		</Stack>
 	)
