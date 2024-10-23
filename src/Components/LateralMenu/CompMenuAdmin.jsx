@@ -10,18 +10,20 @@ const CompMenuAdmin = ({ setActiveView, activeView, handleCloseDrawer }) => {
     setActiveView(view)
     handleCloseDrawer()
   }
+
 	return (
 		<Stack
       sx={{
           height: {xs: '100dvh', md: '100%'},
           minHeight: '100dvh',
-          width: {xs: '100%', sm: '300px'},
+          width: {xs: '100%', md: '300px'},
           transition: 'left 1s ease-in-out',
           backgroundColor: 'white',
           boxShadow: {xs: 'none', sm: '0px 0px 5px 0px rgba(0,0,0,0.5)'},
           zIndex: 5,
         }}
 		>
+      {/* menu header */}
 			<Box
 				sx={{
 					display: 'flex',
@@ -38,16 +40,25 @@ const CompMenuAdmin = ({ setActiveView, activeView, handleCloseDrawer }) => {
 					width= '150px'
 				/>
 			</Box>
-			<Stack sx={{ paddingLeft: {xs: '55px', md: '40px'} }}>
+
+      {/* menu content */}
+			<Stack>
 				<Box
-					color='#8988AA'
 					sx={{
+            color: activeView === 'dashboard' ? 'white' : '#8988AA',
+            backgroundColor: activeView === 'dashboard' ? '#164773' : 'transparent',
 						display: 'flex',
 						flexDirection: 'row',
 						alignItems: 'center',
 						gap: '15px',
-						marginTop: '35px',
+						// marginTop: '5px',
 						cursor: 'pointer',
+            paddingLeft: '25px',
+            paddingY: '15px',
+            '&:hover': {
+              backgroundColor: activeView !== 'dashboard' ? '#72797f' : 'normal',
+              color: activeView !== 'dashboard' ? 'white' : '#8988AA',
+            },
 					}}
 					onClick={() => handleClick('dashboard')}
 				>
@@ -62,15 +73,21 @@ const CompMenuAdmin = ({ setActiveView, activeView, handleCloseDrawer }) => {
 					</Typography>
 				</Box>
 				<Box
-					color='#8988AA'
 					sx={{
+            color: activeView === 'docentes' ? 'white' : '#8988AA',
+            backgroundColor: activeView === 'docentes' ? '#164773' : 'transparent',
 						display: 'flex',
 						flexDirection: 'row',
 						alignItems: 'center',
-
 						gap: '15px',
-						marginTop: '25px',
+						// marginTop: '5px',
 						cursor: 'pointer',
+            paddingLeft: '25px',
+            paddingY: '15px',
+            '&:hover': {
+              backgroundColor: activeView !== 'docentes' ? '#72797f' : 'normal',
+              color: activeView !== 'docentes' ? 'white' : '#8988AA',
+            },
 					}}
 					onClick={() => handleClick('docentes')}
 				>
@@ -85,15 +102,21 @@ const CompMenuAdmin = ({ setActiveView, activeView, handleCloseDrawer }) => {
 					</Typography>
 				</Box>
 				<Box
-					color='#8988AA'
 					sx={{
+            color: activeView === 'estudiantes' ? 'white' : '#8988AA',
+            backgroundColor: activeView === 'estudiantes' ? '#164773' : 'transparent',
 						display: 'flex',
 						flexDirection: 'row',
 						alignItems: 'center',
-
 						gap: '15px',
-						marginTop: '25px',
+						// marginTop: '5px',
 						cursor: 'pointer',
+            paddingLeft: '25px',
+            paddingY: '15px',
+            '&:hover': {
+              backgroundColor: activeView !== 'estudiantes' ? '#72797f' : 'normal',
+              color: activeView !== 'estudiantes' ? 'white' : '#8988AA',
+            },
 					}}
 					onClick={() => handleClick('estudiantes')}
 				>
@@ -107,16 +130,51 @@ const CompMenuAdmin = ({ setActiveView, activeView, handleCloseDrawer }) => {
 						Gestionar Estudiantes
 					</Typography>
 				</Box>
+        <Box
+          sx={{
+            color: activeView === 'cursos' ? 'white' : '#8988AA',
+            backgroundColor: activeView === 'cursos' ? '#164773' : 'transparent',
+            display: 'flex',
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: '15px',
+            // marginTop: '5px',
+            cursor: 'pointer',
+            paddingLeft: '25px',
+            paddingY: '15px',
+            '&:hover': {
+              backgroundColor: activeView !== 'cursos' ? '#72797f' : 'normal',
+              color: activeView !== 'cursos' ? 'white' : '#8988AA',
+            },
+          }}
+          onClick={() => handleClick('cursos')}
+        >
+          <Groups2Icon />
+          <Typography
+            variant='p'
+            sx={{
+              fontWeight: 'bold',
+            }}
+          >
+            Gestionar Cursos
+          </Typography>
+        </Box>
 				<Box
-					color='#8988AA'
 					sx={{
+            color: activeView === 'asignaturas' ? 'white' : '#8988AA',
+            backgroundColor: activeView === 'asignaturas' ? '#164773' : 'transparent',
 						display: 'flex',
 						flexDirection: 'row',
 						alignItems: 'center',
-
 						gap: '15px',
-						marginTop: '25px',
+						// marginTop: '5px',
 						cursor: 'pointer',
+            paddingLeft: '25px',
+            paddingY: '15px',
+            '&:hover': {
+              backgroundColor: activeView !== 'asignaturas' ? '#72797f' : 'normal',
+              color: activeView !== 'asignaturas' ? 'white' : '#8988AA',
+            },
 					}}
 					onClick={() => handleClick('asignaturas')}
 				>
@@ -128,29 +186,6 @@ const CompMenuAdmin = ({ setActiveView, activeView, handleCloseDrawer }) => {
 						}}
 					>
 						Gestionar asignaturas
-					</Typography>
-				</Box>
-				
-				<Box
-					color='#8988AA'
-					sx={{
-						display: 'flex',
-						flexDirection: 'row',
-						alignItems: 'center',
-						gap: '15px',
-						marginTop: '25px',
-						cursor: 'pointer',
-					}}
-					onClick={() => handleClick('cursos')}
-				>
-					<Groups2Icon />
-					<Typography
-						variant='p'
-						sx={{
-							fontWeight: 'bold',
-						}}
-					>
-						Gestionar Cursos
 					</Typography>
 				</Box>
 				
