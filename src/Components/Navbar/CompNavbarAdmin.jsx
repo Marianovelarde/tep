@@ -19,7 +19,6 @@ const CompNavbarAdmin = ({ toggleDrawer, setToggleDrawer}) => {
         component='nav'
 				sx={{
 					display: 'flex',
-          width: {xs: '100dvw', md: 'unset'},
 					height: '64px',
 					justifyContent: 'center',
 					alingItems: 'center',
@@ -50,7 +49,8 @@ const CompNavbarAdmin = ({ toggleDrawer, setToggleDrawer}) => {
 				<Box
 					sx={{
 						height: '100%',
-						width: '100%',
+            width: '100px',
+						flex: 1,
 						display: 'flex',
 						flexDirection: 'row',
 						justifyContent: 'end',
