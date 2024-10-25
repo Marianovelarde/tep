@@ -105,7 +105,7 @@ const DashboardAdmin = ({ setActiveView }) => {
 						variant='contained'
 						sx={{
 							height: '4.4rem',
-							width: '12rem',
+							width: {xs: '12rem', md: '15%'},
 							display: 'flex',
 							justifyContent: 'start',
 							borderRadius: '15px',
@@ -131,7 +131,7 @@ const DashboardAdmin = ({ setActiveView }) => {
 						variant='contained'
 						sx={{
 							height: '4.4rem',
-							width: '12rem',
+							width: {xs: '12rem', md: '15%'},
 							display: 'flex',
 							justifyContent: 'start',
 							borderRadius: '15px',
@@ -157,7 +157,7 @@ const DashboardAdmin = ({ setActiveView }) => {
 						variant='contained'
 						sx={{
 							height: '4.4rem',
-							width: '12rem',
+							width: {xs: '12rem', md: '15%'},
 							display: 'flex',
 							justifyContent: 'start',
 							borderRadius: '15px',
@@ -183,7 +183,7 @@ const DashboardAdmin = ({ setActiveView }) => {
 						variant='contained'
 						sx={{
 							height: '4.4rem',
-							width: '12rem',
+							width: {xs: '12rem', md: '15%'},
 							display: 'flex',
 							justifyContent: 'start',
 							borderRadius: '15px',
@@ -225,7 +225,7 @@ const DashboardAdmin = ({ setActiveView }) => {
 						<Card
 							sx={{
 								height: '8rem',
-								width: '20rem',
+								width: {xs: '20rem', xl: '25%'},
 								display: 'flex',
 								flexDirection: 'row',
 								margin:'1rem',
@@ -248,7 +248,7 @@ const DashboardAdmin = ({ setActiveView }) => {
 						<Card
 							sx={{
 								height: '8rem',
-								width: '20rem',
+								width: {xs: '20rem', xl: '25%'},
 								display: 'flex',
 								flexDirection: 'row',
 								margin: '1rem',
@@ -269,7 +269,7 @@ const DashboardAdmin = ({ setActiveView }) => {
 						<Card
 							sx={{
 								height: '8rem',
-								width: '20rem',
+								width: {xs: '20rem', xl: '25%'},
 								display: 'flex',
 								flexDirection: 'row',
 								margin: '1rem',
