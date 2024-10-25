@@ -1,15 +1,28 @@
-import React, { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import CompNavbarAdmin from '@/Components/Navbar/CompNavbarAdmin'
 import CompMenuAdmin from '@/Components/LateralMenu/CompMenuAdmin'
 import DashboardAdmin from './ViewDashboard'
-import ViewDocentes from './viewDocentes'
-import ViewStudents from './ViewStudents'
-import CreateCourse from './modalCreateCourse'
-import CreateBook from './modalCreateLibro'
-import CreateAsignature from './modalCreateAsignature'
+
+// Lazy load de los componentes que no se van a renderizar en el main
+const ViewDocentes = lazy(() => import('./viewDocentes'));
+const ViewStudents = lazy(() => import('./ViewStudents'));
+const CreateCourse = lazy(() => import('./modalCreateCourse'));
+const CreateBook = lazy(() => import('./modalCreateLibro'));
+const CreateAsignature = lazy(() => import('./modalCreateAsignature'));
+
+import { Box, Drawer, useMediaQuery, useTheme, CircularProgress } from '@mui/material'
+import CloseIcon from '@mui/icons-material/Close';
 
 const Admin = () => {
 	const [activeView, setActiveView] = useState('dashboard')
+  const [toggleDrawer, setToggleDrawer] = useState(false);
+  
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'))
+
+  const handleCloseDrawer = () => {
+    setToggleDrawer(false)
+  }
 
 	const renderActiveView = () => {
 		switch (activeView) {
@@ -21,23 +34,72 @@ const Admin = () => {
 				return <ViewStudents />
 			case 'cursos':
 				return <CreateCourse />
-				case 'libros':
-				return <CreateBook />
-				case 'asignaturas':
-				return <CreateAsignature />
+      case 'libros':
+        return <CreateBook />
+      case 'asignaturas':
+        return <CreateAsignature />
 			default:
 				return <DashboardAdmin />
 		}
 	}
 
 	return (
-		<div className='flex'>
-			<CompMenuAdmin setActiveView={setActiveView} activeView={activeView} />
-			<div className='ml-64 h-screen'>
-				<CompNavbarAdmin />
-				<div className='pt-16 p-4 '>{renderActiveView()}</div>
-			</div>
-		</div>
+		<>
+      {/* menú desplegable */}
+      {isMobile && 
+        <Drawer open={toggleDrawer} onClose={handleCloseDrawer}
+          PaperProps={{
+            sx: {
+              width: "min(300px, 100%)",
+              backgroundColor: 'white',
+            },
+          }}
+          BackdropProps={{
+            sx: {        
+              backgroundColor:"rgba(255, 255, 255, 0.2)",
+              backdropFilter: "blur(5px)",
+              boxShadow: "none",
+            },
+          }}
+        >
+          <CloseIcon 
+            sx={{ 
+              position: 'absolute', 
+              top: '20px', 
+              right: '20px', 
+              cursor: 'pointer', 
+              zIndex: 10,           
+            }}
+            onClick={handleCloseDrawer} 
+          />
+          <CompMenuAdmin setActiveView={setActiveView} activeView={activeView} handleCloseDrawer={handleCloseDrawer} />
+        </Drawer>
+      }
+      {/* contenedor de toda la pagina */}
+      <Box sx={{
+        display: 'flex', 
+        width: '100dvw', 
+        height: '100dvh',
+        overflow: 'hidden',
+      }}>
+        {/* panel lateral izquierdo */}        
+        {!isMobile && <CompMenuAdmin setActiveView={setActiveView} activeView={activeView} handleCloseDrawer={handleCloseDrawer}/>}
+                
+        
+        {/* panel principal (en desktop a la derecha) */}
+        <Box sx={{flex: 1, width: {xs: '100dvw', md: '100%'}, height: '100%',}}>
+          {/* barra de navegación */}
+          <CompNavbarAdmin setToggleDrawer={setToggleDrawer} toggleDrawer={toggleDrawer}/>
+
+          {/* vista activa que renderiza según estado */}
+          <Suspense fallback={<CircularProgress size={50} />}>
+            <Box sx={{flex: 1, overflowX: 'hidden', overflowY: 'auto', height: 'calc(100dvh - 64px)'}}>
+              {renderActiveView()}
+            </Box>
+          </Suspense>
+        </Box>
+      </Box>
+		</>
 	)
 }
 

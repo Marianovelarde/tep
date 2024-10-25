@@ -78,28 +78,34 @@ const DashboardAdmin = ({ setActiveView }) => {
 	}))
 
 	return (
-		<Box paddingLeft={'300px'} paddingTop={'64px'}>
-			<Box paddingLeft={'20px'} paddingTop={'64px'}>
+		<Box sx={{ overflowY: 'auto', flex:1 }}>
+			<Box paddingLeft={'20px'} paddingTop={'30px'}>
 				<Typography
-					color={'#2B3674'}
 					sx={{
+            color: '#2B3674',
 						fontWeight: 'bold',
+            fontSize: '20px',
 					}}
-					fontSize={'20px'}
 				>
 					Main Dashboard
 				</Typography>
 			</Box>
-			<Box paddingLeft={'20px'} paddingTop={'30px'}>
-				<Box>
-					<Typography color={'#2B3674'}>Accesos rápidos</Typography>
-				</Box>
-				<Box sx={{mx: 'auto', my: 'auto',display: 'flex', justifyContent: 'space-evenly', flexWrap: 'wrap', pt: 1 }}>
+      <Typography 
+        sx={{
+          paddingLeft: '20px',
+          paddingTop: '30px',
+          color: '#2B3674',
+        }}
+      >
+        Accesos rápidos
+      </Typography>
+      <Box>
+				<Box sx={{display: 'flex', gap: '1rem', justifyContent: 'space-evenly', flexWrap: 'wrap', pt: 1 }}>
 					<ColorButton
 						variant='contained'
 						sx={{
-							height: '3.8rem',
-							width: '12rem',
+							height: '4.4rem',
+							width: {xs: '12rem', md: '15%'},
 							display: 'flex',
 							justifyContent: 'start',
 							borderRadius: '15px',
@@ -119,13 +125,13 @@ const DashboardAdmin = ({ setActiveView }) => {
 								padding: '10px',
 							}}
 						/>
-						<Typography textAlign='center'>Docentes</Typography>
+						<Typography paddingLeft={'10px'}>Docentes</Typography>
 					</ColorButton>
 					<ColorButton
 						variant='contained'
 						sx={{
 							height: '4.4rem',
-							width: '12rem',
+							width: {xs: '12rem', md: '15%'},
 							display: 'flex',
 							justifyContent: 'start',
 							borderRadius: '15px',
@@ -151,7 +157,7 @@ const DashboardAdmin = ({ setActiveView }) => {
 						variant='contained'
 						sx={{
 							height: '4.4rem',
-							width: '12rem',
+							width: {xs: '12rem', md: '15%'},
 							display: 'flex',
 							justifyContent: 'start',
 							borderRadius: '15px',
@@ -171,13 +177,13 @@ const DashboardAdmin = ({ setActiveView }) => {
 								padding: '10px',
 							}}
 						/>
-						<Typography paddingLeft={'10px'}>cursos</Typography>
+						<Typography paddingLeft={'10px'}>Cursos</Typography>
 					</ColorButton>
 					<ColorButton
 						variant='contained'
 						sx={{
 							height: '4.4rem',
-							width: '12rem',
+							width: {xs: '12rem', md: '15%'},
 							display: 'flex',
 							justifyContent: 'start',
 							borderRadius: '15px',
@@ -197,24 +203,36 @@ const DashboardAdmin = ({ setActiveView }) => {
 								padding: '10px',
 							}}
 						/>
-						<Typography paddingLeft={'10px'}>asignaturas</Typography>
+						<Typography paddingLeft={'10px'}>Asignaturas</Typography>
 					</ColorButton>
 				</Box>
 				<Box>
-					<Box paddingTop={'50px'}>
-						<Typography color={'#2B3674'}>Estadisticas recientes</Typography>
-					</Box>
-					<Box sx={{ width: '100%', display: 'flex', justifyContent: 'space-between',flexWrap:'wrap' }}>
+        <Typography 
+          sx={{
+            paddingLeft: '20px',
+            paddingTop: '50px',
+            color: '#2B3674',
+          }}
+        >
+          Estadisticas recientes
+        </Typography>
+					<Box sx={{ 
+            width: '100%', 
+            display: 'flex', 
+            justifyContent: 'space-evenly', 
+            flexWrap:'wrap',  
+          }}>
 						<Card
 							sx={{
 								height: '8rem',
-								width: '20rem',
+								width: {xs: '20rem', xl: '25%'},
 								display: 'flex',
 								flexDirection: 'row',
-								padding:'1rem',
-								margin: '1rem',
+								margin:'1rem',
 								alignItems: 'center',
 								justifyContent: 'start',
+                borderRadius: '20px',
+                backgroundColor: '#d9e3f7',
 							}}
 						>
 							<Box>
@@ -230,13 +248,14 @@ const DashboardAdmin = ({ setActiveView }) => {
 						<Card
 							sx={{
 								height: '8rem',
-								width: '20rem',
+								width: {xs: '20rem', xl: '25%'},
 								display: 'flex',
 								flexDirection: 'row',
-								padding:'1rem',
 								margin: '1rem',
 								alignItems: 'center',
 								justifyContent: 'start',
+                borderRadius: '20px',
+                backgroundColor: '#d9e3f7',
 							}}
 						>
 							<Box>
@@ -250,13 +269,14 @@ const DashboardAdmin = ({ setActiveView }) => {
 						<Card
 							sx={{
 								height: '8rem',
-								width: '20rem',
+								width: {xs: '20rem', xl: '25%'},
 								display: 'flex',
 								flexDirection: 'row',
-								padding:'1rem',
 								margin: '1rem',
 								alignItems: 'center',
 								justifyContent: 'start',
+                borderRadius: '20px',
+                backgroundColor: '#d9e3f7',
 							}}
 						>
 							<Box>

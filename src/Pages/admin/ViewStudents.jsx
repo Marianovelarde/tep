@@ -46,10 +46,9 @@ const ViewStudents = () => {
 	console.log(studentsList)
 
 	return (
-		<Stack paddingLeft={'300px'} paddingTop={'64px'}>
+		<Stack paddingY={'30px'}>
 			<Stack
 				paddingLeft={'20px'}
-				paddingTop={'64px'}
 				display={'flex'}
 				flexDirection={'row'}
 				marginRight={2}

@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react'
-import { TextField, Grid, Button, Box } from '@mui/material'
+import { useState, useEffect } from 'react'
+import { TextField, Button, Box, Typography } from '@mui/material'
 import { CircularProgress } from '@mui/material';
 
 const CreateAsignature = () => {
@@ -46,26 +46,68 @@ const CreateAsignature = () => {
 	}
 
 	return (
-		<Box width={'100vw'} height={'100vh'} sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+		<Box sx={{ 
+      overflowY: 'auto', 
+      flex: 1,
+      display: 'flex', 
+      flexDirection: 'column',
+      justifyContent: 'center',
+      width: {xs: '90%', md: '100%'}, 
+    }}>
 
-			<Box>
-				<h1>Asignaturas existentes</h1>
+      <Box sx={{ mx: 'auto', width: {xs: '100%', md: '60%'}}}>
+        <Typography
+					sx={{
+            color: '#2B3674',
+						fontWeight: 'bold',
+            fontSize: '20px',
+            paddingLeft: '20px',
+            paddingTop: '30px',
+            paddingBottom: '20px',
+					}}
+				>
+          Asignaturas existentes
+        </Typography>
 
 				{loading ? (
-					<p>Cargando...</p>
+          <>
+            <CircularProgress sx={{width: '30px', height: '30px' }}/><span>Cargando...</span>
+          </>
 				) : asignatures.length > 0 ? (
-					<ul>
+					<Box>
 						{asignatures.map((asignature) => (
-							<li style={{ marginBottom: '10px' }} key={asignature._id}>{asignature.asignatureName}</li>
+							<Box 
+                key={asignature._id}
+                sx={{
+                  width: '100%',
+                  textAlign: 'center',
+                  padding: '5px',
+                  marginBottom: '10px', 
+                  backgroundColor: '#D9D9D9',
+                  borderRadius: '5px',
+                  cursor: 'pointer',
+                }} 
+              >
+                {asignature.asignatureName}
+              </Box>
 						))}
-					</ul>
+					</Box>
 				) : (
 					<p>No hay asignaturas disponibles</p>
 				)}
 			</Box>
 
-			<Box width={'50%'} sx={{ mx: 'auto' }}>
-				<h1>Crear asignatura</h1>
+			<Box sx={{ mx: 'auto', width: {xs: '100%', md: '60%'}, marginTop: '20px'}}>
+        <Typography 
+          sx={{
+            paddingLeft: '20px',
+            paddingTop: '30px',
+            paddingBottom: '20px',
+            color: '#2B3674',
+          }}
+        >
+          Crear asignatura
+        </Typography>
 
 				<TextField
 					label='Nombre de la asignatura'

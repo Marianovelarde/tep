@@ -1,76 +1,66 @@
-import { Stack, useMediaQuery, Typography } from '@mui/material'
+import { Stack, Typography, Box } from '@mui/material'
 import WebIcon from '@mui/icons-material/Web'
 import PeopleIcon from '@mui/icons-material/People'
 import ModeEditOutlineIcon from '@mui/icons-material/ModeEditOutline';
 import Groups2Icon from '@mui/icons-material/Groups2';
 import logo from '../../assets/imgLogin/LogoColor.png'
-import { useTheme } from '@emotion/react'
-import { useNavigate } from 'react-router-dom'
 
-const CompMenuAdmin = ({ setActiveView, activeView }) => {
-	const navigate = useNavigate()
-
-	const theme = useTheme()
-	const md = useMediaQuery(theme.breakpoints.down('md'))
-	const xs = useMediaQuery(theme.breakpoints.down('sm'))
-	const lg = useMediaQuery(theme.breakpoints.up('md'))
+const CompMenuAdmin = ({ setActiveView, activeView, handleCloseDrawer }) => {
+  const handleClick = (view) => {
+    setActiveView(view)
+    handleCloseDrawer()
+  }
 
 	return (
 		<Stack
-			position='fixed'
-			height='100vh'
-			zIndex={5}
-			bottom={0}
-			backgroundColor='white'
-			left={lg ? 0 : open ? 0 : '-100%'}
-			top={lg ? 0 : '65px'}
-			sx={{
-				transition: 'left 1s !important',
-				width: xs || md ? '100%' : '300px',
-				boxShadow: xs ? 'none' : '0px 0px 5px 0px rgba(0,0,0,0.5)',
-			}}
+      sx={{
+          height: {xs: '100dvh', md: '100%'},
+          minHeight: '100dvh',
+          width: {xs: '100%', md: '300px'},
+          transition: 'left 1s ease-in-out',
+          backgroundColor: 'white',
+          boxShadow: {xs: 'none', sm: '0px 0px 5px 0px rgba(0,0,0,0.5)'},
+          zIndex: 5,
+        }}
 		>
-			<Stack
+      {/* menu header */}
+			<Box
 				sx={{
 					display: 'flex',
 					justifyContent: 'center',
 					alingItems: 'center',
-					margin: xs ? '80px 30px 5px 5px' : '35px 15px 0px 35px',
 					width: '100%',
-					marginTop: xs ? '0px' : '',
+          paddingY: '30px',
+          borderBottom: {xs: 'none', md: '1px solid lightgray'},
 				}}
 			>
 				<img
 					src={logo}
 					alt='Logo'
-					style={{ width: '150px', marginLeft: '25px' }}
+					width= '150px'
 				/>
-			</Stack>
-			<Stack
-				sx={{
-					display: 'flex',
-					justifyContent: 'center',
-					alignItems: 'center',
-					width: '100%',
-					marginTop: '30px',
-					borderBottom: xs ? 'none' : '1px solid lightgray',
-				}}
-			>
-				<iconFrame sx={{ fontSizing: '20px' }} />
-			</Stack>
-			<Stack sx={{ paddingLeft: xs ? '55px' : '40px' }}>
-				<Stack
-					color='#8988AA'
+			</Box>
+
+      {/* menu content */}
+			<Stack>
+				<Box
 					sx={{
+            color: activeView === 'dashboard' ? 'white' : '#8988AA',
+            backgroundColor: activeView === 'dashboard' ? '#164773' : 'transparent',
 						display: 'flex',
 						flexDirection: 'row',
 						alignItems: 'center',
-
 						gap: '15px',
-						marginTop: '35px',
+						// marginTop: '5px',
 						cursor: 'pointer',
+            paddingLeft: '25px',
+            paddingY: '15px',
+            '&:hover': {
+              backgroundColor: activeView !== 'dashboard' ? '#72797f' : 'normal',
+              color: activeView !== 'dashboard' ? 'white' : '#8988AA',
+            },
 					}}
-					onClick={() => setActiveView('dashboard')}
+					onClick={() => handleClick('dashboard')}
 				>
 					<WebIcon />
 					<Typography
@@ -81,19 +71,25 @@ const CompMenuAdmin = ({ setActiveView, activeView }) => {
 					>
 						Dashboard
 					</Typography>
-				</Stack>
-				<Stack
-					color='#8988AA'
+				</Box>
+				<Box
 					sx={{
+            color: activeView === 'docentes' ? 'white' : '#8988AA',
+            backgroundColor: activeView === 'docentes' ? '#164773' : 'transparent',
 						display: 'flex',
 						flexDirection: 'row',
 						alignItems: 'center',
-
 						gap: '15px',
-						marginTop: '25px',
+						// marginTop: '5px',
 						cursor: 'pointer',
+            paddingLeft: '25px',
+            paddingY: '15px',
+            '&:hover': {
+              backgroundColor: activeView !== 'docentes' ? '#72797f' : 'normal',
+              color: activeView !== 'docentes' ? 'white' : '#8988AA',
+            },
 					}}
-					onClick={() => setActiveView('docentes')}
+					onClick={() => handleClick('docentes')}
 				>
 					<PeopleIcon />
 					<Typography
@@ -104,19 +100,25 @@ const CompMenuAdmin = ({ setActiveView, activeView }) => {
 					>
 						Gestionar Docentes
 					</Typography>
-				</Stack>
-				<Stack
-					color='#8988AA'
+				</Box>
+				<Box
 					sx={{
+            color: activeView === 'estudiantes' ? 'white' : '#8988AA',
+            backgroundColor: activeView === 'estudiantes' ? '#164773' : 'transparent',
 						display: 'flex',
 						flexDirection: 'row',
 						alignItems: 'center',
-
 						gap: '15px',
-						marginTop: '25px',
+						// marginTop: '5px',
 						cursor: 'pointer',
+            paddingLeft: '25px',
+            paddingY: '15px',
+            '&:hover': {
+              backgroundColor: activeView !== 'estudiantes' ? '#72797f' : 'normal',
+              color: activeView !== 'estudiantes' ? 'white' : '#8988AA',
+            },
 					}}
-					onClick={() => setActiveView('estudiantes')}
+					onClick={() => handleClick('estudiantes')}
 				>
 					<PeopleIcon />
 					<Typography
@@ -127,19 +129,54 @@ const CompMenuAdmin = ({ setActiveView, activeView }) => {
 					>
 						Gestionar Estudiantes
 					</Typography>
-				</Stack>
-				<Stack
-					color='#8988AA'
+				</Box>
+        <Box
+          sx={{
+            color: activeView === 'cursos' ? 'white' : '#8988AA',
+            backgroundColor: activeView === 'cursos' ? '#164773' : 'transparent',
+            display: 'flex',
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: '15px',
+            // marginTop: '5px',
+            cursor: 'pointer',
+            paddingLeft: '25px',
+            paddingY: '15px',
+            '&:hover': {
+              backgroundColor: activeView !== 'cursos' ? '#72797f' : 'normal',
+              color: activeView !== 'cursos' ? 'white' : '#8988AA',
+            },
+          }}
+          onClick={() => handleClick('cursos')}
+        >
+          <Groups2Icon />
+          <Typography
+            variant='p'
+            sx={{
+              fontWeight: 'bold',
+            }}
+          >
+            Gestionar Cursos
+          </Typography>
+        </Box>
+				<Box
 					sx={{
+            color: activeView === 'asignaturas' ? 'white' : '#8988AA',
+            backgroundColor: activeView === 'asignaturas' ? '#164773' : 'transparent',
 						display: 'flex',
 						flexDirection: 'row',
 						alignItems: 'center',
-
 						gap: '15px',
-						marginTop: '25px',
+						// marginTop: '5px',
 						cursor: 'pointer',
+            paddingLeft: '25px',
+            paddingY: '15px',
+            '&:hover': {
+              backgroundColor: activeView !== 'asignaturas' ? '#72797f' : 'normal',
+              color: activeView !== 'asignaturas' ? 'white' : '#8988AA',
+            },
 					}}
-					onClick={() => setActiveView('asignaturas')}
+					onClick={() => handleClick('asignaturas')}
 				>
 					<ModeEditOutlineIcon />
 					<Typography
@@ -150,31 +187,7 @@ const CompMenuAdmin = ({ setActiveView, activeView }) => {
 					>
 						Gestionar asignaturas
 					</Typography>
-				</Stack>
-				
-				<Stack
-					color='#8988AA'
-					sx={{
-						display: 'flex',
-						flexDirection: 'row',
-						alignItems: 'center',
-
-						gap: '15px',
-						marginTop: '25px',
-						cursor: 'pointer',
-					}}
-					onClick={() => setActiveView('cursos')}
-				>
-					<Groups2Icon />
-					<Typography
-						variant='p'
-						sx={{
-							fontWeight: 'bold',
-						}}
-					>
-						Gestionar Cursos
-					</Typography>
-				</Stack>
+				</Box>
 				
 			</Stack>
 		</Stack>
