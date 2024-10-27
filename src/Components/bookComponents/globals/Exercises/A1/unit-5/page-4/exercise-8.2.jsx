@@ -52,7 +52,7 @@ const Content = () => {
 			sx={{
 				...ModalStyle.stackContainer,
 				padding: '1rem',
-				height: isSmallScreen ? '70vh' : 'auto',
+				maxHeight: isSmallScreen ? '90vh' : 'auto',
 				overflowY: 'auto',
 			}}
 		>
@@ -65,7 +65,7 @@ const Content = () => {
 				objectAnswers={answers}
 				exerciseNum={exerciseNum}
 			>
-				<Stack spacing={1} sx={{ marginTop: isSmallScreen ? '5rem' : '1rem' }}>
+				<Stack spacing={1} sx={{ marginTop:  '1rem' }}>
 					<ul style={{ padding: 0 }}>
 						{Object.keys(items).map((key) => (
 							<li

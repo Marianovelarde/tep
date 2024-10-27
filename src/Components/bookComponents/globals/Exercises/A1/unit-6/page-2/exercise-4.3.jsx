@@ -1,19 +1,19 @@
-import { useState } from 'react';
-import { Stack, TextField, useMediaQuery } from '@mui/material';
-import ModalContainer from '@/Components/ModalExercises/ModalContainer';
-import { ModalStyle } from '../../../ModalStyle';
-import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB';
-import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal';
-import useInput from '../../../useInput';
+import { useState } from 'react'
+import { Stack, TextField, useMediaQuery } from '@mui/material'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import { ModalStyle } from '../../../ModalStyle'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
+import useInput from '../../../useInput'
 
-const formId = 'a1-u6-p2-e4.3';
-const exerciseNum = '4.3';
-const exerciseTitle = '4.- Practice Exercises';
+const formId = 'a1-u6-p2-e4.3'
+const exerciseNum = '4.3'
+const exerciseTitle = '4.- Practice Exercises'
 
 export default function BasicModal({ exercise }) {
-	const [open, setOpen] = useState(false);
-	const handleClose = () => setOpen(false);
-	const handleClick = () => setOpen(true);
+	const [open, setOpen] = useState(false)
+	const handleClose = () => setOpen(false)
+	const handleClick = () => setOpen(true)
 
 	return (
 		<ModalContainer
@@ -26,7 +26,7 @@ export default function BasicModal({ exercise }) {
 			formId={formId}
 			exerciseNum={exerciseNum}
 		/>
-	);
+	)
 }
 
 const Content = () => {
@@ -36,15 +36,15 @@ const Content = () => {
 			image: 'p2-hospital.png',
 		},
 		2: { text: 'he.(manage). a shop?', image: 'p2-shop.png' },
-	};
+	}
 
 	const answersList = {
 		1: '',
 		2: '',
-	};
+	}
 
-	const [answers, changeAnswers] = useInput({ answersList });
-	const isSmallScreen = useMediaQuery((theme) => theme.breakpoints.down('sm'));
+	const [answers, changeAnswers] = useInput({ answersList })
+	const isSmallScreen = useMediaQuery((theme) => theme.breakpoints.down('sm'))
 
 	return (
 		<>
@@ -58,11 +58,11 @@ const Content = () => {
 					exerciseNum={exerciseNum}
 				>
 					<Stack
-						sx={{ marginTop: '1rem', gap: isSmallScreen ? '0.5rem' : '2rem' }}
+						sx={{ marginTop: '1rem', gap: isSmallScreen ? '5rem' : '2rem' }}
 					>
 						{Object.keys(questions).map((key) => {
-							const question = questions[key];
-							const parts = question.text.split('.');
+							const question = questions[key]
+							const parts = question.text.split('.')
 							return (
 								<Stack
 									key={key}
@@ -74,9 +74,7 @@ const Content = () => {
 									{/* Pregunta */}
 									<ParagraphModal sx={{ flexGrow: 1 }}>
 										{/* Índice  */}
-										<span style={ModalStyle.textBold}>
-											{key}.&nbsp;
-										</span>
+										<span style={ModalStyle.textBold}>{key}.&nbsp;</span>
 										<TextField
 											id={`standard-basic-${key}`}
 											variant='standard'
@@ -93,12 +91,8 @@ const Content = () => {
 												changeAnswers(key, event.target.value)
 											}
 										/>
-										<span style={ModalStyle.textBold}>
-											{parts[0]}&nbsp;
-										</span>
-										<span style={ModalStyle.textBold}>
-											{parts[1]}
-										</span>
+										<span>{parts[0]}&nbsp;</span>
+										<span style={ModalStyle.textBold}>{parts[1]}</span>
 										{parts[2]}
 									</ParagraphModal>
 
@@ -107,17 +101,18 @@ const Content = () => {
 										src={`/modals/unit-6/${question.image}`}
 										alt={`Image for question ${key}`}
 										style={{
-											width: isSmallScreen ? '80px' : '6rem',
+											width: '6rem',
 											height: 'auto',
 											marginLeft: '5rem',
+											display: isSmallScreen ? 'none' : 'block',
 										}}
 									/>
 								</Stack>
-							);
+							)
 						})}
 					</Stack>
 				</FormPostToDB>
 			</Stack>
 		</>
-	);
-};
+	)
+}

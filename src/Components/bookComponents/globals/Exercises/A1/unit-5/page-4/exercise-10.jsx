@@ -37,13 +37,10 @@ const Content = () => {
 	]
 
 	const [answers, setAnswers] = useState({
-		0: null,
-		1:'',
-		2:'',
-		3:'',
-	}
-		
-	)
+		1: '',
+		2: '',
+		3: '',
+	})
 
 	const handleChange = (event, index) => {
 		const value = event.target.value
@@ -54,7 +51,6 @@ const Content = () => {
 	}
 	const isSmallScreen = useMediaQuery((theme) => theme.breakpoints.down('sm'))
 
-
 	return (
 		<Stack
 			spacing={2}
@@ -62,12 +58,9 @@ const Content = () => {
 				padding: '0 60px 30px 60px',
 				maxHeight: 'calc(100vh - 300px)',
 				overflowY: 'auto',
-				
 			}}
 		>
-			<ParagraphModal>
-			Follow directions on a map and answer:
-			</ParagraphModal>
+			<ParagraphModal>Follow directions on a map and answer:</ParagraphModal>
 			<Box
 				sx={{
 					display: 'flex',
@@ -79,7 +72,10 @@ const Content = () => {
 					component='img'
 					src={mapImage}
 					alt='Map'
-					sx={{ width: isSmallScreen ? '100%' : '55%', height: '15rem'}}
+					sx={{
+						width: isSmallScreen ? '100%' : '55%',
+						height: isSmallScreen ? '13rem' : '15rem',
+					}}
 				/>
 			</Box>
 
