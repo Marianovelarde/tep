@@ -17,6 +17,7 @@ import {
 } from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete'
 import EditIcon from '@mui/icons-material/Edit'
+import { useGetBooksQuery } from '@/Redux/Slices/bookSliceApi'
 // import { useDispatch, useSelector } from 'react-redux';
 // import { selectSelectedBook } from '../redux/booksSlice';
 
@@ -27,7 +28,7 @@ const CreateCourse = () => {
 	const [bookId, setBook] = useState('')
 	const [teacherId, setTeacher] = useState('')
 
-	const [books, setBooks] = useState([])
+	// const [books, setBooks] = useState([])
 
 	const [asignatures, setAsignatures] = useState([])
 	const [teachers, setTeachers] = useState([])
@@ -35,6 +36,7 @@ const CreateCourse = () => {
 	const [loading, setLoading] = useState(true)
 	const token = localStorage.getItem('token')
 
+	const { data: books } = useGetBooksQuery()
 	// const books = useSelector((state) => state.books); // Obtener libros desde Redux
 	// const selectedBook = useSelector(selectSelectedBook); // Obtener el libro seleccionado
 

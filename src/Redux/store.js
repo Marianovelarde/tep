@@ -1,5 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit'
-import booksReducer from './Slices/bookSlice'
+import tokenMiddleware from './middleware/tokenMiddleware'
+// import booksReducer from './Slices/bookSlice'
 import examsSlice from './Slices/examsSlice'
 import tableActivitiesSlice from './Slices/tableActivitiesSlice'
 import tableReducer from './Slices/tableSlice'
@@ -7,10 +8,13 @@ import tableStatisticsSlice from './Slices/tableStatisticsSlice'
 import userReducer from './Slices/userSlice'
 import teachersSlice from './Slices/teachersSlice'
 import studentsSlice from './Slices/studentsSlice'
+// import booksReducer from './Slices/bookSliceApi'
+import { booksApi } from './Slices/bookSliceApi'
 
 const store = configureStore({
 	reducer: {
-		books: booksReducer,
+		// books: booksReducer,
+		[booksApi.reducerPath]: booksApi.reducer,
 		table: tableReducer,
 		tableActivities: tableActivitiesSlice,
 		tableStatistics: tableStatisticsSlice,
@@ -19,6 +23,8 @@ const store = configureStore({
 		teachers: teachersSlice,
 		students: studentsSlice,
 	},
+	middleware: (getDefaultMiddleware) =>
+		getDefaultMiddleware().concat(booksApi.middleware, tokenMiddleware),
 })
 
 export default store

@@ -1,0 +1,34 @@
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+
+export const booksApi = createApi({
+  reducerPath: 'booksApi',
+  baseQuery: fetchBaseQuery({
+    baseUrl: 'https://tep-back.onrender.com/api',
+    prepareHeaders: (headers,) => {
+      const token = localStorage.getItem('token');
+      if (token) {
+        headers.set('Authorization', `Bearer ${token}`);
+      }
+      return headers;
+    },
+  }),
+  endpoints: (builder) => ({
+    getBooks: builder.query({
+      query: () => ({
+        url: '/books',
+        method: 'GET',
+      }),
+      transformResponse: (response) => response.data, // Accede directamente a `data` en la respuesta
+    }),
+    postBooks: builder.mutation({
+      query: (newBook) => ({
+        url: '/books',
+        method: 'POST',
+        body: newBook,
+      }),
+      transformResponse: (response) => response.data,
+    })
+  }),
+});
+
+export const { useGetBooksQuery, usePostBookMutation } = booksApi;

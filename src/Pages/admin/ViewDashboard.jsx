@@ -15,6 +15,7 @@ const DashboardAdmin = ({ setActiveView }) => {
 	const [teachers, setTeachers] = useState([])
 	const [loading, setLoading] = useState(true)
 	const token = localStorage.getItem('token')
+	
 
 	useEffect(() => {
 		setLoading(true)
@@ -101,6 +102,32 @@ const DashboardAdmin = ({ setActiveView }) => {
       </Typography>
       <Box>
 				<Box sx={{display: 'flex', gap: '1rem', justifyContent: 'space-evenly', flexWrap: 'wrap', pt: 1 }}>
+				<ColorButton
+						variant='contained'
+						sx={{
+							height: '4.4rem',
+							width: {xs: '12rem', md: '15%'},
+							display: 'flex',
+							justifyContent: 'start',
+							borderRadius: '15px',
+						}}
+						onClick={() => setActiveView('libros')}
+					>
+						<PersonIcon
+							sx={{
+								backgroundColor: 'white',
+								color: '#4318FF',
+								borderRadius: '50%',
+								display: 'flex',
+								alignItems: 'center',
+								justifyContent: 'center',
+								height: '20px',
+								width: '20px',
+								padding: '10px',
+							}}
+						/>
+						<Typography paddingLeft={'10px'}>libros</Typography>
+					</ColorButton>
 					<ColorButton
 						variant='contained'
 						sx={{
