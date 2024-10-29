@@ -7,9 +7,13 @@ import tableStatisticsSlice from './Slices/tableStatisticsSlice'
 import userReducer from './Slices/userSlice'
 import teachersSlice from './Slices/teachersSlice'
 import studentsSlice from './Slices/studentsSlice'
+import levelsReducer from './Slices/levelsSlice'
+import { levelsApi } from './Slices/levelsSlice'
 
 const store = configureStore({
 	reducer: {
+    levels: levelsReducer,
+    [levelsApi.reducerPath]: levelsApi.reducer,
 		books: booksReducer,
 		table: tableReducer,
 		tableActivities: tableActivitiesSlice,
@@ -19,6 +23,8 @@ const store = configureStore({
 		teachers: teachersSlice,
 		students: studentsSlice,
 	},
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(levelsApi.middleware), 
 })
 
 export default store
