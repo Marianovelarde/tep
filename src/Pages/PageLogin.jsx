@@ -186,24 +186,24 @@ export default function PageLogin() {
 								}}
 								className='outlineEditInput'
 								onChange={(e) => setPassword(e.target.value)}
-							/>
-							<select
-								value={valor}
-								onChange={(e) => setValor(e.target.value)}
-								style={{
-									padding: '10px 20px',
-									fontFamily: 'Montserrat, sans-serif',
-									fontWeight: '500',
-									fontSize: { xs: '0.9rem', md: '1rem' },
-								}}
-								className='outlineEditSelect'
-							>
-								<option value='' disabled>
-									Elegir rol
-								</option>
-								<option value='Docente'>Docente</option>
-								<option value='Estudiante'>Estudiante</option>
-							</select>
+								/>
+								{/* <select
+									value={valor}
+									onChange={(e) => setValor(e.target.value)}
+									style={{
+										padding: '10px 20px',
+										fontFamily: 'Montserrat, sans-serif',
+										fontWeight: '500',
+										fontSize: { xs: '0.9rem', md: '1rem' },
+									}}
+									className='outlineEditSelect'
+								>
+									<option value='' disabled>
+										Elegir rol
+									</option>
+									<option value='Docente'>Docente</option>
+									<option value='Estudiante'>Estudiante</option>
+								</select> */}
 							<Button
 								type='submit'
 								sx={{
@@ -226,7 +226,7 @@ export default function PageLogin() {
 								Ingresar
 							</Button>
 						</form>
-						<Box
+						{/* <Box
 							sx={{
 								display: 'flex',
 								flexDirection: 'column',
@@ -249,7 +249,7 @@ export default function PageLogin() {
 							<a href='#' style={{ color: '#164773' }}>
 								¿Necesitas ayuda para iniciar sesión?
 							</a>
-						</Box>
+						</Box> */}
 					</Box>
 				</Box>
 			</Box>
