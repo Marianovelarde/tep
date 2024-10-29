@@ -165,6 +165,19 @@ const DashboardAdmin = ({ setActiveView }) => {
               <Typography paddingLeft={'10px'} width={'120px'}>Niveles</Typography>
             </ColorButton>
           }
+		  {roleId && roleId === 'Superadmin' && 
+            <ColorButton onClick={() => setActiveView('libros')}>
+              <StyledImgContainer>
+                <ModeEditOutlineIcon
+                  sx={{
+                    height: {xs: '20px', xl: '26px'},
+                    width: {xs: '20px', xl: '26px'},
+                  }}
+                />
+              </StyledImgContainer>
+              <Typography paddingLeft={'10px'} width={'120px'}>libros</Typography>
+            </ColorButton>
+          }
           <ColorButton onClick={() => setActiveView('docentes')}>
             <StyledImgContainer>
               <IconTeacher fill="#4318FF" width={isXLScreen ? '26' : '20'}/>
