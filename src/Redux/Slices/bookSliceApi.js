@@ -27,8 +27,31 @@ export const booksApi = createApi({
         body: newBook,
       }),
       transformResponse: (response) => response.data,
-    })
+    }),
+    patchBooks: builder.mutation({
+      query: (Book) => ({
+        url: `/books/${Book._id}`,
+        method: 'PATCH',
+        body: Book,
+      }),
+      transformResponse: (response) => response.data,
+    }),
+    deleteBooks: builder.mutation({
+      query: (id) => ({
+        url: `/books/${id}`,
+        method: 'DELETE',
+      }),
+      transformResponse: (response) => response.data,
+    }),
+    getById: builder.query({
+      query: (_id) => ({
+        url: `/books/${_id}`,
+        method: 'GET',
+      }),
+      transformResponse: (response) => response.data,
+    }),
   }),
+
 });
 
-export const { useGetBooksQuery, usePostBookMutation } = booksApi;
+export const { useGetBooksQuery, usePostBooksMutation, usePatchBooksMutation, useDeleteBooksMutation, useGetByIdQuery } = booksApi;
