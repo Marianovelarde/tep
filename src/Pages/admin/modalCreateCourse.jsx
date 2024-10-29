@@ -18,6 +18,7 @@ import {
 import DeleteIcon from '@mui/icons-material/Delete'
 import EditIcon from '@mui/icons-material/Edit'
 import { useGetBooksQuery } from '@/Redux/Slices/bookSliceApi'
+import { useDeleteCoursesMutation, useGetCoursesQuery, usePostCoursesMutation } from '@/Redux/Slices/courseSlice'
 
 const CreateCourse = () => {
 	const [courseName, setCourseName] = useState('')
@@ -29,27 +30,28 @@ const CreateCourse = () => {
 
 	const [asignatures, setAsignatures] = useState([])
 	const [teachers, setTeachers] = useState([])
-	const [courses, setCourses] = useState([])
+	// const [courses, setCourses] = useState([])
 	const [loading, setLoading] = useState(true)
 	const token = localStorage.getItem('token')
 
 	const { data: books } = useGetBooksQuery()
+	const { data: courses, refetch, error } = useGetCoursesQuery()
 	// Traer los cursos
-	useEffect(() => {
-		fetch('https://tep-back.onrender.com/api/courses', {
-			headers: {
-				Authorization: `Bearer ${token}`,
-			},
-		})
-			.then((response) => response.json())
-			.then((data) => {
-				setCourses(data.data)
-				setLoading(false)
-				console.log(data.data)
-			})
-			.catch((error) => console.error('Error fetching courses:', error))
-		setLoading(false)
-	}, [token])
+	// useEffect(() => {
+	// 	fetch('https://tep-back.onrender.com/api/courses', {
+	// 		headers: {
+	// 			Authorization: `Bearer ${token}`,
+	// 		},
+	// 	})
+	// 		.then((response) => response.json())
+	// 		.then((data) => {
+	// 			setCourses(data.data)
+	// 			setLoading(false)
+	// 			console.log(data.data)
+	// 		})
+	// 		.catch((error) => console.error('Error fetching courses:', error))
+	// 	setLoading(false)
+	// }, [token])
 
 	// Traer las asignaturas
 	useEffect(() => {
@@ -85,46 +87,78 @@ const CreateCourse = () => {
 		setLoading(false)
 	}, [token])
 
+	const [createCourse] = usePostCoursesMutation()
+
 	const handleCreateCourse = () => {
-		const courseData = {
-			courseName,
-			bookId,
-			teacherId,
-			asignatureId,
-			startDate,
-		}
-
-		fetch('https://tep-back.onrender.com/api/courses', {
-			method: 'POST',
-			headers: {
-				'Content-Type': 'application/json',
-				Authorization: `Bearer ${token}`,
-			},
-			body: JSON.stringify(courseData),
-		})
-			.then((response) => response.json())
-			.then((data) => {
-				console.log('Course created:', data)
-				alert('Curso creado con exito')
+		const newCourse = {courseName, bookId,teacherId,asignatureId,startDate};
+		createCourse(newCourse)
+			.unwrap()
+			.then(() => {
+				alert('curso creado con éxito');
+				setCourseName('');
+				setStartDate('');
+				setAsignature('');
+				setBook('');
+				setTeacher('');
+				refetch();
 			})
-			.catch((error) => console.error('Error creating course:', error))
-	}
+		error && alert('Error al crear el libro');
+	};
+	// const handleCreateCourse = () => {
+	// 	const courseData = {
+	// 		courseName,
+	// 		bookId,
+	// 		teacherId,
+	// 		asignatureId,
+	// 		startDate,
+	// 	}
 
-	const handleDeleteCourse = (courseId) => {
-		fetch(`https://tep-back.onrender.com/api/courses/${courseId}`, {
-			method: 'DELETE',
-			headers: {
-				'Content-Type': 'application/json',
-				Authorization: `Bearer ${token}`,
-			},
-		})
-			.then((response) => response.json())
-			.then((data) => {
-				console.log('Course deleted:', data)
-				alert('Curso eliminado con exito')
+	// 	fetch('https://tep-back.onrender.com/api/courses', {
+	// 		method: 'POST',
+	// 		headers: {
+	// 			'Content-Type': 'application/json',
+	// 			Authorization: `Bearer ${token}`,
+	// 		},
+	// 		body: JSON.stringify(courseData),
+	// 	})
+	// 		.then((response) => response.json())
+	// 		.then((data) => {
+	// 			console.log('Course created:', data)
+	// 			alert('Curso creado con exito')
+	// 		})
+	// 		.catch((error) => console.error('Error creating course:', error))
+	// }
+
+
+	const [deleteCourse] = useDeleteCoursesMutation()
+	const handleDeleteCourse = (id) => {
+		deleteCourse(id)
+			.unwrap()
+			.then(() => {
+				alert('curso eliminado con exito');
+				refetch();
 			})
-			.catch((error) => console.error('Error deleting course:', error))
-	}
+			.catch((error) => {
+				alert('Error al eliminar el curso');
+				console.error('Error deleting curso:', error);
+			})
+			}
+
+	// const handleDeleteCourse = (courseId) => {
+	// 	fetch(`https://tep-back.onrender.com/api/courses/${courseId}`, {
+	// 		method: 'DELETE',
+	// 		headers: {
+	// 			'Content-Type': 'application/json',
+	// 			Authorization: `Bearer ${token}`,
+	// 		},
+	// 	})
+	// 		.then((response) => response.json())
+	// 		.then((data) => {
+	// 			console.log('Course deleted:', data)
+	// 			alert('Curso eliminado con exito')
+	// 		})
+	// 		.catch((error) => console.error('Error deleting course:', error))
+	// }
 
 	const handleEditCourse = (courseId) => {
 		console.log('Course ID:', courseId)
@@ -165,11 +199,6 @@ const CreateCourse = () => {
 									Course Name
 								</Typography>
 							</TableCell>
-							{/* <TableCell align='left'>
-                  <Typography sx={{ fontWeight: 'bold', color: '#164773' }}>
-                      Book Name
-                  </Typography>
-              </TableCell> */}
 
 							<TableCell align='left'>
 								<Typography sx={{ fontWeight: 'bold', color: '#164773' }}>
@@ -326,7 +355,7 @@ const CreateCourse = () => {
                 {*/}
 
 				<FormControl fullWidth sx={{ my: 1 }}>
-					<InputLabel>Docente</InputLabel>
+					<InputLabel>teacher</InputLabel>
 					<Select
 						value={teacherId}
 						onChange={(e) => setTeacher(e.target.value)}
@@ -368,3 +397,163 @@ const CreateCourse = () => {
 }
 
 export default CreateCourse
+
+// import React, { useState, useMemo } from 'react';
+// import {
+// 	TextField,
+// 	Button,
+// 	Select,
+// 	MenuItem,
+// 	FormControl,
+// 	InputLabel,
+// 	Table,
+// 	TableBody,
+// 	TableCell,
+// 	TableContainer,
+// 	TableHead,
+// 	TableRow,
+// 	Paper
+// } from '@mui/material';
+// import { useGetCoursesQuery } from '@/Redux/Slices/courseSlice';
+
+// // const cursos = [
+// //   { curso: "PRE-SENIOR MARZO", periodo: "2024", nivel: "A1", libro: "REAL WORD A1", teacher: "NOMBRE DEL teacher" },
+// //   { curso: "PRE-JUNIOR ABRIL", periodo: "2024", nivel: "A2", libro: "REAL WORD A2", teacher: "NOMBRE DEL teacher" },
+// //   { curso: "SENIOR 5 ABRIL", periodo: "2024", nivel: "A2", libro: "REAL WORD A2", teacher: "NOMBRE DEL teacher" },
+// //   { curso: "PRE-SENIOR JUNIO", periodo: "2024", nivel: "B1", libro: "REAL WORD B1", teacher: "NOMBRE DEL teacher" },
+// //   { curso: "PRE-JUNIOR JUNIO", periodo: "2024", nivel: "B2", libro: "REAL WORD B2", teacher: "NOMBRE DEL teacher" },
+// // ];
+
+// export default function CreateCourse() {
+
+// 	const {data:cursos} = useGetCoursesQuery()
+
+// 	console.log('cursos', cursos)
+
+// 	const [filters, setFilters] = useState({
+// 		courseName: '',
+// 		asignatureId: '',
+// 		bookId: '',
+// 		teacherId: '',
+// 		buscar: '',
+// 	  });
+	
+// 	  const handleFilterChange = (key, value) => {
+// 		setFilters(prev => ({ ...prev, [key]: value }));
+// 	  };
+	
+// 	  const filteredCursos = useMemo(() => {
+// 		return cursos.filter(curso => {
+// 		  return (
+// 			(filters.courseName === '' || curso._id === filters.courseName) &&
+// 			(filters.asignatureId === '' || curso.asignatureId._id === filters.asignatureId) &&
+// 			(filters.bookId === '' || curso.bookId._id === filters.bookId) &&
+// 			(filters.teacherId === '' || curso.teacherId._id === filters.teacherId) &&
+// 			(filters.buscar === '' || 
+// 			  curso._id.toLowerCase().includes(filters.buscar.toLowerCase()) ||
+// 			  curso.courseName.toLowerCase().includes(filters.buscar.toLowerCase()) ||
+// 			  curso.asignatureId._id.toLowerCase().includes(filters.buscar.toLowerCase()) ||
+// 			  curso.asignatureId.asignatureName.toLowerCase().includes(filters.buscar.toLowerCase()) ||
+// 			  curso.bookId._id.toLowerCase().includes(filters.buscar.toLowerCase()) ||
+// 			  curso.bookId.title.toLowerCase().includes(filters.buscar.toLowerCase()) ||
+// 			  curso.teacherId._id.toLowerCase().includes(filters.buscar.toLowerCase()) ||
+// 			  `${curso.teacherId.firstName} ${curso.teacherId.lastName}`.toLowerCase().includes(filters.buscar.toLowerCase())
+// 			)
+// 		  );
+// 		});
+// 	  }, [filters]);
+	
+// 	  const uniqueValues = (key) => {
+// 		if (key === 'courseName') {
+// 		  return cursos.map(curso => ({ id: curso._id, name: curso.courseName }));
+// 		} else if (key === 'asignatureId') {
+// 		  return Array.from(new Set(cursos.map(curso => JSON.stringify(curso.asignatureId))))
+// 			.map(str => JSON.parse(str));
+// 		} else if (key === 'bookId') {
+// 		  return Array.from(new Set(cursos.map(curso => JSON.stringify(curso.bookId))))
+// 			.map(str => JSON.parse(str));
+// 		} else if (key === 'teacherId') {
+// 		  return Array.from(new Set(cursos.map(curso => JSON.stringify(curso.teacherId))))
+// 			.map(str => JSON.parse(str));
+// 		}
+// 		return [];
+// 	  };
+	
+// 	  return (
+// 		<div style={{ padding: '20px' }}>
+// 		  <h1>Cursos</h1>
+// 		  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '20px' }}>
+// 			<TextField
+// 			  label="Buscar curso"
+// 			  variant="outlined"
+// 			  value={filters.buscar}
+// 			  onChange={(e) => handleFilterChange('buscar', e.target.value)}
+// 			  style={{ width: '300px' }}
+// 			/>
+// 			<Button variant="contained" color="primary">
+// 			  Crear nuevo curso
+// 			</Button>
+// 		  </div>
+// 		  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '20px', marginBottom: '20px' }}>
+// 			{[
+// 			  { key: 'courseName', label: 'Curso' },
+// 			  { key: 'asignatureId', label: 'Asignatura' },
+// 			  { key: 'bookId', label: 'Libro' },
+// 			  { key: 'teacherId', label: 'Docente' }
+// 			].map((filter) => (
+// 			  <FormControl key={filter.key} fullWidth>
+// 				<InputLabel id={`${filter.key}-label`}>{filter.label}</InputLabel>
+// 				<Select
+// 				  labelId={`${filter.key}-label`}
+// 				  value={filters[filter.key]}
+// 				  label={filter.label}
+// 				  onChange={(e) => handleFilterChange(filter.key, e.target.value)}
+// 				>
+// 				  <MenuItem value="">Todos</MenuItem>
+// 				  {uniqueValues(filter.key).map((value) => (
+// 					<MenuItem key={value._id} value={value._id}>
+// 					  {filter.key === 'courseName' ? value.name :
+// 					   filter.key === 'asignatureId' ? value.asignatureName :
+// 					   filter.key === 'bookId' ? value.title :
+// 					   `${value.firstName} ${value.lastName}`}
+// 					</MenuItem>
+// 				  ))}
+// 				</Select>
+// 			  </FormControl>
+// 			))}
+// 		  </div>
+// 		  <TableContainer component={Paper}>
+// 			<Table>
+// 			  <TableHead>
+// 				<TableRow>
+// 				  <TableCell>ID</TableCell>
+// 				  <TableCell>Curso</TableCell>
+// 				  <TableCell>Fecha de inicio</TableCell>
+// 				  <TableCell>Asignatura</TableCell>
+// 				  <TableCell>Libro</TableCell>
+// 				  <TableCell>Docente</TableCell>
+// 				  <TableCell>Acciones</TableCell>
+// 				</TableRow>
+// 			  </TableHead>
+// 			  <TableBody>
+// 				{filteredCursos.map((curso) => (
+// 				  <TableRow key={curso._id}>
+// 					<TableCell>{curso._id}</TableCell>
+// 					<TableCell>{curso.courseName}</TableCell>
+// 					<TableCell>{new Date(curso.startDate).toLocaleDateString()}</TableCell>
+// 					<TableCell>{curso.asignatureId.asignatureName}</TableCell>
+// 					<TableCell>{curso.bookId.title}</TableCell>
+// 					<TableCell>{`${curso.teacherId.firstName} ${curso.teacherId.lastName}`}</TableCell>
+// 					<TableCell>
+// 					  <Button variant="outlined" color="primary">
+// 						Administrar
+// 					  </Button>
+// 					</TableCell>
+// 				  </TableRow>
+// 				))}
+// 			  </TableBody>
+// 			</Table>
+// 		  </TableContainer>
+// 		</div>
+// 	  );
+// 	}
