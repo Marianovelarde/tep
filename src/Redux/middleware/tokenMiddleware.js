@@ -1,4 +1,3 @@
-import jwtDecode from 'jwt-decode';
 
 const tokenMiddleware = (store) => (next) => (action) => {
     // Ejecuta la acción para que pase al siguiente middleware

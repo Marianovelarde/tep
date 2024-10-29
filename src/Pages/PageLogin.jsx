@@ -33,19 +33,19 @@ export default function PageLogin() {
 
 			if (response.ok) {
 				dispatch(
-					loginSuccess({ user: result.data.user, token }),
+					loginSuccess({ user: result.data.user, token: result.data.token }),
 				)
 				if (
 					result?.data.user.roleId.roleName === 'Superadmin' ||
 					result?.data.user.roleId.roleName === 'Admin'
 				) {
-					dispatch(loginSuccess(token))
+					localStorage.setItem('token', result.data.token)
 					navigate('/admin')
 				} else if (result?.data.user.roleId.roleName === 'Student') {
-					dispatch(loginSuccess(token))
+					localStorage.setItem('token', result.data.token)
 					navigate('/homeStudent')
 				} else if (result?.data.user.roleId.roleName === 'Teacher') {
-					dispatch(loginSuccess(token))
+					localStorage.setItem('token', result.data.token)
 					navigate('/homeTeacher')
 				}
 			} else {
