@@ -77,7 +77,8 @@ const Admin = () => {
       }
       {/* contenedor de toda la pagina */}
       <Box sx={{
-        display: 'flex', 
+        display: {xs: 'flex', md: 'grid'},
+        gridTemplateColumns: {xs: '1fr', md: 'auto 1fr'},
         width: '100dvw', 
         height: '100dvh',
         overflow: 'hidden',
