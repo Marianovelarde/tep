@@ -18,8 +18,6 @@ import {
 import DeleteIcon from '@mui/icons-material/Delete'
 import EditIcon from '@mui/icons-material/Edit'
 import { useGetBooksQuery } from '@/Redux/Slices/bookSliceApi'
-// import { useDispatch, useSelector } from 'react-redux';
-// import { selectSelectedBook } from '../redux/booksSlice';
 
 const CreateCourse = () => {
 	const [courseName, setCourseName] = useState('')
@@ -28,7 +26,6 @@ const CreateCourse = () => {
 	const [bookId, setBook] = useState('')
 	const [teacherId, setTeacher] = useState('')
 
-	// const [books, setBooks] = useState([])
 
 	const [asignatures, setAsignatures] = useState([])
 	const [teachers, setTeachers] = useState([])
@@ -37,10 +34,6 @@ const CreateCourse = () => {
 	const token = localStorage.getItem('token')
 
 	const { data: books } = useGetBooksQuery()
-	// const books = useSelector((state) => state.books); // Obtener libros desde Redux
-	// const selectedBook = useSelector(selectSelectedBook); // Obtener el libro seleccionado
-
-	// const dispatch = useDispatch(); // Crear dispatch
 	// Traer los cursos
 	useEffect(() => {
 		fetch('https://tep-back.onrender.com/api/courses', {
@@ -310,11 +303,11 @@ const CreateCourse = () => {
 					<InputLabel>Libro</InputLabel>
 					<Select
 						value={bookId}
-						onChange={books} // Llamar a handleSelectBook
+						onChange={(e) => setBook(e.target.value)} // Llamar a handleSelectBook
 					>
 						{books && books.length > 0 ? (
 							books.map((book) => (
-								<MenuItem key={book.id} value={book.id}>
+								<MenuItem key={book._id} value={book._id}>
 									{book.title}
 								</MenuItem>
 							))
