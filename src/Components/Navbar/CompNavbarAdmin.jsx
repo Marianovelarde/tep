@@ -5,7 +5,7 @@ import iconComment from '../../assets/icons/iconComment.svg'
 import iconNotification from '../../assets/icons/iconNotification.svg'
 import menu from '../../assets/icons/menu.svg'
 import CompTooltipNavBar from '../tooltip/CompTooltipNavBar'
-import CompTooltipAvatar from '../tooltip/CompTooltipAvatar'
+// import CompTooltipAvatar from '../tooltip/CompTooltipAvatar'
 // import { useState } from 'react'
 // import { useLocation, useNavigate } from 'react-router-dom'
 
@@ -61,7 +61,7 @@ const CompNavbarAdmin = ({ toggleDrawer, setToggleDrawer}) => {
 					{/* {!md && <CompTooltipNavBar icon={iconSearch} text='Buscar' />} */}
 					<CompTooltipNavBar icon={iconComment} text='Comentarios' />
 					<CompTooltipNavBar icon={iconNotification} text='Notificaciones' />
-					<CompTooltipAvatar zIndex={4} />
+					{/* <CompTooltipAvatar zIndex={4} /> */}
 				</Box>
 			</Box>
 		</>

@@ -29,18 +29,24 @@ export const booksApi = createApi({
       transformResponse: (response) => response.data,
     }),
     patchBooks: builder.mutation({
-      query: (Book) => ({
-        url: `/books/${Book._id}`,
+      query: (Book) => {
+        const _id = Book._id
+        console.log(_id)
+        return{
+        url: `/books/${_id}`,
         method: 'PATCH',
         body: Book,
-      }),
+      }},
       transformResponse: (response) => response.data,
     }),
     deleteBooks: builder.mutation({
-      query: (id) => ({
+      query: (id) => { 
+        
+        console.log(id)
+        return{
         url: `/books/${id}`,
         method: 'DELETE',
-      }),
+      }},
       transformResponse: (response) => response.data,
     }),
     getById: builder.query({
