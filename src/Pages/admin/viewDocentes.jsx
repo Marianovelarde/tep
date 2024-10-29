@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { fetchTeachers } from '@/Redux/Slices/teachersSlice'
-import { Stack, Typography } from '@mui/material'
+import { InputAdornment, OutlinedInput, Stack, Typography } from '@mui/material'
 import Table from '@mui/material/Table'
 import TableBody from '@mui/material/TableBody'
 import TableCell from '@mui/material/TableCell'
@@ -11,6 +11,8 @@ import TableRow from '@mui/material/TableRow'
 import Button from '@mui/material/Button'
 import Modal from '@mui/material/Modal'
 import Box from '@mui/material/Box'
+import SearchIcon from "@mui/icons-material/Search";
+
 import ModalCreateUser from './modalCreateUser'
 
 const ViewDocentes = () => {
@@ -78,6 +80,27 @@ const ViewDocentes = () => {
 					</Box>
 				</Modal>
 			</Stack>
+      <Box>
+        <OutlinedInput
+          required
+          placeholder='  Buscar profesor'
+          sx={{
+          
+            color: "#858585",
+            borderRadius: "40px",
+            width: {xs: '320px', md: '443px'} ,
+            height: "40px",
+            border: "none",
+            top:'15px ',
+          
+          }}
+          startAdornment={
+            <InputAdornment position="start">
+              <SearchIcon />
+            </InputAdornment>
+          }
+        />
+      </Box>
 			<Stack>
 				<TableContainer
 					sx={{
@@ -110,6 +133,11 @@ const ViewDocentes = () => {
 										Telefono
 									</Typography>
 								</TableCell>
+								<TableCell align='left'>
+									<Typography sx={{ fontWeight: 'bold', color: '#164773' }}>
+										
+									</Typography>
+								</TableCell>
 							</TableRow>
 						</TableHead>
 						<TableBody>
@@ -136,6 +164,11 @@ const ViewDocentes = () => {
 									</TableCell>
 									<TableCell align='left' sx={{ color: '#164773' }}>
 										{teacher.phoneNumber}
+									</TableCell>
+									<TableCell align='left' sx={{ color: '#164773', cursor: 'pointer', fontWeight: '600' }}>
+                  <Typography sx={{ fontWeight: 'bold', color: '#164773' }}>
+                    ADMINISTRAR
+									</Typography>
 									</TableCell>
 								</TableRow>
 							))}
