@@ -190,7 +190,6 @@ const DashboardAdmin = ({ setActiveView }) => {
           Estadisticas recientes
         </Typography>
         <Box sx={{ 
-          width: '100%', 
           display: 'flex', 
           gap: {xs: '1rem', xl: '80px'}, 
           flexWrap: 'wrap', 
