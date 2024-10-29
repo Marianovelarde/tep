@@ -39,7 +39,13 @@ const ViewDocentes = () => {
 	console.log(teachersList.data)
 
 	return (
-		<Stack paddingY={'30px'}>
+		<Stack 
+      sx={{ 
+        paddingY:'30px',
+        paddingX: {xs: '', md:'50px', xl: '100px'},
+      }}
+    >
+      {/* titulo */}
 			<Stack
 				paddingLeft={'20px'}
 				display={'flex'}
@@ -47,6 +53,7 @@ const ViewDocentes = () => {
 				marginRight={2}
 				justifyContent={'space-between'}
 				alignItems={'center'}
+        sx={{ marginBottom: '40px'}}
 			>
 				<Typography
 					color={'#2B3674'}
