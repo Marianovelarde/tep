@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import CompNavbarAdmin from '@/Components/Navbar/CompNavbarAdmin'
 import CompMenuAdmin from '@/Components/LateralMenu/CompMenuAdmin'
 import DashboardAdmin from './ViewDashboard'
@@ -12,6 +12,9 @@ const CreateAsignature = lazy(() => import('./modalCreateAsignature'));
 
 import { Box, Drawer, useMediaQuery, useTheme, CircularProgress } from '@mui/material'
 import CloseIcon from '@mui/icons-material/Close';
+import { useDispatch, useSelector } from 'react-redux';
+import { useGetLevelsQuery } from '@/Redux/Slices/levelsSlice';
+import { selectToken } from '@/Redux/Slices/userSlice';
 
 const Admin = () => {
 	const [activeView, setActiveView] = useState('dashboard')
@@ -42,6 +45,28 @@ const Admin = () => {
 				return <DashboardAdmin />
 		}
 	}
+  
+  const dispatch = useDispatch();
+  // const levels = useSelector(listLevels);
+  const token = useSelector(selectToken);
+  const [shouldFetch, setShouldFetch] = useState(false); // Controla cuando iniciar la llamada API
+
+  const { data: levelsData, error, isLoading } = useGetLevelsQuery(undefined, {
+    skip: !shouldFetch, // No hacer la llamada hasta que el token esté disponible
+  });
+  
+  useEffect(() => {
+    // Esperar a que el token esté disponible
+    if (token) {
+      setShouldFetch(true); // Permite la llamada cuando el token esté presente
+    }
+  }, [token]); 
+  useEffect(() => {
+    if (levelsData) {
+      console.log('levelsData', levelsData);
+      dispatch({ type: 'levels', payload: levelsData.data });
+    }
+  }, [levelsData, dispatch]);
 
 	return (
 		<>
