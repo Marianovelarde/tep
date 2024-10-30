@@ -15,7 +15,7 @@ import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormP
 import ModalContainer from '@/Components/ModalExercises/ModalContainer';
 
 const formId = 'a1-u2-p3-e6';
-const exerciseNum = '6';
+const exerciseNum =6;
 const exerciseTitle = '6.- Possessions and Common Objects';
 
 export default function BasicModal({ exercise }) {

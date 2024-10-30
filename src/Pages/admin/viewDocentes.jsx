@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { fetchTeachers } from '@/Redux/Slices/teachersSlice'
-import { Stack, Typography } from '@mui/material'
+import { InputAdornment, OutlinedInput, Stack, Typography } from '@mui/material'
 import Table from '@mui/material/Table'
 import TableBody from '@mui/material/TableBody'
 import TableCell from '@mui/material/TableCell'
@@ -9,37 +9,44 @@ import TableContainer from '@mui/material/TableContainer'
 import TableHead from '@mui/material/TableHead'
 import TableRow from '@mui/material/TableRow'
 import Button from '@mui/material/Button'
-import Modal from '@mui/material/Modal'
 import Box from '@mui/material/Box'
-import ModalCreateUser from './modalCreateUser'
+import SearchIcon from "@mui/icons-material/Search";
 
-const ViewDocentes = () => {
+// import Modal from '@mui/material/Modal'
+// import ViewCreateUser from './ViewCreateUser'
+
+const ViewDocentes = ({ setActiveView }) => {
 	const dispatch = useDispatch()
-	const [open, setOpen] = useState(false)
-	const handleOpen = () => setOpen(true)
-	const handleClose = () => setOpen(false)
-
+  
 	const { teachersList, status, error } = useSelector((state) => state.teachers)
 	useEffect(() => {
-		dispatch(fetchTeachers())
+    dispatch(fetchTeachers())
 	}, [dispatch])
-
-	const style = {
-		position: 'absolute',
-		top: '50%',
-		left: '50%',
-		transform: 'translate(-50%, -50%)',
-		width: 400,
-		bgcolor: 'background.paper',
-		border: '2px solid #000',
-		boxShadow: 24,
-		p: 4,
-	}
-
-	console.log(teachersList.data)
+  
+  // version anterior para agregar user a partir de un modal
+  // const [open, setOpen] = useState(false)
+  // const handleOpen = () => setOpen(true)
+  // const handleClose = () => setOpen(false)
+	// const style = {
+	// 	position: 'absolute',
+	// 	top: '50%',
+	// 	left: '50%',
+	// 	transform: 'translate(-50%, -50%)',
+	// 	width: 400,
+	// 	bgcolor: 'background.paper',
+	// 	border: '2px solid #000',
+	// 	boxShadow: 24,
+	// 	p: 4,
+	// }
 
 	return (
-		<Stack paddingY={'30px'}>
+		<Stack 
+      sx={{ 
+        paddingY:'30px',
+        paddingX: {xs: '', md:'50px', xl: '100px'},
+      }}
+    >
+      {/* titulo */}
 			<Stack
 				paddingLeft={'20px'}
 				display={'flex'}
@@ -47,6 +54,7 @@ const ViewDocentes = () => {
 				marginRight={2}
 				justifyContent={'space-between'}
 				alignItems={'center'}
+        sx={{ marginBottom: '40px'}}
 			>
 				<Typography
 					color={'#2B3674'}
@@ -57,20 +65,41 @@ const ViewDocentes = () => {
 				>
 					Listado de docentes
 				</Typography>
-				<Button variant='contained' onClick={handleOpen}>
+				<Button variant='contained' onClick={() => setActiveView('createUser')}>
 					<Typography>Registrar nuevo docente</Typography>
 				</Button>
-				<Modal
+				{/* <Modal
 					open={open}
 					onClose={handleClose}
 					aria-labelledby='modal-modal-title'
 					aria-describedby='modal-modal-description'
 				>
 					<Box sx={style}>
-						<ModalCreateUser role={'teacher'} handleClose={handleClose} />
+						<ViewCreateUser role={'teacher'} handleClose={handleClose} />
 					</Box>
-				</Modal>
+				</Modal> */}
 			</Stack>
+      <Box>
+        <OutlinedInput
+          required
+          placeholder='  Buscar profesor'
+          sx={{
+          
+            color: "#858585",
+            borderRadius: "40px",
+            width: {xs: '320px', md: '443px'} ,
+            height: "40px",
+            border: "none",
+            top:'15px ',
+          
+          }}
+          startAdornment={
+            <InputAdornment position="start">
+              <SearchIcon />
+            </InputAdornment>
+          }
+        />
+      </Box>
 			<Stack>
 				<TableContainer
 					sx={{
@@ -103,6 +132,11 @@ const ViewDocentes = () => {
 										Telefono
 									</Typography>
 								</TableCell>
+								<TableCell align='left'>
+									<Typography sx={{ fontWeight: 'bold', color: '#164773' }}>
+										
+									</Typography>
+								</TableCell>
 							</TableRow>
 						</TableHead>
 						<TableBody>
@@ -129,6 +163,11 @@ const ViewDocentes = () => {
 									</TableCell>
 									<TableCell align='left' sx={{ color: '#164773' }}>
 										{teacher.phoneNumber}
+									</TableCell>
+									<TableCell align='left' sx={{ color: '#164773', cursor: 'pointer', fontWeight: '600' }}>
+                  <Typography sx={{ fontWeight: 'bold', color: '#164773' }}>
+                    ADMINISTRAR
+									</Typography>
 									</TableCell>
 								</TableRow>
 							))}

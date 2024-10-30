@@ -21,6 +21,8 @@ const userSlice = createSlice({
 		},
 	},
 })
+export const selectToken = (state) => state.user.token;
+export const userInfo = (state) => state.user.user
 
 export const { loginSuccess, logout } = userSlice.actions
 export default userSlice.reducer

@@ -11,7 +11,7 @@ import TableRow from '@mui/material/TableRow'
 import Button from '@mui/material/Button'
 import Modal from '@mui/material/Modal'
 import Box from '@mui/material/Box'
-import ModalCreateUser from './modalCreateUser'
+import ModalCreateUser from './ViewCreateUser'
 
 const ViewStudents = () => {
 	const dispatch = useDispatch()

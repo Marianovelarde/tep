@@ -2,23 +2,25 @@ import { useState, useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { fetchTeachers } from '@/Redux/Slices/teachersSlice'
 import { fetchStudents } from '@/Redux/Slices/studentsSlice'
+
 import {
 	TextField,
 	Button,
 	Container,
 	Typography,
 	Alert,
-	Box,
-} from '@mui/material'
+	} from '@mui/material'
+// import CloseIcon from '@mui/icons-material/Close';
 
-const ModalCreateUser = ({ role, handleClose }) => {
+// const ViewCreateUser = ({ role, handleClose }) => {
+const ViewCreateUser = ({ role }) => {
 	const dispatch = useDispatch()
 
 	const enrollmentDate = '19-09-2024'
 	const [day, month, year] = enrollmentDate.split('-')
 	const formattedDate = `${year}-${month}-${day}`
 	const token = useSelector((state) => state.user.token)
-	const [formStatus, setFormStatus] = useState('Cargando')
+	const [formStatus, setFormStatus] = useState('Cargando...')
 	const [formVisible, setFormVisible] = useState(true)
 
 	const [formData, setFormData] = useState({
@@ -31,7 +33,7 @@ const ModalCreateUser = ({ role, handleClose }) => {
 		specialization: '',
 		enrollmentDate: formattedDate,
 	})
-
+  const [errors, setErrors] = useState({});
 	const [roleIds, setRoleIds] = useState({})
 
 	useEffect(() => {
@@ -74,8 +76,34 @@ const ModalCreateUser = ({ role, handleClose }) => {
 		})
 	}
 
+  const validateCorrect = () => {
+    let tempErrors = {};
+    if (formData.firstName.trim() === '') tempErrors.firstName = 'El nombre es requerido';
+    if (formData.lastName.trim() === '') tempErrors.lastName = 'El apellido es requerido';
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (formData.email.trim() === '') {
+      tempErrors.email = 'El email es requerido';
+    } else if (!emailRegex.test(formData.email.trim())) {
+      tempErrors.email = 'Ingrese un correo válido';
+    }
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
+    if (formData.password.trim() === '') {
+      tempErrors.password = 'La contraseña es requerida';
+    } else if (!passwordRegex.test(formData.password)) {
+      tempErrors.password = 'La contraseña debe tener al menos 8 caracteres, incluir una minúscula, una mayúscula, un número y un carácter especial';
+    }
+    if (formData.phoneNumber.trim() === '') tempErrors.phoneNumber = 'El teléfono es requerido';
+    if (formData.roleId === 'teacher' && !formData.specialization) {
+      tempErrors.specialization = 'La especialización es requerida';
+    }
+    setErrors(tempErrors);
+    return Object.keys(tempErrors).length !== 0;
+  };
 	const handleSubmit = async (e) => {
 		e.preventDefault()
+    console.log('validate()', validateCorrect())
+    // validacion
+    if (!validateCorrect()) return;
 
 		const currentDate = new Date()
 		const formattedEnrollmentDate = `${currentDate.getFullYear()}/${(
@@ -122,7 +150,7 @@ const ModalCreateUser = ({ role, handleClose }) => {
 				setFormVisible(false)
 
 				setTimeout((role) => {
-					handleClose()
+					// handleClose()
 					if (role === 'teacher') {
 						dispatch(fetchTeachers())
 					} else {
@@ -140,8 +168,35 @@ const ModalCreateUser = ({ role, handleClose }) => {
 	}
 
 	return (
-		<Container maxWidth='sm'>
-			<Typography variant='h4' component='h1' gutterBottom>
+		<Container position='relative'
+    sx={{ 
+        paddingLeft: '20px',
+        display: 'flex',
+          marginRight: 2,
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        marginBottom: '40px',
+
+      }}
+    >
+      {/* <CloseIcon 
+        sx={{ 
+          position: 'absolute', 
+          top: '10px', 
+          right: '10px', 
+          cursor: 'pointer', 
+          zIndex: 10,           
+        }}
+        onClick={handleClose} 
+      /> */}
+      <Typography
+        sx={{
+          color: '#2B3674',
+          fontWeight: 'bold',
+          fontSize: {xs: '18px', sm: '20px'},
+          
+        }}
+        >
 				{role === 'teacher' ? 'Registro de profesor' : 'Registro de estudiante'}
 			</Typography>
 
@@ -155,75 +210,99 @@ const ModalCreateUser = ({ role, handleClose }) => {
 			)}
 
 			{formVisible && (
-				<form onSubmit={handleSubmit}>
+				<form onSubmit={handleSubmit} >
 					<TextField
+            size='small'
 						label='Nombre'
 						name='firstName'
 						value={formData.firstName}
 						onChange={handleChange}
-						required
+						// required
 						fullWidth
-						margin='normal'
+            error={Boolean(errors.firstName)}
+            helperText={errors.firstName}
+						sx={{ marginY: errors.firstName ? '0.5rem' : '1rem' }}
 					/>
 					<TextField
+            size='small'
 						label='Apellido'
 						name='lastName'
 						value={formData.lastName}
 						onChange={handleChange}
-						required
+						// required
 						fullWidth
-						margin='normal'
+						sx={{ marginY: errors.lastName ? '0.5rem' : '1rem' }}
+            error={Boolean(errors.lastName)}
+            helperText={errors.lastName}
 					/>
 					<TextField
+            size='small'
 						label='Email'
 						type='email'
 						name='email'
 						value={formData.email}
 						onChange={handleChange}
-						required
+						// required
 						fullWidth
-						margin='normal'
+						sx={{ marginY: errors.email ? '0.5rem' : '1rem' }}
+            error={Boolean(errors.email)}
+            helperText={errors.email}
 					/>
 					<TextField
+            size='small'
 						label='Contraseña'
 						type='password'
 						name='password'
 						value={formData.password}
 						onChange={handleChange}
-						required
+						// required
 						fullWidth
-						margin='normal'
+						sx={{ marginY: errors.password ? '0.5rem' : '1rem' }}
+            error={Boolean(errors.password)}
+            helperText={errors.password}
 					/>
 					<TextField
+            size='small'
 						label='Teléfono'
 						type='tel'
 						name='phoneNumber'
 						value={formData.phoneNumber}
 						onChange={handleChange}
-						required
+						// required
 						fullWidth
-						margin='normal'
+						sx={{ marginY: errors.phoneNumber !== 0 ? '0.5rem' : '1rem' }}
+            error={Boolean(errors.phoneNumber)}
+            helperText={errors.phoneNumber}
 					/>
 					{formData.roleId === 'teacher' && (
 						<TextField
+              size='small'
 							label='Especialización'
 							name='specialization'
 							value={formData.specialization}
 							onChange={handleChange}
-							required
+							// required
 							fullWidth
-							margin='normal'
+							sx={{ marginY: errors.specialization !== 0 ? '0.5rem' : '1rem' }}
+              error={Boolean(errors.specialization)}
+              helperText={errors.specialization}
 						/>
 					)}
-					<Box mt={2}>
-						<Button type='submit' variant='contained' color='primary' fullWidth>
-							Crear usuario
-						</Button>
-					</Box>
+          <Button type='submit' variant='contained' color='primary'
+            sx={{
+              width:  Object.keys(errors).length !== 0 ? '100%' : '85%',
+              position: Object.keys(errors).length !== 0 ? 'static' : 'absolute',
+              bottom: Object.keys(errors).length !== 0 ? 'unset' : '10px',
+              left: Object.keys(errors).length !== 0 ? 0 : '50%',
+              transform: Object.keys(errors).length !== 0 ? 'translateX(0)' : 'translateX(-50%)',
+            }}
+          >
+            Crear usuario
+          </Button>
 				</form>
 			)}
 		</Container>
 	)
 }
 
-export default ModalCreateUser
+export default ViewCreateUser
