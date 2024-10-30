@@ -52,6 +52,30 @@ const Content = () => {
 
 	const items = [
 		{
+			urlImage: 'pharmacy.png',
+			letter: 'I',
+			title: 'Pharmacy',
+			name: 'pharmacy',
+		},
+		{
+			urlImage: 'library.png',
+			letter: 'J',
+			title: 'Library',
+			name: 'library',
+		},
+		{
+			urlImage: 'supermarket.png',
+			letter: 'G',
+			title: 'Supermarket',
+			name: 'supermarket',
+		},
+		{
+			urlImage: 'cinema.png',
+			letter: 'H',
+			title: 'Cinema',
+			name: 'cinema',
+		},
+		{
 			urlImage: 'sport-store.png',
 			letter: 'A',
 			title: 'Sports Store',
@@ -81,23 +105,14 @@ const Content = () => {
 			title: 'Train Station',
 			name: 'train-station',
 		},
-		{ urlImage: 'cafe.png', letter: 'F', title: 'Café', name: 'cafe' },
 		{
-			urlImage: 'supermarket.png',
-			letter: 'G',
-			title: 'Supermarket',
-			name: 'supermarket',
+			urlImage: 'cafe.png',
+			letter: 'F',
+			title: 'Café',
+			name: 'cafe',
 		},
-		{ urlImage: 'cinema.png', letter: 'H', title: 'Cinema', name: 'cinema' },
-		{
-			urlImage: 'pharmacy.png',
-			letter: 'I',
-			title: 'Pharmacy',
-			name: 'pharmacy',
-		},
-		{ urlImage: 'library.png', letter: 'J', title: 'Library', name: 'library' },
-	]
-
+	];
+	
 	const answersList = {
 		1: '',
 		2: '',

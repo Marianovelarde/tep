@@ -56,7 +56,7 @@ const Content = () => {
 	return (
 		<Stack
 			spacing={2}
-			sx={{ overflowY: 'auto', maxHeight: isSmallScreen ? '90vh' : '100%' }}
+			sx={{ overflowY: 'auto', maxHeight: isSmallScreen ? '98vh' : '100%' }}
 		>
 			<ParagraphModal>
 				Listen to a daily schedule and note key activities
@@ -76,7 +76,7 @@ const Content = () => {
 				exerciseNum={exerciseNum}
 			>
 				<Stack spacing={2} sx={{ marginTop: '1rem' }}>
-					<ul style={{ padding: 0 }}>
+					<ul style={{ padding: isSmallScreen ? '1rem' : 0 }}>
 						{Object.keys(items).map((key) => (
 							<li
 								key={key}

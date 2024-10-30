@@ -37,7 +37,7 @@ const Content = () => {
 	const [answers, changeAnswers] = useInput({answersList })
 
 	return (
-		<Stack spacing={2}>
+		<Stack spacing={2} >
 			<ParagraphModal>Answer the Direction Questions:</ParagraphModal>
 			<FormPostToDB formId={formId} objectAnswers={answers} exerciseNum={exerciseNum}>
 				{/* Pregunta 1 */}
