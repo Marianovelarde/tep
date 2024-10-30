@@ -157,8 +157,8 @@ const CompMenuAdmin = ({ setActiveView, activeView, handleCloseDrawer }) => {
       </>}	
 				<Box
 					sx={{
-            color: activeView === 'docentes' ? 'white' : '#8988AA',
-            backgroundColor: activeView === 'docentes' ? '#164773' : 'transparent',
+            color: activeView === 'teacher' ? 'white' : '#8988AA',
+            backgroundColor: activeView === 'teacher' ? '#164773' : 'transparent',
 						display: 'flex',
 						flexDirection: 'row',
 						alignItems: 'center',
@@ -168,11 +168,11 @@ const CompMenuAdmin = ({ setActiveView, activeView, handleCloseDrawer }) => {
             paddingLeft: '50px',
             paddingY: '15px',
             '&:hover': {
-              backgroundColor: activeView !== 'docentes' ? '#72797f' : 'normal',
-              color: activeView !== 'docentes' ? 'white' : '#8988AA',
+              backgroundColor: activeView !== 'teacher' ? '#72797f' : 'normal',
+              color: activeView !== 'teacher' ? 'white' : '#8988AA',
             },
 					}}
-					onClick={() => handleClick('docentes')}
+					onClick={() => handleClick('teacher')}
 
 				>
 					<IconTeacher fill={activeView === 'docentes' ? 'white' : '#8988AA'} canHover={true} />
@@ -188,8 +188,8 @@ const CompMenuAdmin = ({ setActiveView, activeView, handleCloseDrawer }) => {
 				</Box>
 				<Box
 					sx={{
-            color: activeView === 'estudiantes' ? 'white' : '#8988AA',
-            backgroundColor: activeView === 'estudiantes' ? '#164773' : 'transparent',
+            color: activeView === 'student' ? 'white' : '#8988AA',
+            backgroundColor: activeView === 'student' ? '#164773' : 'transparent',
 						display: 'flex',
 						flexDirection: 'row',
 						alignItems: 'center',
@@ -199,11 +199,11 @@ const CompMenuAdmin = ({ setActiveView, activeView, handleCloseDrawer }) => {
             paddingLeft: '50px',
             paddingY: '15px',
             '&:hover': {
-              backgroundColor: activeView !== 'estudiantes' ? '#72797f' : 'normal',
-              color: activeView !== 'estudiantes' ? 'white' : '#8988AA',
+              backgroundColor: activeView !== 'student' ? '#72797f' : 'normal',
+              color: activeView !== 'student' ? 'white' : '#8988AA',
             },
 					}}
-					onClick={() => handleClick('estudiantes')}
+					onClick={() => handleClick('student')}
 				>
 					<IconStudent  />
 					<Typography

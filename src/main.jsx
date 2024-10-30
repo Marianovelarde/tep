@@ -9,15 +9,19 @@ import { Provider } from 'react-redux'
 import store from './Redux/store'
 import { Toaster } from 'react-hot-toast'
 import PreventClickAndScreenshot from './utils/PreventClickAndScreenshot'
+import { PersistGate } from 'redux-persist/integration/react'
+import persistStore from 'redux-persist/es/persistStore'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
 	<React.StrictMode>
 		<PreventClickAndScreenshot>
 			<Provider store={store}>
-				<ThemeProvider theme={theme}>
-					<RouterProvider router={router} />
-					<Toaster position='top-right' reverseOrder={false} />
-				</ThemeProvider>
+        <PersistGate loading={null} persistor={persistStore(store)}>
+          <ThemeProvider theme={theme}>
+            <RouterProvider router={router} />
+            <Toaster position='top-right' reverseOrder={false} />
+          </ThemeProvider>
+        </PersistGate>
 			</Provider>
 		</PreventClickAndScreenshot>
 	</React.StrictMode>,
