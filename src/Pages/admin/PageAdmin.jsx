@@ -6,6 +6,7 @@ import DashboardAdmin from './ViewDashboard'
 // Lazy load de los componentes que no se van a renderizar en el main
 const ViewDocentes = lazy(() => import('./viewDocentes'));
 const ViewStudents = lazy(() => import('./ViewStudents'));
+const ViewCreateUser = lazy(() => import('./ViewCreateUser'));
 const CreateCourse = lazy(() => import('./modalCreateCourse'));
 const CreateBook = lazy(() => import('./modalCreateLibro'));
 const CreateAsignature = lazy(() => import('./modalCreateAsignature'));
@@ -26,14 +27,19 @@ const Admin = () => {
   const handleCloseDrawer = () => {
     setToggleDrawer(false)
   }
+  const handleActiveView = (view) => {
+    setActiveView(view)
+  }
 
 	const renderActiveView = () => {
 		switch (activeView) {
 			case 'dashboard':
-				return <DashboardAdmin setActiveView={setActiveView} />
-			case 'docentes':
-				return <ViewDocentes />
-			case 'estudiantes':
+				return <DashboardAdmin setActiveView={handleActiveView} />
+			case 'teacher':
+				return <ViewDocentes setActiveView={handleActiveView}/>
+			case 'createUser':
+				return <ViewCreateUser role={activeView}/>
+			case 'student':
 				return <ViewStudents />
 			case 'cursos':
 				return <CreateCourse />
