@@ -28,34 +28,54 @@ export const booksApi = createApi({
       }),
       transformResponse: (response) => response.data,
     }),
+    // patchBooks: builder.mutation({
+    //   query: (Book) => {
+    //     const _id = Book._id
+    //     const title = Book.title
+    //     const description = Book.description
+    //     console.log(_id)
+    //     return{
+    //     url: `/books/${_id}`,
+    //     method: 'PATCH',
+    //     body: {title, description},
+    //   }},
+    //   transformResponse: (response) => response.data,
+    // }),
     patchBooks: builder.mutation({
-      query: (Book) => {
-        const _id = Book._id
-        console.log(_id)
-        return{
-        url: `/books/${_id}`,
-        method: 'PATCH',
-        body: Book,
-      }},
-      transformResponse: (response) => response.data,
+      query: (book) => {
+        const _id = book._id
+        const title = book.title
+        const description = book.description
+        // console.log(_id, title, description)
+        return {
+          url: `/books/${_id}`,
+          method: 'PATCH',
+          body: { title, description },
+        }
+      },
+      transformResponse: (response) => {
+        // console.log(response)
+        return response.data
+      }
     }),
-    deleteBooks: builder.mutation({
-      query: (id) => { 
-        
-        console.log(id)
-        return{
-        url: `/books/${id}`,
-        method: 'DELETE',
-      }},
-      transformResponse: (response) => response.data,
+deleteBooks: builder.mutation({
+  query: (id) => {
+
+    console.log(id)
+    return {
+      url: `/books/${id}`,
+      method: 'DELETE',
+    }
+  },
+  transformResponse: (response) => response.data,
+}),
+  getById: builder.query({
+    query: (_id) => ({
+      url: `/books/${_id}`,
+      method: 'GET',
     }),
-    getById: builder.query({
-      query: (_id) => ({
-        url: `/books/${_id}`,
-        method: 'GET',
-      }),
-      transformResponse: (response) => response.data,
-    }),
+    transformResponse: (response) => response.data,
+  }),
   }),
 
 });
