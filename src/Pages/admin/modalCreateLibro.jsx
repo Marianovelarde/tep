@@ -13,9 +13,9 @@ const CreateBook = () => {
 	const [selectedBookId, setSelectedBookId] = useState(null);
 
 	// Hook para obtener libros
-	const { data: books, isLoading, error, refetch } = useGetBooksQuery();
+	const { data: books, error, refetch } = useGetBooksQuery();
 	
-	const { data: selectedBook } = useGetByIdQuery(selectedBookId, { skip: !selectedBookId });
+	const { data: selectedBook, isLoading } = useGetByIdQuery(selectedBookId, { skip: !selectedBookId });
 
 	const [postBook] = usePostBooksMutation();
 	const [patchBook] = usePatchBooksMutation();
@@ -23,9 +23,12 @@ const CreateBook = () => {
 
 	// Inicializa los valores cuando el modal se abre y `selectedBook` está disponible
 	useEffect(() => {
-		if (open && selectedBookId && selectedBook) {
-			setBookTitle(selectedBook.title || '');
-			setBookDescription(selectedBook.description || '');
+		if ( open && selectedBookId && selectedBook) {
+			if (isLoading) {
+				console.log('Loading...');
+			}
+			setBookTitle(selectedBook.title);
+			setBookDescription(selectedBook.description);
 		} else if (open && !selectedBookId) {
 			// Si es creación, resetea los valores
 			setBookTitle('');
@@ -97,6 +100,7 @@ const CreateBook = () => {
 				aria-describedby="modal-modal-description"
 			>
 				<Box
+				align="center"
 					sx={{
 						position: 'absolute',
 						top: '50%',
@@ -148,18 +152,17 @@ const CreateBook = () => {
 	}, [books]);
 
 	return (
-		<Box
-			width={'100vw'}
-			height={'100vh'}
-			sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}
-		>
-			<Button onClick={() => handleOpen()}>Crear nuevo libro</Button>
+		<Box>
+			<Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin:2 }}>
+				<Typography sx={{ fontWeight: 'bold', color: '#164773', fontSize: '1.5rem' }}>Listado de libros</Typography>
+				<Button onClick={() => handleOpen()}>Crear nuevo libro</Button>
+			</Box>
 			{(books?.length === 0) ? (
 				<Typography>No hay libros</Typography>
 			) : (
 				<TableContainer
 				sx={{
-					width: { xs: '100%', md: '60%' },
+					width: { xs: '100%', md: '100%' },
 					borderRadius: '8px',
 					boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
 					backgroundColor: '#f9fafc',
