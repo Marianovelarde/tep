@@ -1,9 +1,16 @@
-import { Stack, Typography, Box } from '@mui/material'
-import WebIcon from '@mui/icons-material/Web'
-import PeopleIcon from '@mui/icons-material/People'
+import { Stack, Typography, Box, styled } from '@mui/material'
+// import WebIcon from '@mui/icons-material/Web'
+// import PeopleIcon from '@mui/icons-material/People'
 import ModeEditOutlineIcon from '@mui/icons-material/ModeEditOutline';
-import Groups2Icon from '@mui/icons-material/Groups2';
+import LogoutIcon from '@mui/icons-material/Logout';
+
 import logo from '../../assets/imgLogin/LogoColor.png'
+import IconBook from '@/assets/icons/IconBook.jsx'
+import IconTeacher from '@/assets/icons/IconTeacher.jsx'
+import IconStudent from '@/assets/icons/IconStudent.jsx'
+import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
+import { logout } from '@/Redux/Slices/userSlice';
 
 const CompMenuAdmin = ({ setActiveView, activeView, handleCloseDrawer }) => {
   const handleClick = (view) => {
@@ -11,17 +18,30 @@ const CompMenuAdmin = ({ setActiveView, activeView, handleCloseDrawer }) => {
     handleCloseDrawer()
   }
 
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
+  
+  const handleLogout = () => {
+		dispatch(logout())
+		localStorage.removeItem('token')
+		navigate('/login')
+	}
+
+  const roleId = useSelector((state) => state.user.user.roleId.roleName);
+
 	return (
 		<Stack
       sx={{
-          height: {xs: '100dvh', md: '100%'},
-          minHeight: '100dvh',
-          width: {xs: '100%', md: '300px'},
-          transition: 'left 1s ease-in-out',
-          backgroundColor: 'white',
-          boxShadow: {xs: 'none', sm: '0px 0px 5px 0px rgba(0,0,0,0.5)'},
-          zIndex: 5,
-        }}
+        display: 'grid',
+        gridTemplateRows: 'auto 1fr auto',
+        height: {xs: '100dvh', md: '100%'},
+        minHeight: '100dvh',
+        width: {xs: '100%', md: '300px'},
+        transition: 'left 1s ease-in-out',
+        backgroundColor: 'white',
+        boxShadow: {xs: 'none', sm: '0px 0px 5px 0px rgba(0,0,0,0.5)'},
+        zIndex: 5,
+      }}
 		>
       {/* menu header */}
 			<Box
@@ -43,7 +63,7 @@ const CompMenuAdmin = ({ setActiveView, activeView, handleCloseDrawer }) => {
 
       {/* menu content */}
 			<Stack>
-				<Box
+				{/* <Box
 					sx={{
             color: activeView === 'dashboard' ? 'white' : '#8988AA',
             backgroundColor: activeView === 'dashboard' ? '#164773' : 'transparent',
@@ -53,7 +73,7 @@ const CompMenuAdmin = ({ setActiveView, activeView, handleCloseDrawer }) => {
 						gap: '15px',
 						// marginTop: '5px',
 						cursor: 'pointer',
-            paddingLeft: '25px',
+            paddingLeft: '50px',
             paddingY: '15px',
             '&:hover': {
               backgroundColor: activeView !== 'dashboard' ? '#72797f' : 'normal',
@@ -71,65 +91,9 @@ const CompMenuAdmin = ({ setActiveView, activeView, handleCloseDrawer }) => {
 					>
 						Dashboard
 					</Typography>
-				</Box>
-				<Box
-					sx={{
-            color: activeView === 'docentes' ? 'white' : '#8988AA',
-            backgroundColor: activeView === 'docentes' ? '#164773' : 'transparent',
-						display: 'flex',
-						flexDirection: 'row',
-						alignItems: 'center',
-						gap: '15px',
-						// marginTop: '5px',
-						cursor: 'pointer',
-            paddingLeft: '25px',
-            paddingY: '15px',
-            '&:hover': {
-              backgroundColor: activeView !== 'docentes' ? '#72797f' : 'normal',
-              color: activeView !== 'docentes' ? 'white' : '#8988AA',
-            },
-					}}
-					onClick={() => handleClick('docentes')}
-				>
-					<PeopleIcon />
-					<Typography
-						variant='p'
-						sx={{
-							fontWeight: 'bold',
-						}}
-					>
-						Gestionar Docentes
-					</Typography>
-				</Box>
-				<Box
-					sx={{
-            color: activeView === 'estudiantes' ? 'white' : '#8988AA',
-            backgroundColor: activeView === 'estudiantes' ? '#164773' : 'transparent',
-						display: 'flex',
-						flexDirection: 'row',
-						alignItems: 'center',
-						gap: '15px',
-						// marginTop: '5px',
-						cursor: 'pointer',
-            paddingLeft: '25px',
-            paddingY: '15px',
-            '&:hover': {
-              backgroundColor: activeView !== 'estudiantes' ? '#72797f' : 'normal',
-              color: activeView !== 'estudiantes' ? 'white' : '#8988AA',
-            },
-					}}
-					onClick={() => handleClick('estudiantes')}
-				>
-					<PeopleIcon />
-					<Typography
-						variant='p'
-						sx={{
-							fontWeight: 'bold',
-						}}
-					>
-						Gestionar Estudiantes
-					</Typography>
-				</Box>
+				</Box> */}
+                {roleId === 'Superadmin' &&
+        <>
         <Box
           sx={{
             color: activeView === 'cursos' ? 'white' : '#8988AA',
@@ -137,10 +101,10 @@ const CompMenuAdmin = ({ setActiveView, activeView, handleCloseDrawer }) => {
             display: 'flex',
             flexDirection: 'row',
             alignItems: 'center',
-            gap: '15px',
+            gap: {xs:'26px', xl: '30px'},
             // marginTop: '5px',
             cursor: 'pointer',
-            paddingLeft: '25px',
+            paddingLeft: '50px',
             paddingY: '15px',
             '&:hover': {
               backgroundColor: activeView !== 'cursos' ? '#72797f' : 'normal',
@@ -149,14 +113,15 @@ const CompMenuAdmin = ({ setActiveView, activeView, handleCloseDrawer }) => {
           }}
           onClick={() => handleClick('cursos')}
         >
-          <Groups2Icon />
+          <IconBook  />
           <Typography
             variant='p'
             sx={{
+              fontSize: {xs: '16px', xl: '20px'},
               fontWeight: 'bold',
             }}
           >
-            Gestionar Cursos
+            Cursos
           </Typography>
         </Box>
 				<Box
@@ -166,10 +131,10 @@ const CompMenuAdmin = ({ setActiveView, activeView, handleCloseDrawer }) => {
 						display: 'flex',
 						flexDirection: 'row',
 						alignItems: 'center',
-						gap: '15px',
+						gap: '26px',
 						// marginTop: '5px',
 						cursor: 'pointer',
-            paddingLeft: '25px',
+            paddingLeft: '50px',
             paddingY: '15px',
             '&:hover': {
               backgroundColor: activeView !== 'asignaturas' ? '#72797f' : 'normal',
@@ -182,14 +147,113 @@ const CompMenuAdmin = ({ setActiveView, activeView, handleCloseDrawer }) => {
 					<Typography
 						variant='p'
 						sx={{
+              fontSize: {xs: '16px', xl: '20px'},
 							fontWeight: 'bold',
 						}}
 					>
-						Gestionar asignaturas
+						Niveles
 					</Typography>
 				</Box>
-				
+      </>}	
+				<Box
+					sx={{
+            color: activeView === 'docentes' ? 'white' : '#8988AA',
+            backgroundColor: activeView === 'docentes' ? '#164773' : 'transparent',
+						display: 'flex',
+						flexDirection: 'row',
+						alignItems: 'center',
+						gap: '26px',
+						// marginTop: '5px',
+						cursor: 'pointer',
+            paddingLeft: '50px',
+            paddingY: '15px',
+            '&:hover': {
+              backgroundColor: activeView !== 'docentes' ? '#72797f' : 'normal',
+              color: activeView !== 'docentes' ? 'white' : '#8988AA',
+            },
+					}}
+					onClick={() => handleClick('docentes')}
+
+				>
+					<IconTeacher fill={activeView === 'docentes' ? 'white' : '#8988AA'} canHover={true} />
+					<Typography
+						variant='p'
+						sx={{
+              fontSize: {xs: '16px', xl: '20px'},
+							fontWeight: 'bold',
+						}}
+					>
+						Docentes
+					</Typography>
+				</Box>
+				<Box
+					sx={{
+            color: activeView === 'estudiantes' ? 'white' : '#8988AA',
+            backgroundColor: activeView === 'estudiantes' ? '#164773' : 'transparent',
+						display: 'flex',
+						flexDirection: 'row',
+						alignItems: 'center',
+						gap: '26px',
+						// marginTop: '5px',
+						cursor: 'pointer',
+            paddingLeft: '50px',
+            paddingY: '15px',
+            '&:hover': {
+              backgroundColor: activeView !== 'estudiantes' ? '#72797f' : 'normal',
+              color: activeView !== 'estudiantes' ? 'white' : '#8988AA',
+            },
+					}}
+					onClick={() => handleClick('estudiantes')}
+				>
+					<IconStudent  />
+					<Typography
+						variant='p'
+						sx={{
+              fontSize: {xs: '16px', xl: '20px'},
+							fontWeight: 'bold',
+						}}
+					>
+						Estudiantes
+					</Typography>
+				</Box>
 			</Stack>
+
+      {/* menu logout */}
+      <Box
+        sx={{
+          height: '20%',
+          borderTop: '1px solid #A3A1A1',
+          color: '#8988AA',
+        }}
+      >
+        <Box 
+          onClick={handleLogout}
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            marginY: 'auto',
+            width: '100%',
+            gap: '26px',
+            paddingY: '25px',
+            paddingLeft: '50px',
+            cursor: 'pointer',
+            color: '#8988AA',
+          }}
+        >
+          <LogoutIcon />
+          <Typography
+            sx={{
+              fontWeight: 'bold',
+              fontSize: {xs: '13px', xl: '18px'},
+              cursor: 'pointer',
+            }}
+          >
+            Cerrar Sesión
+          </Typography>
+
+        </Box>
+      </Box>
+
 		</Stack>
 	)
 }
