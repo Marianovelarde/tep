@@ -101,10 +101,9 @@ const Content = () => {
 										src={`/modals/unit-6/${question.image}`}
 										alt={`Image for question ${key}`}
 										style={{
-											width: '6rem',
+											width: isSmallScreen ? '6rem' : '8rem',
 											height: 'auto',
-											marginLeft: '5rem',
-											display: isSmallScreen ? 'none' : 'block',
+											marginLeft: '1rem',
 										}}
 									/>
 								</Stack>
