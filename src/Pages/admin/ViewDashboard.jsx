@@ -165,13 +165,13 @@ const DashboardAdmin = ({ setActiveView }) => {
               <Typography paddingLeft={'10px'} width={'120px'}>Niveles</Typography>
             </ColorButton>
           }
-          <ColorButton onClick={() => setActiveView('docentes')}>
+          <ColorButton onClick={() => setActiveView('teacher')}>
             <StyledImgContainer>
               <IconTeacher fill="#4318FF" width={isXLScreen ? '26' : '20'}/>
             </StyledImgContainer>
 						<Typography paddingLeft={'10px'} width={'120px'}>Docentes</Typography>
 					</ColorButton>
-					<ColorButton onClick={() => setActiveView('estudiantes')}>
+					<ColorButton onClick={() => setActiveView('student')}>
             <StyledImgContainer>
               <IconStudent alt='Icono del menú de Estudiantes' width={isXLScreen ? '32' : '24'}/>
             </StyledImgContainer>
