@@ -29,13 +29,24 @@ export const CourseApi = createApi({
       transformResponse: (response) => response.data,
     }),
     patchCourses: builder.mutation({
-      query: (course) => ({
-        url: `/courses/${course._id}`,
-        method: 'PATCH',
-        body: course,
-      }),
-      transformResponse: (response) => response.data,
-    }),
+      query: (course) => {
+        const _id = course._id
+        const courseName = course.courseName
+        const startDate = course.startDate
+        const asignatureId = course.asignatureId
+        const bookId = course.bookId
+        const teacherId = course.teacherId
+        
+        return {
+          url: `/courses/${_id}`,
+          method: 'PATCH',
+          body: { courseName, startDate, asignatureId, bookId, teacherId },
+        }
+      },
+      transformResponse: (response) => {
+        // console.log(response)
+        return response.data
+      }}),
     deleteCourses: builder.mutation({
       query: (id) => ({
         url: `/courses/${id}`,
