@@ -35,8 +35,7 @@ export const CourseApi = createApi({
         const startDate = course.startDate
         const asignatureId = course.asignatureId
         const bookId = course.bookId
-        const teacherId = course.teacherId
-        
+        const teacherId = course.teacherId 
         return {
           url: `/courses/${_id}`,
           method: 'PATCH',
@@ -44,7 +43,7 @@ export const CourseApi = createApi({
         }
       },
       transformResponse: (response) => {
-        // console.log(response)
+        console.log(response)
         return response.data
       }}),
     deleteCourses: builder.mutation({

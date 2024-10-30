@@ -34,7 +34,7 @@ const CreateBook = () => {
 			setBookTitle('');
 			setBookDescription('');
 		}
-	}, [open, selectedBookId, selectedBook]);
+	}, [open, selectedBookId, selectedBook, isLoading]);
 
 	const handleOpen = (_id = null) => {
 		setSelectedBookId(_id);

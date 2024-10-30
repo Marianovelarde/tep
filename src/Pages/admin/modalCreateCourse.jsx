@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import {
+	Modal,
 	TextField,
 	Button,
 	FormControl,
@@ -17,8 +18,16 @@ import {
 } from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete'
 import EditIcon from '@mui/icons-material/Edit'
-import { useGetBooksQuery } from '@/Redux/Slices/bookSliceApi'
-import { useDeleteCoursesMutation, useGetCoursesQuery, usePostCoursesMutation } from '@/Redux/Slices/courseSlice'
+import {
+	useGetBooksQuery
+} from '@/Redux/Slices/bookSliceApi'
+import {
+	useDeleteCoursesMutation,
+	useGetByIdQuery,
+	useGetCoursesQuery,
+	usePatchCoursesMutation,
+	usePostCoursesMutation,
+} from '@/Redux/Slices/courseSlice'
 
 const CreateCourse = () => {
 	const [courseName, setCourseName] = useState('')
@@ -27,6 +36,8 @@ const CreateCourse = () => {
 	const [bookId, setBook] = useState('')
 	const [teacherId, setTeacher] = useState('')
 
+	const [open, setOpen] = useState(false)
+	const [selectedCourseId, setSelectedCourseId] = useState(null)
 
 	const [asignatures, setAsignatures] = useState([])
 	const [teachers, setTeachers] = useState([])
@@ -36,22 +47,90 @@ const CreateCourse = () => {
 
 	const { data: books } = useGetBooksQuery()
 	const { data: courses, refetch, error } = useGetCoursesQuery()
-	// Traer los cursos
-	// useEffect(() => {
-	// 	fetch('https://tep-back.onrender.com/api/courses', {
-	// 		headers: {
-	// 			Authorization: `Bearer ${token}`,
-	// 		},
-	// 	})
-	// 		.then((response) => response.json())
-	// 		.then((data) => {
-	// 			setCourses(data.data)
-	// 			setLoading(false)
-	// 			console.log(data.data)
-	// 		})
-	// 		.catch((error) => console.error('Error fetching courses:', error))
-	// 	setLoading(false)
-	// }, [token])
+	const { data: selectedCourse, isLoading } = useGetByIdQuery(
+		selectedCourseId,
+		{ skip: !selectedCourseId },
+	)
+	const [patchCourses] = usePatchCoursesMutation()
+
+	useEffect(() => {
+		if (open && selectedCourse && selectedCourseId) {
+			if (isLoading) {
+				console.log('Loading...')
+			}
+			setCourseName(selectedCourse.courseName)
+			setStartDate(selectedCourse.startDate)
+			setAsignature(selectedCourse.asignatureId._id)
+			setBook(selectedCourse.bookId._id)
+			setTeacher(selectedCourse.teacherId._id)
+			console.log('informacion del curso a editar:', courseName, startDate, asignatureId, bookId, teacherId)
+		} else if (open && !selectedCourseId) {
+			setCourseName('')
+			setStartDate('')
+			setAsignature('')
+			setBook('')
+			setTeacher('')
+		}
+	}, [selectedCourse, isLoading, selectedCourseId, open])
+
+	const handleOpen = (_id = null) => {
+		setSelectedCourseId(_id)
+		setOpen(true)
+	}
+
+	const handleClose = () => {
+		setOpen(false)
+		setCourseName('')
+		setStartDate('')
+		setAsignature('')
+		setBook('')
+		setTeacher('')
+		setSelectedCourseId(null)
+	}
+
+	const handleSaveCourse = () => {
+		if (selectedCourseId) {
+			const course = {
+				_id: selectedCourseId,
+				courseName,
+				startDate,
+				asignatureId,
+				bookId,
+				teacherId,
+			}
+
+			patchCourses(course)
+				.unwrap()
+				.then(() => {
+					alert('Curso actualizado con exito')
+					handleClose()
+					refetch()
+				})
+				.catch((error) => {
+					alert('Error al actualizar el curso')
+					console.error('Error updating course:', error)
+				})
+		} else {
+			const newCourse = {
+				courseName,
+				startDate,
+				asignatureId,
+				bookId,
+				teacherId,
+			}
+			createCourse(newCourse)
+				.unwrap()
+				.then(() => {
+					alert('Curso creado con exito')
+					handleClose()
+					refetch()
+				})
+				.catch((error) => {
+					alert('Error al crear el curso')
+					console.error('Error creating course:', error)
+				})
+		}
+	}
 
 	// Traer las asignaturas
 	useEffect(() => {
@@ -90,101 +169,200 @@ const CreateCourse = () => {
 	const [createCourse] = usePostCoursesMutation()
 
 	const handleCreateCourse = () => {
-		const newCourse = {courseName, bookId,teacherId,asignatureId,startDate};
+		const newCourse = { courseName, bookId, teacherId, asignatureId, startDate }
 		createCourse(newCourse)
 			.unwrap()
 			.then(() => {
-				alert('curso creado con éxito');
-				setCourseName('');
-				setStartDate('');
-				setAsignature('');
-				setBook('');
-				setTeacher('');
-				refetch();
+				alert('curso creado con éxito')
+				setCourseName('')
+				setStartDate('')
+				setAsignature('')
+				setBook('')
+				setTeacher('')
+				refetch()
 			})
-		error && alert('Error al crear el libro');
-	};
-	// const handleCreateCourse = () => {
-	// 	const courseData = {
-	// 		courseName,
-	// 		bookId,
-	// 		teacherId,
-	// 		asignatureId,
-	// 		startDate,
-	// 	}
-
-	// 	fetch('https://tep-back.onrender.com/api/courses', {
-	// 		method: 'POST',
-	// 		headers: {
-	// 			'Content-Type': 'application/json',
-	// 			Authorization: `Bearer ${token}`,
-	// 		},
-	// 		body: JSON.stringify(courseData),
-	// 	})
-	// 		.then((response) => response.json())
-	// 		.then((data) => {
-	// 			console.log('Course created:', data)
-	// 			alert('Curso creado con exito')
-	// 		})
-	// 		.catch((error) => console.error('Error creating course:', error))
-	// }
-
+		error && alert('Error al crear el libro')
+	}
 
 	const [deleteCourse] = useDeleteCoursesMutation()
 	const handleDeleteCourse = (id) => {
 		deleteCourse(id)
 			.unwrap()
 			.then(() => {
-				alert('curso eliminado con exito');
-				refetch();
+				alert('curso eliminado con exito')
+				refetch()
 			})
 			.catch((error) => {
-				alert('Error al eliminar el curso');
-				console.error('Error deleting curso:', error);
+				alert('Error al eliminar el curso')
+				console.error('Error deleting curso:', error)
 			})
-			}
-
-	// const handleDeleteCourse = (courseId) => {
-	// 	fetch(`https://tep-back.onrender.com/api/courses/${courseId}`, {
-	// 		method: 'DELETE',
-	// 		headers: {
-	// 			'Content-Type': 'application/json',
-	// 			Authorization: `Bearer ${token}`,
-	// 		},
-	// 	})
-	// 		.then((response) => response.json())
-	// 		.then((data) => {
-	// 			console.log('Course deleted:', data)
-	// 			alert('Curso eliminado con exito')
-	// 		})
-	// 		.catch((error) => console.error('Error deleting course:', error))
-	// }
-
-	const handleEditCourse = (courseId) => {
-		console.log('Course ID:', courseId)
-		alert('Curso editado con exito')
 	}
 
-	// const handleSelectBook = (event) => {
-	//     const bookId = event.target.value;
-	//     setBook(bookId);
-	//     dispatch(selectedBook(bookId)); // Usamos dispatch para seleccionar el libro
-	// };
+	// const handleEditCourse = (courseId) => {
+	// 	console.log('Course ID:', courseId)
+	// 	alert('Curso editado con exito')
+	// }
+
+	const ModalCourse = () => {
+		return (
+			<Modal
+				open={open}
+				onClose={handleClose}
+				aria-labelledby='modal-modal-title'
+			>
+
+				<Box sx={{
+					bgcolor: 'background.paper',
+					boxShadow: 24,
+					p: 6, position: 'absolute',
+					top: '50%',
+					left: '50%',
+					transform: 'translate(-50%, -50%)',
+					width: 800,
+				}}>
+					<Typography id='modal-modal-title' variant='h6' component='h2' sx={{ mb: 2, color: 'gray' }}>
+						{selectedCourseId ? 'Editar curso' : 'Crear nuevo curso'}
+					</Typography>
+					<Box
+						align='center'
+						sx={{
+
+							display: 'grid',
+							gridTemplateColumns: 'repeat(3, 2fr)',
+							gap: 2,
+						}}>
+						<Box id='courseName'>
+							<Typography sx={{color: 'primary.main'}}> nombre curso </Typography>
+							<TextField
+								margin='normal'
+								required
+								fullWidth
+								id='courseName'
+								label='Nombre del curso'
+								name='courseName'
+								autoFocus
+								value={courseName}
+								onChange={(e) => setCourseName(e.target.value)}
+								sx={{ my: 1 }}
+							/>
+						</Box>
+						<Box id='startDate'>
+							<Typography sx={{color: 'primary.main'}}>Fecha de inicio</Typography>
+							<TextField
+								label='Fecha de inicio'
+								type='date'
+								InputLabelProps={{ shrink: true }}
+								fullWidth
+								value={startDate.slice(0, 10)}
+								onChange={(e) => setStartDate(e.target.value)}
+								sx={{ my: 1 }}
+							/>
+						</Box>
+						<Box id='asignature'>
+							<Typography sx={{color: 'primary.main'}}>Nivel</Typography>
+							<FormControl fullWidth sx={{ my: 1 }}>
+								<InputLabel>Nivel</InputLabel>
+								<Select
+									value={asignatureId}
+									onChange={(e) => setAsignature(e.target.value)}
+								>
+									{loading ? (
+										<MenuItem>Loading...</MenuItem>
+									) : asignatures && asignatures.length > 0 ? (
+										asignatures.map((asignature) => (
+											<MenuItem key={asignature._id} value={asignature._id}>
+												{asignature.asignatureName}
+											</MenuItem>
+										))
+									) : (
+										<MenuItem disabled>No asignatures available</MenuItem>
+									)}
+								</Select>
+							</FormControl>
+						</Box>
+						<Box id='book'>
+							<Typography sx={{color: 'primary.main'}}>Libro</Typography>
+							<FormControl fullWidth sx={{ my: 1 }}>
+								<InputLabel>Libro</InputLabel>
+								<Select
+									value={bookId}
+									onChange={(e) => setBook(e.target.value)} // Llamar a handleSelectBook
+								>
+									{books && books.length > 0 ? (
+										books.map((book) => (
+											<MenuItem key={book._id} value={book._id}>
+												{book.title}
+											</MenuItem>
+										))
+									) : (
+										<MenuItem disabled>No books available</MenuItem>
+									)}
+								</Select>
+							</FormControl>
+						</Box>
+						<Box id='teacher'>
+							<Typography sx={{color: 'primary.main'}}>Docente</Typography>
+							<FormControl fullWidth sx={{ my: 1 }}>
+								<InputLabel>teacher</InputLabel>
+								<Select
+									value={teacherId}
+									onChange={(e) => setTeacher(e.target.value)}
+								>
+									{loading ? (
+										<MenuItem>Loading...</MenuItem>
+									) : teachers && teachers.length > 0 ? (
+										teachers.map((teacher) => (
+											<MenuItem key={teacher._id} value={teacher._id}>
+												{teacher.firstName} {teacher.lastName}
+											</MenuItem>
+										))
+									) : (
+										<MenuItem disabled>No teachers available</MenuItem>
+									)}
+								</Select>
+							</FormControl>
+						</Box>
+					</Box>
+					<Button
+						variant='contained'
+						fullWidth
+						onClick={handleSaveCourse}
+						sx={{ mt: 2 }}
+					>
+						{selectedCourseId ? 'Editar' : 'Crear'}
+					</Button>
+				</Box>
+			</Modal>
+		)
+	}
 
 	return (
-		<Box sx={{ 
-      overflowY: 'auto', 
-      flex: 1,
-      display: 'flex', 
-      flexDirection: 'column',
-      justifyContent: 'center',
-      alignItems: 'center',
-      width: {xs: '90%', md: '100%'},
-      paddingBottom: '50px',
-    }}>
+		<Box
+			sx={{
+				overflowY: 'auto',
+				flex: 1,
+				width: { xs: '100%', md: '100%' },
+				paddingBottom: '50px',
+			}}
+		>
+			<Box
+				sx={{
+					display: 'flex',
+					justifyContent: 'space-between',
+					alignItems: 'center',
+					margin: 2,
+				}}
+			>
+				<Typography
+					sx={{ fontWeight: 'bold', color: '#164773', fontSize: '1.5rem' }}
+				>
+					Listado de cursos
+				</Typography>
+				<Button onClick={() => handleOpen()}>Crear nuevo curso</Button>
+			</Box>
 			<TableContainer
 				sx={{
-					width: {xs: '100%', md: '60%'},
+					width: { xs: '100%', md: '100%' },
 					borderRadius: '8px',
 					boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
 					backgroundColor: '#f9fafc',
@@ -255,7 +433,7 @@ const CreateCourse = () => {
 									</TableCell>
 									<TableCell align='left' sx={{ color: '#164773' }}>
 										{
-											<Button onClick={() => handleEditCourse(course._id)}>
+											<Button onClick={() => handleOpen(course._id)}>
 												{<EditIcon />}
 											</Button>
 										}
@@ -280,118 +458,7 @@ const CreateCourse = () => {
 				</Table>
 			</TableContainer>
 
-      <Typography 
-        sx={{
-          paddingLeft: '20px',
-          paddingTop: '30px',
-          color: '#2B3674',
-        }}
-      >
-        Crear Cursos Virtuales
-      </Typography>
-
-			<Box width={'60%'} sx={{ mx: 'auto' }}>
-				<TextField
-					label='Nombre del curso'
-					variant='outlined'
-					fullWidth
-					value={courseName}
-					onChange={(e) => setCourseName(e.target.value)}
-					sx={{ my: 1 }}
-				/>
-
-				<TextField
-					label='Fecha de inicio'
-					type='date'
-					InputLabelProps={{ shrink: true }}
-					fullWidth
-					value={startDate}
-					onChange={(e) => setStartDate(e.target.value)}
-					sx={{ my: 1 }}
-				/>
-				<FormControl fullWidth sx={{ my: 1 }}>
-					<InputLabel>Asignatura</InputLabel>
-					<Select
-						value={asignatureId}
-						onChange={(e) => setAsignature(e.target.value)}
-					>
-						{loading ? (
-							<MenuItem>Loading...</MenuItem>
-						) : asignatures && asignatures.length > 0 ? (
-							asignatures.map((asignature) => (
-								<MenuItem key={asignature._id} value={asignature._id}>
-									{asignature.asignatureName}
-								</MenuItem>
-							))
-						) : (
-							<MenuItem disabled>No asignatures available</MenuItem>
-						)}
-					</Select>
-				</FormControl>
-				<FormControl fullWidth sx={{ my: 1 }}>
-					<InputLabel>Libro</InputLabel>
-					<Select
-						value={bookId}
-						onChange={(e) => setBook(e.target.value)} // Llamar a handleSelectBook
-					>
-						{books && books.length > 0 ? (
-							books.map((book) => (
-								<MenuItem key={book._id} value={book._id}>
-									{book.title}
-								</MenuItem>
-							))
-						) : (
-							<MenuItem disabled>No books available</MenuItem>
-						)}
-					</Select>
-				</FormControl>
-
-				{/*}
-            {selectedBook && (
-                <Typography variant="body1" sx={{ mt: 2 }}>
-                    Libro seleccionado: {selectedBook.title}
-                </Typography>
-            )}
-                {*/}
-
-				<FormControl fullWidth sx={{ my: 1 }}>
-					<InputLabel>teacher</InputLabel>
-					<Select
-						value={teacherId}
-						onChange={(e) => setTeacher(e.target.value)}
-					>
-						{loading ? (
-							<MenuItem>Loading...</MenuItem>
-						) : teachers && teachers.length > 0 ? (
-							teachers.map((teacher) => (
-								<MenuItem key={teacher._id} value={teacher._id}>
-									{teacher.firstName} {teacher.lastName}
-								</MenuItem>
-							))
-						) : (
-							<MenuItem disabled>No teachers available</MenuItem>
-						)}
-					</Select>
-				</FormControl>
-
-				<Box sx={{ display: 'flex', justifyContent: 'center', mt: 2 }}>
-					<Button
-						variant='contained'
-						color='primary'
-						onClick={handleCreateCourse}
-						fullWidth
-					>
-						Crear curso
-					</Button>
-					<Button
-						variant='outlined'
-						color='secondary'
-						style={{ marginLeft: '10px' }}
-					>
-						Cancelar
-					</Button>
-				</Box>
-			</Box>
+			{ModalCourse()}
 		</Box>
 	)
 }
@@ -437,11 +504,11 @@ export default CreateCourse
 // 		teacherId: '',
 // 		buscar: '',
 // 	  });
-	
+
 // 	  const handleFilterChange = (key, value) => {
 // 		setFilters(prev => ({ ...prev, [key]: value }));
 // 	  };
-	
+
 // 	  const filteredCursos = useMemo(() => {
 // 		return cursos.filter(curso => {
 // 		  return (
@@ -449,7 +516,7 @@ export default CreateCourse
 // 			(filters.asignatureId === '' || curso.asignatureId._id === filters.asignatureId) &&
 // 			(filters.bookId === '' || curso.bookId._id === filters.bookId) &&
 // 			(filters.teacherId === '' || curso.teacherId._id === filters.teacherId) &&
-// 			(filters.buscar === '' || 
+// 			(filters.buscar === '' ||
 // 			  curso._id.toLowerCase().includes(filters.buscar.toLowerCase()) ||
 // 			  curso.courseName.toLowerCase().includes(filters.buscar.toLowerCase()) ||
 // 			  curso.asignatureId._id.toLowerCase().includes(filters.buscar.toLowerCase()) ||
@@ -462,7 +529,7 @@ export default CreateCourse
 // 		  );
 // 		});
 // 	  }, [filters]);
-	
+
 // 	  const uniqueValues = (key) => {
 // 		if (key === 'courseName') {
 // 		  return cursos.map(curso => ({ id: curso._id, name: curso.courseName }));
@@ -478,7 +545,7 @@ export default CreateCourse
 // 		}
 // 		return [];
 // 	  };
-	
+
 // 	  return (
 // 		<div style={{ padding: '20px' }}>
 // 		  <h1>Cursos</h1>
