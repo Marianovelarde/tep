@@ -13,7 +13,7 @@ const CreateBook = () => {
 	const [selectedBookId, setSelectedBookId] = useState(null);
 
 	// Hook para obtener libros
-	const { data: books, error, refetch } = useGetBooksQuery();
+	const { data: books, error, refetch, isLoading: loading } = useGetBooksQuery();
 	
 	const { data: selectedBook, isLoading } = useGetByIdQuery(selectedBookId, { skip: !selectedBookId });
 
@@ -76,7 +76,6 @@ const CreateBook = () => {
 		}
 	};
 
-	
 	const handleDeleteBook = (id) => {
 		
 		deleteBook(id)
@@ -209,7 +208,7 @@ const CreateBook = () => {
 										{book.description}
 									</TableCell>
 									<TableCell align="left" sx={{ color: '#164773' }}>
-										<Button onClick={() => handleOpen(book._id)}>
+										<Button onClick={() => {isLoading? 'Cargando...' : handleEditBook(book._id)}}>
 											<EditIcon />
 										</Button>
 									</TableCell>

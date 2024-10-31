@@ -21,6 +21,8 @@ import teachersSlice from './Slices/teachersSlice'
 import studentsSlice from './Slices/studentsSlice'
 import levelsReducer from './Slices/levelsSlice'
 import { levelsApi } from './Slices/levelsSlice'
+import { booksApi } from './Slices/bookSliceApi'
+import { CourseApi } from './Slices/courseSlice';
 
 const persistConfig = {
   key: 'root',
@@ -31,6 +33,8 @@ const persistConfig = {
 const rootReducer = combineReducers({
   levels: levelsReducer,
   [levelsApi.reducerPath]: levelsApi.reducer,
+  [booksApi.reducerPath]: booksApi.reducer,
+  [CourseApi.reducerPath]: CourseApi.reducer,
   books: booksReducer,
   table: tableReducer,
   tableActivities: tableActivitiesSlice,
@@ -50,7 +54,7 @@ const store = configureStore({
       serializableCheck: {
         ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
       },
-    }).concat(levelsApi.middleware), 
+    }).concat(levelsApi.middleware, booksApi.middleware, CourseApi.middleware), 
 })
 
 
