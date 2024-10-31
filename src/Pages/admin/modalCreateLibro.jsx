@@ -162,6 +162,7 @@ const CreateBook = () => {
 			return matchesFilterValue
 		},
 	)
+	
 
 	return (
 		<Box>
@@ -177,7 +178,7 @@ const CreateBook = () => {
 						/>
 				<Button onClick={() => handleOpen()}>Agregar libro</Button>
 			</Box>
-			{(filteredBooks?.length === 0) ? (
+			{(books?.length === 0) ? (
 				<Typography align='center' sx={{ fontWeight: 'bold', color: '#164773', fontSize: '1.5rem', my: '2rem' }}>No hay libros registrados</Typography>
 			) : (
 				
@@ -232,7 +233,7 @@ const CreateBook = () => {
 										{book.description}
 									</TableCell>
 									<TableCell align="left" sx={{ color: '#164773' }}>
-										<Button onClick={() => {isLoading? 'Cargando...' : handleEditBook(book._id)}}>
+										<Button onClick={() => {isLoading? 'Cargando...' : handleOpen(book._id)}}>
 											<EditIcon />
 										</Button>
 									</TableCell>
