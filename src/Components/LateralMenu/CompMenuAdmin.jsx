@@ -154,6 +154,36 @@ const CompMenuAdmin = ({ setActiveView, activeView, handleCloseDrawer }) => {
 						Niveles
 					</Typography>
 				</Box>
+        <Box
+          sx={{
+            color: activeView === 'libros' ? 'white' : '#8988AA',
+            backgroundColor: activeView === 'libros' ? '#164773' : 'transparent',
+            display: 'flex',
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: {xs:'26px', xl: '30px'},
+            // marginTop: '5px',
+            cursor: 'pointer',
+            paddingLeft: '50px',
+            paddingY: '15px',
+            '&:hover': {
+              backgroundColor: activeView !== 'libros' ? '#72797f' : 'normal',
+              color: activeView !== 'libros' ? 'white' : '#8988AA',
+            },
+          }}
+          onClick={() => handleClick('libros')}
+        >
+          <IconBook  />
+          <Typography
+            variant='p'
+            sx={{
+              fontSize: {xs: '16px', xl: '20px'},
+              fontWeight: 'bold',
+            }}
+          >
+            libros
+          </Typography>
+        </Box>
       </>}	
 				<Box
 					sx={{
