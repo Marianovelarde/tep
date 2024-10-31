@@ -8,6 +8,7 @@ import { useGetBooksQuery, usePostBooksMutation, usePatchBooksMutation, useDelet
 const CreateBook = () => {
 	const [title, setBookTitle] = useState('');
 	const [description, setBookDescription] = useState('');
+	const [filterValue, setFilterValue] = useState('')
 
 	const [open, setOpen] = useState(false);
 	const [selectedBookId, setSelectedBookId] = useState(null);
@@ -150,15 +151,38 @@ const CreateBook = () => {
 		}
 	}, [books]);
 
+	const filteredBooks = (Array.isArray(books) ? books : []).filter(
+		(book) => {
+			const matchesFilterValue = Object.keys(book).some(
+				(key) =>
+					typeof book[key] === 'string' &&
+					book[key].toLowerCase().includes(filterValue.toLowerCase()),
+			)
+
+			return matchesFilterValue
+		},
+	)
+
 	return (
 		<Box>
 			<Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin:2 }}>
-				<Typography sx={{ fontWeight: 'bold', color: '#164773', fontSize: '1.5rem' }}>Listado de libros</Typography>
-				<Button onClick={() => handleOpen()}>Crear nuevo libro</Button>
+				<Typography sx={{ fontWeight: 'bold', color: 'gray', fontSize: '1.5rem' }}>Listado de libros</Typography>
+				<TextField
+							fullWidth
+							type='text'
+							placeholder='Buscar'
+							value={filterValue}
+							onChange={(e) => setFilterValue(e.target.value)}
+							sx={{ maxWidth: '300px', height: '50px', paddingRight: 6 }}
+						/>
+				<Button onClick={() => handleOpen()}>Agregar libro</Button>
 			</Box>
-			{(books?.length === 0) ? (
-				<Typography>No hay libros</Typography>
+			{(filteredBooks?.length === 0) ? (
+				<Typography align='center' sx={{ fontWeight: 'bold', color: '#164773', fontSize: '1.5rem', my: '2rem' }}>No hay libros registrados</Typography>
 			) : (
+				
+					
+				
 				<TableContainer
 				sx={{
 					width: { xs: '100%', md: '100%' },
@@ -189,8 +213,8 @@ const CreateBook = () => {
 						</TableRow>
 					</TableHead>
 					<TableBody>
-						{books?.length >= 0 ? (
-							books.map((book) => (
+						{filteredBooks?.length >= 0 ? (
+							filteredBooks.map((book) => (
 								<TableRow
 									key={book._id}
 									sx={{
