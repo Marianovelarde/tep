@@ -10,15 +10,6 @@ import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormP
 import { useState } from 'react'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 import useInput from '../../../useInput'
-/* import img1 from '@/assets/modalMedia/A1/unit-7/page-3/image1.svg'
-import img2 from '@/assets/modalMedia/A1/unit-7/page-3/image2.svg'
-import img3 from '@/assets/modalMedia/A1/unit-7/page-3/image3.svg'
-import img4 from '@/assets/modalMedia/A1/unit-7/page-3/image4.svg'
-import img5 from '@/assets/modalMedia/A1/unit-7/page-3/image5.svg'
-import img6 from '@/assets/modalMedia/A1/unit-7/page-3/image6.svg'
-import img7 from '@/assets/modalMedia/A1/unit-7/page-3/image7.svg'
-import img8 from '@/assets/modalMedia/A1/unit-7/page-3/image8.svg'
-import img9 from '@/assets/modalMedia/A1/unit-7/page-3/image9.svg' */
 import img1 from '@/assets/modalMedia/A1/unit-7/page-3/image1.webp'
 import img2 from '@/assets/modalMedia/A1/unit-7/page-3/image2.webp'
 import img3 from '@/assets/modalMedia/A1/unit-7/page-3/image3.webp'
@@ -112,7 +103,6 @@ export function Content() {
 								<img
 									src={image}
 									alt={`Exercise ${index + 1}`}
-									/* style={{ width: '80%', height: '5rem', marginBottom: '1rem' }} */
 									style={{ width: '70%', height: 'auto', marginBottom: '1rem' }}
 								/>
 
@@ -124,7 +114,7 @@ export function Content() {
 									displayEmpty
 									small
 									variant='outlined'
-									sx={{ marginBottom: '1rem', width: '100%', /*  '& .MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary  css-h3oqa4-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root': {minWidth: '170px'} */ }}
+									sx={{ marginBottom: '1rem', width: '100%' }}
 									style={{minWidth: 170} }
 								>
 									<MenuItem 
