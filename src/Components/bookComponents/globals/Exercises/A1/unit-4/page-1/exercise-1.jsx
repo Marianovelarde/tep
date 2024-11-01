@@ -7,7 +7,7 @@ import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 
 const formId = 'a1-u5-p2-e1'
 const exerciseNum = 1
-const exerciseTitle = '1.- Vocabul ary: Action verbs'
+const exerciseTitle = '1.- Vocabulary: Action verbs'
 
 
 export default function BasicModal({ exercise }) {
@@ -42,7 +42,7 @@ export function Content() {
 		8: '',
 		9: '',
 		10: '',
-		//       misma estructura para más ejercicio, solo cambiar número
+		
 	}) 
 
 	return (

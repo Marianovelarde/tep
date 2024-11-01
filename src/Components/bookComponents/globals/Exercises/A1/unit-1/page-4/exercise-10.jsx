@@ -1,114 +1,91 @@
 import Box from '@mui/material/Box'
-import Modal from '@mui/material/Modal'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 import * as React from 'react'
-import QuizIcon from '@mui/icons-material/Quiz'
-import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
-import track from '../../../../../../../assets/modalMedia/A1/unit-1/exercise10/track.mp3'
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
-import { useState } from 'react'
-const style = {
-	position: 'absolute',
-	top: '50%',
-	left: '50%',
-	transform: 'translate(-50%, -50%)',
-	width: 400,
-	height: 400,
-	bgcolor: '#164773',
-	boxShadow: 24,
-	padding: '20px',
-}
+import { TextField, Typography, useMediaQuery} from '@mui/material'
+import audio from '../../../../../../../assets/modalMedia/A1/unit-1/exercise10/track.mp3'
+import AudioPlayer from '@/Components/bookComponents/globals/AudioPlayer'
+import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
+import ModalStyle from '../../../ModalStyle'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+import useInput from '../../../useInput'
+const formId = 'a1-u1-p4-e10'
+const exerciseNum = 10
+const exerciseTitle = '10.- Listening exercise: Indentify nationalities'
+
+
 
 export default function BasicModal({ exercise }) {
-	// ESTO ES UN EJEMPLO
 	const [open, setOpen] = React.useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
 	return (
-		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
-				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'10.- Listening Exercise: Identify Nationalities'} />
-			</Modal>
-		</>
+		<ModalContainer
+			open={open}
+			handleClick={handleClick}
+			handleClose={handleClose}
+			exercise={exercise}
+			exerciseTitle={exerciseTitle}
+			Content={Content}
+			formId={formId}
+			exerciseNum={exerciseNum}
+			sx={{ overflow: 'hidden' }}
+		/>
 	)
 }
 
 export function Content() {
-
-	const actualAnswer={
-		1:null,
-		2:null,
-		3:null,
-		4:null
+	const questions = {
+		1: "Nacionality:..",
+		2: "Nacionality:..",
+		3: "Nacionality:..",
+		4: "Nacionality:..",
 	}
-
-	const changeAnswer = (index, ans) => {
-		if (ans.length == 0) {
-			actualAnswer[index] = null
-		} else {
-			actualAnswer[index] = ans
-		}						
+	const answerList={
+		1:'',
+		2:'',
+		3:'',
+		4:''
 	}
+	const [answer, setAnswer] = useInput({answerList})
+	
+	const isMobile = useMediaQuery((theme) => theme.breakpoints.down('sm'))
+	
 	return (
-		<Box sx={{ display: 'flex', flexDirection: 'column', gap: '2rem', paddingTop: '1rem', paddingBottom: '2rem' }}>
-			<Typography sx={{ fontSize: '16px', fontWeight: 400, paddingLeft: '2rem', width: '100%' }}>
+		<Box sx={{ display: 'flex', flexDirection: 'column', gap: '2rem'}}>
+			<Typography sx={{ fontSize: '16px', fontWeight: 400, width: '100%' }}>
 				Listen to audio clips of people introducing themselves. Write down their nationalities.
 			</Typography>
-			
+			<FormPostToDB 
+			sx={{paddingx:'unset'}}
+			formId={formId}
+			objectAnswers={answer}
+			exerciseNum={exerciseNum}
+			isScrollYNeeded={true}>
+				
 			<Box sx={{display:'flex',flexDirection:'column',gap:'5rem'}}>
+					<AudioPlayer archive={audio} />
 				<Box sx={{display:'flex',gap:'8rem'}}>
-					<Box sx={{display:'flex',flexDirection:'column',gap:'3rem',width:'19.25rem'}}>
-						<audio controls style={{width:'100%',height:'3.25rem'}} src=""></audio>
-						<Box sx={{display:'flex',justifyContent:'space-between',alignItems:'end'}}>
-							<Typography sx={{fontWeight:700,fontSize:'15px',height:'1.125rem'}}>
-								1. Nationality:
-							</Typography>
-							<input type="text" style={{width:'10.625rem',border:0,borderBottom:'1px solid #000000',outline:'none'}} />
+					<Box sx={{display:'flex',flexDirection:'row',flexWrap:'wrap',gap:'3rem',width:'100%'}}>
+					{Object.keys(questions).map((key) => (
+						<Box key={key} sx={{display:'flex',flexDirection:'row',flexWrap:'wrap',marginBottom:isMobile? '0.2rem' :'1rem'}}>
+							<ParagraphModal key={key}>
+							<span style={ModalStyle.textBold}>{key}. </span>
+							{questions[key].split('.')[0]}
+
+							<TextField
+								id={`standard-basic-${key}`}
+								variant='standard'
+								size='small'
+								sx={{ margin: '0 .5rem' }}
+								onChange={(event) => setAnswer(key, event.target.value)}
+							/>
+						</ParagraphModal>
+							</Box>
+					))}
 						</Box>
-					</Box>
-					<Box sx={{display:'flex',flexDirection:'column',gap:'3rem',width:'19.25rem'}}>
-						<audio controls style={{width:'100%',height:'3.25rem'}} src=""></audio>
-						<Box sx={{display:'flex',justifyContent:'space-between',alignItems:'end'}}>
-							<Typography sx={{fontWeight:700,fontSize:'15px',height:'1.125rem'}}>
-								2. Nationality:
-							</Typography>
-							<input type="text" style={{width:'10.625rem',border:0,borderBottom:'1px solid #000000',outline:'none'}} />
-						</Box>
-					</Box>
-				</Box>
-				<Box sx={{display:'flex',gap:'8rem'}}>
-					<Box sx={{display:'flex',flexDirection:'column',gap:'3rem',width:'19.25rem'}}>
-						<audio controls style={{width:'100%',height:'3.25rem'}} src=""></audio>
-						<Box sx={{display:'flex',justifyContent:'space-between',alignItems:'end'}}>
-							<Typography sx={{fontWeight:700,fontSize:'15px',height:'1.125rem'}}>
-								3. Nationality:
-							</Typography>
-							<input type="text" style={{width:'10.625rem',border:0,borderBottom:'1px solid #000000',outline:'none'}} />
-						</Box>
-					</Box>
-					<Box sx={{display:'flex',flexDirection:'column',gap:'3rem',width:'19.25rem'}}>
-						<audio controls style={{width:'100%',height:'3.25rem'}} src=""></audio>
-						<Box sx={{display:'flex',justifyContent:'space-between',alignItems:'end'}}>
-							<Typography sx={{fontWeight:700,fontSize:'15px',height:'1.125rem'}}>
-								4. Nationality:
-							</Typography>
-							<input type="text" style={{width:'10.625rem',border:0,borderBottom:'1px solid #000000',outline:'none'}} />
-						</Box>
-					</Box>
 				</Box>
 			</Box>
-
-
+			</FormPostToDB>
 		</Box>
 	)
 }

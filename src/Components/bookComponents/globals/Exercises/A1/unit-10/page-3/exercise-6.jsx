@@ -1,10 +1,5 @@
 import Box from '@mui/material/Box'
-import Modal from '@mui/material/Modal'
-import * as React from 'react'
-import QuizIcon from '@mui/icons-material/Quiz'
-import { MenuItem, ListItemIcon, ListItemText, Typography, TextField } from '@mui/material'
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
-import { useState } from 'react'
+import { Typography, Select, MenuItem, styled } from '@mui/material'
 import bedroomImg from '@/assets/modalMedia/A1/unit-10/exercise6-unit-10-1.png'
 import livingRoomImg from '@/assets/modalMedia/A1/unit-10/exercise6-unit-10-2.png'
 import bathroomImg from '@/assets/modalMedia/A1/unit-10/exercise6-unit-10-3.png'
@@ -12,91 +7,184 @@ import kitchenImg from '@/assets/modalMedia/A1/unit-10/exercise6-unit-10-4.png'
 
 import AudioPlayer from '@/Components/bookComponents/globals/AudioPlayer'
 import audio from '@/assets/modalMedia/A1/unit-10/Unit_10_track_22.mp3'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import { useState } from 'react'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
 
-const style = {
-    position: 'absolute',
-    top: '50%',
-    left: '50%',
-    transform: 'translate(-50%, -50%)',
-    width: '90vw',
-    maxWidth: '700px',
-    height: 'auto',
-    bgcolor: '#fff',
-    boxShadow: 24,
-    padding: '20px',
-    borderRadius: '10px',
-}
+const formId = 'a1-u10-p3-e6'
+const exerciseNum = 6
+const exerciseTitle = '7.- Match the descriptions with the correct picture'
 
 export default function BasicModal({ exercise }) {
-    const [open, setOpen] = React.useState(false)
+    const [open, setOpen] = useState(false)
     const handleClose = () => setOpen(false)
     const handleClick = () => setOpen(true)
     return (
-        <>
-            <MenuItem onClick={handleClick}>
-                <ListItemIcon>
-                    <QuizIcon fontSize='small' />
-                </ListItemIcon>
-                <ListItemText>{exercise.title}</ListItemText>
-            </MenuItem>
-            <Modal
-                open={open}
-                onClose={handleClose}
-                aria-labelledby='modal-modal-title'
-                aria-describedby='modal-modal-description'
-            >
-                <ModalExercises close={handleClose} Content={Content} exerciseTitle={'CONVERSATION'} />
-            </Modal>
-        </>
+      <ModalContainer
+        open={open}
+        handleClick={handleClick}
+        handleClose={handleClose}
+        exercise={exercise}
+        exerciseTitle={exerciseTitle}
+        Content={Content}
+        formId={formId}
+        exerciseNum={exerciseNum}
+      />
     )
 }
 
 export function Content() {
-    return (
-        <Box
+
+  const [answers, setAnswers] = useState({
+    1: '',
+    2: '',
+    3: '',
+    4: '',
+	})
+
+  const changeAnswer = (index, ans) => {
+    setAnswers(prevAnswer => ({
+			...prevAnswer,
+			[index]: ans
+		}));
+	}
+  return (
+    <FormPostToDB
+      formId={formId}
+      objectAnswers={answers}
+      exerciseNum={exerciseNum}
+    >
+      <Box
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '2rem',
+            // paddingTop: '1rem',
+            paddingBottom: '2rem',
+            alignItems: 'center',
+            width: '100%',
+            maxWidth: {xs: 'unset', md:'90vw'},
+            maxHeight: '60vh',
+            overflowY: 'auto',
+          }}
+      >
+        <Typography
             sx={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '1rem',
-                alignItems: 'center',
+                fontSize: '16px',
+                fontWeight: '400',
+                textAlign: 'left',
+                width: '90%',
+                marginTop:'2rem'
             }}
         >
-            <Typography
-                sx={{
-                    fontSize: '16px',
-                    fontWeight: '400',
-                    textAlign: 'left',
-                    width: '90%',
-                    marginTop:'2rem'
-                }}
-            >
-                Match the descriptions with the correct picture
-            </Typography>
+            Match the descriptions with the correct picture
+        </Typography>
+        <Box
+          sx={{ justifyContent: 'center', alignItems: 'center', width: '90%' }}
+        >
+          <Box sx={{ width: '100%', textAlign: 'center', marginBottom: '1rem' }}>
+              <AudioPlayer archive={audio} />
+          </Box>
 
-            <Box sx={{ width: '75%', textAlign: 'center', marginBottom: '1rem' }}>
-                <AudioPlayer archive={audio} />
-            </Box>
+          <Box sx={{ 
+            display: 'flex', 
+            justifyContent: 'space-around', 
+            width: '100%',
+            gap: '2rem',
+            flexWrap: {xs: 'wrap', md:'nowrap'},
+          }}>
+            <Box sx={{ 
+              maxWidth: {xs: '200px', md: '150px'},
+            }}>
+              <StyledImg src={bedroomImg} alt="Answer 1 Image" />
+              <Select
+                labelId="answer1"
+                id="answer1"
+                value={answers[1]}
+                onChange={(event) => {changeAnswer(1, event.target.value)}}
+                sx={{ width: '100%', minWidth: 'unset'}}
+              >
+                <MenuItem value={'1. Kitchen'}>1. Kitchen</MenuItem>
+                <MenuItem value={'2. Bedroom'}>2. Bedroom</MenuItem>
+                <MenuItem value={'3. Living Room'}>3. Living Room</MenuItem>
+                <MenuItem value={'4. Bathroom'}>4. Bathroom</MenuItem>
+              </Select>
+            </Box>  
 
-            <Box sx={{ display: 'flex', justifyContent: 'space-around', width: '75%' }}>
-                <img src={bedroomImg} alt="Bedroom" style={{ width: '150px' }} />
-                <img src={livingRoomImg} alt="Living Room" style={{ width: '150px' }} />
-                <img src={bathroomImg} alt="Bathroom" style={{ width: '150px' }} />
-                <img src={kitchenImg} alt="Kitchen" style={{ width: '150px' }} />
-            </Box>
+            <Box sx={{ 
+              maxWidth: {xs: '200px', md: '150px'},
+            }}>
+              <StyledImg src={livingRoomImg} alt="Answer 2 Image" />
+              <Select
+                labelId="answer2"
+                id="answer2"
+                value={answers[2]}
+                onChange={(event) => {changeAnswer(2, event.target.value)}}
+                sx={{ width: '100%', minWidth: 'unset'}}
+              >
+                <MenuItem value={'1. Kitchen'}>1. Kitchen</MenuItem>
+                <MenuItem value={'2. Bedroom'}>2. Bedroom</MenuItem>
+                <MenuItem value={'3. Living Room'}>3. Living Room</MenuItem>
+                <MenuItem value={'4. Bathroom'}>4. Bathroom</MenuItem>
+              </Select>
+            </Box>  
 
-            <Box sx={{ display: 'flex', justifyContent: 'space-around', width: '75%' }}>
-                <TextField variant="outlined" size="small" sx={{ width: '100px' }} />
-                <TextField variant="outlined" size="small" sx={{ width: '100px' }} />
-                <TextField variant="outlined" size="small" sx={{ width: '100px' }} />
-                <TextField variant="outlined" size="small" sx={{ width: '100px' }} />
-            </Box>
+            <Box sx={{ 
+              maxWidth: {xs: '200px', md: '150px'},
+            }}>
+              <StyledImg src={bathroomImg} alt="Answer 3 Image" />
+              <Select
+                labelId="answer3"
+                id="answer3"
+                value={answers[3]}
+                onChange={(event) => {changeAnswer(3, event.target.value)}}
+                sx={{ width: '100%', minWidth: 'unset'}}
+              >
+                <MenuItem value={'1. Kitchen'}>1. Kitchen</MenuItem>
+                <MenuItem value={'2. Bedroom'}>2. Bedroom</MenuItem>
+                <MenuItem value={'3. Living Room'}>3. Living Room</MenuItem>
+                <MenuItem value={'4. Bathroom'}>4. Bathroom</MenuItem>
+              </Select>
+            </Box>  
 
-            <Box sx={{ display: 'flex', justifyContent: 'space-around', width: '75%', marginTop:'3rem', marginBottom:'6rem'}}>
-                <Typography variant="body1">1. Kitchen</Typography>
-                <Typography variant="body1">2. Bedroom</Typography>
-                <Typography variant="body1">3. Living Room</Typography>
-                <Typography variant="body1">4. Bathroom</Typography>
-            </Box>
+            {/* <Box sx={{ width: '150px' }}> */}
+            <Box sx={{ 
+              maxWidth: {xs: '200px', md: '150px'},
+            }}>
+              <StyledImg src={kitchenImg} alt="Answer 4 Image" />
+              <Select
+                labelId="answer4"
+                id="answer4"
+                value={answers[4]}
+                onChange={(event) => {changeAnswer(4, event.target.value)}}
+                sx={{ width: '100%', minWidth: 'unset'}}
+              >
+                <MenuItem value={'1. Kitchen'}>1. Kitchen</MenuItem>
+                <MenuItem value={'2. Bedroom'}>2. Bedroom</MenuItem>
+                <MenuItem value={'3. Living Room'}>3. Living Room</MenuItem>
+                <MenuItem value={'4. Bathroom'}>4. Bathroom</MenuItem>
+              </Select>
+            </Box>  
+          </Box>
+
+          {/* <Box sx={{ display: 'flex', justifyContent: 'space-around', width: '75%' }}>
+              <TextField variant="outlined" size="small" sx={{ width: '100px' }} />
+              <TextField variant="outlined" size="small" sx={{ width: '100px' }} />
+              <TextField variant="outlined" size="small" sx={{ width: '100px' }} />
+              <TextField variant="outlined" size="small" sx={{ width: '100px' }} />
+          </Box> */}
         </Box>
-    )
+        <Box sx={{ display: 'flex', justifyContent: 'center', width: '75%', gap: '2rem'}}>
+            <Typography variant="body1">1. Kitchen</Typography>
+            <Typography variant="body1">2. Bedroom</Typography>
+            <Typography variant="body1">3. Living Room</Typography>
+            <Typography variant="body1">4. Bathroom</Typography>
+        </Box>
+      </Box>
+    </FormPostToDB>
+  )
 }
+
+const StyledImg = styled('img')(({ theme }) => ({
+    width: '100%',
+}))

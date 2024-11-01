@@ -1,54 +1,37 @@
-import { useEffect, useState } from 'react'
-
-//Material Ui
-import MenuItem from '@mui/material/MenuItem'
-import ListItemIcon from '@mui/material/ListItemIcon'
-import ListItemText from '@mui/material/ListItemText'
-import Modal from '@mui/material/Modal'
+import { useState } from 'react'
 import Stack from '@mui/material/Stack'
 import Box from '@mui/material/Box'
 import Grid from '@mui/material/Grid'
-
-//Material Icon
-import QuizIcon from '@mui/icons-material/Quiz'
-
-//Component
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import AudioPlayer from '@/Components/bookComponents/globals/AudioPlayer'
-
-//Media
 import track19 from '@/assets/modalMedia/A1/unit-9/audio/Unit_9_Track_19.mp3'
 import img1 from '@/assets/modalMedia/A1/unit-9/page-3/image1.png'
 import img2 from '@/assets/modalMedia/A1/unit-9/page-3/image2.png'
 import img3 from '@/assets/modalMedia/A1/unit-9/page-3/image3.png'
 import img4 from '@/assets/modalMedia/A1/unit-9/page-3/image4.png'
 
+
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+
+const formId = 'a1-u9-p3-e6'
+const exerciseNum = 6
+const exerciseTitle = '6.- Speak up!'
+
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
 	return (
-		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
-				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises
-					close={handleClose}
-					Content={Content}
-					exerciseTitle={'6.- SPEAK UP!'}
-				/>
-			</Modal>
-		</>
+		<ModalContainer
+		open={open}
+		handleClick={handleClick}
+		handleClose={handleClose}
+		exercise={exercise}
+		exerciseTitle={exerciseTitle}
+		Content={Content}
+		formId={formId}
+		exerciseNum={exerciseNum}
+	/>
 	)
 }
 
@@ -61,13 +44,6 @@ export function Content() {
 		5: 'What do you wear when you go to a place like this?',
 	}
 
-	const [answers] = useState({
-		1: '',
-		2: '',
-		3: '',
-		4: '',
-		5: '',
-	})
 
 	const itemData = [
 		{
@@ -87,17 +63,6 @@ export function Content() {
 			title: 'img',
 		},
 	]
-
-	// const changeAnswers = (questionNumber, value) => {
-	// 	setAnswers((prevAnswers) => ({
-	// 		...prevAnswers,
-	// 		[questionNumber]: value,
-	// 	}))
-	// }
-
-	useEffect(() => {
-		console.log(answers)
-	}, [answers])
 
 	return (
 		<Stack
@@ -131,7 +96,7 @@ export function Content() {
 					gap: '1.5rem',
 				}}
 			>
-				<AudioPlayer archive={track19} width='35.75rem' />
+				<AudioPlayer archive={track19} width='80%' align='center' />
 			</Box>
 
 			<Grid container gap={2}>
@@ -155,7 +120,7 @@ export function Content() {
 				sx={{
 					marginTop: '0rem',
 					gap: '0rem',
-					width: '617px',
+					width: 'auto',
 					mx: 'auto',
 				}}
 			>

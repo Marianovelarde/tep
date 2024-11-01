@@ -1,97 +1,82 @@
-import Box from '@mui/material/Box'
-import Modal from '@mui/material/Modal'
-import * as React from 'react'
-import QuizIcon from '@mui/icons-material/Quiz'
-import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
-
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
+import { Stack, TextField } from '@mui/material'
 import { useState } from 'react'
-const style = {
-	position: 'absolute',
-	top: '50%',
-	left: '50%',
-	transform: 'translate(-50%, -50%)',
-	width: 400,
-	height: 400,
-	bgcolor: '#164773',
-	boxShadow: 24,
-	padding: '20px',
-}
+import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
+import useInput from '../../../useInput'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+
+const formId = 'a1-u2-p2-e4'
+const exerciseNum = '4'
+const exerciseTitle = '4.- Replace the Nouns with the Correct Personal Pronouns'
 
 export default function BasicModal({ exercise }) {
-	// ESTO ES UN EJEMPLO
-	const [open, setOpen] = React.useState(false)
+	const [open, setOpen] = useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
 	return (
-		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
-				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'4.- Replace the Nouns with the Correct Personal Pronouns:'} />
-			</Modal>
-		</>
+		<ModalContainer
+			open={open}
+			handleClick={handleClick}
+			handleClose={handleClose}
+			exercise={exercise}
+			exerciseTitle={exerciseTitle}
+			Content={Content}
+			formId={formId}
+			exerciseNum={exerciseNum}
+		/>
 	)
 }
 
 export function Content() {
+	const questions = {
+		1: '(John)-is from Canada.',
+		2: '(Mary and John)-are at the park.',
+		3: '(Lisa)-has a book.',
+		4: '(The dog)-is big.',
+		5: '(My parents)-are nice.',
+		6: '(Tom and I)-are friends.',
+	}
 
-	const actualAnswer = {
-		1: null,
-		2: null,
-		3: null,
-		4: null,
-		5: null,
-		6: null,
+	const answersList = {
+		1: '',
+		2: '',
+		3: '',
+		4: '',
+		5: '',
+		6: '',
 	}
-	const changeAnswer = (index, ans) => {
-		if (ans.length == 0) {
-			actualAnswer[index] = null
-		} else {
-			actualAnswer[index] = ans
-		}		
-	}
+	// No coinciden con la bd, hay que modificar la logica //
+	const [answers, changeAnswers] = useInput({ answersList })
+
 	return (
-		<Box sx={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', paddingLeft: '3rem',paddingY:'2rem' }}>
-			<Box sx={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-				<Typography sx={{fontWeight: 700, lineHeight: '1rem' }}>1. (John)</Typography>
-				<input maxLength='12' onChange={e=>changeAnswer(1,e.target.value)} type="text" style={{ border: 0, borderBottom: '1px solid black',outline:'none',textAlign:'center',fontSize:'1rem',fontWeight:400,fontFamily:'Montserrat' }} />
-				<Typography sx={{  fontWeight: 400, lineHeight: '1rem' }}>is from Canada</Typography>
-			</Box>
-			<Box sx={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-				<Typography sx={{  lineHeight: '1rem' }}><b>2.</b> I see <b>(Mary and John)</b></Typography>
-				<input maxLength='12' onChange={e=>changeAnswer(2,e.target.value)} type="text" style={{ border: 0, borderBottom: '1px solid black',outline:'none',textAlign:'center',fontSize:'1rem',fontWeight:400,fontFamily:'Montserrat' }} />
-				<Typography sx={{  fontWeight: 400, lineHeight: '1rem' }}>at the park</Typography>
-			</Box>
-			<Box sx={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-				<Typography sx={{  fontWeight: 700, lineHeight: '1rem' }}>3. (Lisa)</Typography>
-				<input maxLength='12' onChange={e=>changeAnswer(3,e.target.value)} type="text" style={{ border: 0, borderBottom: '1px solid black',outline:'none',textAlign:'center',fontSize:'1rem',fontWeight:400,fontFamily:'Montserrat' }} />
-				<Typography sx={{  fontWeight: 400, lineHeight: '1rem' }}>has a book</Typography>
-			</Box>
-			<Box sx={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-				<Typography sx={{  fontWeight: 700, lineHeight: '1rem' }}>4. (The Dog)</Typography>
-				<input maxLength='12' onChange={e=>changeAnswer(4,e.target.value)} type="text" style={{ border: 0, borderBottom: '1px solid black',outline:'none',textAlign:'center',fontSize:'1rem',fontWeight:400,fontFamily:'Montserrat' }} />
-				<Typography sx={{  fontWeight: 400, lineHeight: '1rem' }}>is big</Typography>
-			</Box>
-			<Box sx={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-				<Typography sx={{  fontWeight: 700, lineHeight: '1rem' }}>5. (My parents)</Typography>
-				<input maxLength='12' onChange={e=>changeAnswer(5,e.target.value)} type="text" style={{ border: 0, borderBottom: '1px solid black',outline:'none',textAlign:'center',fontSize:'1rem',fontWeight:400,fontFamily:'Montserrat' }} />
-				<Typography sx={{  fontWeight: 400, lineHeight: '1rem' }}>are nice</Typography>
-			</Box>
-			<Box sx={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-				<Typography sx={{  fontWeight: 700, lineHeight: '1rem' }}>6. (Tom and I)</Typography>
-				<input maxLength='12' onChange={e=>changeAnswer(6,e.target.value)} type="text" style={{ border: 0, borderBottom: '1px solid black',outline:'none',textAlign:'center',fontSize:'1rem',fontWeight:400,fontFamily:'Montserrat' }} />
-				<Typography sx={{  fontWeight: 400, lineHeight: '1rem' }}>are friends</Typography>
-			</Box>
-		</Box>
+		<Stack direction='column' sx={{ maxHeight: '55vh' }}>
+			<FormPostToDB
+				formId={formId}
+				objectAnswers={answers}
+				exerciseNum={exerciseNum}
+				isScrollYNeeded={true}
+			>
+				<Stack sx={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+					{Object.keys(questions).map((key) => (
+						<ParagraphModal
+							key={key}
+							sx={{ direction: 'row', flexWrap: 'wrap' }}
+						>
+							<span style={{ marginRight: '.5rem' }}>{key}. </span>
+							<strong>{questions[key].split('-')[0]}</strong>
+
+							<TextField
+								id={`standard-basic-${key}`}
+								variant='standard'
+								size='small'
+								sx={{ margin: '0 .5rem', width: '11rem', alignItems: 'center' }}
+								onChange={(event) => changeAnswers(key, event.target.value)}
+							/>
+							{questions[key].split('-')[1]}
+						</ParagraphModal>
+					))}
+				</Stack>
+			</FormPostToDB>
+		</Stack>
 	)
 }

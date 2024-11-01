@@ -1,90 +1,125 @@
-import Box from '@mui/material/Box'
-import Modal from '@mui/material/Modal'
-import * as React from 'react'
-import QuizIcon from '@mui/icons-material/Quiz'
-import { MenuItem, ListItemIcon, ListItemText, Typography, Button, TextField } from '@mui/material'
-// import img1 from '../../../../../../../assets/modalImages/unit1_exercise2_1.png'
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
-import { useState } from 'react'
 import SpeakUp from '@/assets/modalMedia/A1/unit-7/page-2/VocabularyFocus.svg'
-import ItemList from '@/Components/bookComponents/a2/ui/IndexComponents/ListIndex/ItemList'
+import { useState } from 'react'
+import { Grid, TextField, useMediaQuery, Stack } from '@mui/material'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import { ModalStyle } from '../../../ModalStyle'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
+import useInput from '../../../useInput'
 
-
-const style = {
-	position: 'absolute',
-	top: '50%',
-	left: '50%',
-	transform: 'translate(-50%, -50%)',
-	width: 100,
-	height: 100,
-	bgcolor: '#164773',
-	boxShadow: 24,
-	padding: '20px',
-}
+const formId = 'a1-u7-p2-e5'
+const exerciseNum = 5
+const exerciseTitle = '5.- Vocabulary focus'
 
 export default function BasicModal({ exercise }) {
-	// ESTO ES UN EJEMPLO
-	const [open, setOpen] = React.useState(false)
+	const [open, setOpen] = useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
+
 	return (
-		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
-				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'5. Vocabulary Focus:'} />
-			</Modal>
-		</>
+		<ModalContainer
+			open={open}
+			handleClick={handleClick}
+			handleClose={handleClose}
+			exercise={exercise}
+			exerciseTitle={exerciseTitle}
+			Content={Content}
+			formId={formId}
+			exerciseNum={exerciseNum}
+		/>
 	)
 }
 
-export function Content() {
+const Content = () => {
+	const questions = {
+		1: 'What do you see in the picture?',
+		2: 'Where are the people?',
+		3: 'What are the people wearing?',
+		4: 'What are the people doing?',
+	}
 
-	const [answers, setAnswers] = useState({
-		'1': '',
-		'2': '',
-		'3': '',
-		'4': '',
-	});
+	const answersList = {
+		1: '',
+		2: '',
+		3: '',
+		4: '',
+	}
 
-	const handleChange = (e) => {
-		setAnswers({
-			...answers,
-			[e.target.name]: e.target.value,
-		});
-	};
+	const [answers, changeAnswers] = useInput({ answersList })
+
+	const isSmallScreen = useMediaQuery((theme) => theme.breakpoints.down('sm'))
+
 	return (
-		<Box sx={{ display: 'flex', flexDirection: 'column', padding: '2rem', gap: '2rem' }}>
-			<Typography sx={{ fontSize: ".75rem", marginBottom: '1.1rem' }}>
+		<Stack overflowY='auto' sx={{ ...ModalStyle.stackContainer }}>
+			<ParagraphModal sx={{ height: 'auto' }}>
 				Work in pairs and tell your partner:
-			</Typography>
-			<Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-				<Box
-					component="img"
-					src={SpeakUp}
-					alt=""
-					sx={{ width: '40%', maxWidth: '383px', maxHeight: '462px' }}
-				/>
-				<Box sx={{ width: '50%', marginLeft: '0rem' }}>
-					<Typography sx={{ fontSize: '.75rem' }}>What do you see in the picture?</Typography>
-					<TextField variant='standard' fullWidth sx={{ marginBottom: '1rem' }} name='1' value={answers['1']} onChange={handleChange} required />
-					<Typography sx={{ fontSize: '.75rem' }} >Where are the people?</Typography>
-					<TextField variant='standard' fullWidth sx={{ marginBottom: '1rem' }}  name='2' value={answers['2']} onChange={handleChange} required />
-					<Typography sx={{ fontSize: '.75rem' }}>What are the people wearing?</Typography>
-					<TextField variant='standard' fullWidth sx={{ marginBottom: '1rem' }}  name='3' value={answers['3']} onChange={handleChange} required />
-					<Typography sx={{ fontSize: '.75rem' }}>What are the people doing?</Typography>
-					<TextField variant='standard' fullWidth sx={{ marginBottom: '1rem' }}  name='4' value={answers['4']} onChange={handleChange} required />
-				</Box>
-			</Box>
-		</Box>
+			</ParagraphModal>
+
+			<FormPostToDB
+				formId={formId}
+				objectAnswers={answers}
+				exerciseNum={exerciseNum}
+			>
+				<Grid
+					container
+					spacing={isSmallScreen ? 2 : 4}
+					sx={{
+						marginTop: '1.5rem',
+						alignItems: 'flex-start',
+					}}
+				>
+					{/* Columna para la imagen */}
+					<Grid
+						item
+						xs={12}
+						sm={5}
+						sx={{ display: 'flex', justifyContent: 'center' }}
+					>
+						<img
+							src={SpeakUp}
+							alt='exercise 5'
+							style={{
+								width: isSmallScreen ? '90%' : '100%',
+								height: isSmallScreen ? '13rem' : '20rem',
+							}}
+						/>
+					</Grid>
+
+					{/* Columna para las preguntas y los TextField */}
+					<Grid item xs={12} sm={7}>
+						<Stack spacing={isSmallScreen ? 1.5 : 2}>
+							{Object.keys(questions).map((key) => (
+								<Stack
+									key={key}
+									direction='column'
+									alignItems='flex-start'
+									justifyContent='flex-start'
+								>
+									<ParagraphModal
+										sx={{
+											fontSize: isSmallScreen ? '0.85rem' : '1rem',
+											marginBottom: isSmallScreen ? '0.25rem' : '0.5rem',
+										}}
+									>
+										<strong>{key}.&nbsp;</strong> {questions[key]}
+									</ParagraphModal>
+									<TextField
+										variant='standard'
+										fullWidth
+										value={answers[key]}
+										onChange={(event) => changeAnswers(key, event.target.value)}
+										sx={{
+											width: '100%',
+											padding: '2px 4px',
+											fontSize: '0.75rem',
+										}}
+									/>
+								</Stack>
+							))}
+						</Stack>
+					</Grid>
+				</Grid>
+			</FormPostToDB>
+		</Stack>
 	)
 }

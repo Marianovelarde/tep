@@ -1,88 +1,124 @@
 import Box from '@mui/material/Box'
-import Modal from '@mui/material/Modal'
 import * as React from 'react'
-import QuizIcon from '@mui/icons-material/Quiz'
-import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import { Stack, TextField, Typography, useMediaQuery } from '@mui/material'
 import img1 from '@/assets/modalMedia/A1/unit-1/exercise9/1.png'
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
+import useInput from '../../../useInput'
+import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+import ModalStyle from '../../../ModalStyle'
 import { useState } from 'react'
-const style = {
-	position: 'absolute',
-	top: '50%',
-	left: '50%',
-	transform: 'translate(-50%, -50%)',
-	width: 400,
-	height: 400,
-	bgcolor: '#164773',
-	boxShadow: 24,
-	padding: '20px',
-}
+
+const formId = 'a1-u1-p4-e9'
+const exerciseNum = 9
+const exerciseTitle = '9.- Reading Activity: Comprehension Questions'
 
 export default function BasicModal({ exercise }) {
-	// ESTO ES UN EJEMPLO
-	const [open, setOpen] = React.useState(false)
+	const [open, setOpen] = useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
 	return (
 		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
+			<ModalContainer
 				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'9.- Reading Activity: Comprehension Questions'} />
-			</Modal>
+				handleClick={handleClick}
+				handleClose={handleClose}
+				exercise={exercise}
+				exerciseTitle={exerciseTitle}
+				Content={Content}
+				formId={formId}
+				exerciseNum={exerciseNum}
+			/>
 		</>
 	)
 }
 
 export function Content() {
+	const questions = {
+		1: "what is the capital of Ecuador?. .",
+		2: "What is a popular Ecuadorian dish mentioned in the paragraph?. .",
+		3: "What is the name of a famous monument in Quito?. .",
+		4: "What do pepole in Ecuador often eat for breakfast?. .",
+	}
 
+	const answersList = {
+		1: '',
+		2: '',
+		3: '',
+		4: '',
+	}
+	const isMobile = useMediaQuery((theme) => theme.breakpoints.down('sm'))
+
+	const [answers, changeAnswers] = useInput({ answersList })
 	return (
-		<Box sx={{ display: 'flex', flexDirection: 'column',alignItems:'center', gap: '2rem',paddingTop:'1rem',paddingBottom:'2rem' }}>
-			<Typography sx={{ fontSize: '16px', fontWeight: 400, paddingLeft: '2rem',width:'100%' }}>
-			Read a paragraph about Ecuador. Answer the questions below
+		
+		<FormPostToDB
+				formId={formId}
+				objectAnswers={answers}
+				exerciseNum={exerciseNum}
+				isScrollYNeeded={true}
+			>
+			<Typography
+				sx={{
+					fontSize: isMobile ? '14px' : '16px',
+					fontWeight: 400,
+					width: '100%',
+				}}
+			>
+				Read a paragraph about Ecuador. Answer the questions below
 			</Typography>
-			<Box sx={{display:'flex',flexDirection:'column',alignItems:'center',gap:'1rem',width:'33.75rem'}}>
-				<img src={img1} alt="" />                  
-				<Typography sx={{textAlign:'justify',fontSize:'15px',fontWeight:400,lineHeight:'1.125rem'}}>
-				Ecuador is a beautiful country in South America. It is known for its rich culture and diverse landscapes. The capital of Ecuador is Quito. Quito is home to the Middle of the World Monument, marking the equator's line. In Ecuador, people often eat empanadas, a type of stuffed pastry, for breakfast. They are also fond of seafood and plantains. A popular Ecuadorian dish is ceviche, a seafood dish marinated in citrus juices.
+			<Box
+				sx={{
+					display: 'flex',
+					flexDirection: 'column',
+					alignItems: isMobile? 'flex-start' : 'center',
+					gap: '1rem',
+					width: isMobile ? '100%' : 'auto',
+				}}
+			>
+				<img 
+					style={{ width: isMobile ? '100%' : 'auto' }} src={img1} alt='' />
+				<Typography
+					sx={{
+						width: isMobile ? '100%' : 'auto',
+						textAlign: 'justify',
+						fontSize: '15px',
+						fontWeight: 400,
+						lineHeight: '1.125rem',
+					}}
+				>
+					Ecuador is a beautiful country in South America. It is known for its
+					rich culture and diverse landscapes. The capital of Ecuador is Quito.
+					Quito is home to the Middle of the World Monument, marking the
+					equator’s line. In Ecuador, people often eat empanadas, a type of
+					stuffed pastry, for breakfast. They are also fond of seafood and
+					plantains. A popular Ecuadorian dish is ceviche, a seafood dish
+					marinated in citrus juices.
 				</Typography>
 			</Box>
-			<Box sx={{display:'flex',flexDirection:'column',gap:'2rem',width:'33.75rem'}}>
-				<Box sx={{display:'flex',justifyContent:'space-between',alignItems:'end'}}>
-					<Typography sx={{fontWeight:400,fontSize:'15px',lineHeight:'1rem',width:'16rem'}}>
-						What is the capital of Ecuador?
-					</Typography>
-					 <input type='text' style={{width:'15.125rem',height:'1.25rem',border:0,borderBottom:'1px solid #000000',outline:'none'}}/>
-				</Box>
-				<Box sx={{display:'flex',justifyContent:'space-between',alignItems:'end'}}>
-					<Typography sx={{fontWeight:400,fontSize:'15px',lineHeight:'1rem',width:'16rem'}}>
-					What is a popular Ecuadorian dish mentioned in the paragraph? 
-					</Typography>
-					 <input type='text' style={{width:'15.125rem',height:'1.25rem',border:0,borderBottom:'1px solid #000000',outline:'none'}}/>
-				</Box>
-				<Box sx={{display:'flex',justifyContent:'space-between',alignItems:'end'}}>
-					<Typography sx={{fontWeight:400,fontSize:'15px',lineHeight:'1rem',width:'16rem'}}>
-					What is the name of a famous monument in Quito? 
-					</Typography>
-					 <input type='text' style={{width:'15.125rem',height:'1.25rem',border:0,borderBottom:'1px solid #000000',outline:'none'}}/>
-				</Box>
-				<Box sx={{display:'flex',justifyContent:'space-between',alignItems:'end'}}>
-					<Typography sx={{fontWeight:400,fontSize:'15px',lineHeight:'1rem',width:'16rem'}}>
-					What do people in Ecuador often eat for breakfast? 
-					</Typography>
-					 <input type='text' style={{width:'15.125rem',height:'1.25rem',border:0,borderBottom:'1px solid #000000',outline:'none'}}/>
-				</Box>
-			</Box>
+			
 
-		</Box>
+				<Stack
+					sx={{
+						marginTop: '1rem',
+						gap: '1rem',
+					}}
+				>
+					{Object.keys(questions).map((key) => (
+						<ParagraphModal key={key}>
+							<span style={ModalStyle.textBold}>{key}. </span>
+							{questions[key].split('.')[0]}
+
+							<TextField
+								id={`standard-basic-${key}`}
+								variant='standard'
+								size='small'
+								sx={{ margin: '0 .2rem'}}
+								onChange={(event) => changeAnswers(key, event.target.value)}
+							/>
+						</ParagraphModal>
+					))}
+				</Stack>
+			</FormPostToDB>
 	)
 }

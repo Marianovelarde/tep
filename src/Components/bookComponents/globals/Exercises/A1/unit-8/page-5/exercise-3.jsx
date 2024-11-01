@@ -1,26 +1,16 @@
 import Box from '@mui/material/Box'
-import Modal from '@mui/material/Modal'
 import * as React from 'react'
-import QuizIcon from '@mui/icons-material/Quiz'
-import { MenuItem, ListItemIcon, ListItemText, Typography, Button, Stack, TextField } from '@mui/material'
+import { Typography,TextField } from '@mui/material'
 // import img1 from '../../../../../../../assets/modalImages/unit1_exercise2_1.png'
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
+
 import { useState } from 'react'
 import ejercicio3 from '@/assets/modalMedia/A1/unit-8/exercise3-unit-8.png'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 
+const formId = 'a1-u8-p5-e3'
+const exerciseNum = 3
+const exerciseTitle ='7.- Complete the sentence with the simple past tense of the verbs in brackets'
 
-
-const style = {
-    position: 'absolute',
-    top: '50%',
-    left: '50%',
-    transform: 'translate(-50%, -50%)',
-    width: 100,
-    height: 100,
-    bgcolor: '#164773',
-    boxShadow: 24,
-    padding: '20px',
-}
 
 export default function BasicModal({ exercise }) {
     // ESTO ES UN EJEMPLO
@@ -28,22 +18,16 @@ export default function BasicModal({ exercise }) {
     const handleClose = () => setOpen(false)
     const handleClick = () => setOpen(true)
     return (
-        <>
-            <MenuItem onClick={handleClick}>
-                <ListItemIcon>
-                    <QuizIcon fontSize='small' />
-                </ListItemIcon>
-                <ListItemText>{exercise.title}</ListItemText>
-            </MenuItem>
-            <Modal
-                open={open}
-                onClose={handleClose}
-                aria-labelledby='modal-modal-title'
-                aria-describedby='modal-modal-description'
-            >
-                <ModalExercises close={handleClose} Content={Content} exerciseTitle={'1.-ACTIVITY: COMPLETE THE SENTENCES WITH THE SIMPLE PAST TENSE OF THE VERBS IN BRACKETS'} />
-            </Modal>
-        </>
+        <ModalContainer
+        open={open}
+        handleClick={handleClick}
+        handleClose={handleClose}
+        exercise={exercise}
+        exerciseTitle={exerciseTitle}
+        Content={Content}
+        formId={formId}
+        exerciseNum={exerciseNum}
+      />
     )
 }
 
@@ -112,7 +96,7 @@ export function Content() {
                             size="small"
                             sx={{ width: '80px', mx: 1, fontWeight: 400 }}
                         />
-                        <b>(enjoy)</b> her grandmother's birthday meal last afternoon and{' '}
+                        <b>(enjoy)</b> her grandmother’s birthday meal last afternoon and{' '}
                         <TextField
                             variant="standard"
                             size="small"

@@ -1,93 +1,95 @@
-import Box from '@mui/material/Box'
-import Modal from '@mui/material/Modal'
-import * as React from 'react'
-import QuizIcon from '@mui/icons-material/Quiz'
-import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
-
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
+import { Box, Stack, TextField } from '@mui/material'
 import { useState } from 'react'
-const style = {
-	position: 'absolute',
-	top: '50%',
-	left: '50%',
-	transform: 'translate(-50%, -50%)',
-	width: 400,
-	height: 400,
-	bgcolor: '#164773',
-	boxShadow: 24,
-	padding: '20px',
-}
+import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
+import useInput from '../../../useInput'
+import { ModalStyle } from '../../../ModalStyle'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+
+const formId = 'a1-u1-p3-e7'
+const exerciseNum = 7
+const exerciseTitle = '7.- Grammar exercise:'
 
 export default function BasicModal({ exercise }) {
-	// ESTO ES UN EJEMPLO
-	const [open, setOpen] = React.useState(false)
+	const [open, setOpen] = useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
 	return (
-		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
-				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'7. Grammar Exercise:'} />
-			</Modal>
-		</>
+		<ModalContainer
+			open={open}
+			handleClick={handleClick}
+			handleClose={handleClose}
+			exercise={exercise}
+			exerciseTitle={exerciseTitle}
+			Content={Content}
+			formId={formId}
+			exerciseNum={exerciseNum}
+			sx={{ overflow: 'hidden' }}
+		/>
 	)
 }
 
 export function Content() {
+	const questions = {
+		1: "I.. From Italy.",
+		2: "He.. From China.",
+		3: "They.. From Germany.",
+		4: "We.. Students at the University.",
+		5: "She.. a teacher.",
+		6: "The books.. on the table.",
+		7: "You.. Mexican.",
+	}
 
-	return (
-		<Box sx={{ display: 'flex', flexDirection: 'column', paddingLeft: '2rem', gap: '2rem', paddingTop: '1rem', paddingBottom: '2rem' }}>
-			<Typography sx={{ fontSize: '1rem', fontWeight: 400 }}>
-				Fill in the Blanks with 'am', 'is', or 'are'
-			</Typography>
-			<ul style={{display:'flex',flexDirection:'column',gap:'1rem',paddingLeft: '1.5rem'}}>
-				<li style={{display:'flex',alignItems:'end',gap:'0.25rem'}}>
-					<Typography sx={{ fontWeight: 400, lineHeight: '1.25rem' }}>I</Typography>
-					<input style={{ border: '0', borderBottom: '1px solid black', outline: 'none', fontSize: '1rem', width: '8rem', textAlign: 'center' }} type="text" />
-					<Typography sx={{ fontWeight: 400, lineHeight: '1.25rem' }}>from Italy.</Typography>
-				</li>
-				<li style={{display:'flex',alignItems:'end',gap:'0.25rem'}}>
-					<Typography sx={{ fontWeight: 400, lineHeight: '1.25rem' }}>He</Typography>
-					<input style={{ border: '0', borderBottom: '1px solid black', outline: 'none', fontSize: '1rem', width: '8rem', textAlign: 'center' }} type="text" />
-					<Typography sx={{ fontWeight: 400, lineHeight: '1.25rem' }}>from China.</Typography>
-				</li>
-				<li style={{display:'flex',alignItems:'end',gap:'0.25rem'}}>
-					<Typography sx={{ fontWeight: 400, lineHeight: '1.25rem' }}>They</Typography>
-					<input style={{ border: '0', borderBottom: '1px solid black', outline: 'none', fontSize: '1rem', width: '8rem', textAlign: 'center' }} type="text" />
-					<Typography sx={{ fontWeight: 400, lineHeight: '1.25rem' }}>from Germany.</Typography>
-				</li>
-				<li style={{display:'flex',alignItems:'end',gap:'0.25rem'}}>
-					<Typography sx={{ fontWeight: 400, lineHeight: '1.25rem' }}>We</Typography>
-					<input style={{ border: '0', borderBottom: '1px solid black', outline: 'none', fontSize: '1rem', width: '8rem', textAlign: 'center' }} type="text" />
-					<Typography sx={{ fontWeight: 400, lineHeight: '1.25rem' }}>students at the university.</Typography>
-				</li>
-				<li style={{display:'flex',alignItems:'end',gap:'0.25rem'}}>
-					<Typography sx={{ fontWeight: 400, lineHeight: '1.25rem' }}>She</Typography>
-					<input style={{ border: '0', borderBottom: '1px solid black', outline: 'none', fontSize: '1rem', width: '8rem', textAlign: 'center' }} type="text" />
-					<Typography sx={{ fontWeight: 400, lineHeight: '1.25rem' }}>a teacher.</Typography>
-				</li>
-				<li style={{display:'flex',alignItems:'end',gap:'0.25rem'}}>
-					<Typography sx={{ fontWeight: 400, lineHeight: '1.25rem' }}>The books</Typography>
-					<input style={{ border: '0', borderBottom: '1px solid black', outline: 'none', fontSize: '1rem', width: '8rem', textAlign: 'center' }} type="text" />
-					<Typography sx={{ fontWeight: 400, lineHeight: '1.25rem' }}>on the table.</Typography>
-				</li>
-				<li style={{display:'flex',alignItems:'end',gap:'0.25rem'}}>
-					<Typography sx={{ fontWeight: 400, lineHeight: '1.25rem' }}>You</Typography>
-					<input style={{ border: '0', borderBottom: '1px solid black', outline: 'none', fontSize: '1rem', width: '8rem', textAlign: 'center' }} type="text" />
-					<Typography sx={{ fontWeight: 400, lineHeight: '1.25rem' }}>Mexican.</Typography>
-				</li>
-			</ul>
-	
-		</Box>
+	const answersList = {
+		1: '',
+		2: '',
+		3: '',
+		4: '',
+		5: '',
+		6: '',
+		7: '',
+	}
+
+	//No coinciden con la Bd
+	const [answers, changeAnswers] = useInput({ answersList })
+
+
+	return (<Stack
+		direction='column'
+		sx={{maxHeight: '55vh' }}
+	>
+		<ParagraphModal>
+			Fill in the blanks with 'am', 'is', or 'are'.
+		</ParagraphModal>
+
+		<FormPostToDB
+			formId={formId}
+			objectAnswers={answers}
+			exerciseNum={exerciseNum}
+			isScrollYNeeded={true}
+		>
+			<Stack>
+					{Object.keys(questions).map((key) => (
+						<ParagraphModal key={key}>
+							<span style={ModalStyle.textBold}>{key}. </span>
+							{questions[key].split('.')[0]}
+
+							<TextField
+								id={`standard-basic-${key}`}
+								variant='standard'
+								size='small'
+								sx={{ margin: '0 .5rem' }}
+								onChange={(event) => changeAnswers(key, event.target.value)}
+							/>
+
+							<span style={ModalStyle.textBold}>
+								{questions[key].split('.')[1]}
+							</span>
+							{questions[key].split('.')[2]}
+						</ParagraphModal>
+					))}
+			</Stack>
+		</FormPostToDB>
+	</Stack>
 	)
 }

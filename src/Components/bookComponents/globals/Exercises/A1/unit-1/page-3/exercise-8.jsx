@@ -1,8 +1,7 @@
 import Box from '@mui/material/Box'
-import Modal from '@mui/material/Modal'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer';
 import * as React from 'react'
-import QuizIcon from '@mui/icons-material/Quiz'
-import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
+import {Typography} from '@mui/material'
 import australia from '@/assets/modalMedia/A1/unit-1/exercise8/1.png'
 import mexico from '@/assets/modalMedia/A1/unit-1/exercise8/2.png'
 import switzerland from '@/assets/modalMedia/A1/unit-1/exercise8/3.png'
@@ -13,62 +12,54 @@ import egypt from '@/assets/modalMedia/A1/unit-1/exercise8/7.png'
 import italy from '@/assets/modalMedia/A1/unit-1/exercise8/8.png'
 import india from '@/assets/modalMedia/A1/unit-1/exercise8/9.png'
 import kenya from '@/assets/modalMedia/A1/unit-1/exercise8/10.png'
-import audio from '@/assets/modalMedia/A1/unit-1/exercise8/audio.mp3'
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
-import { useState } from 'react'
-const style = {
-	position: 'absolute',
-	top: '50%',
-	left: '50%',
-	transform: 'translate(-50%, -50%)',
-	width: 400,
-	height: 400,
-	bgcolor: '#164773',
-	boxShadow: 24,
-	padding: '20px',
-}
+import audio from '@/assets/modalMedia/A1/unit-1/exercise4/exercise4.mp3'
+
+const formId = 'a1-u1-p3-e8'
+const exerciseNum = 8
+const exerciseTitle = '8.- Pronunciation Exercise: Stressed Syllables'
 
 export default function BasicModal({ exercise }) {
-	// ESTO ES UN EJEMPLO
+
 	const [open, setOpen] = React.useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
 	return (
-		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
-				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'8. Pronunciation Exercise: Stressed Syllables'} />
-			</Modal>
-		</>
+		<ModalContainer
+            open={open}
+            handleClick={handleClick}
+            handleClose={handleClose}
+            exercise={exercise}
+            exerciseTitle={exerciseTitle}
+            Content={Content}
+            formId={formId}
+            exerciseNum={exerciseNum}
+            sx={{ overflow: 'hidden' }}
+        />
 	)
 }
 
 export function Content() {
 
-	let url = 'https://drive.google.com/uc?export=download&id=1qXRrig7oSlRsWDaIo7gQHCsLgNWgYeVY'
 	return (
-		<Box sx={{ display: 'flex', flexDirection: 'column',alignItems:'center', paddingLeft: '2rem', gap: '3rem', paddingTop: '1rem', paddingBottom: '2rem' }}>
+		<Box sx={{ paddingLeft: '2rem', gap: '3rem', paddingY: '2rem', overflowY: 'auto', maxHeight: '60vh' }}>
 			<Typography sx={{ fontSize: '1rem', fontWeight: 400, lineHeight: '1.25rem' }}>
 				Listen carefully and repeat the names of these countries. Pay close attention to the stressed syllables, which are marked in bold.
 			</Typography>
-			<audio style={{width:'35.75rem'}} controls>
-				<source src={audio} type="audio/mp3" />
-				Tu navegador no soporta la reproducción de audio.
-			</audio>
 
+			
+			{/*El cliente aun no nos ha especificado si este modal contendra un audio,
+			 por lo tanto es solo por si debe ser usado en un futuro*/}
+			<audio	
+				style={{ width: '100%', marginTop: '.5rem', marginBottom: '.5rem' }}	
+				
+					controls
+					controlsList='nodownload'
+					src={audio}
+				></audio> 
+			
 			<Box sx={{ display: 'flex',flexWrap:'wrap',columnGap:'1rem',rowGap:'2rem',justifyContent:'center' }}>
 
-				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'end', gap: '0.25rem' }}>
+				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.25rem' }}>
 					<img style={{ width: '4.375rem', height: '4.25rem',marginRight:'1rem' }} src={australia} alt="" />
 					<Box sx={{ width: '7rem', height: '2.5rem', borderRadius: '1.25rem', border: '1px solid #000000', paddingLeft: '0.75rem', display: 'flex', alignItems: 'center' }}>
 						<Typography sx={{ fontSize: '0.875rem', fontWeight: 400, lineHeight: '1rem' }}>
@@ -76,7 +67,7 @@ export function Content() {
 						</Typography>
 					</Box>
 				</Box>
-				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'end', gap: '0.25rem' }}>
+				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.25rem' }}>
 					<img style={{ width: '4.375rem', height: '4.25rem',marginRight:'1rem' }} src={mexico} alt="" />
 					<Box sx={{ width: '7rem', height: '2.5rem', borderRadius: '1.25rem', border: '1px solid #000000', paddingLeft: '0.75rem', display: 'flex', alignItems: 'center' }}>
 						<Typography sx={{ fontSize: '0.875rem', fontWeight: 400, lineHeight: '1rem' }}>
@@ -84,7 +75,7 @@ export function Content() {
 						</Typography>
 					</Box>
 				</Box>
-				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'end', gap: '0.25rem' }}>
+				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.25rem' }}>
 					<img style={{ width: '4.375rem', height: '4.25rem',marginRight:'1rem' }} src={switzerland} alt="" />
 					<Box sx={{ width: '7rem', height: '2.5rem', borderRadius: '1.25rem', border: '1px solid #000000', paddingLeft: '0.75rem', display: 'flex', alignItems: 'center' }}>
 						<Typography sx={{ fontSize: '0.875rem', fontWeight: 400, lineHeight: '1rem' }}>
@@ -92,7 +83,7 @@ export function Content() {
 						</Typography>
 					</Box>
 				</Box>
-				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'end', gap: '0.25rem' }}>
+				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.25rem' }}>
 					<img style={{ width: '4.375rem', height: '4.25rem',marginRight:'1rem' }} src={canada} alt="" />
 					<Box sx={{ width: '7rem', height: '2.5rem', borderRadius: '1.25rem', border: '1px solid #000000', paddingLeft: '0.75rem', display: 'flex', alignItems: 'center' }}>
 						<Typography sx={{ fontSize: '0.875rem', fontWeight: 400, lineHeight: '1rem' }}>
@@ -100,7 +91,7 @@ export function Content() {
 						</Typography>
 					</Box>
 				</Box>
-				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'end', gap: '0.25rem' }}>
+				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.25rem' }}>
 					<img style={{ width: '4.375rem', height: '4.25rem',marginRight:'1rem' }} src={japan} alt="" />
 					<Box sx={{ width: '7rem', height: '2.5rem', borderRadius: '1.25rem', border: '1px solid #000000', paddingLeft: '0.75rem', display: 'flex', alignItems: 'center' }}>
 						<Typography sx={{ fontSize: '0.875rem', fontWeight: 400, lineHeight: '1rem' }}>
@@ -108,7 +99,7 @@ export function Content() {
 						</Typography>
 					</Box>
 				</Box>
-				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'end', gap: '0.25rem' }}>
+				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.25rem' }}>
 					<img style={{ width: '4.375rem', height: '4.25rem',marginRight:'1rem' }} src={brazil} alt="" />
 					<Box sx={{ width: '7rem', height: '2.5rem', borderRadius: '1.25rem', border: '1px solid #000000', paddingLeft: '0.75rem', display: 'flex', alignItems: 'center' }}>
 						<Typography sx={{ fontSize: '0.875rem', fontWeight: 400, lineHeight: '1rem' }}>
@@ -116,7 +107,7 @@ export function Content() {
 						</Typography>
 					</Box>
 				</Box>
-				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'end', gap: '0.25rem' }}>
+				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.25rem' }}>
 					<img style={{ width: '4.375rem', height: '4.25rem',marginRight:'1rem' }} src={egypt} alt="" />
 					<Box sx={{ width: '7rem', height: '2.5rem', borderRadius: '1.25rem', border: '1px solid #000000', paddingLeft: '0.75rem', display: 'flex', alignItems: 'center' }}>
 						<Typography sx={{ fontSize: '0.875rem', fontWeight: 400, lineHeight: '1rem' }}>
@@ -124,7 +115,7 @@ export function Content() {
 						</Typography>
 					</Box>
 				</Box>
-				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'end', gap: '0.25rem' }}>
+				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.25rem' }}>
 					<img style={{ width: '4.375rem', height: '4.25rem',marginRight:'1rem' }} src={italy} alt="" />
 					<Box sx={{ width: '7rem', height: '2.5rem', borderRadius: '1.25rem', border: '1px solid #000000', paddingLeft: '0.75rem', display: 'flex', alignItems: 'center' }}>
 						<Typography sx={{ fontSize: '0.875rem', fontWeight: 400, lineHeight: '1rem' }}>
@@ -132,7 +123,7 @@ export function Content() {
 						</Typography>
 					</Box>
 				</Box>
-				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'end', gap: '0.25rem' }}>
+				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.25rem' }}>
 					<img style={{ width: '4.375rem', height: '4.25rem',marginRight:'1rem' }} src={india} alt="" />
 					<Box sx={{ width: '7rem', height: '2.5rem', borderRadius: '1.25rem', border: '1px solid #000000', paddingLeft: '0.75rem', display: 'flex', alignItems: 'center' }}>
 						<Typography sx={{ fontSize: '0.875rem', fontWeight: 400, lineHeight: '1rem' }}>
@@ -140,7 +131,7 @@ export function Content() {
 						</Typography>
 					</Box>
 				</Box>
-				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'end', gap: '0.25rem' }}>
+				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.25rem' }}>
 					<img style={{ width: '4.375rem', height: '4.25rem',marginRight:'1rem' }} src={kenya } alt="" />
 					<Box sx={{ width: '7rem', height: '2.5rem', borderRadius: '1.25rem', border: '1px solid #000000', paddingLeft: '0.75rem', display: 'flex', alignItems: 'center' }}>
 						<Typography sx={{ fontSize: '0.875rem', fontWeight: 400, lineHeight: '1rem' }}>

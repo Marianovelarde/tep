@@ -1,51 +1,32 @@
-import Modal from '@mui/material/Modal'
-import QuizIcon from '@mui/icons-material/Quiz'
-import {
-	MenuItem,
-	ListItemIcon,
-	ListItemText,
-	Stack,
-	Box,
-	FormControl,
-	InputLabel,
-	Select,
-	FormHelperText,
-	ListItem,
-	List,
-} from '@mui/material'
-
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
+import { Stack, List, ListItem } from '@mui/material'
 import { useEffect, useState } from 'react'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import { ModalStyle } from '../../../ModalStyle'
 import useButtonOverwrite from '../../../useButtonOverwrite'
 import ExerciseButtonSelect from './ExerciseButtonSelect'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+
+const formId = 'a1-u3-p5-e11'
+const exerciseNum = 11
+const exerciseTitle = '1.- At the cafe'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
+
 	return (
-		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
-				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises
-					close={handleClose}
-					Content={Content}
-					exerciseTitle={'1.- At the Café'}
-				/>
-			</Modal>
-		</>
+		<ModalContainer
+			open={open}
+			handleClick={handleClick}
+			handleClose={handleClose}
+			exercise={exercise}
+			exerciseTitle={exerciseTitle}
+			Content={Content}
+			formId={formId}
+			exerciseNum={exerciseNum}
+		/>
 	)
 }
 
@@ -86,9 +67,13 @@ export function Content() {
 	return (
 		<Stack sx={ModalStyle.stackContainerScroll}>
 			<ParagraphModal>
-				Match the Following Café Items with the Corresponding Picture:
+				Match the Following Cafe Items with the Corresponding Picture:
 			</ParagraphModal>
 
+			<FormPostToDB
+			formId={formId}
+			objectAnswers={answers}
+			exerciseNum={exerciseNum}>
 			<List
 				sx={{
 					display: 'flex',
@@ -127,6 +112,7 @@ export function Content() {
 					options={options}
 				/>
 			</Stack>
+			</FormPostToDB>
 		</Stack>
 	)
 }

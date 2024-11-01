@@ -1,69 +1,169 @@
-import Box from '@mui/material/Box'
-import Modal from '@mui/material/Modal'
-import * as React from 'react'
-import QuizIcon from '@mui/icons-material/Quiz'
-import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
-// import img1 from '../../../../../../../assets/modalImages/unit1_exercise2_1.png'
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import { useState } from 'react'
-import SpeakUp from '@/assets/modalMedia/A1/unit-7/page-2/SpeakUp.svg'
+import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+import { Colors } from '@/utils/Colors'
+import { ModalStyle } from '../../../ModalStyle'
+import {
+	Stack,
+	Button,
+	TextField,
+	useMediaQuery,
+} from '@mui/material'
 
+const formId = 'a1-u7-p5-e9'
 
-const style = {
-	position: 'absolute',
-	top: '50%',
-	left: '50%',
-	transform: 'translate(-50%, -50%)',
-	width: 100,
-	height: 100,
-	bgcolor: '#164773',
-	boxShadow: 24,
-	padding: '20px',
-}
+const exerciseNum = 9
+const exerciseTitle = '9.- Reading'
 
 export default function BasicModal({ exercise }) {
-	// ESTO ES UN EJEMPLO
-	const [open, setOpen] = React.useState(false)
+	const [open, setOpen] = useState(false)
+
 	const handleClose = () => setOpen(false)
+
 	const handleClick = () => setOpen(true)
+
 	return (
 		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
+			<ModalContainer
 				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'2. Vocabulary Exercise:'} />
-			</Modal>
+				handleClick={handleClick}
+				handleClose={handleClose}
+				exercise={exercise}
+				exerciseTitle={exerciseTitle}
+				Content={Content}
+				formId={formId}
+				exerciseNum={exerciseNum}
+			/>
 		</>
 	)
 }
 
 export function Content() {
+	const isSmallScreen = useMediaQuery((theme) => theme.breakpoints.down('sm'))
 
-	const [answer, setAnswer] = useState([])
-
-	const changeAnswer = (index, ans) => {
-		const arrayAnswers = [...answer]
-		arrayAnswers[index] = ans
-		setAnswer(arrayAnswers)
+	const questions = {
+		1: 'Amy bought summer clothes at full price.',
+		2: 'Brian originally went to the mall to buy a fitness band.',
+		3: 'Clara’s sister bought a yellow backpack.',
+		4: 'Brian did not buy a new charger because he bought a fitness band.',
 	}
+
+	const [answers, setAnswers] = useState({
+		1: [null, ''],
+		2: [null, ''],
+		3: [null, ''],
+		4: [null, ''],
+	})
+
+	const changeAnswerValue = (questionNumber, value) => {
+		setAnswers((prevAnswers) => ({
+			...prevAnswers,
+			[questionNumber]: [value, prevAnswers[questionNumber][1]], // Mantener el texto
+		}))
+	}
+
+	const handleTextChange = (questionNumber, event) => {
+		setAnswers((prevAnswers) => ({
+			...prevAnswers,
+			[questionNumber]: [prevAnswers[questionNumber][0], event.target.value],
+		}))
+	}
+
 	return (
-		<Box sx={{ display: 'flex', flexDirection: 'column', paddingLeft: '2rem', gap: '2rem', paddingTop: '1rem', paddingBottom: '2rem' }}>
-			<Box sx={{ display: 'flex', flexWrap: 'wrap', width: '38.5rem', height:'18rem'}} component="img" src={SpeakUp} alt="">
-				
+		<>
+			<ParagraphModal
+				sx={{ textAlign: 'center', marginTop: '0.5rem', fontWeight: 'normal' }}
+			>
+				Read the texts again. Are the statements true (T) or false (F)? Correct
+				the false statements
+			</ParagraphModal>
 
-			</Box>
-		</Box>
+			<Stack
+				sx={{ height: isSmallScreen ? '71vh' : 'auto', overflowY: 'auto' }}
+			>
+				<FormPostToDB
+					formId={formId}
+					objectAnswers={answers}
+					exerciseNum={exerciseNum}
+				>
+					<Stack sx={{ marginTop: '2rem', gap: '2rem', width: '100%' }}>
+						{Object.keys(questions).map((key) => (
+							<Stack
+								key={key}
+								direction='column'
+								sx={{ alignItems: 'flex-start' }}
+							>
+								<Stack
+									direction={isSmallScreen ? 'column' : 'row'}
+									spacing={3}
+									alignItems={isSmallScreen ? 'center' : 'flex-start'}
+									justifyContent='center'
+								>
+									<ParagraphModal style={{ fontSize: '0.35rem' }}>
+										<span style={ModalStyle.textBold}>{key}.</span>{' '}
+										{questions[key]}
+									</ParagraphModal>
 
+									<Stack
+										direction='row'
+										sx={{
+											height: '1.8rem',
+											gap: '1rem',
+											marginTop: '0.5rem',
+										}}
+									>
+										<Button
+											variant='contained'
+											onClick={() => changeAnswerValue(key, true)}
+											sx={{
+												backgroundColor: answers[key][0]
+													? Colors.bookA2Square.blue
+													: Colors.options.true,
+												padding: isSmallScreen ? '0rem' : '1rem',
+											}}
+										>
+											<ParagraphModal bold={true} white={answers[key][0]}>
+												True
+											</ParagraphModal>
+										</Button>
+										<Button
+											variant='contained'
+											onClick={() => changeAnswerValue(key, false)}
+											sx={{
+												backgroundColor:
+													answers[key][0] === false
+														? Colors.bookA2Square.blue
+														: Colors.options.false,
+												padding: isSmallScreen ? '0rem' : '1rem',
+											}}
+										>
+											<ParagraphModal
+												bold={true}
+												white={answers[key][0] === false}
+											>
+												False
+											</ParagraphModal>
+										</Button>
+									</Stack>
+								</Stack>
 
-
+								{/* Input de texto para que el usuario corrija las respuestas falsas */}
+								<TextField
+									variant='standard'
+									fullWidth
+									value={answers[key][1]}
+									onChange={(event) => handleTextChange(key, event)}
+									sx={{
+										marginTop: '1rem',
+										width: isSmallScreen ? '90%' : '50%',
+									}}
+								/>
+							</Stack>
+						))}
+					</Stack>
+				</FormPostToDB>
+			</Stack>
+		</>
 	)
 }

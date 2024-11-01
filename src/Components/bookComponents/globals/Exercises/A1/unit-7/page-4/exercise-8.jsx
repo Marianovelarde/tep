@@ -1,69 +1,147 @@
-import Box from '@mui/material/Box'
-import Modal from '@mui/material/Modal'
-import * as React from 'react'
-import QuizIcon from '@mui/icons-material/Quiz'
-import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
-// import img1 from '../../../../../../../assets/modalImages/unit1_exercise2_1.png'
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
+import img from '@/assets/modalMedia/A1/unit-7/page-4/exercise-8/modal-8.webp'
+import audio from '@/assets/modalMedia/A1/unit-7/audio/Unit-7-modal-8.mp3'
+import {
+	Stack,
+	Box,
+	TextField,
+	Typography,
+	Grid,
+	useMediaQuery,
+} from '@mui/material'
 import { useState } from 'react'
-import SpeakUp from '@/assets/modalMedia/A1/unit-7/page-2/SpeakUp.svg'
+import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+import AudioPlayer from '@/Components/bookComponents/globals/AudioPlayer' 
+import useInput from '../../../useInput'
 
-
-const style = {
-	position: 'absolute',
-	top: '50%',
-	left: '50%',
-	transform: 'translate(-50%, -50%)',
-	width: 100,
-	height: 100,
-	bgcolor: '#164773',
-	boxShadow: 24,
-	padding: '20px',
-}
+const formId = 'a1-u7-p4-e8'
+const exerciseNum = 8
+const exerciseTitle = '8. - Listening'
 
 export default function BasicModal({ exercise }) {
-	// ESTO ES UN EJEMPLO
-	const [open, setOpen] = React.useState(false)
+	const [open, setOpen] = useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
+
 	return (
 		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
+			<ModalContainer
 				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'2. Vocabulary Exercise:'} />
-			</Modal>
+				handleClick={handleClick}
+				handleClose={handleClose}
+				exercise={exercise}
+				exerciseTitle={exerciseTitle}
+				Content={Content}
+				formId={formId}
+				exerciseNum={exerciseNum}
+			/>
 		</>
 	)
 }
 
 export function Content() {
-
-	const [answer, setAnswer] = useState([])
-
-	const changeAnswer = (index, ans) => {
-		const arrayAnswers = [...answer]
-		arrayAnswers[index] = ans
-		setAnswer(arrayAnswers)
+	const answersList = {
+		1: '',
+		2: '',
+		3: '',
+		4: '',
+		5: '',
+		6: '',
 	}
+
+	const [answers, changeAnswers] = useInput({ answersList })
+
+	const isSmallScreen = useMediaQuery((theme) => theme.breakpoints.down('sm'))
+
 	return (
-		<Box sx={{ display: 'flex', flexDirection: 'column', paddingLeft: '2rem', gap: '2rem', paddingTop: '1rem', paddingBottom: '2rem' }}>
-			<Box sx={{ display: 'flex', flexWrap: 'wrap', width: '38.5rem', height:'18rem'}} component="img" src={SpeakUp} alt="">
+		<Stack direction='column'>
+			<ParagraphModal>
+				You will hear a short description of six people and what they are
+				wearing. Each person is described for approximately 15 to 20 seconds. As
+				you listen, write down the number you hear next to the correct person’s
+				name.
+			</ParagraphModal>
+			<Box>
+				<Grid container spacing={2} sx={{ justifyContent: 'center' }}>
 				
+					<Grid item xs={8} md={6} container justifyContent='center'>
+						<Box
+							component='img'
+							src={img}
+							alt='exercise-8'
+							sx={{
+								width: '100%',
+								height: isSmallScreen ? '185px' : 'auto',
+								maxWidth: '18.75rem',
+							}}
+						/>
+					</Grid>
+					<Grid
+						item
+						xs={12}
+						md={6}
+						container
+						justifyContent='center'
+						alignItems='center'
+					>
+						<AudioPlayer
+							archive={audio}
+							width={isSmallScreen ? '60%' : '100%'}
+						/>
+					</Grid>
+				</Grid>
 
+				<Grid container spacing={2} sx={{ marginTop: '2rem' }}>
+					<Grid item xs={6}>
+						{[1, 2, 3].map((key) => (
+							<Stack
+								key={key}
+								direction='column'
+								justifyContent={'center'}
+								alignItems={'center'}
+								sx={{ marginBottom: isSmallScreen ? '0.5rem' : '1.3rem' }}
+							>
+								<Typography>{`${key}:`}</Typography>
+								<TextField
+									variant='standard'
+									value={answers[key]}
+									onChange={(event) => changeAnswers(key, event.target.value)}
+									sx={{
+										width: '100%',
+										maxWidth: isSmallScreen ? '100px' : '150px',
+									}}
+								/>
+							</Stack>
+						))}
+					</Grid>
+					<Grid item xs={6}>
+						{[4, 5, 6].map((key) => (
+							<Stack
+								key={key}
+								direction='column'
+								justifyContent={'center'}
+								alignItems={'center'}
+								sx={{ marginBottom: isSmallScreen ? '0.5rem' : '1.3rem' }}
+							>
+								<Typography>{`${key}:`}</Typography>
+								<TextField
+									variant='standard'
+									value={answers[key]}
+									onChange={(event) => changeAnswers(key, event.target.value)}
+									sx={{ maxWidth: isSmallScreen ? '100px' : '150px' }}
+								/>
+							</Stack>
+						))}
+					</Grid>
+				</Grid>
+
+				<FormPostToDB
+					formId={formId}
+					objectAnswers={answers}
+					exerciseNum={exerciseNum}
+				></FormPostToDB>
 			</Box>
-		</Box>
-
-
-
+		</Stack>
 	)
 }

@@ -1,50 +1,38 @@
 import { useEffect, useState } from 'react'
-
 //Material Ui
-import MenuItem from '@mui/material/MenuItem'
-import ListItemIcon from '@mui/material/ListItemIcon'
-import ListItemText from '@mui/material/ListItemText'
-import Modal from '@mui/material/Modal'
 import Stack from '@mui/material/Stack'
-import TextField from '@mui/material/TextField'
 import Box from '@mui/material/Box'
-
-//Material Icon
-import QuizIcon from '@mui/icons-material/Quiz'
-
+import { TextField } from '@mui/material'
 //Component
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
 import AudioPlayer from '@/Components/bookComponents/globals/AudioPlayer'
 
 //Media
 import track18 from '@/assets/modalMedia/A1/unit-9/audio/UNIT_9_track_18.mp3'
+import img from '@/assets/modalMedia/A1/unit-9/page-3/modal-5/modal-5.webp'
+
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+
+const formId = 'a1-u9-p3-e5'
+const exerciseNum = 5
+const exerciseTitle = '5.- Listening Activity: Weather and Seasons Tour'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
 	return (
-		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
-				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises
-					close={handleClose}
-					Content={Content}
-					exerciseTitle={'5.- Listening Activity: Weather and Seasons Tour'}
-				/>
-			</Modal>
-		</>
+		<ModalContainer
+			open={open}
+			handleClick={handleClick}
+			handleClose={handleClose}
+			exercise={exercise}
+			exerciseTitle={exerciseTitle}
+			Content={Content}
+			formId={formId}
+			exerciseNum={exerciseNum}
+		/>
 	)
 }
 
@@ -79,23 +67,12 @@ export function Content() {
 	}, [answers])
 
 	return (
-		<Stack
-			direction='column'
-			sx={{
-				gap: '2rem',
-				paddingTop: '2rem',
-				paddingBottom: {
-					xs: 0,
-					sm: '4rem',
-				},
-				paddingX: '1rem',
-				width: '90%',
-				margin: 'auto',
-				maxHeight: '65vh',
-				overflowY: 'scroll',
-				scrollbarWidth: 'thin',
-			}}
+		<FormPostToDB
+			formId={formId}
+			objectAnswers={answers}
+			exerciseNum={exerciseNum}
 		>
+
 			<ParagraphModal>
 				Listen carefully and complete the following questions, you can only
 				include ONE word, a number or a date.
@@ -112,23 +89,21 @@ export function Content() {
 				<Box
 					component='img'
 					sx={{
-						width: '617px',
-						height: '180px',
+						width: '80%',
+						height: '14.5rem',
 						marginX: 'auto',
 
 						bgcolor: '#D9D9D9',
 					}}
 					alt=''
-					src={''}
+					src={img}
 				/>
 
-				<AudioPlayer archive={track18} width='35.75rem' />
+				<AudioPlayer archive={track18} width='80%' align='center' />
 			</Box>
 
 			<Stack
 				sx={{
-					marginTop: '0rem',
-					gap: '0rem',
 					width: '617px',
 					mx: 'auto',
 				}}
@@ -150,6 +125,6 @@ export function Content() {
 					</ParagraphModal>
 				))}
 			</Stack>
-		</Stack>
+		</FormPostToDB>
 	)
 }

@@ -1,111 +1,117 @@
-import Box from '@mui/material/Box'
-import Modal from '@mui/material/Modal'
-import * as React from 'react'
-import QuizIcon from '@mui/icons-material/Quiz'
-import { MenuItem, ListItemIcon, ListItemText, Typography, Button } from '@mui/material'
-
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
+import {  Stack, TextField, Typography } from '@mui/material'
 import { useState } from 'react'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+import ModalStyle from '../../../ModalStyle'
+import useInput from '../../../useInput'
+import exercise1 from '@/assets/modalMedia/A1/unit-11/page-2/exercise1.webp'
 
+const formId = 'a1-u11-p2-e1'
+const exerciseNum = 1
+const exerciseTitle = '3.- Practice exercises'
 export default function BasicModal({ exercise }) {
-	// ESTO ES UN EJEMPLO
-	const [open, setOpen] = React.useState(false)
-	const handleClose = () => setOpen(false)
-	const handleClick = () => setOpen(true)
-	return (
-		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
-				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises close={handleClose} Content={Content} exerciseTitle={'3. Practice Excercises:'} />
-			</Modal>
-		</>
-	)
+    const [open, setOpen] = useState(false)
+    const handleClose = () => setOpen(false)
+    const handleClick = () => setOpen(true)
+    return (
+        <>
+            <ModalContainer
+                open={open}
+                handleClick={handleClick}
+                handleClose={handleClose}
+                exercise={exercise}
+                exerciseTitle={exerciseTitle}
+                Content={Content}
+                formId={formId}
+                exerciseNum={exerciseNum}
+            />
+        </>
+    )
 }
-
 export function Content() {
-
-	const [answer, setAnswer] = useState([])
-
-	const changeAnswer = (index,ans) =>{
-		const arrayAnswers=[...answer]
-		arrayAnswers[index]=ans
-		setAnswer(arrayAnswers)
+	const questions = {
+		1: "John and I are working on a science project, Can you help .with this project?",
+		2: "My brother forgot his notebook at home, I will send the package to  .tomorrow.",
+		3: "There are three new students in class today, The teacher is talking to  .",
+		4: "My little sister admires our grandmother a lot, She always listens to .",
+		5: "Lucy and Mark went jogging this morning, They saw . at the park",
+		6: "Your friend Sarah has been misled about the meeting time, Please tell . the truth.",
+		7: "There's a little mouse in the living room, The cat is chasing .",
+		8: "My friends' family just moved into a new house, We gave . our old toys.",
+		9: "Jack is my best friend in class, I want to sit next to .",
+		10: "Our team played really well, but the crowd was distracted. They didn't notice .",
 	}
+
+	const answersList = {
+		1: '',
+		2: '',
+		3: '',
+		4: '',
+		5: '',
+		6: '',
+		7: '',
+		8: '',
+		9: '',
+		10: '',
+	}
+
+	const [answers, changeAnswers] = useInput({ answersList })
+
 	return (
-		<Box sx={{display:'flex',flexDirection:'column',paddingLeft:'2rem',gap:'2rem',paddingTop:'1rem',paddingBottom:'2rem'}}>
-			<Typography sx={{ fontSize: '16px', fontWeight: 400 }}>
-			Read each sentence and fill in the blank with the correct object
-            pronoun based on the context provided. Choose from me, you, him,
-            her, it, us, them.
-			</Typography>
-			<Box sx={{ display:'flex', flexDirection:'row' }}>
-				<Box sx={{ display: 'flex', flexDirection: 'column', gap: '5rem' }}>
-					<Box sx={{ width:'580px'}}>
-						<Typography sx={{ fontSize: '16px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
-							<b>1.</b> John and I are working on a science project. Can you help with _______ this project?
-						</Typography>
-					</Box>
-					<Box sx={{ width:'580px'}}>
-						<Typography sx={{ fontSize: '16px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
-							<b>2.</b> My brother forgot his notebook at
-							home. I will send the package to _______ tomorrow.
-						</Typography>
-					</Box>
-					<Box sx={{ width:'580px'}}>
-						<Typography sx={{ fontSize: '15px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
-							<b>3.</b> There are three new students in class today. The teacher is talking to _______
-						</Typography>
-					</Box>
-					<Box sx={{ width:'580px'}}>
-						<Typography sx={{ fontSize: '15px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem'}}>
-							<b>4.</b> My little sister admires our grandmother a lot. She always listens to _______
-						</Typography>
-					</Box>
-					<Box sx={{ width:'580px'}}>
-						<Typography sx={{ fontSize: '15px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
-							<b>5.</b> Lucy and Mark went jogging this morning. They saw _______ at the park
-						</Typography>
-					</Box>
-					<Box sx={{ width:'580px'}}>
-						<Typography sx={{ fontSize: '15px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem'}}>
-							<b>6.</b> Your friend Sarah has been misled about the meeting time. Please tell _______ the truth.
-						</Typography>
-					</Box>
-					<Box sx={{ width:'580px'}}>
-						<Typography sx={{ fontSize: '15px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
-							<b>7.</b> There's a little mouse in the living room. The cat is chasing _______
-						</Typography>
-					</Box>
-					<Box sx={{ width:'580px'}}>
-						<Typography sx={{ fontSize: '15px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem'}}>
-							<b>8.</b> My friends' family just moved into a new house. We gave _______ our old toys.
-						</Typography>
-					</Box>
-					<Box sx={{ width:'580px'}}>
-						<Typography sx={{ fontSize: '15px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem' }}>
-							<b>9.</b> Jack is my best friend in class. I want to sit next to _______
-						</Typography>
-					</Box>
-					<Box sx={{ width:'580px'}}>
-						<Typography sx={{ fontSize: '15px', fontWeight: 400,lineHeight:'1.25rem',height:'2.5rem'}}>
-							<b>10.</b> Our team played really well, but the crowd was distracted. They didn't notice _______
-						</Typography>
-					</Box>
-				</Box>
-				<Box>
-					<img src='' alt=''/>
-				</Box>
-			</Box>
-		</Box>
+		<Stack
+			direction='column'
+		>
+			<ParagraphModal>
+			Read each sentence and fil in the blank with the correct object pronoun based on the context provided.
+				<Typography sx={{ fontWeight: 600 }}>
+				Choose from 'Me, you, him, her, it, us, them'
+				</Typography>
+			</ParagraphModal>
+
+			<FormPostToDB
+				formId={formId}
+				objectAnswers={answers}
+				exerciseNum={exerciseNum}
+			>
+				<Stack display='flex'
+					flexDirection='row'
+					sx={{
+						marginTop: '1rem',
+						gap: '1rem',
+						alignItems: 'flex-start'
+					}}>
+				<Stack flexDirection='column'>
+					{Object.keys(questions).map((key) => (
+						<ParagraphModal key={key}>
+							<span style={ModalStyle.textBold}>{key}. </span>
+							{questions[key].split('.')[0]}
+
+							<TextField
+								id={`standard-basic-${key}`}
+								variant='standard'
+								size='small'
+								sx={{ margin: '0 .1rem', width: '3rem' }}
+								onChange={(event) => changeAnswers(key, event.target.value)}
+							/>
+							{questions[key].split('.')[1]}
+						</ParagraphModal>
+					))}
+				</Stack>
+				<Stack flexDirection={'column'}>
+				<img
+				src={exercise1}
+				alt='modalImg2'
+				style={{
+					width: '11rem',
+					marginLeft: 'auto',
+					alignItems: 'flex-start',
+					borderRadius: '.5rem',
+				}}
+			/>
+				</Stack>
+				</Stack>
+			</FormPostToDB>
+		</Stack>
 	)
 }

@@ -2,6 +2,8 @@ import { Stack, Box, Button, Typography } from '@mui/material'
 import logo from '../assets/imgLogin/LOGO.png'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useDispatch } from 'react-redux'
+import { loginSuccess } from '@/Redux/Slices/userSlice'
 
 export default function PageLogin() {
 	const navigate = useNavigate()
@@ -9,16 +11,10 @@ export default function PageLogin() {
 	const [email, setEmail] = useState('')
 	const [password, setPassword] = useState('')
 	const [error, setError] = useState('')
+	const dispatch = useDispatch()
+
 	const handleLogin = async (e) => {
 		e.preventDefault()
-
-		if (valor === 'Docente') {
-			navigate('/homeTeacher')
-			return
-		} else if (valor === 'Estudiante') {
-			navigate('/homeStudent')
-			return
-		}
 
 		try {
 			const response = await fetch(
@@ -33,10 +29,25 @@ export default function PageLogin() {
 			)
 
 			const result = await response.json()
+			console.log(result)
 
 			if (response.ok) {
-				localStorage.setItem('token', result.token)
-				navigate('/admin')
+				dispatch(
+					loginSuccess({ user: result.data.user, token: result.data.token }),
+				)
+				if (
+					result?.data.user.roleId.roleName === 'Superadmin' ||
+					result?.data.user.roleId.roleName === 'Admin'
+				) {
+					localStorage.setItem('token', result.data.token)
+					navigate('/admin')
+				} else if (result?.data.user.roleId.roleName === 'Student') {
+					localStorage.setItem('token', result.data.token)
+					navigate('/homeStudent')
+				} else if (result?.data.user.roleId.roleName === 'Teacher') {
+					localStorage.setItem('token', result.data.token)
+					navigate('/homeTeacher')
+				}
 			} else {
 				setError(result.msg || 'Error al iniciar sesión')
 				console.error('Error en la respuesta del backend:', result)
@@ -175,24 +186,24 @@ export default function PageLogin() {
 								}}
 								className='outlineEditInput'
 								onChange={(e) => setPassword(e.target.value)}
-							/>
-							<select
-								value={valor}
-								onChange={(e) => setValor(e.target.value)}
-								style={{
-									padding: '10px 20px',
-									fontFamily: 'Montserrat, sans-serif',
-									fontWeight: '500',
-									fontSize: { xs: '0.9rem', md: '1rem' },
-								}}
-								className='outlineEditSelect'
-							>
-								<option value='' disabled>
-									Elegir rol
-								</option>
-								<option value='Docente'>Docente</option>
-								<option value='Estudiante'>Estudiante</option>
-							</select>
+								/>
+								{/* <select
+									value={valor}
+									onChange={(e) => setValor(e.target.value)}
+									style={{
+										padding: '10px 20px',
+										fontFamily: 'Montserrat, sans-serif',
+										fontWeight: '500',
+										fontSize: { xs: '0.9rem', md: '1rem' },
+									}}
+									className='outlineEditSelect'
+								>
+									<option value='' disabled>
+										Elegir rol
+									</option>
+									<option value='Docente'>Docente</option>
+									<option value='Estudiante'>Estudiante</option>
+								</select> */}
 							<Button
 								type='submit'
 								sx={{
@@ -215,7 +226,7 @@ export default function PageLogin() {
 								Ingresar
 							</Button>
 						</form>
-						<Box
+						{/* <Box
 							sx={{
 								display: 'flex',
 								flexDirection: 'column',
@@ -238,7 +249,7 @@ export default function PageLogin() {
 							<a href='#' style={{ color: '#164773' }}>
 								¿Necesitas ayuda para iniciar sesión?
 							</a>
-						</Box>
+						</Box> */}
 					</Box>
 				</Box>
 			</Box>

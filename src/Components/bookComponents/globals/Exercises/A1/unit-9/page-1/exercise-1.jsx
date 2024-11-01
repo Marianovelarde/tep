@@ -1,140 +1,91 @@
 import { useState } from 'react'
-
-//Material Ui
 import Box from '@mui/material/Box'
-import MenuItem from '@mui/material/MenuItem'
-import ListItemIcon from '@mui/material/ListItemIcon'
-import ListItemText from '@mui/material/ListItemText'
-import Modal from '@mui/material/Modal'
 import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
-import Grid from '@mui/material/Grid'
-
-//Material Icon
-import QuizIcon from '@mui/icons-material/Quiz'
-
-//Component
-import ModalExercises from '@/Components/ModalExercises/ModalExercises'
 import ParagraphModal from '@/Components/bookComponents/globals/ParagraphModal'
-
-//Img
 import img1 from '@/assets/modalMedia/A1/unit-9/page-1/modal_1.png'
+import ModalContainer from '@/Components/ModalExercises/ModalContainer'
+import useInput from '../../../useInput'
+import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormPostToDB'
+
+const formId = 'a1-u9-p1-e1'
+const exerciseNum = 1
+const exerciseTitle = '1.- Speak up!'
 
 export default function BasicModal({ exercise }) {
 	const [open, setOpen] = useState(false)
 	const handleClose = () => setOpen(false)
 	const handleClick = () => setOpen(true)
 	return (
-		<>
-			<MenuItem onClick={handleClick}>
-				<ListItemIcon>
-					<QuizIcon fontSize='small' />
-				</ListItemIcon>
-				<ListItemText>{exercise.title}</ListItemText>
-			</MenuItem>
-			<Modal
-				open={open}
-				onClose={handleClose}
-				aria-labelledby='modal-modal-title'
-				aria-describedby='modal-modal-description'
-			>
-				<ModalExercises
-					close={handleClose}
-					Content={Content}
-					exerciseTitle={'1.- SPEAK UP!'}
-				/>
-			</Modal>
-		</>
+		<ModalContainer
+			open={open}
+			handleClick={handleClick}
+			handleClose={handleClose}
+			exercise={exercise}
+			exerciseTitle={exerciseTitle}
+			Content={Content}
+			formId={formId}
+			exerciseNum={exerciseNum}
+		/>
 	)
 }
 
-export function Content() {
-	// const [answer, setAnswer] = useState()
 
-	// const changeAnswer = (item) => {
-	// 	setAnswer((prevAnswer) => ({
-	// 		...prevAnswer,
-	// 		[item]: !prevAnswer[item],
-	// 	}))
-	// }
+export function Content() {
+	const questions = {
+		1: "What is the means of transportation that you use the most?.",
+		2: "How do you go home?."
+	}
+	const answersList = {
+		1: '',
+		2: ''
+	}
+	const [answers, changeAnswers] = useInput({ answersList })
 
 	return (
-		<Box
-			sx={{
-				display: 'flex',
-				flexDirection: 'column',
-				paddingLeft: '2rem',
-				gap: '2rem',
-				paddingTop: '1rem',
-				paddingBottom: '2rem',
-			}}
+		<FormPostToDB
+			formId={formId}
+			objectAnswers={answers}
+			exerciseNum={exerciseNum}
+			isScrollYNeeded={true}
 		>
 			<ParagraphModal>
-				Get in pairs and identify as many means of transportation as possible!{' '}
+				Get in pairs and identify as many means of transportation as possible!
 			</ParagraphModal>
+			<Box
+				component='img'
+				sx={{
+					width: '100%',
+					ml: '10%',
+					height: { xs: 'auto', sm: '350px' },
+					marginX: 'auto',
+				}}
+				alt='image'
+				src={img1}
+			/>
 
 			<Stack
-				direction='column'
-				rowGap={12}
 				sx={{
-					alignSelf: 'center',
+					marginTop: '1rem',
+					gap: '1rem',
 				}}
 			>
-				<Box
-					component='img'
-					sx={{
-						width: '616.89px',
-						height: '338.72px',
-						marginX: 'auto',
-					}}
-					alt='image'
-					src={img1}
-				/>
-				<Grid container>
-					<Grid item xs={12} md={6}>
-						<Stack p={0} m={0} spacing={0} flexDirection={'row'}>
-							<ParagraphModal margin='0'>.</ParagraphModal>
-							<ParagraphModal margin='0'>
-								What is the means of transportation that you use the most?
-							</ParagraphModal>
-						</Stack>
-					</Grid>
-					<Grid
-						item
-						xs={12}
-						md={6}
-						display={'flex'}
-						justifyContent={'flex-end'}
-					>
+				{Object.keys(questions).map((key) => (
+
+					<Box sx={{ display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'center' }}>
+						<span style={{ fontWeight: 800, width: '100%' }} />
+						{questions[key].split('.')[0]}
+
 						<TextField
+							id={`standard-basic-${key}`}
 							variant='standard'
 							size='small'
-							sx={{ margin: '0 .5rem', width: '80%' }}
+							sx={{ margin: '0 .5rem', width: { xs: '100%', sm: '50%' } }}
+							onChange={(event) => changeAnswers(key, event.target.value)}
 						/>
-					</Grid>
-				</Grid>
-				<Grid container>
-					<Grid item xs={12} md={6}>
-						<Stack p={0} m={0} spacing={0} flexDirection={'row'}>
-							<ParagraphModal margin='0'>.</ParagraphModal>
-							<ParagraphModal margin='0'>How do you get home?</ParagraphModal>
-						</Stack>
-					</Grid>
-					<Grid
-						item
-						xs={12}
-						md={6}
-						display={'flex'}
-						justifyContent={'flex-end'}
-					>
-						<TextField
-							variant='standard'
-							size='small'
-							sx={{ margin: '0 .5rem', width: '80%' }}
-						/>
-					</Grid>
-				</Grid>
+					</Box>
+				))}
 			</Stack>
-		</Box>
+		</FormPostToDB>
 	)
 }
