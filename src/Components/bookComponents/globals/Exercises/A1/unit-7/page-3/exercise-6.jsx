@@ -10,15 +10,16 @@ import FormPostToDB from '@/Components/bookComponents/globals/ModalHandler/FormP
 import { useState } from 'react'
 import ModalContainer from '@/Components/ModalExercises/ModalContainer'
 import useInput from '../../../useInput'
-import img1 from '@/assets/modalMedia/A1/unit-7/page-3/image1.svg'
-import img2 from '@/assets/modalMedia/A1/unit-7/page-3/image2.svg'
-import img3 from '@/assets/modalMedia/A1/unit-7/page-3/image3.svg'
-import img4 from '@/assets/modalMedia/A1/unit-7/page-3/image4.svg'
-import img5 from '@/assets/modalMedia/A1/unit-7/page-3/image5.svg'
-import img6 from '@/assets/modalMedia/A1/unit-7/page-3/image6.svg'
-import img7 from '@/assets/modalMedia/A1/unit-7/page-3/image7.svg'
-import img8 from '@/assets/modalMedia/A1/unit-7/page-3/image8.svg'
-import img9 from '@/assets/modalMedia/A1/unit-7/page-3/image9.svg'
+import img1 from '@/assets/modalMedia/A1/unit-7/page-3/image1.webp'
+import img2 from '@/assets/modalMedia/A1/unit-7/page-3/image2.webp'
+import img3 from '@/assets/modalMedia/A1/unit-7/page-3/image3.webp'
+import img4 from '@/assets/modalMedia/A1/unit-7/page-3/image4.webp'
+import img5 from '@/assets/modalMedia/A1/unit-7/page-3/image5.webp'
+import img6 from '@/assets/modalMedia/A1/unit-7/page-3/image6.webp'
+import img7 from '@/assets/modalMedia/A1/unit-7/page-3/image7.webp'
+import img8 from '@/assets/modalMedia/A1/unit-7/page-3/image8.webp'
+import img9 from '@/assets/modalMedia/A1/unit-7/page-3/image9.webp'
+import img10 from '@/assets/modalMedia/A1/unit-7/page-3/image10.webp'
 
 const formId = 'a1-u7-p3-e6'
 const exerciseNum = 6
@@ -58,7 +59,7 @@ export function Content() {
 		10: 'A jacket',
 	}
 
-	const images = [img1, img2, img3, img4, img5, img6, img7, img8, img9]
+	const images = [img1, img2, img3, img4, img5, img6, img7, img8, img9, img10]
 
 	const answersList = {
 		0: null,
@@ -88,9 +89,9 @@ export function Content() {
 				objectAnswers={answers}
 				exerciseNum={exerciseNum}
 			>
-				<Grid container spacing={2} sx={{ padding: '0.5rem' }}>
+				<Grid container spacing={2} sx={{ padding: '0.5rem' }} columns={10}>
 					{images.map((image, index) => (
-						<Grid item xs={12} sm={4} key={index}>
+						<Grid item xs={10} sm={2} key={index}>
 							<Box
 								sx={{
 									display: 'flex',
@@ -102,7 +103,7 @@ export function Content() {
 								<img
 									src={image}
 									alt={`Exercise ${index + 1}`}
-									style={{ width: '80%', height: '5rem', marginBottom: '1rem' }}
+									style={{ width: '70%', height: 'auto', marginBottom: '1rem' }}
 								/>
 
 								<Select
@@ -114,8 +115,13 @@ export function Content() {
 									small
 									variant='outlined'
 									sx={{ marginBottom: '1rem', width: '100%' }}
+									style={{minWidth: 170} }
 								>
-									<MenuItem value='' disabled>
+									<MenuItem 
+									  value='' disabled
+										sx={{ width: '90%', fontSize: '0.8rem',
+									}}
+									>
 										Select an option
 									</MenuItem>
 
